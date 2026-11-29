@@ -152,11 +152,11 @@ body.pvprev .pv-free .pv-page::after{display:none}
 .pv-blk.is-txt>.blk-in{min-height:1.4em;font:10pt var(--f-body);color:#000;padding:1mm}
 .pv-blk.is-box{border:1.5px solid #000}
 .pv-blk .pv-side,.pv-blk .pv-tbl,.pv-blk .pv-cards,.pv-blk>.blk-in>.fcard,.pv-blk .pv-unit,.pv-blk .emerchip{width:100%;box-sizing:border-box}.pv-cards{display:flex;flex-direction:column;gap:1.5mm}
-.blk-h,.blk-r{display:none}
+.blk-h,.blk-r,.blk-t{display:none}
 body.pvprev .pv-free .pv-blk:hover{outline:1px dashed #60a5fa}body.pvprev .pv-free .pv-blk.sel{outline:2px solid #2563eb}
 body.pvprev .pv-free .pv-blk:hover>.blk-h,body.pvprev .pv-free .pv-blk.sel>.blk-h{display:grid;place-items:center;position:absolute;left:-2px;top:-22px;width:28px;height:22px;background:#2563eb;color:#fff;border-radius:6px 6px 0 0;cursor:move;touch-action:none;font-size:14px;z-index:1001}
 body.pvprev .pv-free .pv-blk:hover>.blk-r,body.pvprev .pv-free .pv-blk.sel>.blk-r{display:block;position:absolute;right:-7px;bottom:-7px;width:16px;height:16px;background:#fff;border:2px solid #2563eb;border-radius:3px;cursor:nwse-resize;touch-action:none;z-index:1001}
-body.pv-snap .pv-blk{outline:none!important}body.pv-snap .blk-h,body.pv-snap .blk-r{display:none!important}
+body.pv-snap .pv-blk{outline:none!important}body.pv-snap .blk-h,body.pv-snap .blk-r,body.pv-snap .blk-t{display:none!important}
 .pv-panel{display:none}
 .kb-seg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));border-radius:6px!important;gap:0}.kb-seg button{border-radius:0!important;border:1px solid var(--line)!important;margin:-1px 0 0 -1px;padding:8px 6px!important;text-align:center}
 .kb-seg button.on{background:#fee2e2!important;color:#b91c1c!important;border:2px solid #dc2626!important;position:relative;z-index:1;font-weight:700}
@@ -269,7 +269,7 @@ body.printing #printView{display:block;position:fixed;inset:0;z-index:3000;overf
   nav.rail,main>*:not(#tab-plan),#tab-plan>div>*{display:none!important}
   #tab-plan,#tab-plan>div{display:block!important}
   #printView{display:block!important;width:138mm;font:9pt var(--f-body);color:#000}
-  .leaflet-control-container,.pv-bar,.pv-panel,.blk-h,.blk-r{display:none!important}.pv-blk{outline:none!important}
+  .leaflet-control-container,.pv-bar,.pv-panel,.blk-h,.blk-r,.blk-t{display:none!important}.pv-blk{outline:none!important}
   body.pvprev #printView{background:#fff!important;padding:0!important}body.pvprev .pv-page{box-shadow:none;padding:0;margin:0}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body.printing #printView{position:static;padding:0}
@@ -1547,6 +1547,9 @@ body.mapfull #btnFull{background:#dc2626!important;border-color:#dc2626!importan
 /* จับลาก/ย่อขยายอยู่ในกล่องเสมอ — กล่องชิดขอบกระดาษก็ยังจับได้ */
 body.pvprev .pv-free .pv-blk>.blk-h{top:0!important;left:0!important;border-radius:0 0 6px 0!important;opacity:.92}
 body.pvprev .pv-free .pv-blk>.blk-r{right:0!important;bottom:0!important}
+/* v194 ขอบบนกล่องแผนที่: ลากขึ้น = ขยายกรอบขึ้นด้านบน (แผนที่เดิมอยู่ที่เดิม เห็นพื้นที่ด้านบนเพิ่ม) */
+body.pvprev .pv-free .pv-blk.is-map:hover>.blk-t,body.pvprev .pv-free .pv-blk.is-map.sel>.blk-t{display:block;position:absolute;left:50%;top:0;transform:translateX(-50%);width:56px;height:12px;background:#fff;border:2px solid #2563eb;border-top:0;border-radius:0 0 8px 8px;cursor:ns-resize;touch-action:none;z-index:1001;box-sizing:border-box}
+body.pvprev .pv-free .pv-blk.is-map>.blk-t::after{content:"";position:absolute;left:14px;right:14px;top:3px;height:2px;background:#2563eb;border-radius:2px}
 .rem-q{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin-left:8px}
 .rem-q select{min-height:30px!important;padding:2px 6px!important;font-size:12.5px!important;width:auto;border-radius:8px}
 @media (pointer:coarse){.rem-q select{min-height:40px!important;font-size:16px!important;padding:4px 10px!important}.rem-q{font-size:18px}}
@@ -4377,6 +4380,12 @@ async function kbSavePdf(pv,KL){const btn=$("#pvPdf"),old=btn.textContent;btn.di
   catch(e){document.body.classList.remove("pv-snap");toast("สร้าง PDF ไม่ได้: "+(e.message||e)+" (ครั้งแรกต้องต่อเน็ต)")}
   finally{btn.disabled=false;btn.textContent=old}}
 /* ---------- Kneeboard จัดหน้าอิสระ (แบบ PowerPoint): ลาก/ย่อขยายบล็อก เพิ่มกล่องข้อความ จัดรูปแบบ ---------- */
+/* v194 ขยายกรอบแผนที่ขึ้นด้านบน: จำพิกัดกลางแผนที่ก่อนลาก แล้วเลื่อนให้พื้นที่เดิมอยู่ที่เดิมบนกระดาษ (รองรับแผนที่หมุน)
+   pvMapAnchor() → คืนค่าเริ่มต้น · pvMapAnchor(a,dy) → กรอบสูงขึ้นด้านบน dy px: กลางกรอบขยับขึ้น dy/2 จึงตั้งศูนย์กลางใหม่เป็นจุดที่อยู่เหนือกลางเดิม dy/2 */
+function pvMapAnchor(a,dy){if(!a){const sz=map.getSize();return{c:map.getCenter(),z:map.getZoom(),p:map.latLngToContainerPoint(map.getCenter()),sz}}
+  try{kbRotApply()}catch(e){}map.invalidateSize({pan:false,animate:false});const r=(+state.kbRot||0)*Math.PI/180*(kbRotRad()?1:0),co=Math.cos(r),si=Math.sin(r),sy=-(dy||0)/2;
+  /* เวกเตอร์บนกระดาษ (0,sy) → แกนของแผนที่ที่หมุน θ ด้วย CSS: (sy·sinθ, sy·cosθ) */
+  const q=L.point(a.p.x+sy*si,a.p.y+sy*co),pz=map.project(a.c,a.z).add(q.subtract(a.p));map.setView(map.unproject(pz,a.z),a.z,{animate:false})}
 function pvFreeLoad(paper){try{return JSON.parse(localStorage.getItem("vfr_kb_free_"+paper))||{on:false,blocks:{}}}catch(e){return{on:false,blocks:{}}}}
 function pvFreeStore(paper,o){try{localStorage.setItem("vfr_kb_free_"+paper,JSON.stringify(o))}catch(e){}}
 function pvFreeOn(pv,KL){const pg=pv.querySelector(".pv-page");if(!pg||pv.classList.contains("pv-free"))return;
@@ -4385,7 +4394,7 @@ function pvFreeOn(pv,KL){const pg=pv.querySelector(".pv-page");if(!pg||pv.classL
     const sv=L.blocks[id]||{};const x=sv.x??box.x,y=sv.y??box.y,w=sv.w??box.w,h=sv.h??box.h;
     Object.assign(b.style,{left:x+"px",top:y+"px",width:w+"px"});if(opt.map||opt.fixedH)b.style.height=(h||120)+"px";if(sv.z)b.style.zIndex=sv.z;if(sv.hidden)b.hidden=true;if(sv.g)b.dataset.g=sv.g;
     const inn=document.createElement("div");inn.className="blk-in";if(sv.fz)inn.style.zoom=sv.fz;if(el)inn.appendChild(el);else{inn.innerHTML=sv.html||opt.html||"";if(opt.edit){inn.contentEditable="true";inn.classList.add("pv-ed")}}
-    b.appendChild(inn);b.insertAdjacentHTML("beforeend",'<span class="blk-h" title="ลากเพื่อย้าย">⠿</span><span class="blk-r" title="ลากเพื่อย่อ/ขยาย"></span>');pg.appendChild(b);return b};
+    b.appendChild(inn);b.insertAdjacentHTML("beforeend",'<span class="blk-h" title="ลากเพื่อย้าย">⠿</span><span class="blk-r" title="ลากเพื่อย่อ/ขยาย"></span>'+(opt.map?'<span class="blk-t" title="ลากขึ้น/ลง = ขยาย/หดกรอบแผนที่ด้านบน"></span>':''));pg.appendChild(b);return b};
   const rel=el=>{const r=el.getBoundingClientRect();return{x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height}};
   /* วัดตำแหน่งทุกส่วนก่อน แล้วค่อยย้ายเข้ากล่อง (ย้ายทีละอันจะทำให้ส่วนอื่นเลื่อน) */
   const parts=[[".pv-head","head"],["#pvMap","map"],[".pv-unit","fic"],[".emerchip","emer"],[".pv-tbl","tbl"]].map(([q,id])=>{const el=pg.querySelector(q);return el?{el,id,bx:rel(el)}:null}).filter(Boolean)
@@ -4428,9 +4437,13 @@ function pvFreeOn(pv,KL){const pg=pv.querySelector(".pv-page");if(!pg||pv.classL
   const paint=()=>{pg.querySelectorAll(".pv-blk").forEach(x=>x.classList.toggle("sel",SEL.has(x)));const n=SEL.size,c=pv.querySelector("#pvSelN");if(c)c.textContent=n>1?`เลือก ${n} กล่อง`:""};
   const select=(b,add)=>{if(!add)SEL.clear();if(b){const g=grp(b);const on=add&&SEL.has(b);g.forEach(x=>{if(on)SEL.delete(x);else{SEL.add(x);x.style.zIndex=++zTop}})}sel=b&&SEL.has(b)?b:([...SEL][0]||null);paint()};
   pg.addEventListener("pointerdown",e=>{const b=e.target.closest(".pv-blk");if(!b){if(!multi)select(null);return}
-    const h=e.target.closest(".blk-h"),r=e.target.closest(".blk-r");const add=multi||e.shiftKey||e.ctrlKey||e.metaKey;
-    if(!(h&&SEL.has(b)))select(b,add);if(!h&&!r)return;e.preventDefault();e.stopPropagation();
+    const h=e.target.closest(".blk-h"),r=e.target.closest(".blk-r"),t=e.target.closest(".blk-t");const add=multi||e.shiftKey||e.ctrlKey||e.metaKey;
+    if(!(h&&SEL.has(b)))select(b,add);if(!h&&!r&&!t)return;e.preventDefault();e.stopPropagation();
     snap();const zz=parseFloat(pg.style.zoom)||1,sx=e.clientX,sy=e.clientY,ow=b.offsetWidth,oh=b.offsetHeight,fixH=!!b.style.height;
+    if(t){const ot=parseFloat(b.style.top)||0,ll0=pvMapAnchor();
+      const mvT=ev=>{const nt=Math.round(Math.max(0,Math.min(ot+oh-60,ot+(ev.clientY-sy)/zz)));b.style.top=nt+"px";b.style.height=Math.round(oh+ot-nt)+"px";pvMapAnchor(ll0,ot-nt)};
+      const upT=()=>{removeEventListener("pointermove",mvT);removeEventListener("pointerup",upT);removeEventListener("pointercancel",upT);save()};
+      addEventListener("pointermove",mvT);addEventListener("pointerup",upT);addEventListener("pointercancel",upT);return}
     const movers=h?[...SEL].map(x=>({x,ox:parseFloat(x.style.left),oy:parseFloat(x.style.top)})):[];
     const mv=ev=>{const dx=(ev.clientX-sx)/zz,dy=(ev.clientY-sy)/zz;if(h){movers.forEach(m=>{m.x.style.left=Math.round(m.ox+dx)+"px";m.x.style.top=Math.round(m.oy+dy)+"px";clamp(m.x)})}
       else{b.style.width=Math.max(40,Math.round(ow+dx))+"px";if(fixH)b.style.height=Math.max(24,Math.round(oh+dy))+"px";if(b.classList.contains("is-map"))map.invalidateSize()}};
@@ -6878,6 +6891,53 @@ function xpP2Tables(){const KL=kbLay(),pv=document.getElementById("printView");l
     if(!cols.length){const r=t.tBodies[0]&&t.tBodies[0].rows[0];cols=r?[...r.cells].map(td=>td.offsetWidth||1):[1]}
     const h=sec.querySelector("h3");return{h:h?txt(h):"",rows,cols}}).filter(Boolean)}
 function xpSumTxt(X){return`DIST = ${X.sum.dist} NM.   TIME = ${X.sum.time} Min.   ALT = ${X.sum.alt!=null?Math.round(X.sum.alt).toLocaleString("en-US")+" ft":"-"}`}
+/* ---------- v195 PowerPoint สไลด์ 1 = หน้า Kneeboard ตามที่เห็น ----------
+   อ่านทุกกล่องบนกระดาษ (ตำแหน่ง ขนาด สีพื้น/กรอบ/มุมมน สีและขนาดตัวอักษร) แล้ววางเป็นชิ้นที่แก้ได้ใน PowerPoint
+   ข้อความ = กล่องข้อความ · ตาราง = ตาราง · แผนที่ = ภาพ · TH SarabunPSK ตัวเล็กกว่าฟอนต์บนจอ ~1.33 เท่า จึงใช้ px → pt ×1 */
+const XP_FK=1;
+function xpCol(c){const m=String(c||"").match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);if(!m||(m[4]!=null&&+m[4]<.05))return null;return[m[1],m[2],m[3]].map(x=>Math.round(+x).toString(16).padStart(2,"0")).join("").toUpperCase()}
+function xpZoom(el,stop){let z=1;for(let e=el;e&&e!==stop;e=e.parentElement){const v=parseFloat(e.style&&e.style.zoom);if(v>0)z*=v}return z}
+/* ข้อความในกล่อง → runs ของ PowerPoint (สี/หนา/ขนาดตามตัวอักษรแต่ละช่วง · ขึ้นบรรทัดตาม <br> และบล็อก) */
+function xpRuns(el,stop){const out=[],brk=()=>{const l=out[out.length-1];if(l)l.options.breakLine=true};
+  const walk=n=>{if(n.nodeType===3){const t=n.textContent.replace(/\s+/g," ");if(!t)return;const p=n.parentElement,cs=getComputedStyle(p);if(cs.visibility==="hidden")return;
+      const prev=out[out.length-1];out.push({text:(!prev||prev.options.breakLine)?t.replace(/^ /,""):t,options:{color:xpCol(cs.color)||"000000",bold:(+cs.fontWeight||400)>=600,italic:cs.fontStyle==="italic",fontSize:Math.max(4,Math.round(parseFloat(cs.fontSize)*xpZoom(p,stop)*XP_FK*2)/2)}});return}
+    if(n.nodeType!==1)return;const cs=getComputedStyle(n);if(cs.display==="none")return;if(n.tagName==="BR"){brk();return}
+    const blk=n!==el&&!/^inline/.test(cs.display);if(blk)brk();[...n.childNodes].forEach(walk);if(blk)brk()};
+  walk(el);const R=out.filter(r=>r.text!==""||r.options.breakLine);if(R.length)delete R[R.length-1].options.breakLine;R.forEach(r=>{if(r.options.breakLine)r.text=r.text.replace(/ $/,"")});while(R.length&&!R[R.length-1].text.trim())R.pop();if(R.length)delete R[R.length-1].options.breakLine;return R}
+function xpPage1(px,s,X){try{const pv=document.getElementById("printView"),pg=pv&&pv.querySelector(".pv-page:not(.pv-page2)");if(!pg||!pg.querySelector(".pv-blk"))return false;
+  const z0=pg.style.zoom;pg.style.zoom="";document.body.classList.add("pv-snap");
+  try{const P=pg.getBoundingClientRect(),SW=5.83,k=SW/P.width,F=XP_FONT,G=r=>({x:(r.left-P.left)*k,y:(r.top-P.top)*k,w:r.width*k,h:r.height*k});
+    const vis=el=>{const cs=getComputedStyle(el);return cs.display!=="none"&&cs.visibility!=="hidden"&&el.getClientRects().length>0};
+    const decor=(el,g,cs)=>{const bg=xpCol(cs.backgroundColor),side=["Top","Right","Bottom","Left"].map(d=>({w:parseFloat(cs["border"+d+"Width"])||0,st:cs["border"+d+"Style"],c:xpCol(cs["border"+d+"Color"])})),
+        on=b=>b.w>0&&b.st!=="none"&&b.c,rad=parseFloat(cs.borderTopLeftRadius)||0,dash=st=>st==="dashed"?"dash":st==="dotted"?"sysDot":"solid";
+      const all=side.every(b=>on(b)&&b.w===side[0].w&&b.c===side[0].c&&b.st===side[0].st);
+      if(bg||all)s.addShape(rad>1?px.ShapeType.roundRect:px.ShapeType.rect,{...g,fill:bg?{color:bg}:{type:"none"},line:all?{color:side[0].c,width:Math.max(.25,side[0].w*.75),dashType:dash(side[0].st)}:{type:"none"},rectRadius:rad>1?Math.min(rad*k,Math.min(g.w,g.h)/2):undefined});
+      if(!all)side.forEach((b,i)=>{if(!on(b))return;const L={color:b.c,width:Math.max(.25,b.w*.75),dashType:dash(b.st)};
+        if(i===0)s.addShape(px.ShapeType.line,{x:g.x,y:g.y,w:g.w,h:0,line:L});if(i===2)s.addShape(px.ShapeType.line,{x:g.x,y:g.y+g.h,w:g.w,h:0,line:L});
+        if(i===1)s.addShape(px.ShapeType.line,{x:g.x+g.w,y:g.y,w:0,h:g.h,line:L});if(i===3)s.addShape(px.ShapeType.line,{x:g.x,y:g.y,w:0,h:g.h,line:L})})};
+    const leaf=el=>[...el.children].every(c=>c.tagName==="BR"||/^inline/.test(getComputedStyle(c).display)||!vis(c));
+    const text=(el,cs)=>{const R=xpRuns(el,pg);if(!R.length)return;const r=el.getBoundingClientRect(),pl=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.borderLeftWidth)||0),pr=(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderRightWidth)||0),
+        pt=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.borderTopWidth)||0),pb=(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderBottomWidth)||0),z=xpZoom(el,pg);
+      const g={x:(r.left-P.left+pl*z)*k,y:(r.top-P.top+pt*z)*k,w:Math.max(.05,(r.width-(pl+pr)*z)*k),h:Math.max(.05,(r.height-(pt+pb)*z)*k)};
+      const lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.25,hard=R.filter(x=>x.options.breakLine).length+1,one=Math.round(r.height/(lh*z))<=hard; /* ตัดบรรทัดเฉพาะที่บนจอตัดเอง (ข้อความยาว) */
+      const ta=cs.textAlign,al=ta==="right"||ta==="end"?"right":ta==="center"?"center":(cs.display==="flex"&&cs.justifyContent==="center")?"center":"left";
+      s.addText(R,{x:g.x,y:g.y,w:g.w,h:g.h,fontFace:F,margin:0,align:al,valign:"middle",wrap:!one,paraSpaceBefore:0,paraSpaceAfter:0})};
+    const table=(t)=>{const cs=getComputedStyle(t),g=G(t.getBoundingClientRect()),rows=[...t.rows].filter(vis);if(!rows.length)return;
+      const r0=rows.reduce((a,r)=>r.cells.length>a.cells.length?r:a,rows[0]),colW=[...r0.cells].map(c=>c.getBoundingClientRect().width*k);
+      const bd=c=>{const x=getComputedStyle(c);return["Top","Right","Bottom","Left"].map(d=>{const w=parseFloat(x["border"+d+"Width"])||0,col=xpCol(x["border"+d+"Color"]);return w>0&&x["border"+d+"Style"]!=="none"&&col?{type:x["border"+d+"Style"]==="dashed"?"dash":"solid",pt:Math.max(.25,w*.75),color:col}:{type:"none"}})};
+      s.addTable(rows.map(tr=>[...tr.cells].map(c=>{const x=getComputedStyle(c),ta=x.textAlign,R=xpRuns(c,pg),bg=xpCol(x.backgroundColor);
+          return{text:R.length?R:" ",options:{fontFace:F,align:ta==="left"||ta==="start"?"left":ta==="right"?"right":"center",valign:"middle",fill:bg?{color:bg}:undefined,border:bd(c),rowspan:c.rowSpan>1?c.rowSpan:undefined,colspan:c.colSpan>1?c.colSpan:undefined,margin:[1,2,1,2]}}})),
+        {x:g.x,y:g.y,w:g.w,colW,rowH:rows.map(tr=>tr.getBoundingClientRect().height*k),autoPage:false})};
+    const emit=el=>{if(!vis(el))return;if(el.classList.contains("blk-h")||el.classList.contains("blk-r")||el.classList.contains("blk-t"))return;
+      if(el.id==="pvMap"){const g=G(el.getBoundingClientRect());if(X.map)s.addImage({data:X.map.data,...g});else s.addShape(px.ShapeType.rect,{...g,fill:{type:"none"},line:{color:"000000",width:.75}});return}
+      if(el.tagName==="TABLE"){table(el);return}
+      const cs=getComputedStyle(el);decor(el,G(el.getBoundingClientRect()),cs);
+      if(leaf(el))text(el,cs);else [...el.children].forEach(emit)};
+    /* กล่องเรียงตามลำดับซ้อน (z-index) ให้ชิ้นที่อยู่บนสุดในหน้าจอ อยู่บนสุดในสไลด์ด้วย */
+    const B=[...pg.querySelectorAll(":scope>.pv-blk")].filter(vis).map((b,i)=>({b,i,z:+getComputedStyle(b).zIndex||0})).sort((a,b)=>a.z-b.z||a.i-b.i);
+    B.forEach(({b})=>{const cs=getComputedStyle(b);decor(b,G(b.getBoundingClientRect()),cs);[...b.children].forEach(emit)});return true}
+  finally{document.body.classList.remove("pv-snap");pg.style.zoom=z0;try{map.invalidateSize({pan:false})}catch(e){}}}
+  catch(e){console.error("xpPage1",e);return false}}
 /* ---------- PowerPoint: A5 แนวตั้ง · 1 แผนที่+ความถี่+ตารางจุด · 2 ตารางหน้า 2 (CP/พิกัด/ความถี่) · 3 NAV LOG+ภาพที่หมาย · 4 แผนผัง (แก้ได้ทุกชิ้น) ---------- */
 async function xpPptx(){await loadLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js","PptxGenJS");
   const px=new PptxGenJS();px.defineLayout({name:"A5P",width:5.83,height:8.27});px.layout="A5P";px.title=xpTitle();
@@ -6886,7 +6946,7 @@ async function xpPptx(){await loadLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.
   const line=(s,a,b,o)=>{const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.max(Math.abs(b[0]-a[0]),.001),h=Math.max(Math.abs(b[1]-a[1]),.001);s.addShape(px.ShapeType.line,{x,y,w,h,flipH:(b[0]-a[0])*(b[1]-a[1])<0,line:o})};
   const X=await xpData(),hc={fill:{color:"E7E6E6"},bold:true,fontSize:9,align:"center",valign:"middle",fontFace:XP_FONT};
   /* ---- สไลด์ 1: แผนที่ + ความถี่ + ตารางจุด (เหมือนหน้า Kneeboard) ---- */
-  {const s0=px.addSlide();s0.background={color:"FFFFFF"};hdr(s0);const T=X.T,rh=.24,tblH=rh*(T.rows.length+1),RW=1.85,top=.6;
+  {const s0=px.addSlide();s0.background={color:"FFFFFF"};if(!xpPage1(px,s0,X)){hdr(s0);const T=X.T,rh=.24,tblH=rh*(T.rows.length+1),RW=1.85,top=.6;
     const MW=SW-RW-.3,mh=X.map?Math.max(2,Math.min(MW*X.map.h/X.map.w,SH-top-tblH-.25)):Math.min(4,SH-top-tblH-.25),mw=X.map?mh*X.map.w/X.map.h:MW;
     if(X.map)s0.addImage({data:X.map.data,x:.1,y:top,w:mw,h:mh});else s0.addText("(ไม่มีภาพแผนที่)",{...F,x:.1,y:top,w:mw,h:mh,align:"center",line:{color:"000000",width:.75}});
     const sx=.1+mw+.1,sw=SW-sx-.1,items=[];
@@ -6899,7 +6959,7 @@ async function xpPptx(){await loadLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.
     items.forEach(o=>{const h=o.h*k;s0.addText(o.t,{...F,x:sx,y:yy,w:sw,h,fontSize:Math.max(5.5,o.fs*Math.max(k,.7)),color:o.c||"000000",fill:o.fill?{color:o.fill}:undefined,line:{color:"000000",width:.75},align:o.al||"left",valign:"top",margin:[2,3,2,3],bold:o.b,fit:"shrink"});yy+=h+.06*k});
     const tw=SW-.2,ws=T.wid.reduce((a,b)=>a+b,0);
     s0.addTable([T.head.map(h=>({text:h,options:hc}))].concat(T.rows.map(r=>r.cells.map((c,j)=>({text:c,options:{fontSize:8.5,fontFace:XP_FONT,align:"center",valign:"middle",bold:T.cols[j]==="pt",fill:r.bg&&r.bg!=="FFFFFF"?{color:r.bg}:undefined}})))),
-      {x:.1,y:top+mh+.12,w:tw,colW:T.wid.map(w=>w/ws*tw),border:{type:"solid",pt:.75,color:"000000"},rowH:rh,margin:.03,autoPage:false})}
+      {x:.1,y:top+mh+.12,w:tw,colW:T.wid.map(w=>w/ws*tw),border:{type:"solid",pt:.75,color:"000000"},rowH:rh,margin:.03,autoPage:false})}}
   /* ---- สไลด์ตารางหน้า 2 (ตาราง CP · พิกัด · ความถี่ ตามที่เปิดไว้และที่แก้ไว้) ---- */
   {const TB=xpP2Tables();if(TB.length){let s2=px.addSlide();hdr(s2);let y=.62;const tw=SW-.2;
     TB.forEach(t=>{const fs=8,ws=t.cols.reduce((a,b)=>a+b,0)||1,cw=t.cols.map(w=>w/ws*tw);
