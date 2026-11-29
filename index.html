@@ -6815,7 +6815,7 @@ async function kmlImport(f){const doc=new DOMParser().parseFromString(await kmlT
 
 /* ---------- 📤 ส่งออก Kneeboard → PowerPoint (แก้ได้ทุกชิ้น) · Excel · Word
    แอปคำนวณ (ทิศ/ระยะ/Radial-DME/MGRS/ความถี่) แล้วส่งให้ไปจัดหน้าต่อเองในโปรแกรม ---------- */
-const XP_FONT="Tahoma";
+const XP_FONT="TH SarabunPSK"; /* ฟอนต์ไฟล์ส่งออก PowerPoint/Excel/Word */
 function xpTitle(){const W=state.wps,h=document.querySelector("#printView .pv-page:not(.pv-page2) .pv-head h1");const t=h?h.innerText.trim():"";return t||`${W[0].name} – ${W.at(-1).name}`}
 function xpCards(){const d=document.createElement("div");d.innerHTML=kbCards();return[...d.querySelectorAll(".fcard")].map(c=>{const h=c.querySelector("h3");
   return{id:(h&&h.childNodes[0]?h.childNodes[0].textContent:"").trim(),title:h?h.innerText.replace(/\s+/g," ").trim():"",rows:[...c.querySelectorAll(".r")].map(r=>[(r.querySelector("b")||{}).innerText||"",(r.querySelector("span")||{}).innerText||""])}})}
