@@ -2696,11 +2696,13 @@ function drawMap(rows){
       const pm=map.latLngToLayerPoint(mid),ll=map.layerPointToLatLng([pm.x-dy/len*off,pm.y+dx/len*off]);pos=[ll.lat,ll.lng]}
     const lead=L.polyline([mid,pos],{color:"#111",weight:1.5,dashArray:"4 3",interactive:false}).addTo(routeLayer);
     const cmp=(dl.st||DS)==="mini",bw0=cmp?72:92,bh0=cmp?96:150;
-    const mk=L.marker(pos,{draggable:true,zIndexOffset:1000,title:"แตะ = เปลี่ยนรูปแบบ/ขนาด · ลากเพื่อย้าย · ดับเบิลคลิกเพื่อกลับตำแหน่งอัตโนมัติ",icon:L.divIcon({className:"hbox",html:`<div class="hbwrap" style="transform:rotate(${boxRot(i,r)}deg)">${cmp?hboxSvgMini(r,s,boxRot(i,r)+kbRotDeg(),dl.col):hboxSvg(r,s,boxRot(i,r)+kbRotDeg(),dl.col)}<span class="hrot" title="ลากเพื่อหมุน · ดับเบิลคลิก = กลับค่าเริ่มต้น" aria-label="หมุนกล่อง">⟳</span></div>`,iconSize:[Math.round(bw0*s),Math.round(bh0*s)],iconAnchor:[Math.round(bw0/2*s),Math.round(bh0/2*s)]})}).addTo(routeLayer);
+    const kb=document.body.classList.contains("printing");
+    const mk=L.marker(pos,{draggable:!kb,zIndexOffset:1000,title:"แตะ = เปลี่ยนรูปแบบ/ขนาด · ลากเพื่อย้าย · ดับเบิลคลิกเพื่อกลับตำแหน่งอัตโนมัติ",icon:L.divIcon({className:"hbox",html:`<div class="hbwrap" style="transform:rotate(${boxRot(i,r)}deg)">${cmp?hboxSvgMini(r,s,boxRot(i,r)+kbRotDeg(),dl.col):hboxSvg(r,s,boxRot(i,r)+kbRotDeg(),dl.col)}<span class="hrot" title="ลากเพื่อหมุน · ดับเบิลคลิก = กลับค่าเริ่มต้น" aria-label="หมุนกล่อง">⟳</span></div>`,iconSize:[Math.round(bw0*s),Math.round(bh0*s)],iconAnchor:[Math.round(bw0/2*s),Math.round(bh0/2*s)]})}).addTo(routeLayer);
     mk.on("drag",ev=>lead.setLatLngs([mid,ev.target.getLatLng()]));
     mk.on("dragend",ev=>{window._suppressClick=Date.now();const ll=ev.target.getLatLng();state.boxPos[key]=[ll.lat,ll.lng];store.set("vfr_current",state);histSched()});
     mk.on("dblclick",ev=>{if(ev.originalEvent)L.DomEvent.stop(ev.originalEvent);window._suppressClick=Date.now();delete state.boxPos[key];render()});
     mk.on("click",ev=>{if(ev.originalEvent&&ev.originalEvent.target.closest&&ev.originalEvent.target.closest(".hrot"))return;L.DomEvent.stop(ev);window._suppressClick=Date.now();hbAsk(ev.target.getLatLng(),key)});
+    if(kb)kbDragInit(mk,{skip:".hrot",move:ll=>lead.setLatLngs([mid,ll]),end:ll=>{state.boxPos[key]=[ll.lat,ll.lng];store.set("vfr_current",state);histSched()}});
     mk.on("add",()=>hboxRotInit(mk,key));if(mk._icon)hboxRotInit(mk,key)});
   try{mnDraw()}catch(e){console.error(e)}
   remMk=remMarkers(rows).map(m=>L.marker([m.lat,m.lon],{interactive:false,icon:L.divIcon({className:"remmk",html:`<span class="remtag">${m.rem} NM</span>`,iconSize:null,iconAnchor:[-8,9]})}).addTo(routeLayer));remThin();
@@ -2882,12 +2884,11 @@ function mnAh(n){const a=map.latLngToLayerPoint([+n.lat,+n.lon]),b=map.latLngToL
   return`<svg width="22" height="22" viewBox="-11 -11 22 22" style="transform:rotate(${ang.toFixed(1)}deg)"><path d="M10 0 L-7 -7 L-3 0 L-7 7 Z" fill="${c}" stroke="#fff" stroke-width="1.2"/></svg>`}
 function mnDraw(){if(!document.body.classList.contains("printing"))return;mnAll().forEach((n,i)=>{const col=n.c==="#ffffff"?"#111827":n.c||"#111827";let line=null,ah=null;
   if(n.tip){line=L.polyline([[+n.lat,+n.lon],n.tip],{color:col,weight:2.5,interactive:false}).addTo(routeLayer);
-    ah=L.marker(n.tip,{draggable:true,zIndexOffset:1100,title:"ลากหัวลูกศร",icon:L.divIcon({className:"mn-ah",html:mnAh(n),iconSize:[22,22],iconAnchor:[11,11]})}).addTo(routeLayer);
+    ah=L.marker(n.tip,{draggable:false,zIndexOffset:1100,title:"ลากหัวลูกศร",icon:L.divIcon({className:"mn-ah",html:mnAh(n),iconSize:[22,22],iconAnchor:[11,11]})}).addTo(routeLayer);
     ah.on("drag",e=>{const q=e.target.getLatLng();n.tip=[q.lat,q.lng];line.setLatLngs([[+n.lat,+n.lon],n.tip]);const el=ah.getElement();if(el)el.innerHTML=mnAh(n)});
-    ah.on("dragend",()=>{window._suppressClick=Date.now();n.tip=n.tip.map(v=>+(+v).toFixed(6));mnSave()});ah.on("click",e=>L.DomEvent.stop(e))}
-  const mk=L.marker([+n.lat,+n.lon],{draggable:true,zIndexOffset:1050,title:"แตะ = แก้ป้าย · ลากเพื่อย้าย",icon:L.divIcon({className:"mnote",html:mnHtml(n),iconSize:null,iconAnchor:[0,0]})}).addTo(routeLayer);
-  mk.on("drag",e=>{const q=e.target.getLatLng();if(line)line.setLatLngs([[q.lat,q.lng],n.tip]);if(ah){n.lat=q.lat;n.lon=q.lng;const el=ah.getElement();if(el)el.innerHTML=mnAh(n)}});
-  mk.on("dragend",e=>{window._suppressClick=Date.now();const q=e.target.getLatLng();n.lat=+q.lat.toFixed(6);n.lon=+q.lng.toFixed(6);mnSave()});
+    kbDragInit(ah,{move:q=>{n.tip=[q.lat,q.lng];line.setLatLngs([[+n.lat,+n.lon],n.tip]);const el=ah.getElement();if(el)el.innerHTML=mnAh(n)},end:()=>{n.tip=n.tip.map(v=>+(+v).toFixed(6));mnSave()}});ah.on("click",e=>L.DomEvent.stop(e))}
+  const mk=L.marker([+n.lat,+n.lon],{draggable:false,zIndexOffset:1050,title:"แตะ = แก้ป้าย · ลากเพื่อย้าย",icon:L.divIcon({className:"mnote",html:mnHtml(n),iconSize:null,iconAnchor:[0,0]})}).addTo(routeLayer);
+  kbDragInit(mk,{move:q=>{n.lat=q.lat;n.lon=q.lng;if(line)line.setLatLngs([[q.lat,q.lng],n.tip]);if(ah){const el=ah.getElement();if(el)el.innerHTML=mnAh(n)}},end:q=>{n.lat=+q.lat.toFixed(6);n.lon=+q.lng.toFixed(6);mnSave()}});
   mk.on("click",e=>{L.DomEvent.stop(e);window._suppressClick=Date.now();mnEdit(i)})})}
 function mnAdd(){const c=map.getCenter();mnAll().push({lat:+c.lat.toFixed(6),lon:+c.lng.toFixed(6),t:"ป้าย",c:"#111827",bg:"y",fs:1,tip:null});mnSave();render();mnEdit(state.mapNotes.length-1,true)}
 function mnEdit(i,fresh){document.querySelectorAll(".snapask").forEach(x=>x.remove());const n=mnAll()[i];if(!n)return;const b=document.createElement("div");b.className="snapask wpask hbpop hb-dock mn-pop";
@@ -2907,6 +2908,19 @@ function mnEdit(i,fresh){document.querySelectorAll(".snapask").forEach(x=>x.remo
   b.querySelector(".mn-arr").onclick=()=>{if(n.tip)n.tip=null;else{const p=map.latLngToContainerPoint([+n.lat,+n.lon]),q=map.containerPointToLatLng([p.x+60,p.y+50]);n.tip=[+q.lat.toFixed(6),+q.lng.toFixed(6)]}upd()};
   b.querySelector(".mn-del").onclick=()=>{state.mapNotes.splice(i,1);mnSave();render();close()};b.querySelector(".sa-yes").onclick=close;
   paint();requestAnimationFrame(()=>b.classList.add("in"));if(fresh){ta.focus();ta.select()}}
+/* ลากหมุดใน Kneeboard ด้วย pointer เอง (ไม่ใช้ระบบลากของ Leaflet) — แปลงระยะบนจอ → ระยะบนแผนที่ ตามมุมหมุนและการย่อของหน้ากระดาษ
+   ทำให้กล่องตามเมาส์เสมอ ไม่ว่าแผนที่หมุน/หน้าถูกย่อ/อยู่ในกล่องจัดหน้า · แตะเฉยๆ (ไม่ขยับ) = คลิกปกติ */
+function kbScrToLayer(dx,dy){const r=kbRotDeg()*D2R,b=kbRotBox()||map.getContainer(),rc=b.getBoundingClientRect(),z=(rc.width&&b.offsetWidth)?rc.width/b.offsetWidth:1;
+  return L.point((dx*Math.cos(r)+dy*Math.sin(r))/z,(-dx*Math.sin(r)+dy*Math.cos(r))/z)}
+function kbDragInit(mk,o){const bind=()=>{const el=mk.getElement();if(!el||el._kbd)return;el._kbd=1;
+  el.addEventListener("pointerdown",e=>{if(e.button>0||(o.skip&&e.target.closest(o.skip)))return;e.stopPropagation();e.preventDefault();
+    const x0=e.clientX,y0=e.clientY,p0=map.latLngToLayerPoint(mk.getLatLng());let moved=false;const md=map.dragging.enabled();if(md)map.dragging.disable();
+    try{el.setPointerCapture(e.pointerId)}catch(_){}
+    const mv=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;const ll=map.layerPointToLatLng(p0.add(kbScrToLayer(dx,dy)));mk.setLatLng(ll);if(o.move)o.move(ll)};
+    const up=ev=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);if(md)map.dragging.enable();
+      if(moved){window._suppressClick=Date.now();const k=c=>{c.stopPropagation();c.preventDefault()};addEventListener("click",k,{capture:true,once:true});setTimeout(()=>removeEventListener("click",k,true),400);if(o.end)o.end(mk.getLatLng())}};
+    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)})};
+  mk.on("add",bind);if(mk.getElement())bind()}
 function hboxRotInit(mk,key){const el=mk._icon;if(!el||el._rotInit)return;el._rotInit=true;const h=el.querySelector(".hrot"),wrap=el.querySelector(".hbwrap");if(!h)return;
   L.DomEvent.on(h,"mousedown touchstart pointerdown click",L.DomEvent.stopPropagation);
   L.DomEvent.on(h,"dblclick",e=>{L.DomEvent.stop(e);if(state.boxRotM)delete state.boxRotM[key];render()});
