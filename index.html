@@ -146,11 +146,12 @@ body.pvprev .pv-page::after{content:"ขอบล่างหน้า A5";posit
 .pv-free-tools button{min-width:36px;padding:5px 9px!important;font-size:13px!important;min-height:0!important}.pv-free-tools label{display:inline-flex;flex-direction:row;align-items:center;gap:2px;font-size:16px}.pv-free-tools input[type=color]{width:30px;height:28px;padding:0;border:0;background:none}
 .pv-free .pv-page{position:relative;height:var(--pvph,200mm);min-height:0!important;overflow:hidden;padding:0!important}
 body.pvprev .pv-free .pv-page::after{display:none}
+.pv-blk{isolation:isolate}
 .pv-blk{position:absolute;box-sizing:border-box}.pv-blk>.blk-in{width:100%;height:100%}.pv-blk.is-txt>.blk-in,.pv-blk:not(.is-map):not(.is-box)>.blk-in{height:auto}
 .pv-blk.is-map #pvMap,.pv-blk.is-map #pvMap #map{width:100%!important;height:100%!important}
 .pv-blk.is-txt>.blk-in{min-height:1.4em;font:10pt var(--f-body);color:#000;padding:1mm}
 .pv-blk.is-box{border:1.5px solid #000}
-.pv-blk .pv-side,.pv-blk .pv-tbl,.pv-blk .pv-cards,.pv-blk .pv-unit,.pv-blk .emerchip{width:100%;box-sizing:border-box}.pv-cards{display:flex;flex-direction:column;gap:1.5mm}
+.pv-blk .pv-side,.pv-blk .pv-tbl,.pv-blk .pv-cards,.pv-blk>.blk-in>.fcard,.pv-blk .pv-unit,.pv-blk .emerchip{width:100%;box-sizing:border-box}.pv-cards{display:flex;flex-direction:column;gap:1.5mm}
 .blk-h,.blk-r{display:none}
 body.pvprev .pv-free .pv-blk:hover{outline:1px dashed #60a5fa}body.pvprev .pv-free .pv-blk.sel{outline:2px solid #2563eb}
 body.pvprev .pv-free .pv-blk:hover>.blk-h,body.pvprev .pv-free .pv-blk.sel>.blk-h{display:grid;place-items:center;position:absolute;left:-2px;top:-22px;width:28px;height:22px;background:#2563eb;color:#fff;border-radius:6px 6px 0 0;cursor:move;touch-action:none;font-size:14px;z-index:1001}
@@ -189,9 +190,14 @@ body.pv-route #pvMap #map,body.pv-route #pvMap .leaflet-container{background:#ff
 .pv-body{display:grid;grid-template-columns:var(--pvmw,86mm) 1fr;gap:2mm;margin-top:1.5mm}
 #pvMap #map{width:var(--pvmw,86mm)!important;height:var(--pvmh,124mm)!important;min-height:0!important;border:1px solid #000;border-radius:0}
 .pv-side{display:flex;flex-direction:column;gap:1.5mm}
-.pv-cards .fcard{border-width:1.5px;padding:1mm 1.5mm;font-size:var(--pvfs,7.5pt);break-inside:avoid}
+.pv-cards .fcard,.pv-blk>.blk-in>.fcard{width:100%;box-sizing:border-box;border-width:1.5px;padding:1mm 1.5mm;font-size:var(--pvfs,7.5pt);break-inside:avoid}
 #printView{--panel:#fff;--ink:#000;--muted:#555;--line:#bbb;--nav:#123c69;--accent:#0a4fd1;--input:#fff;color-scheme:light}
-#printView .fcard{background:#fff!important;color:#000!important}#printView .fcard .r b{white-space:normal;flex:0 1 auto;max-width:58%}#printView .fcard .r span{text-align:right;flex:1 1 auto;overflow-wrap:break-word}
+#printView .fcard{background:#fff!important;color:#000!important}#printView .fcard[style*="--fcbd"]{border-color:var(--fcbd)!important}#printView .fcard[style*="--fcbd"] h3{color:var(--fcbd)!important}
+#printView .fcard .r[style*="--rc"] b,#printView .fcard .r[style*="--rc"] span{color:var(--rc)!important}
+body.pvprev #printView .fcard .r.fc-on,body.pvprev #printView .fcard h3.fc-on{outline:2px solid #0a6cff;outline-offset:1px;border-radius:2px}
+.fc-bar{position:fixed;z-index:3000;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 8px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font:600 12px var(--f-body,system-ui);color:#111}
+.fc-bar[hidden]{display:none}.fc-bar .fc-l{margin:0 2px 0 4px;color:#475569}.fc-bar button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;outline:1px solid #cbd5e1;background:var(--c);cursor:pointer;padding:0}
+.fc-bar button.fc-0{background:#fff;font:700 12px/1 system-ui;color:#475569}.fc-bar button:disabled{opacity:.3;cursor:default}.fc-bar .fc-sep{width:1px;height:20px;background:#e2e8f0;margin:0 3px}#printView .fcard .r b{white-space:normal;flex:0 1 auto;max-width:58%}#printView .fcard .r span{text-align:right;flex:1 1 auto;overflow-wrap:break-word}
 #printView.no-p2cp .p2-cp,#printView.no-p2co .p2-co,#printView.no-p2fq .p2-fq,#printView.no-p2pt .p2-pt,#printView.no-p2nav .p2-nav{display:none}
 .p2-sec{margin-top:3mm}.p2-sec h3{font:800 calc(var(--pvfs,7.5pt)*1.25) var(--f-display,inherit);margin:0 0 1mm;color:#111}
 .pv-tbl.p2t td,.pv-tbl.p2t th{text-align:center;vertical-align:middle}.pv-tbl.p2t td.l{text-align:left}.pv-tbl.p2t .p2fq-c{text-align:left;white-space:normal}
@@ -248,8 +254,8 @@ body #pvMap.kbrot.kbrot #map{position:absolute!important;left:50%;top:50%;width:
 body.pv-snap #pvMap .kbrot-ui,body.pv-snap #pvMap:not(.kbrot):not(.sch) .kbrose{display:none!important}
 @media print{#pvMap .kbrot-ui,#pvMap:not(.kbrot):not(.sch) .kbrose{display:none!important}}
 .kc-rot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.kc-rot input[type=number]{width:80px}.kc-rot input[type=range]{flex:1 1 100%}
-.pv-cards .fcard h3{font-size:9pt;margin:0}.fcard h3 .ap-el,.fcard h3 .ap-rw{font-weight:700;font-size:.82em;margin-left:.35em}.fcard h3 .ap-el{color:#475569}.pv-cards .fcard h3 small{display:none}
-.pv-cards .fcard .r{padding:0}
+.pv-cards .fcard h3,.pv-blk>.blk-in>.fcard h3{font-size:9pt;margin:0}.fcard h3 .ap-el,.fcard h3 .ap-rw{font-weight:700;font-size:.82em;margin-left:.35em}.fcard h3 .ap-el{color:#475569}.pv-cards .fcard h3 small,.pv-blk>.blk-in>.fcard h3 small{display:none}
+.pv-cards .fcard .r,.pv-blk>.blk-in>.fcard .r{padding:0}
 .pv-unit{border:2px solid #e07a00;font:700 11pt var(--f-display);padding:1mm 2mm;color:#e07a00}
 .pv-tbl{width:100%;border-collapse:collapse;margin-top:1.5mm;font:8pt var(--f-mono)}
 .pv-tbl th,.pv-tbl td{border:1px solid #000;padding:.6mm 1mm;text-align:center}
@@ -4230,10 +4236,28 @@ $("#fplView").onclick=async()=>{const b=await fplBuild();if(!b)return;if(fplPrev
 $("#fplPrevClose").onclick=()=>{$("#fplPrev").close()};
 $("#fplPrev").addEventListener("close",()=>{$("#fplFrame").src="about:blank";if(fplPrevUrl){URL.revokeObjectURL(fplPrevUrl);fplPrevUrl=null}});
 $("#fplPrevDl").onclick=()=>$("#fplPdf").click();
-function kbCards(){return kbAirports().map(a=>{const its=kbItems(a).filter(it=>kbOn(a,it));if(!its.length)return"";
+/* สีการ์ดความถี่ใน Kneeboard: สีกรอบรายสนาม + สีรายบรรทัด (จำไว้ในเครื่อง ใช้ข้ามแผน) · ค่าเริ่มต้นตามประเภท APP/TWR แดง · GND เขียว · ATIS ม่วง */
+function fcSty(){try{return JSON.parse(localStorage.getItem("vfr_kb_fcsty")||"{}")}catch(e){return{}}}
+function fcStySave(o){try{localStorage.setItem("vfr_kb_fcsty",JSON.stringify(o))}catch(e){}}
+function fcDef(svc,k){if(/\|n\|/.test(k||""))return"";const s=String(svc||"").toUpperCase();if(/GND|GROUND/.test(s))return"#15803d";if(/ATIS/.test(s))return"#7e22ce";if(/APP|RADAR|ASR|SRA|PAR|DEP|ARR|TWR|AFIS|DIR/.test(s))return"#dc2626";return""}
+function kbCards(){const SY=fcSty(),auto=kbLay().fccol!==false;return kbAirports().map(a=>{const its=kbItems(a).filter(it=>kbOn(a,it));if(!its.length)return"";const sy=SY[a.id]||{},rc=sy.r||{};
   /* หัวการ์ด: รหัสสนาม · ความสูง (ft) · ทางวิ่ง — บรรทัดเดียว เช่น VTBH 95' 06-24/01-19 */
   const rw=its.find(it=>it.svc==="RW"),el=a.elev!=null&&a.elev!==""&&isFinite(+a.elev)?`${Math.round(+a.elev)}'`:"",rwt=rw?String(rw.txt).replace(/\s*,\s*/g,"/"):"";
-  return`<div class="fcard"><h3>${esc(a.id)}${el?` <span class="ap-el">${el}</span>`:""}${rwt?` <span class="ap-rw">${esc(rwt)}</span>`:""}</h3>${its.filter(it=>it!==rw).map(it=>`<div class="r"><b>${esc(it.svc)}</b><span>${esc(it.txt)}</span></div>`).join("")}</div>`}).join("")}
+  return`<div class="fcard" data-ap="${esc(a.id)}"${sy.bd?` style="--fcbd:${esc(sy.bd)}"`:""}><h3>${esc(a.id)}${el?` <span class="ap-el">${el}</span>`:""}${rwt?` <span class="ap-rw">${esc(rwt)}</span>`:""}</h3>${its.filter(it=>it!==rw).map(it=>{const c=rc[it.k]!=null?rc[it.k]:auto?fcDef(it.svc,it.k):"";return`<div class="r" data-k="${esc(it.k)}"${c?` style="--rc:${esc(c)}"`:""}><b>${esc(it.svc)}</b><span>${esc(it.txt)}</span></div>`}).join("")}</div>`}).join("")}
+/* แตะบรรทัด/หัวการ์ดตอนดูตัวอย่าง → แถบเลือกสี */
+const FC_COL=["#dc2626","#15803d","#7e22ce","#1d4ed8","#ea580c","#0891b2","#111827"];let FC_SEL=null;
+function fcBar(el){const card=el.closest(".fcard");if(!card||!card.dataset.ap)return;const row=el.closest(".r");FC_SEL={ap:card.dataset.ap,k:row?row.dataset.k:null};
+  document.querySelectorAll("#printView .fc-on").forEach(x=>x.classList.remove("fc-on"));(row||card.querySelector("h3")).classList.add("fc-on");
+  let b=document.querySelector(".fc-bar");if(!b){b=document.createElement("div");b.className="fc-bar";const sw=(t)=>FC_COL.map(c=>`<button type="button" data-fct="${t}" data-c="${c}" style="--c:${c}" title="${c}"></button>`).join("")+`<button type="button" class="fc-0" data-fct="${t}" data-c="" title="ค่าเริ่มต้น">↺</button>`;
+    b.innerHTML=`<span class="fc-l">สีบรรทัด</span>${sw("r")}<span class="fc-sep"></span><span class="fc-l">สีกรอบ</span>${sw("bd")}`;document.body.appendChild(b);
+    b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("click",e=>{const x=e.target.closest("[data-fct]");if(!x||!FC_SEL)return;const o=fcSty(),a=o[FC_SEL.ap]=o[FC_SEL.ap]||{};
+      if(x.dataset.fct==="bd"){if(x.dataset.c)a.bd=x.dataset.c;else delete a.bd}else if(FC_SEL.k){a.r=a.r||{};if(x.dataset.c)a.r[FC_SEL.k]=x.dataset.c;else delete a.r[FC_SEL.k]}
+      fcStySave(o);const keep={...FC_SEL};if(window._pvCards)window._pvCards();const c2=document.querySelector(`#printView .fcard[data-ap="${CSS.escape(keep.ap)}"]`);if(c2){const r2=keep.k?c2.querySelector(`.r[data-k="${CSS.escape(keep.k)}"]`):null;fcBar(r2||c2.querySelector("h3"))}})}
+  b.querySelectorAll('[data-fct="r"]').forEach(x=>x.disabled=!FC_SEL.k);b.hidden=false;const r=card.getBoundingClientRect();
+  b.style.left=Math.max(6,Math.min(r.left,innerWidth-b.offsetWidth-6))+"px";b.style.top=(r.top-b.offsetHeight-6<6?r.bottom+6:r.top-b.offsetHeight-6)+"px"}
+document.addEventListener("pointerdown",e=>{const t=e.target;if(!t.closest)return;if(t.closest(".fc-bar"))return;const c=document.body.classList.contains("pvprev")&&t.closest("#printView .fcard");
+  if(c){setTimeout(()=>fcBar(t),0);return}const b=document.querySelector(".fc-bar");if(b)b.hidden=true;document.querySelectorAll("#printView .fc-on").forEach(x=>x.classList.remove("fc-on"))},true);
+document.addEventListener("scroll",()=>{const b=document.querySelector(".fc-bar");if(b)b.hidden=true},true);
 /* ความถี่พื้นที่ (FIC) สำหรับ VFR นอกห้วงอากาศควบคุม — AIP Thailand ENR 1.2 ข้อ 12: 127.0 / 331.3 MHz
    FOCAL = เหนือเส้น 14°57'N 098°15'E → 16°00'N 101°30'E → 16°30'N 104°45'E · BIG SHELL = ใต้ 11°00'N · OSCAR = ระหว่างนั้น (ขอบเขตตามแนวชายแดนประมาณเอา) */
 const FIC_F="127.0 / 331.3",FIC_NAMES=["FOCAL","OSCAR","BIG SHELL"];
@@ -4247,7 +4271,7 @@ function ficAreas(){const W=(state&&state.wps)||[],out=[];const add=n=>{if(out.a
 function ficMode(){const v=state&&state.unitFreq;return!v||v==="auto"?"auto":v}
 function ficText(){const m=ficMode();if(m==="none")return"";if(m==="auto"){const a=ficAreas();return a.length?`${a.join(" → ")} ${FIC_F}`:""}return m}
 function ficHtml(){const t=ficText();if(!t)return"";const m=t.match(/^(?:FIC )?(.*?)\s+(127\.0.*)$/);return m?`${esc(m[1])}<br><small>${esc(m[2])} MHz</small>`:esc(t)}
-const KB_LAY0={p2cp:true,p2co:true,p2fq:true,p2pt:false,p2nav:false,paper:"A5",wpCall:false,callsz:1,schCards:false,schNear:10,dog:1,rem:"10",mapw:90,maph:140,fill:true,fs:7.5,tbl:true,nav2:true,halo:0,remsz:1,wpsz:0.85,hd:1,tfs:8,line:1,lcol:"#d6198f",ldash:"solid",lop:1,wpc:"#d6198f",rpc:"#ffd400",rpfs:1};
+const KB_LAY0={fccol:true,p2cp:true,p2co:true,p2fq:true,p2pt:false,p2nav:false,paper:"A5",wpCall:false,callsz:1,schCards:false,schNear:10,dog:1,rem:"10",mapw:90,maph:140,fill:true,fs:7.5,tbl:true,nav2:true,halo:0,remsz:1,wpsz:0.85,hd:1,tfs:8,line:1,lcol:"#d6198f",ldash:"solid",lop:1,wpc:"#d6198f",rpc:"#ffd400",rpfs:1};
 /* แถวปรับค่าแบบแถบเลื่อน + ตัวเลข */
 function kcR(t,k,mn,mx,st,KL,u,f){const v=KL[k];return`<label class="kc-r"><span>${t}</span><input type="range" data-kl="${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output data-o="${k}">${f?f(v):(+v).toString()+(u||"")}</output></label>`}
 const KC_FMT={halo:v=>+v?v+"×":"ไม่มี",lop:v=>Math.round(v*100)+"%",mapw:v=>v+" mm",maph:v=>v+" mm",fs:v=>v+" pt",tfs:v=>v+" pt"};
@@ -4292,7 +4316,10 @@ function pvFreeOn(pv,KL){const pg=pv.querySelector(".pv-page");if(!pg||pv.classL
     b.appendChild(inn);b.insertAdjacentHTML("beforeend",'<span class="blk-h" title="ลากเพื่อย้าย">⠿</span><span class="blk-r" title="ลากเพื่อย่อ/ขยาย"></span>');pg.appendChild(b);return b};
   const rel=el=>{const r=el.getBoundingClientRect();return{x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height}};
   /* วัดตำแหน่งทุกส่วนก่อน แล้วค่อยย้ายเข้ากล่อง (ย้ายทีละอันจะทำให้ส่วนอื่นเลื่อน) */
-  const parts=[[".pv-head","head"],["#pvMap","map"],[".pv-unit","fic"],[".emerchip","emer"],[".pv-cards","cards"],[".pv-tbl","tbl"]].map(([q,id])=>{const el=pg.querySelector(q);return el?{el,id,bx:rel(el)}:null}).filter(Boolean);
+  const parts=[[".pv-head","head"],["#pvMap","map"],[".pv-unit","fic"],[".emerchip","emer"],[".pv-tbl","tbl"]].map(([q,id])=>{const el=pg.querySelector(q);return el?{el,id,bx:rel(el)}:null}).filter(Boolean)
+    .concat((()=>{const C=[...pg.querySelectorAll(".pv-cards .fcard[data-ap]")],o=L.blocks.cards,y0=C.length?rel(C[0]).y:0;
+      /* เลย์เอาต์เก่า (การ์ดทั้งหมดเป็นกล่องเดียว "cards") → การ์ดแต่ละสนามเริ่มที่ตำแหน่ง/ความกว้างเดิมของกล่องนั้น เรียงลงมา */
+      return C.map(el=>{const bx=rel(el),id="card-"+el.dataset.ap;if(o&&!L.blocks[id]){const z=o.fz||1;L.blocks[id]={x:o.x,y:Math.round(o.y+(bx.y-y0)*z),w:o.w,fz:o.fz||0,z:o.z||0}}return{el,id,bx}})})());
   parts.forEach(({el,id,bx})=>mk(id,el,bx,{map:id==="map"}));
   Object.keys(L.blocks).filter(k=>/^(txt|box)-/.test(k)).forEach(k=>{const sv=L.blocks[k];mk(k,null,{x:sv.x,y:sv.y,w:sv.w,h:sv.h},k.startsWith("box")?{fixedH:true,cls:"is-box"}:{edit:true,cls:"is-txt"})});
   const body=pg.querySelector(".pv-body");if(body)body.remove();
@@ -4314,6 +4341,13 @@ function pvFreeOn(pv,KL){const pg=pv.querySelector(".pv-page");if(!pg||pv.classL
       b.style.left=sv.x+"px";b.style.top=sv.y+"px";b.style.width=sv.w+"px";if(sv.h!=null)b.style.height=sv.h+"px";b.style.zIndex=sv.z||"";b.hidden=!!sv.hidden;inn.style.zoom=sv.fz||"";if(sv.g)b.dataset.g=sv.g;else delete b.dataset.g;if(/^txt-/.test(id)&&sv.html!=null)inn.innerHTML=sv.html});
     Object.keys(o.blocks).filter(k=>!have.has(k)&&/^(txt|box)-/.test(k)).forEach(k=>{const sv=o.blocks[k];L.blocks[k]=sv;mk(k,null,{x:sv.x,y:sv.y,w:sv.w,h:sv.h},k.startsWith("box")?{fixedH:true,cls:"is-box"}:{edit:true,cls:"is-txt"})});
     pvFreeStore(KL.paper,o);map.invalidateSize()};
+  /* การ์ดสนามเปลี่ยน (เลือกสนาม/สี) ตอนจัดหน้าอิสระ: แทนเนื้อในกล่องเดิม · สนามใหม่ต่อท้ายใต้การ์ดล่างสุด · สนามที่เอาออกลบกล่อง */
+  window._pvFreeCards=html=>{const d=document.createElement("div");d.innerHTML=html;const keep=new Set();const C=[...pg.querySelectorAll('.pv-blk[data-blk^="card-"]')];
+    const bot=()=>Math.max(0,...[...pg.querySelectorAll('.pv-blk[data-blk^="card-"]')].filter(x=>!x.hidden).map(x=>parseFloat(x.style.top)+x.offsetHeight));
+    const w0=C.length?parseFloat(C[0].style.width):Math.round(PW*.33),x0=C.length?parseFloat(C[0].style.left):Math.round(PW-w0);
+    [...d.querySelectorAll(".fcard[data-ap]")].forEach(el=>{const id="card-"+el.dataset.ap;keep.add(id);el.querySelectorAll("h3,.r b,.r span").forEach(x=>{x.contentEditable="true";x.spellcheck=false;x.classList.add("pv-ed")});
+      const b=pg.querySelector(`.pv-blk[data-blk="${CSS.escape(id)}"]`);if(b){const inn=b.querySelector(".blk-in");inn.innerHTML="";inn.appendChild(el)}else{const nb=mk(id,el,{x:x0,y:bot()+4,w:w0});clamp(nb)}});
+    C.forEach(b=>{if(!keep.has(b.dataset.blk))b.remove()});save()};
   window._pvUndo=()=>{if(!hist.length){toast("ไม่มีขั้นให้ย้อน");return}restoreSnap(JSON.parse(hist.pop()));toast("ย้อนกลับแล้ว")};
   window._pvFreeMap=(wmm,hmm)=>{const b=pg.querySelector(".pv-blk.is-map");if(!b)return;snap();b.style.width=Math.round(wmm*96/25.4)+"px";b.style.height=Math.round(hmm*96/25.4)+"px";clamp(b);map.invalidateSize();save()};
   /* เลือกได้หลายกล่อง (Shift/Ctrl-คลิก หรือปุ่ม ☑ เลือกหลาย) · กล่องที่รวมกลุ่มไว้จะถูกเลือก/ย้าย/ย่อขยายพร้อมกัน */
@@ -4360,7 +4394,7 @@ function pvTabs(pv,pp,cw){const secs=[...pp.querySelectorAll(":scope>details.pp-
   T.map.insertAdjacentHTML("beforeend",'<p class="hint pp-tip2">💡 แตะตัวหนังสือบนกระดาษเพื่อพิมพ์แก้ · ลาก/ซูมแผนที่ · ลากกล่อง doghouse</p>');
   cw.open=true;cw.classList.add("pv-ctl-tab");T.sty.appendChild(cw);const ctl=cw.querySelector(".pv-ctl");
   const q=document.createElement("div");q.className="kc-quick";q.innerHTML='<h4>ที่ใช้บ่อย</h4>';const take=sel=>{const el=ctl.querySelector(sel);const r=el&&el.closest(".kc-r");if(r)q.appendChild(r);return r};
-  take('[data-kl="paper"]');take('[data-kl="nav2"]');{const g=ctl.querySelector(".kc-p2");if(g)q.appendChild(g)}{const sw=ctl.querySelector("[data-lc]");const r=sw&&sw.closest(".kc-r");if(r)q.appendChild(r)}{const vs=((EAIP&&EAIP.navaids)||[]).filter(n=>/VOR/i.test(n.type||"")&&n.lat!=null).sort((a,b)=>a.id.localeCompare(b.id)),cur=(kbLay().refVor||"BKK").toUpperCase();if(vs.length){const l=document.createElement("label");l.className="kc-r";l.innerHTML=`<span>Radial/DME จาก</span><select data-refvor>${vs.map(n=>`<option value="${esc(n.id)}" ${n.id.toUpperCase()===cur?"selected":""}>${esc(n.id)} ${esc(String(n.name||"").replace(/\s*D?VOR.*$/i,""))}</option>`).join("")}</select>`;q.appendChild(l);
+  take('[data-kl="paper"]');take('[data-kl="fccol"]');take('[data-kl="nav2"]');{const g=ctl.querySelector(".kc-p2");if(g)q.appendChild(g)}{const sw=ctl.querySelector("[data-lc]");const r=sw&&sw.closest(".kc-r");if(r)q.appendChild(r)}{const vs=((EAIP&&EAIP.navaids)||[]).filter(n=>/VOR/i.test(n.type||"")&&n.lat!=null).sort((a,b)=>a.id.localeCompare(b.id)),cur=(kbLay().refVor||"BKK").toUpperCase();if(vs.length){const l=document.createElement("label");l.className="kc-r";l.innerHTML=`<span>Radial/DME จาก</span><select data-refvor>${vs.map(n=>`<option value="${esc(n.id)}" ${n.id.toUpperCase()===cur?"selected":""}>${esc(n.id)} ${esc(String(n.name||"").replace(/\s*D?VOR.*$/i,""))}</option>`).join("")}</select>`;q.appendChild(l);
     l.querySelector("select").addEventListener("change",e=>{e.stopPropagation();const K=kbLay();K.refVor=e.target.value;kbLaySave(K);const c=pv.querySelector(".pv-cp");if(c){const d=document.createElement("div");d.innerHTML=pvCpHtml(state.wps);const t=d.firstElementChild;t.querySelectorAll("td,th").forEach(el=>{el.contentEditable="true";el.spellcheck=false;el.classList.add("pv-ed")});c.replaceWith(t)}})}}
   {const r=take('[data-kl="rpfs"]');if(r)r.querySelector("span").textContent="ขนาดชื่อจุด / สนาม"}
   const fine=document.createElement("details");fine.className="kc-fine";fine.innerHTML='<summary>ปรับละเอียด — ขนาดแผนที่ · ความหนาเส้น · หมุด · callout · ตัวอักษร · สนามบินที่แสดง</summary>';
@@ -4515,6 +4549,7 @@ function kneePrint(preview){
       <div class="kc-g"><h4>📄 หน้ากระดาษ</h4>
         <label class="kc-r"><span>กระดาษ</span><select data-kl="paper">${["A5","A4"].map(v=>`<option ${v===KL.paper?"selected":""}>${v}</option>`).join("")}</select></label>
         <label class="kc-r kc-ck"><span>หน้า 2 (ตาราง)</span><input type="checkbox" data-kl="nav2" ${KL.nav2!==false?"checked":""}></label>
+        <label class="kc-r kc-ck" title="APP/TWR แดง · GND เขียว · ATIS ม่วง (แตะบรรทัดบนกระดาษเพื่อเลือกสีเอง)"><span>สีความถี่ตามประเภท</span><input type="checkbox" data-kl="fccol" ${KL.fccol!==false?"checked":""}></label>
         <div class="kc-p2">${[["p2cp","ตาราง CP (HDG · ระยะ · เวลา · ALT)"],["p2co","ตารางพิกัด CP"],["p2fq","ตารางความถี่"],["p2pt","ตาราง POINT (Radial/MGRS/PRESET)"],["p2nav","NAV LOG (GS/TC/MH/ETE/ETA/Fuel)"]].map(([k,t])=>`<label class="kc-r kc-ck kc-sub"><span>${t}</span><input type="checkbox" data-kl="${k}" ${KL[k]?"checked":""}></label>`).join("")}</div>
         <label class="kc-r kc-ck" title="ยืดความสูงแผนที่ให้เต็มหน้ากระดาษอัตโนมัติ"><span>แผนที่เต็มหน้า</span><input type="checkbox" data-kl="fill" ${KL.fill?"checked":""}></label>
         ${kcR("กว้างแผนที่","mapw",60,(KB_PAPER[KL.paper]||KB_PAPER.A5).w-10,2,KL," mm")}${kcR("สูงแผนที่","maph",80,(KB_PAPER[KL.paper]||KB_PAPER.A5).h-20,2,KL," mm")}</div>
@@ -4564,10 +4599,10 @@ function kneePrint(preview){
       /* ติ๊กสนามบินแล้วไม่เห็นอะไร = สนามถูกซ่อนไว้หมดจากรายการ "สนามบินที่แสดงบน Kneeboard" หรือแผง 📂 → เปิดกลับให้ */
       if(k==="ap"&&on)setTimeout(()=>{const vis=[...document.querySelectorAll("#pvMap .apmk")].filter(e=>e.offsetWidth>0&&getComputedStyle(e).display!=="none");if(vis.length)return;
         KL.apHide=[];kbLaySave(KL);let ch=0;[...PL_HIDE].forEach(x=>{if(/^(ap:|apm:)/.test(x)){PL_HIDE.delete(x);ch=1}});if(ch){plSave();try{plApplyAp();custApDraw()}catch(e){}}kbApApply(KL);kbApList(KL,pv);toast("สนามถูกซ่อนไว้ทั้งหมด — เปิดแสดงสนามในกรอบแผนที่ให้แล้ว")},300)};setTimeout(kbVisRender,80);
-    window._pvCards=()=>{const c=pv.querySelector(".pv-cards");if(c){c.innerHTML=kbCards();c.querySelectorAll(".fcard h3,.fcard .r b,.fcard .r span").forEach(el=>{el.contentEditable="true";el.spellcheck=false;el.classList.add("pv-ed")})}applyKL()};
+    window._pvCards=()=>{if(pv.classList.contains("pv-free")&&window._pvFreeCards){window._pvFreeCards(kbCards());applyKL();return}const c=pv.querySelector(".pv-cards");if(c){c.innerHTML=kbCards();c.querySelectorAll(".fcard h3,.fcard .r b,.fcard .r span").forEach(el=>{el.contentEditable="true";el.spellcheck=false;el.classList.add("pv-ed")})}applyKL()};
     pv.querySelector(".pv-ctl").addEventListener("click",e=>{const b=e.target.closest("[data-lc],[data-sw]");if(!b)return;const k=b.dataset.sw||"lcol",c=pv.querySelector(`[data-kl="${k}"]`);c.value=b.dataset.lc||b.dataset.v;c.dispatchEvent(new Event("input",{bubbles:true}))});
     pv.querySelector(".pv-ctl").addEventListener("input",e=>{const k=e.target.dataset.kl;if(!k)return;KL[k]=e.target.type==="checkbox"?e.target.checked:(e.target.tagName==="SELECT"||e.target.type==="color")?e.target.value:+e.target.value;
-      if(e.target.type==="range")kcOut(pv,k,KL[k]);if(k==="lcol")pv.querySelectorAll("[data-lc]").forEach(x=>x.classList.toggle("on",x.dataset.lc===KL.lcol));if(k==="wpc"||k==="rpc")pv.querySelectorAll(`[data-sw="${k}"]`).forEach(x=>x.classList.toggle("on",x.dataset.v===KL[k]));
+      if(e.target.type==="range")kcOut(pv,k,KL[k]);if(k==="fccol"){kbLaySave(KL);if(window._pvCards)window._pvCards()}if(k==="lcol")pv.querySelectorAll("[data-lc]").forEach(x=>x.classList.toggle("on",x.dataset.lc===KL.lcol));if(k==="wpc"||k==="rpc")pv.querySelectorAll(`[data-sw="${k}"]`).forEach(x=>x.classList.toggle("on",x.dataset.v===KL[k]));
       if(k==="paper"){const P=KB_PAPER[KL.paper];KL.mapw=P.mapw;KL.maph=P.maph;["mapw","maph"].forEach(q=>{const el=pv.querySelector(`[data-kl="${q}"]`);el.max=q==="mapw"?P.w-10:P.h-20;el.value=KL[q];kcOut(pv,q,KL[q])})}
       if(k==="maph"&&KL.fill&&e.isTrusted!==false){KL.fill=false;const c=pv.querySelector('[data-kl="fill"]');if(c)c.checked=false}
       if(pv.classList.contains("pv-free")&&(k==="mapw"||k==="maph")&&window._pvFreeMap)window._pvFreeMap(KL.mapw,KL.maph);
