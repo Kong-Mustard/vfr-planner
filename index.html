@@ -4708,6 +4708,13 @@ function kbRotInit(){const b=kbRotBox();if(!b)return;if(!b.querySelector(".kbros
     if(window.ResizeObserver&&!b._kbRo){b._kbRo=new ResizeObserver(()=>kbRotApply());b._kbRo.observe(b)}}
   kbRotApply()}
 function kbRotNorm(d){d=((+d||0)%360+360)%360;return d>180?d-360:d}
+/* Leaflet โฟกัสกรอบแผนที่ตอนกดเมาส์ (ไว้ใช้ลูกศรคีย์บอร์ด) → ใน Kneeboard กรอบแผนที่ที่หมุนใหญ่กว่ากระดาษ ทำให้หน้ากระดาษเลื่อนเด้ง · โฟกัสโดยไม่เลื่อนหน้า */
+(function(){const K=L.Map.Keyboard&&L.Map.Keyboard.prototype;if(!K)return;K._onMouseDown=function(){if(this._focused)return;const c=this._map._container,B=document.body,E=document.documentElement,t=B.scrollTop||E.scrollTop,l=B.scrollLeft||E.scrollLeft;
+  try{c.focus({preventScroll:true})}catch(e){c.focus()}window.scrollTo(l,t)}})();
+/* กด/ลากบนแผนที่ใน Kneeboard: เบราว์เซอร์โฟกัสหมุด/กรอบแผนที่ (ที่หมุนแล้วใหญ่กว่ากระดาษ) แล้วเลื่อนหน้าให้เห็น → หน้าเด้ง · ล็อกตำแหน่งเลื่อนไว้ระหว่างกด */
+document.addEventListener("pointerdown",e=>{const pv=e.target.closest&&e.target.closest("#printView");if(!pv||!e.target.closest("#pvMap"))return;
+  const st=pv.scrollTop,sl=pv.scrollLeft,fix=()=>{if(pv.scrollTop!==st)pv.scrollTop=st;if(pv.scrollLeft!==sl)pv.scrollLeft=sl};pv.addEventListener("scroll",fix);
+  const end=()=>{removeEventListener("pointerup",end,true);removeEventListener("pointercancel",end,true);setTimeout(()=>pv.removeEventListener("scroll",fix),120)};addEventListener("pointerup",end,true);addEventListener("pointercancel",end,true)},true);
 function kbRotApply(){const b=kbRotBox();if(!b)return;const d=kbRotNorm(state.kbRot),on=d!==0,was=b.classList.contains("kbrot");
   b.style.setProperty("--pvrot",d+"deg");b.classList.toggle("kbrot",on);
   if(on){const w=b.clientWidth,h=b.clientHeight,md=Math.ceil(Math.hypot(w,h))+2;if(b._kbMd!==md){b._kbMd=md;b.style.setProperty("--pvmd",md+"px");map.invalidateSize({pan:false})}}
@@ -6847,8 +6854,17 @@ async function xpData(){const cards=xpCards(),res=compute(),W=state.wps;let phot
     navH:["Go To","ALT","GS","TC","MH","Dist","Rem","ETE","ETA","Fuel","ATE"],
     nav:res.rows.map((r,i)=>[wpLabel(W[i+1],i+1),String(num(state.legs[i]&&state.legs[i].alt,"")),isFinite(r.gs)?r.gs.toFixed(0):"–",hdg(r.tc),isFinite(r.mh)?hdg(r.mh):"–",r.dist.toFixed(1),r.rem.toFixed(1),mmss(r.ete),hhmm(r.eta),r.fuel.toFixed(0),""]),
     route:W.map((w,i)=>wpLabel(w,i)).join(" – ")}}
+/* ตารางหน้า 2 ของ Kneeboard → แถว/เซลล์ (อ่านจากหน้าที่แสดงอยู่ เพื่อให้ได้ค่าที่ผู้ใช้พิมพ์แก้) */
+function xpP2Tables(){const KL=kbLay(),pv=document.getElementById("printView");let root=pv&&pv.querySelector(".pv-page2");
+  if(!root){root=document.createElement("div");root.innerHTML=p2Html(compute(),state.wps)}
+  return[["p2cp","p2-cp"],["p2co","p2-co"],["p2fq","p2-fq"]].filter(([k])=>KL[k]).map(([k,c])=>{const sec=root.querySelector("."+c),t=sec&&sec.querySelector("table");if(!t)return null;
+    const txt=el=>{const d=el.cloneNode(true);d.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));return d.textContent.replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").trim()};
+    const rows=[...t.rows].map(tr=>[...tr.cells].map(td=>({text:txt(td),th:td.tagName==="TH",b:!!td.querySelector(":scope>b:only-child"),l:td.classList.contains("l")||td.classList.contains("p2fq-c"),rs:td.rowSpan||1,cs:td.colSpan||1})));
+    let cols=[...t.querySelectorAll("colgroup col")].map(x=>parseFloat(x.style.width)).filter(v=>v>0);
+    if(!cols.length){const r=t.tBodies[0]&&t.tBodies[0].rows[0];cols=r?[...r.cells].map(td=>td.offsetWidth||1):[1]}
+    const h=sec.querySelector("h3");return{h:h?txt(h):"",rows,cols}}).filter(Boolean)}
 function xpSumTxt(X){return`DIST = ${X.sum.dist} NM.   TIME = ${X.sum.time} Min.   ALT = ${X.sum.alt!=null?Math.round(X.sum.alt).toLocaleString("en-US")+" ft":"-"}`}
-/* ---------- PowerPoint: A5 แนวตั้ง · 1 แผนที่+ความถี่+ตารางจุด · 2 NAV LOG+ภาพที่หมาย · 3 แผนผัง (แก้ได้ทุกชิ้น) ---------- */
+/* ---------- PowerPoint: A5 แนวตั้ง · 1 แผนที่+ความถี่+ตารางจุด · 2 ตารางหน้า 2 (CP/พิกัด/ความถี่) · 3 NAV LOG+ภาพที่หมาย · 4 แผนผัง (แก้ได้ทุกชิ้น) ---------- */
 async function xpPptx(){await loadLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js","PptxGenJS");
   const px=new PptxGenJS();px.defineLayout({name:"A5P",width:5.83,height:8.27});px.layout="A5P";px.title=xpTitle();
   const F={fontFace:XP_FONT,margin:0},title=xpTitle(),cards=xpCards(),fic=xpFic(),dest=xpDest(cards),sum=xpSum(),SW=5.83,SH=8.27;
@@ -6870,6 +6886,15 @@ async function xpPptx(){await loadLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.
     const tw=SW-.2,ws=T.wid.reduce((a,b)=>a+b,0);
     s0.addTable([T.head.map(h=>({text:h,options:hc}))].concat(T.rows.map(r=>r.cells.map((c,j)=>({text:c,options:{fontSize:8.5,fontFace:XP_FONT,align:"center",valign:"middle",bold:T.cols[j]==="pt",fill:r.bg&&r.bg!=="FFFFFF"?{color:r.bg}:undefined}})))),
       {x:.1,y:top+mh+.12,w:tw,colW:T.wid.map(w=>w/ws*tw),border:{type:"solid",pt:.75,color:"000000"},rowH:rh,margin:.03,autoPage:false})}
+  /* ---- สไลด์ตารางหน้า 2 (ตาราง CP · พิกัด · ความถี่ ตามที่เปิดไว้และที่แก้ไว้) ---- */
+  {const TB=xpP2Tables();if(TB.length){let s2=px.addSlide();hdr(s2);let y=.62;const tw=SW-.2;
+    TB.forEach(t=>{const fs=8,ws=t.cols.reduce((a,b)=>a+b,0)||1,cw=t.cols.map(w=>w/ws*tw);
+      const rH=t.rows.map(r=>{let ci=0,ln=1;r.forEach(c=>{const w=cw.slice(ci,ci+(c.cs||1)).reduce((a,b)=>a+b,0)||tw/t.cols.length;ci+=c.cs||1;
+        const L=String(c.text).split("\n").reduce((a,x)=>a+Math.max(1,Math.ceil(x.length*fs*.0068/Math.max(.2,w-.06))),0);ln=Math.max(ln,L)});return Math.max(.22,ln*fs*1.3/72+.07)});
+      const need=(t.h?.3:0)+rH.reduce((a,b)=>a+b,0);if(y+need>SH-.15&&y>.7){s2=px.addSlide();hdr(s2);y=.62}
+      if(t.h){s2.addText(t.h,{...F,x:.1,y,w:tw,h:.26,fontSize:11,bold:true,valign:"middle"});y+=.3}
+      s2.addTable(t.rows.map(r=>r.map(c=>({text:c.text,options:{fontSize:fs,fontFace:XP_FONT,align:c.l?"left":"center",valign:"middle",bold:c.th||c.b,rowspan:c.rs>1?c.rs:undefined,colspan:c.cs>1?c.cs:undefined,fill:c.th?{color:"E7E6E6"}:undefined}}))),
+        {x:.1,y,w:tw,colW:cw,border:{type:"solid",pt:.75,color:"000000"},rowH:rH,margin:.04,autoPage:false});y+=need-(t.h?.3:0)+.18})}}
   /* ---- สไลด์ 2: NAV LOG + เส้นทาง + ภาพที่หมาย ---- */
   {const s3=px.addSlide();hdr(s3);const n=X.nav.length,rh=.26;
     s3.addTable([X.navH.map(h=>({text:h,options:{...hc,fontSize:8}}))].concat(X.nav.map(r=>r.map((c,j)=>({text:String(c),options:{fontSize:8,fontFace:XP_FONT,align:j?"center":"left",bold:j===4}})))),{x:.1,y:.62,w:SW-.2,colW:[1.25,.45,.4,.4,.4,.45,.45,.5,.5,.45,.38],border:{type:"solid",pt:.75,color:"000000"},rowH:rh,margin:.03,autoPage:false});
