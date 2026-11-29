@@ -245,7 +245,7 @@ body.sch-cards .pv-side .pv-cards{display:none}
 /* ---- Kneeboard: หมุนแผนที่ (v165) — หมุนเฉพาะ #map ในกรอบกระดาษ ป้าย/หมุด/doghouse หมุนกลับให้ตั้งตรง ---- */
 #pvMap.kbrot{width:var(--pvmw,86mm);height:var(--pvmh,124mm);overflow:hidden;border:1px solid #000;box-sizing:border-box}
 body #pvMap.kbrot.kbrot #map{position:absolute!important;left:50%;top:50%;width:var(--pvmd,200px)!important;height:var(--pvmd,200px)!important;margin:calc(var(--pvmd,200px)/-2) 0 0 calc(var(--pvmd,200px)/-2)!important;transform:rotate(var(--pvrot,0deg));border:0!important}
-#pvMap.kbrot .leaflet-marker-icon:not(.hbox)>*,#pvMap.kbrot .leaflet-tooltip{rotate:calc(var(--pvrot,0deg)*-1)}
+#pvMap.kbrot .leaflet-marker-icon:not(.hbox):not(.mn-ah)>*,#pvMap.kbrot .leaflet-tooltip{rotate:calc(var(--pvrot,0deg)*-1)}
 #pvMap .kbrose{position:absolute;top:2mm;right:2mm;z-index:950;width:11mm;height:11mm;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #pvMap .kbrose svg{width:100%;height:100%;display:block;transform:rotate(var(--pvrot,0deg))}
 #pvMap .kbrot-ui{position:absolute;left:2mm;bottom:2mm;z-index:950;display:flex;flex-direction:column;gap:4px}
@@ -442,6 +442,13 @@ body.printing:not(.pvprev) .hrot,body.pv-snap .hrot{display:none}
 #pvMap.kbrot .tapask,#pvMap.kbrot .snapask{rotate:calc(var(--pvrot,0deg)*-1)}
 @media print{.hrot{display:none!important}}
 .hbox svg{display:block}
+.mnote{cursor:move}.mnote .mn-t{display:inline-block;white-space:nowrap;font-weight:800;line-height:1.15;padding:1px 4px;border-radius:3px;transform:translate(-50%,-50%);font-family:var(--f-display,system-ui)}
+.mn-ah{cursor:move}.mn-ah svg{display:block}.mn-pop textarea{width:100%;box-sizing:border-box;font:600 14px var(--f-body,system-ui);padding:6px;border-radius:8px;border:1px solid var(--line)}
+.mn-bg{grid-template-columns:repeat(3,1fr)!important}
+.hb-one{margin:8px 0 2px;padding:8px;border:1px dashed var(--line);border-radius:10px;display:grid;gap:6px}.hb-one>b{font-size:13px}
+.hb-sty1{grid-template-columns:1fr 1fr!important}.hb-v1{min-width:44px;text-align:center;font-weight:700}
+.hb-cols{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hbpop .hb-cols button{flex:0 0 28px;width:28px;height:28px;min-width:0;min-height:0;border-radius:50%!important;background:var(--c)!important;border:2px solid #fff!important;outline:1px solid #94a3b8;padding:0!important;cursor:pointer;box-shadow:none}.hbpop .hb-cols button.on{outline:3px solid #0a6cff;outline-offset:1px}
+.hb-unhide{margin-top:6px}
 .wx-srcline{margin:-4px 2px 8px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wxs-qnh .qnhbox .ttl .hint{display:none}.wxs-qnh .qnhbox{padding:6px 10px;gap:4px 8px}.wxs-qnh .qnhbox input{font-size:18px;padding:5px}.wxs-qnh .qnhbox .ttl{font-size:13px}
 .wx-tl2{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:10px 14px 14px;margin:0 0 10px;color-scheme:dark}.wx-tl2 .wx-tlh{display:flex;align-items:center;gap:12px}.wx-tlt{flex:1;min-width:0}.wx-tlt small{display:block;font-size:11.5px;color:#94a3b8}.wx-tlt b{font:800 18px var(--f-display);color:#fff}
@@ -2676,8 +2683,8 @@ function drawMap(rows){
       render();if(f)ifrSnapAsk(w,i,f);else cpSnapCheck(w)});
   });
   const DS=state.dogStyle||"full";
-  rows.forEach((r,i)=>{if(!isFinite(r.dist))return;const a=pts[i],b=pts[i+1];
-    const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=num(state.boxScale,1);state.boxPos=state.boxPos||{};
+  rows.forEach((r,i)=>{if(!isFinite(r.dist))return;const a=pts[i],b=pts[i+1];const dl=(state.dogLeg||{})[legKey(i)]||{};if(dl.hide)return;
+    const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],s=num(dl.sz,num(state.boxScale,1));state.boxPos=state.boxPos||{};
     /* ก = ป้าย heading บนเส้น · ค = เลขขา (ดู heading ในตาราง) — วางกลางขา หมุนตามแนวเส้น แตะเพื่อเปลี่ยนรูปแบบ */
     if(DS==="pill"){const pa=map.latLngToLayerPoint(a),pb=map.latLngToLayerPoint(b);let ang=Math.atan2(pb.y-pa.y,pb.x-pa.x)*R2D+(typeof mapNorthAng==="function"?mapNorthAng():0);ang=((ang+540)%360)-180;if(ang>90)ang-=180;if(ang<-90)ang+=180;
       const h=DS==="pill"?`<div class="dgp" style="transform:translate(-50%,-50%) rotate(${ang.toFixed(1)}deg) scale(${s})"><b>${isFinite(r.mh)?hdg(r.mh):"---"}°</b><span>${r.dist.toFixed(1)}</span></div>`
@@ -2688,13 +2695,14 @@ function drawMap(rows){
     if(!pos){const pa=map.latLngToLayerPoint(a),pb=map.latLngToLayerPoint(b),dx=pb.x-pa.x,dy=pb.y-pa.y,len=Math.hypot(dx,dy)||1,off=85*s;
       const pm=map.latLngToLayerPoint(mid),ll=map.layerPointToLatLng([pm.x-dy/len*off,pm.y+dx/len*off]);pos=[ll.lat,ll.lng]}
     const lead=L.polyline([mid,pos],{color:"#111",weight:1.5,dashArray:"4 3",interactive:false}).addTo(routeLayer);
-    const cmp=DS==="mini",bw0=cmp?72:92,bh0=cmp?96:150;
-    const mk=L.marker(pos,{draggable:true,zIndexOffset:1000,title:"แตะ = เปลี่ยนรูปแบบ/ขนาด · ลากเพื่อย้าย · ดับเบิลคลิกเพื่อกลับตำแหน่งอัตโนมัติ",icon:L.divIcon({className:"hbox",html:`<div class="hbwrap" style="transform:rotate(${boxRot(i,r)}deg)">${cmp?hboxSvgMini(r,s,boxRot(i,r)+kbRotDeg()):hboxSvg(r,s,boxRot(i,r)+kbRotDeg())}<span class="hrot" title="ลากเพื่อหมุน · ดับเบิลคลิก = กลับค่าเริ่มต้น" aria-label="หมุนกล่อง">⟳</span></div>`,iconSize:[Math.round(bw0*s),Math.round(bh0*s)],iconAnchor:[Math.round(bw0/2*s),Math.round(bh0/2*s)]})}).addTo(routeLayer);
+    const cmp=(dl.st||DS)==="mini",bw0=cmp?72:92,bh0=cmp?96:150;
+    const mk=L.marker(pos,{draggable:true,zIndexOffset:1000,title:"แตะ = เปลี่ยนรูปแบบ/ขนาด · ลากเพื่อย้าย · ดับเบิลคลิกเพื่อกลับตำแหน่งอัตโนมัติ",icon:L.divIcon({className:"hbox",html:`<div class="hbwrap" style="transform:rotate(${boxRot(i,r)}deg)">${cmp?hboxSvgMini(r,s,boxRot(i,r)+kbRotDeg(),dl.col):hboxSvg(r,s,boxRot(i,r)+kbRotDeg(),dl.col)}<span class="hrot" title="ลากเพื่อหมุน · ดับเบิลคลิก = กลับค่าเริ่มต้น" aria-label="หมุนกล่อง">⟳</span></div>`,iconSize:[Math.round(bw0*s),Math.round(bh0*s)],iconAnchor:[Math.round(bw0/2*s),Math.round(bh0/2*s)]})}).addTo(routeLayer);
     mk.on("drag",ev=>lead.setLatLngs([mid,ev.target.getLatLng()]));
     mk.on("dragend",ev=>{window._suppressClick=Date.now();const ll=ev.target.getLatLng();state.boxPos[key]=[ll.lat,ll.lng];store.set("vfr_current",state);histSched()});
     mk.on("dblclick",ev=>{if(ev.originalEvent)L.DomEvent.stop(ev.originalEvent);window._suppressClick=Date.now();delete state.boxPos[key];render()});
-    mk.on("click",ev=>{if(ev.originalEvent&&ev.originalEvent.target.closest&&ev.originalEvent.target.closest(".hrot"))return;L.DomEvent.stop(ev);window._suppressClick=Date.now();hbAsk(ev.target.getLatLng())});
+    mk.on("click",ev=>{if(ev.originalEvent&&ev.originalEvent.target.closest&&ev.originalEvent.target.closest(".hrot"))return;L.DomEvent.stop(ev);window._suppressClick=Date.now();hbAsk(ev.target.getLatLng(),key)});
     mk.on("add",()=>hboxRotInit(mk,key));if(mk._icon)hboxRotInit(mk,key)});
+  try{mnDraw()}catch(e){console.error(e)}
   remMk=remMarkers(rows).map(m=>L.marker([m.lat,m.lon],{interactive:false,icon:L.divIcon({className:"remmk",html:`<span class="remtag">${m.rem} NM</span>`,iconSize:null,iconAnchor:[-8,9]})}).addTo(routeLayer));remThin();
 }
 map.on("zoomend",()=>{if(state&&state.wps.length>1)drawMap(compute().rows)});
@@ -2724,12 +2732,18 @@ function wpAsk(i){tapClose();document.querySelectorAll(".snapask").forEach(x=>x.
   b.querySelector(".sa-del").onclick=()=>{close();const nm=w.name||"WP";state.wps.splice(i,1);if(state.wps.length<2)state.legs=[];else state.legs.splice(Math.min(i,state.legs.length-1),1);markEdited();render();toast(`ลบ ${nm} แล้ว · Ctrl+Z เพื่อย้อนกลับ`)};
   requestAnimationFrame(()=>b.classList.add("in"))}
 /* แตะกล่อง heading (doghouse) → ปรับขนาดกล่องทุกกล่อง */
-function hbAsk(ll){tapClose();document.querySelectorAll(".snapask").forEach(x=>x.remove());const b=document.createElement("div");b.className="snapask wpask hbpop";
+function hbAsk(ll,key){tapClose();document.querySelectorAll(".snapask").forEach(x=>x.remove());const b=document.createElement("div");b.className="snapask wpask hbpop";
   const v=()=>Math.round((+state.boxScale||1)*100)+"%";
   const DSO=[["full","⬡ เต็ม","MH · NM · เวลา · ทิศกลับ"],["mini","ข ย่อ","MH ใหญ่ + NM"],["pill","ก บนเส้น","ป้ายเล็กบนเส้น"]],cur=state.dogStyle||"full";
   b.innerHTML=`<div class="sa-h"><span class="sa-ico">⬡</span><div><b>กล่อง heading</b><small>เลือกรูปแบบ + ขนาด · ใช้กับทุกขา · ลากกล่องเพื่อย้าย · ดับเบิลคลิก = ตำแหน่งเดิม</small></div></div>
    <div class="hb-sty">${DSO.map(o=>`<button type="button" data-ds="${o[0]}" class="${o[0]===cur?"on":""}"><b>${o[1]}</b><small>${o[2]}</small></button>`).join("")}</div>
    <div class="hb-row"><button type="button" data-hb="-1" aria-label="เล็กลง">−</button><input type="range" min="0.6" max="2" step="0.1" value="${+state.boxScale||1}" aria-label="ขนาดกล่อง"><button type="button" data-hb="1" aria-label="ใหญ่ขึ้น">＋</button><span class="hb-v">${v()}</span></div>
+   ${(()=>{const n=Object.values(state.dogLeg||{}).filter(x=>x&&x.hide).length;return n?`<button type="button" class="hb-unhide mini">👁 แสดงกล่องที่ซ่อน (${n})</button>`:""})()}
+   ${key&&(state.dogStyle||"full")!=="pill"?`<div class="hb-one"><b>เฉพาะกล่องนี้</b>
+     <div class="hb-sty hb-sty1">${DSO.slice(0,2).map(o=>`<button type="button" data-ds1="${o[0]}"><b>${o[1]}</b></button>`).join("")}</div>
+     <div class="hb-row"><button type="button" data-hb1="-1" aria-label="กล่องนี้เล็กลง">−</button><span class="hb-v1"></span><button type="button" data-hb1="1" aria-label="กล่องนี้ใหญ่ขึ้น">＋</button></div>
+     <div class="hb-cols">${["","#dc2626","#15803d","#7e22ce","#ea580c","#111827"].map(c=>`<button type="button" data-hc="${c}" style="--c:${c||"#0a6cff"}" title="${c?"สี "+c:"สีเดิม"}"></button>`).join("")}</div>
+     <div class="hb-row"><button type="button" class="hb-hide mini">🙈 ซ่อนกล่องนี้</button><button type="button" class="hb-clr mini">↺ ล้างค่ากล่องนี้</button></div></div>`:""}
    <div class="sa-b"><button class="sa-no">ค่าเดิม 100%</button><button class="sa-yes">✓ เสร็จ</button></div>`;
   const pvMode=document.body.classList.contains("pvprev");if(pvMode){b.classList.add("hb-dock");document.body.appendChild(b)}else map.getContainer().appendChild(b);L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);
   const place=()=>{if(pvMode)return;const pt=map.latLngToContainerPoint(ll),C=map.getSize(),bw=b.offsetWidth,bh=b.offsetHeight;let x=pt.x+60,y=pt.y-bh/2;if(x+bw>C.x-8)x=pt.x-bw-60;
@@ -2739,6 +2753,15 @@ function hbAsk(ll){tapClose();document.querySelectorAll(".snapask").forEach(x=>x
   place();map.on("move zoom",place);const close=()=>{map.off("move zoom",place);map.off("click",close);b.remove();document.removeEventListener("keydown",k);histSched&&histSched()};
   const k=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",k);setTimeout(()=>map.once("click",close),0);
   b.querySelector(".sa-no").onclick=()=>set(1);b.querySelector(".sa-yes").onclick=close;
+  {const uh=b.querySelector(".hb-unhide");if(uh)uh.onclick=()=>{Object.values(state.dogLeg||{}).forEach(x=>{if(x)delete x.hide});store.set("vfr_current",state);render();uh.remove()}}
+  if(key&&b.querySelector(".hb-one")){const D=()=>{state.dogLeg=state.dogLeg||{};return state.dogLeg[key]=state.dogLeg[key]||{}},paint=()=>{const d=(state.dogLeg||{})[key]||{};
+      b.querySelector(".hb-v1").textContent=Math.round(num(d.sz,num(state.boxScale,1))*100)+"%";b.querySelectorAll("[data-ds1]").forEach(x=>x.classList.toggle("on",x.dataset.ds1===(d.st||state.dogStyle||"full")));b.querySelectorAll("[data-hc]").forEach(x=>x.classList.toggle("on",x.dataset.hc===(d.col||"")))};
+    const upd=()=>{const d=state.dogLeg&&state.dogLeg[key];if(d&&!Object.keys(d).length)delete state.dogLeg[key];store.set("vfr_current",state);render();paint()};
+    b.querySelectorAll("[data-ds1]").forEach(x=>x.onclick=()=>{D().st=x.dataset.ds1;upd()});
+    b.querySelectorAll("[data-hb1]").forEach(x=>x.onclick=()=>{const d=D();d.sz=Math.max(.5,Math.min(2.5,Math.round((num(d.sz,num(state.boxScale,1))+.1*+x.dataset.hb1)*10)/10));upd()});
+    b.querySelectorAll("[data-hc]").forEach(x=>x.onclick=()=>{const d=D();if(x.dataset.hc)d.col=x.dataset.hc;else delete d.col;upd()});
+    b.querySelector(".hb-hide").onclick=()=>{D().hide=true;upd();close();toast("ซ่อนกล่องแล้ว — แตะกล่องอื่นเพื่อแสดงกลับ")};
+    b.querySelector(".hb-clr").onclick=()=>{if(state.dogLeg)delete state.dogLeg[key];upd()};paint()}
   b.querySelectorAll("[data-ds]").forEach(x=>x.onclick=()=>{state.dogStyle=x.dataset.ds==="full"?undefined:x.dataset.ds;b.querySelectorAll("[data-ds]").forEach(y=>y.classList.toggle("on",y===x));store.set("vfr_current",state);render();if(window._pvRemap)window._pvRemap()});requestAnimationFrame(()=>b.classList.add("in"))}
 /* แตะแผนที่ด้วย 2 นิ้วพร้อมกัน (ไม่ลาก) → วัดระยะ/ทิศระหว่าง 2 จุดที่นิ้วแตะ */
 let measLayer=null,measT=null;
@@ -2849,6 +2872,41 @@ function rwyPairs(list){const L=(list||[]).map(String),used=new Set(),out=[];
 /* การหมุน doghouse: ค่าที่หมุนเองต่อ leg > โหมดตามทิศเส้นทาง > 0 */
 /* boxRotM = มุมที่ผู้ใช้หมุนเอง (ใหม่) · boxRot เดิมไม่ใช้แล้ว */
 function boxRot(i,r){const k=legKey(i),m=(state.boxRotM||{})[k];if(m!=null)return m;if(isFinite(r.tc))return Math.round(norm(r.tc));const md=state.boxRotMode||"mh";if(md==="mh"&&isFinite(r.mh))return Math.round(norm(r.mh));if(md==="track"&&isFinite(r.tc))return Math.round(r.tc);return 0}
+/* ---------- ป้าย/ลูกศรบนแผนที่ (Kneeboard) — เก็บกับแผน · ลากป้าย/หัวลูกศรเพื่อย้าย · แตะป้ายเพื่อแก้ ---------- */
+const MN_COL=["#111827","#dc2626","#facc15","#15803d","#1d4ed8","#7e22ce","#ffffff"];
+function mnAll(){return state.mapNotes=Array.isArray(state.mapNotes)?state.mapNotes.filter(n=>n&&isFinite(+n.lat)&&isFinite(+n.lon)):[]}
+function mnSave(){store.set("vfr_current",state);try{histSched()}catch(e){}}
+function mnHtml(n){const bg=n.bg==="w"?"#fff":n.bg==="y"?"#fef08a":"transparent",halo=n.bg?"none":(n.c==="#ffffff"||n.c==="#facc15"?"0 0 2px #000,0 0 2px #000,0 0 3px #000":"0 0 2px #fff,0 0 2px #fff,0 0 3px #fff");
+  return`<span class="mn-t" style="color:${esc(n.c||"#111827")};background:${bg};font-size:${num(n.fs,1)*11}pt;text-shadow:${halo}">${esc(n.t||"ป้าย").replace(/\n/g,"<br>")}</span>`}
+function mnAh(n){const a=map.latLngToLayerPoint([+n.lat,+n.lon]),b=map.latLngToLayerPoint(n.tip),ang=Math.atan2(b.y-a.y,b.x-a.x)*R2D,c=esc(n.c==="#ffffff"?"#111827":n.c||"#111827");
+  return`<svg width="22" height="22" viewBox="-11 -11 22 22" style="transform:rotate(${ang.toFixed(1)}deg)"><path d="M10 0 L-7 -7 L-3 0 L-7 7 Z" fill="${c}" stroke="#fff" stroke-width="1.2"/></svg>`}
+function mnDraw(){if(!document.body.classList.contains("printing"))return;mnAll().forEach((n,i)=>{const col=n.c==="#ffffff"?"#111827":n.c||"#111827";let line=null,ah=null;
+  if(n.tip){line=L.polyline([[+n.lat,+n.lon],n.tip],{color:col,weight:2.5,interactive:false}).addTo(routeLayer);
+    ah=L.marker(n.tip,{draggable:true,zIndexOffset:1100,title:"ลากหัวลูกศร",icon:L.divIcon({className:"mn-ah",html:mnAh(n),iconSize:[22,22],iconAnchor:[11,11]})}).addTo(routeLayer);
+    ah.on("drag",e=>{const q=e.target.getLatLng();n.tip=[q.lat,q.lng];line.setLatLngs([[+n.lat,+n.lon],n.tip]);const el=ah.getElement();if(el)el.innerHTML=mnAh(n)});
+    ah.on("dragend",()=>{window._suppressClick=Date.now();n.tip=n.tip.map(v=>+(+v).toFixed(6));mnSave()});ah.on("click",e=>L.DomEvent.stop(e))}
+  const mk=L.marker([+n.lat,+n.lon],{draggable:true,zIndexOffset:1050,title:"แตะ = แก้ป้าย · ลากเพื่อย้าย",icon:L.divIcon({className:"mnote",html:mnHtml(n),iconSize:null,iconAnchor:[0,0]})}).addTo(routeLayer);
+  mk.on("drag",e=>{const q=e.target.getLatLng();if(line)line.setLatLngs([[q.lat,q.lng],n.tip]);if(ah){n.lat=q.lat;n.lon=q.lng;const el=ah.getElement();if(el)el.innerHTML=mnAh(n)}});
+  mk.on("dragend",e=>{window._suppressClick=Date.now();const q=e.target.getLatLng();n.lat=+q.lat.toFixed(6);n.lon=+q.lng.toFixed(6);mnSave()});
+  mk.on("click",e=>{L.DomEvent.stop(e);window._suppressClick=Date.now();mnEdit(i)})})}
+function mnAdd(){const c=map.getCenter();mnAll().push({lat:+c.lat.toFixed(6),lon:+c.lng.toFixed(6),t:"ป้าย",c:"#111827",bg:"y",fs:1,tip:null});mnSave();render();mnEdit(state.mapNotes.length-1,true)}
+function mnEdit(i,fresh){document.querySelectorAll(".snapask").forEach(x=>x.remove());const n=mnAll()[i];if(!n)return;const b=document.createElement("div");b.className="snapask wpask hbpop hb-dock mn-pop";
+  b.innerHTML=`<div class="sa-h"><span class="sa-ico">🏷</span><div><b>ป้ายบนแผนที่</b><small>ลากป้าย/หัวลูกศรบนแผนที่เพื่อย้าย</small></div></div>
+   <textarea rows="2" class="mn-in" aria-label="ข้อความป้าย">${esc(n.t||"")}</textarea>
+   <div class="hb-cols">${MN_COL.map(c=>`<button type="button" data-mc="${c}" style="--c:${c}" title="สีตัวอักษร"></button>`).join("")}</div>
+   <div class="hb-sty mn-bg">${[["","ไม่มีพื้น"],["w","พื้นขาว"],["y","พื้นเหลือง"]].map(([k,t])=>`<button type="button" data-mb="${k}"><b>${t}</b></button>`).join("")}</div>
+   <div class="hb-row"><button type="button" data-mf="-1" aria-label="ตัวเล็กลง">−</button><span class="mn-fs"></span><button type="button" data-mf="1" aria-label="ตัวใหญ่ขึ้น">＋</button></div>
+   <div class="hb-row"><button type="button" class="mn-arr mini"></button><button type="button" class="mn-del mini">🗑 ลบป้าย</button></div>
+   <div class="sa-b"><button class="sa-yes">✓ เสร็จ</button></div>`;
+  document.body.appendChild(b);const close=()=>{b.remove();document.removeEventListener("keydown",k)},k=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",k);
+  const paint=()=>{b.querySelectorAll("[data-mc]").forEach(x=>x.classList.toggle("on",x.dataset.mc===(n.c||"#111827")));b.querySelectorAll("[data-mb]").forEach(x=>x.classList.toggle("on",x.dataset.mb===(n.bg||"")));
+    b.querySelector(".mn-fs").textContent=Math.round(num(n.fs,1)*100)+"%";b.querySelector(".mn-arr").textContent=n.tip?"✕ เอาลูกศรออก":"➚ เพิ่มลูกศร"};
+  const upd=()=>{mnSave();render();paint()};const ta=b.querySelector(".mn-in");ta.oninput=()=>{n.t=ta.value;mnSave();render()};
+  b.querySelectorAll("[data-mc]").forEach(x=>x.onclick=()=>{n.c=x.dataset.mc;upd()});b.querySelectorAll("[data-mb]").forEach(x=>x.onclick=()=>{n.bg=x.dataset.mb;upd()});
+  b.querySelectorAll("[data-mf]").forEach(x=>x.onclick=()=>{n.fs=Math.max(.6,Math.min(3,Math.round((num(n.fs,1)+.1*+x.dataset.mf)*10)/10));upd()});
+  b.querySelector(".mn-arr").onclick=()=>{if(n.tip)n.tip=null;else{const p=map.latLngToContainerPoint([+n.lat,+n.lon]),q=map.containerPointToLatLng([p.x+60,p.y+50]);n.tip=[+q.lat.toFixed(6),+q.lng.toFixed(6)]}upd()};
+  b.querySelector(".mn-del").onclick=()=>{state.mapNotes.splice(i,1);mnSave();render();close()};b.querySelector(".sa-yes").onclick=close;
+  paint();requestAnimationFrame(()=>b.classList.add("in"));if(fresh){ta.focus();ta.select()}}
 function hboxRotInit(mk,key){const el=mk._icon;if(!el||el._rotInit)return;el._rotInit=true;const h=el.querySelector(".hrot"),wrap=el.querySelector(".hbwrap");if(!h)return;
   L.DomEvent.on(h,"mousedown touchstart pointerdown click",L.DomEvent.stopPropagation);
   L.DomEvent.on(h,"dblclick",e=>{L.DomEvent.stop(e);if(state.boxRotM)delete state.boxRotM[key];render()});
@@ -2860,20 +2918,20 @@ function hboxRotInit(mk,key){const el=mk._icon;if(!el||el._rotInit)return;el._ro
       mk.dragging.enable();map.dragging.enable();window._suppressClick=Date.now();state.boxRotM=state.boxRotM||{};state.boxRotM[key]=(deg+360)%360;store.set("vfr_current",state);histSched();setTimeout(()=>{try{render()}catch(e){}},0)};
     h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)})}
 /* ข = กล่องย่อ: MH ตัวใหญ่ + ระยะ NM (ตัด ETE/ทิศกลับ) */
-function hboxSvgMini(r,s,rot){const w=Math.round(72*s),hgt=Math.round(96*s),flip=isFinite(rot)&&norm(rot)>90&&norm(rot)<270;
+function hboxSvgMini(r,s,rot,c){const w=Math.round(72*s),hgt=Math.round(96*s),flip=isFinite(rot)&&norm(rot)>90&&norm(rot)<270;
   const T=(y,sz,wt,fill,txt)=>`<text x="36" y="${y}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="${wt}" font-size="${sz}" fill="${fill}">${txt}</text>`;
   const mh=`${isFinite(r.mh)?hdg(r.mh):"---"}°`,d=`${r.dist.toFixed(1)} NM`;
-  const txt=flip?`<g transform="rotate(180 36 48)">${T(40,15,700,"#111",d)}${T(76,24,800,"#0a6cff",mh)}</g>`:`${T(38,24,800,"#0a6cff",mh)}${T(72,15,700,"#111",d)}`;
-  return`<svg width="${w}" height="${hgt}" viewBox="0 0 72 96" aria-hidden="true"><path d="M36 2 L69 20 L69 76 L36 94 L3 76 L3 20 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><line x1="10" y1="52" x2="62" y2="52" stroke="#111" stroke-width="1.5"/>${txt}</svg>`}
-function hboxSvg(r,s,rot){const w=Math.round(92*s),hgt=Math.round(150*s);
+  const mc=c||"#0a6cff",txt=flip?`<g transform="rotate(180 36 48)">${T(40,15,700,"#111",d)}${T(76,24,800,mc,mh)}</g>`:`${T(38,24,800,mc,mh)}${T(72,15,700,"#111",d)}`;
+  return`<svg width="${w}" height="${hgt}" viewBox="0 0 72 96" aria-hidden="true"><path d="M36 2 L69 20 L69 76 L36 94 L3 76 L3 20 Z" fill="#fff" stroke="${c||"#111"}" stroke-width="3" stroke-linejoin="round"/><line x1="10" y1="52" x2="62" y2="52" stroke="#111" stroke-width="1.5"/>${txt}</svg>`}
+function hboxSvg(r,s,rot,c){const w=Math.round(92*s),hgt=Math.round(150*s);
   /* กล่องหันไปทางใต้ (90°–270°) → กลับตัวหนังสือ 180° ให้อ่านได้ โดยเลข MH ยังอยู่ปลายด้านทิศที่บิน */
   const flip=isFinite(rot)&&norm(rot)>90&&norm(rot)<270;
   const T=(y,sz,wt,fill,txt)=>`<text x="46" y="${y}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="${wt}" font-size="${sz}" fill="${fill}">${txt}</text>`;
   const mh=`${isFinite(r.mh)?hdg(r.mh):"---"}°`,bk=`${isFinite(r.mhBack)?hdg(r.mhBack):"---"}°`,d=`${r.dist.toFixed(1)} NM`,t=`${mmss(r.ete)} m.`;
-  const txt=flip?`<g transform="rotate(180 46 75)">${T(34,18,700,"#444",bk)}${T(66,16,700,"#111",d)}${T(97,16,700,"#111",t)}${T(134,21,800,"#0a6cff",mh)}</g>`
-    :`${T(36,21,800,"#0a6cff",mh)}${T(66,16,700,"#111",d)}${T(97,16,700,"#111",t)}${T(131,18,700,"#444",bk)}`;
+  const mc=c||"#0a6cff",txt=flip?`<g transform="rotate(180 46 75)">${T(34,18,700,"#444",bk)}${T(66,16,700,"#111",d)}${T(97,16,700,"#111",t)}${T(134,21,800,mc,mh)}</g>`
+    :`${T(36,21,800,mc,mh)}${T(66,16,700,"#111",d)}${T(97,16,700,"#111",t)}${T(131,18,700,"#444",bk)}`;
   return`<svg width="${w}" height="${hgt}" viewBox="0 0 92 150" aria-hidden="true">
-   <path d="M46 2 L89 30 L89 120 L46 148 L3 120 L3 30 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M46 2 L89 30 L89 120 L46 148 L3 120 L3 30 Z" fill="#fff" stroke="${c||"#111"}" stroke-width="3" stroke-linejoin="round"/>
    <line x1="3" y1="42" x2="89" y2="42" stroke="#111" stroke-width="2"/><line x1="3" y1="108" x2="89" y2="108" stroke="#111" stroke-width="2"/>
    <line x1="14" y1="75" x2="78" y2="75" stroke="#111" stroke-width="1.5"/>${txt}</svg>`}
 function legKey(i){const a=state.wps[i],b=state.wps[i+1];return[a.lat,a.lon,b.lat,b.lon].map(v=>v.toFixed(4)).join(",")}
@@ -4391,6 +4449,7 @@ function kbPanelOpen(pv){const dlg=$("#kbDlg"),nodes=[dlg.querySelector(".kb-map
 /* Kneeboard แผงซ้าย 3 แท็บ: 🗺 แผนที่ · 📻 ความถี่ · 🎨 รูปแบบ — เห็นเฉพาะที่ใช้บ่อย ที่เหลือพับไว้ */
 function pvTabs(pv,pp,cw){const secs=[...pp.querySelectorAll(":scope>details.pp-sec")];const T={map:document.createElement("div"),frq:document.createElement("div"),sty:document.createElement("div")};
   secs.forEach((d,i)=>{const t=i?T.frq:T.map;[...d.children].filter(c=>c.tagName!=="SUMMARY").forEach(c=>t.appendChild(c));d.remove()});
+  T.map.insertAdjacentHTML("beforeend",'<button type="button" class="mini" id="mnAddBtn" style="margin:8px 0 0">🏷 เพิ่มป้าย / ลูกศรบนแผนที่</button>');{const x=T.map.querySelector("#mnAddBtn");if(x)x.onclick=()=>mnAdd()}
   T.map.insertAdjacentHTML("beforeend",'<p class="hint pp-tip2">💡 แตะตัวหนังสือบนกระดาษเพื่อพิมพ์แก้ · ลาก/ซูมแผนที่ · ลากกล่อง doghouse</p>');
   cw.open=true;cw.classList.add("pv-ctl-tab");T.sty.appendChild(cw);const ctl=cw.querySelector(".pv-ctl");
   const q=document.createElement("div");q.className="kc-quick";q.innerHTML='<h4>ที่ใช้บ่อย</h4>';const take=sel=>{const el=ctl.querySelector(sel);const r=el&&el.closest(".kc-r");if(r)q.appendChild(r);return r};
@@ -6467,7 +6526,7 @@ async function drFinish(){if(DR.W.length<2){toast("ต้องมีอย่�
   if(!r)return;let n=String(r.n||"").trim()||def;const P=plans();if(P[n]&&n!==DR.edit&&!confirm(`มีเส้นทางชื่อ "${n}" แล้ว — เขียนทับ?`))return;
   if(DR.edit&&n!==DR.edit){const oc=(ovlCfg()[DR.edit]||{}).c;delete P[DR.edit];const C=ovlCfg();delete C[DR.edit];store.set("vfr_ovl",C);if(oc)ovlSet(n,{c:oc})}
   let k=0;const wps=W.map(w=>({name:w.snap?String(w.name).slice(0,24):"WP"+(++k),lat:+w.lat.toFixed(6),lon:+w.lon.toFixed(6),vor:""}));
-  P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{}}));store.set("vfr_plans",P);refreshSel();
+  P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{},dogLeg:{},mapNotes:[]}));store.set("vfr_plans",P);refreshSel();
   DR.last=n;ovlSet(n,{on:true});if(!plVisOn("ovl")){visSet("ovl",true);visSave()}drEnd();PL_OPEN.add("3");plRender();toast(`บันทึก "${n}" แล้ว — กด ↪ ใช้ ในแผง 📂 เพื่อเปิดเป็นแผน`)}
 function plUsePlan(n){const p=plans()[n];if(!p)return;if(state.wps.length&&!confirm(`เปิด "${n}" เป็นแผนการบิน? (แผนที่เปิดอยู่ตอนนี้ถ้ายังไม่บันทึกจะหายไป)`))return;state=JSON.parse(JSON.stringify(p));fillForm();render();fit();toast("เปิดแผน "+n)}
 map.getContainer().addEventListener("click",e=>{if(!DR.on||e.target.closest(".leaflet-control,.map-tools,.ps-box,.pl-mbtn,.sa-float,.dr-hud"))return;e.stopPropagation();e.preventDefault();const ll=map.mouseEventToLatLng(e);e={latlng:ll};const s=drSnap(e.latlng);drPush(s?{name:s.name,lat:s.lat,lon:s.lon,snap:1}:{name:"จุด "+(DR.W.length+1),lat:e.latlng.lat,lon:e.latlng.lng})},true);
@@ -6641,7 +6700,7 @@ document.addEventListener("click",e=>{const ed=e.target.closest("[data-pded]");i
 function plColAll(){const o=store.get("vfr_plcol");return o&&typeof o==="object"?o:{}}
 const PL_COLS=["#ffd400","#ef4444","#f97316","#22c55e","#06b6d4","#3b82f6","#8b5cf6","#ec4899","#0f172a","#ffffff"];
 function plNode(k){let node=null;const f=a=>a.forEach(n=>{if(node)return;if(n.k===k)node=n;else if(n.kids)f(n.kids)});f(plTree());return node}
-function planFromWps(n,wps){const P=plans();P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{}}));store.set("vfr_plans",P);try{refreshSel()}catch(e){}}
+function planFromWps(n,wps){const P=plans();P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{},dogLeg:{},mapNotes:[]}));store.set("vfr_plans",P);try{refreshSel()}catch(e){}}
 async function plColDlg(k,label){const cur=k.startsWith("rt:")?((ovlCfg()[k.slice(3)]||{}).c||""):(plColAll()[k]||"");
   const r=await bkDlg(`<h3>🎨 สี — ${esc(label)}</h3><div class="pl-cols">${PL_COLS.map(c=>`<label><input type="radio" name="c" value="${c}" ${c===cur?"checked":""}><span style="background:${c}"></span></label>`).join("")}</div>
    <label>หรือเลือกเอง<input type="color" name="cc" value="${cur||"#ffd400"}"></label><menu><button value="del" formnovalidate>↺ ค่าเดิม</button><button value="cancel" formnovalidate>ยกเลิก</button><button value="ok" class="primary">ใช้สีนี้</button></menu>`,
