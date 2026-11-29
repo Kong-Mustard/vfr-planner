@@ -429,7 +429,8 @@ body.pvprev .ps-box,body.flymode .ps-box{display:none}
 .hrot{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:#0a6cff;color:#fff;
   display:grid;place-items:center;font:700 14px/1 Arial,sans-serif;cursor:grab;touch-action:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .hrot:active{cursor:grabbing}
-body.printing .hrot{display:none}
+body.printing:not(.pvprev) .hrot,body.pv-snap .hrot{display:none}
+#pvMap.kbrot .tapask,#pvMap.kbrot .snapask{rotate:calc(var(--pvrot,0deg)*-1)}
 @media print{.hrot{display:none!important}}
 .hbox svg{display:block}
 .wx-srcline{margin:-4px 2px 8px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2681,8 +2682,8 @@ function drawMap(rows){
     const cmp=DS==="mini",bw0=cmp?72:92,bh0=cmp?96:150;
     const mk=L.marker(pos,{draggable:true,zIndexOffset:1000,title:"แตะ = เปลี่ยนรูปแบบ/ขนาด · ลากเพื่อย้าย · ดับเบิลคลิกเพื่อกลับตำแหน่งอัตโนมัติ",icon:L.divIcon({className:"hbox",html:`<div class="hbwrap" style="transform:rotate(${boxRot(i,r)}deg)">${cmp?hboxSvgMini(r,s,boxRot(i,r)+kbRotDeg()):hboxSvg(r,s,boxRot(i,r)+kbRotDeg())}<span class="hrot" title="ลากเพื่อหมุน · ดับเบิลคลิก = กลับค่าเริ่มต้น" aria-label="หมุนกล่อง">⟳</span></div>`,iconSize:[Math.round(bw0*s),Math.round(bh0*s)],iconAnchor:[Math.round(bw0/2*s),Math.round(bh0/2*s)]})}).addTo(routeLayer);
     mk.on("drag",ev=>lead.setLatLngs([mid,ev.target.getLatLng()]));
-    mk.on("dragend",ev=>{const ll=ev.target.getLatLng();state.boxPos[key]=[ll.lat,ll.lng];store.set("vfr_current",state);histSched()});
-    mk.on("dblclick",()=>{delete state.boxPos[key];render()});
+    mk.on("dragend",ev=>{window._suppressClick=Date.now();const ll=ev.target.getLatLng();state.boxPos[key]=[ll.lat,ll.lng];store.set("vfr_current",state);histSched()});
+    mk.on("dblclick",ev=>{if(ev.originalEvent)L.DomEvent.stop(ev.originalEvent);window._suppressClick=Date.now();delete state.boxPos[key];render()});
     mk.on("click",ev=>{if(ev.originalEvent&&ev.originalEvent.target.closest&&ev.originalEvent.target.closest(".hrot"))return;L.DomEvent.stop(ev);window._suppressClick=Date.now();hbAsk(ev.target.getLatLng())});
     mk.on("add",()=>hboxRotInit(mk,key));if(mk._icon)hboxRotInit(mk,key)});
   remMk=remMarkers(rows).map(m=>L.marker([m.lat,m.lon],{interactive:false,icon:L.divIcon({className:"remmk",html:`<span class="remtag">${m.rem} NM</span>`,iconSize:null,iconAnchor:[-8,9]})}).addTo(routeLayer));remThin();
@@ -2837,15 +2838,17 @@ function rwyPairs(list){const L=(list||[]).map(String),used=new Set(),out=[];
   return out.join(", ")}
 /* กล่อง heading แบบแผน kneeboard: บน = heading ไป, กลาง = ระยะ/เวลา, ล่าง = heading กลับ */
 /* การหมุน doghouse: ค่าที่หมุนเองต่อ leg > โหมดตามทิศเส้นทาง > 0 */
-function boxRot(i,r){if(isFinite(r.tc))return Math.round(norm(r.tc));const k=legKey(i),m=(state.boxRot||{})[k];if(m!=null)return m;const md=state.boxRotMode||"mh";if(md==="mh"&&isFinite(r.mh))return Math.round(norm(r.mh));if(md==="track"&&isFinite(r.tc))return Math.round(r.tc);return 0}
+/* boxRotM = มุมที่ผู้ใช้หมุนเอง (ใหม่) · boxRot เดิมไม่ใช้แล้ว */
+function boxRot(i,r){const k=legKey(i),m=(state.boxRotM||{})[k];if(m!=null)return m;if(isFinite(r.tc))return Math.round(norm(r.tc));const md=state.boxRotMode||"mh";if(md==="mh"&&isFinite(r.mh))return Math.round(norm(r.mh));if(md==="track"&&isFinite(r.tc))return Math.round(r.tc);return 0}
 function hboxRotInit(mk,key){const el=mk._icon;if(!el||el._rotInit)return;el._rotInit=true;const h=el.querySelector(".hrot"),wrap=el.querySelector(".hbwrap");if(!h)return;
   L.DomEvent.on(h,"mousedown touchstart pointerdown click",L.DomEvent.stopPropagation);
-  L.DomEvent.on(h,"dblclick",e=>{L.DomEvent.stop(e);if(state.boxRot)delete state.boxRot[key];render()});
+  L.DomEvent.on(h,"dblclick",e=>{L.DomEvent.stop(e);if(state.boxRotM)delete state.boxRotM[key];render()});
   h.addEventListener("pointerdown",e=>{e.preventDefault();mk.dragging.disable();map.dragging.disable();h.setPointerCapture(e.pointerId);
     const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;let deg=0;
-    const mv=ev=>{deg=Math.round(norm(Math.atan2(ev.clientX-cx,-(ev.clientY-cy))*R2D)/5)*5;wrap.style.transform=`rotate(${deg}deg)`};
+    const kr=kbRotDeg();
+    const mv=ev=>{deg=Math.round(norm(Math.atan2(ev.clientX-cx,-(ev.clientY-cy))*R2D-kr)/5)*5;wrap.style.transform=`rotate(${deg}deg)`};
     const up=()=>{h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);
-      mk.dragging.enable();map.dragging.enable();state.boxRot=state.boxRot||{};state.boxRot[key]=deg%360;store.set("vfr_current",state);histSched()};
+      mk.dragging.enable();map.dragging.enable();window._suppressClick=Date.now();state.boxRotM=state.boxRotM||{};state.boxRotM[key]=(deg+360)%360;store.set("vfr_current",state);histSched();setTimeout(()=>{try{render()}catch(e){}},0)};
     h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)})}
 /* ข = กล่องย่อ: MH ตัวใหญ่ + ระยะ NM (ตัด ETE/ทิศกลับ) */
 function hboxSvgMini(r,s,rot){const w=Math.round(72*s),hgt=Math.round(96*s),flip=isFinite(rot)&&norm(rot)>90&&norm(rot)<270;
@@ -2950,8 +2953,8 @@ document.querySelectorAll(".remQ").forEach(x=>x.addEventListener("change",()=>{c
   /* เลือกระยะ = เปิดชั้นป้ายระยะด้วย (เดิมถ้าปิดชั้นในรายการชั้นข้อมูลไว้ เลือกแล้วไม่เห็นผล) */if(typeof visSet==="function"){visSet("rem",x.value!=="0");if(typeof visSave==="function")visSave()}toast(x.value==="0"?"ปิดป้ายระยะ":"ป้ายระยะทุก "+x.value+" NM")}));
 for(const[id,k]of Object.entries(gfields))$("#"+id).addEventListener("input",e=>{state.g[k]=e.target.value;markEdited();if(k==="var")render()});
 $("#boxScale").addEventListener("input",e=>{state.boxScale=+e.target.value;render()});
-$("#boxRotMode").addEventListener("change",e=>{state.boxRotMode=e.target.value;state.boxRot={};render()});
-$("#boxRotReset").onclick=()=>{state.boxRot={};render();toast("รีเซ็ตการหมุนแล้ว")};
+$("#boxRotMode").addEventListener("change",e=>{state.boxRotMode=e.target.value;state.boxRot={};state.boxRotM={};render()});
+$("#boxRotReset").onclick=()=>{state.boxRot={};state.boxRotM={};render();toast("รีเซ็ตการหมุนแล้ว")};
 document.querySelector(".nl-grp").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const t=$("#navTable");["basic","wind","fuel","all"].forEach(g=>t.classList.toggle("g-"+g,g===b.dataset.g));
   document.querySelectorAll(".nl-grp button").forEach(x=>x.classList.toggle("on",x===b))});
 $("#navTable").classList.add("g-basic");
@@ -4260,7 +4263,7 @@ async function kbSavePdf(pv,KL){const btn=$("#pvPdf"),old=btn.textContent;btn.di
     const pg=pv.querySelector(".pv-page"),z=pg.style.zoom;pg.style.zoom="";document.body.classList.add("pv-snap");map.invalidateSize();await new Promise(r=>setTimeout(r,250));
     const P=KB_PAPER[KL.paper]||KB_PAPER.A5,opt={pixelRatio:2.5,backgroundColor:"#fff",skipFonts:true,cacheBust:false,style:{margin:"0",boxShadow:"none",zoom:"1"},
       imagePlaceholder:"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==",
-      filter:n=>!(n.classList&&(n.classList.contains("leaflet-control-zoom")||n.classList.contains("leaflet-control-attribution")))};
+      filter:n=>!(n.classList&&(n.classList.contains("leaflet-control-zoom")||n.classList.contains("leaflet-control-attribution")||n.classList.contains("hrot")))};
     let png=await htmlToImage.toPng(pg,opt);png=await htmlToImage.toPng(pg,opt); /* Safari: รอบแรกมักยังไม่มีภาพแผนที่ */
     document.body.classList.remove("pv-snap");pg.style.zoom=z;map.invalidateSize();
     const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=png});
@@ -4596,11 +4599,11 @@ function kbRotRoute(){const W=state.wps.filter(w=>isFinite(+w.lat)&&isFinite(+w.
   if(Math.hypot(vx,vy)<.3*span){/* เส้นทางวนกลับ: ใช้แกนหลัก (PCA) หันไปทางขาแรก */const mx=xs.reduce((a,b)=>a+b)/xs.length,my=ys.reduce((a,b)=>a+b)/ys.length;let sxx=0,syy=0,sxy=0;P.forEach(p=>{const a=p.x-mx,b=p.y-my;sxx+=a*a;syy+=b*b;sxy+=a*b});
     const t=.5*Math.atan2(2*sxy,sxx-syy);vx=Math.cos(t);vy=Math.sin(t);const fx=P[1].x-P[0].x,fy=P[1].y-P[0].y;if(vx*fx+vy*fy<0){vx=-vx;vy=-vy}}
   const deg=Math.round(-90-Math.atan2(vy,vx)*180/Math.PI);kbRotSet(deg);if(kbMapMode!=="sch")kbRotFit()}
-function kbRotFit(){const b=kbRotBox(),W=state.wps.filter(w=>isFinite(+w.lat)&&isFinite(+w.lon));if(!b||W.length<2)return;
-  const LL=W.map(w=>[+w.lat,+w.lon]);routeLayer.eachLayer(m=>{const o=m.options&&m.options.icon&&m.options.icon.options;if(o&&/\bhbox\b/.test(o.className||"")&&m.getLatLng){const q=m.getLatLng();LL.push([q.lat,q.lng])}});
+function kbRotFit(only,fr){const b=kbRotBox(),W=state.wps.filter(w=>isFinite(+w.lat)&&isFinite(+w.lon));if(!b||(!only&&W.length<2))return;
+  const LL=only?only.map(p=>[+p[0],+p[1]]):W.map(w=>[+w.lat,+w.lon]);if(!only)routeLayer.eachLayer(m=>{const o=m.options&&m.options.icon&&m.options.icon.options;if(o&&/\bhbox\b/.test(o.className||"")&&m.getLatLng){const q=m.getLatLng();LL.push([q.lat,q.lng])}});
   const r=(+state.kbRot||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r),z=map.getZoom(),Q=LL.map(w=>{const p=map.project(w,z);return[p.x*c-p.y*s,p.x*s+p.y*c]});
   const x0=Math.min(...Q.map(q=>q[0])),x1=Math.max(...Q.map(q=>q[0])),y0=Math.min(...Q.map(q=>q[1])),y1=Math.max(...Q.map(q=>q[1]));
-  const w=b.clientWidth*.84,h=b.clientHeight*.86,k=Math.min(w/Math.max(1,x1-x0),h/Math.max(1,y1-y0)),snap=map.options.zoomSnap||1;
+  const w=b.clientWidth*(fr||.84),h=b.clientHeight*(fr||.86),k=Math.min(w/Math.max(1,x1-x0),h/Math.max(1,y1-y0)),snap=map.options.zoomSnap||1;
   let nz=Math.floor(map.getScaleZoom(k,z)/snap)*snap;nz=Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),nz));
   const cx=(x0+x1)/2,cy=(y0+y1)/2;map.setView(map.unproject(L.point(cx*c+cy*s,-cx*s+cy*c),z),nz,{animate:false})}
 document.addEventListener("input",e=>{if(e.target.id==="kbRotR"||e.target.id==="kbRotN"){const v=e.target.value;if(v===""||v==="-")return;kbRotSet(+v)}});
@@ -6400,7 +6403,7 @@ async function drFinish(){if(DR.W.length<2){toast("ต้องมีอย่�
   if(!r)return;let n=String(r.n||"").trim()||def;const P=plans();if(P[n]&&n!==DR.edit&&!confirm(`มีเส้นทางชื่อ "${n}" แล้ว — เขียนทับ?`))return;
   if(DR.edit&&n!==DR.edit){const oc=(ovlCfg()[DR.edit]||{}).c;delete P[DR.edit];const C=ovlCfg();delete C[DR.edit];store.set("vfr_ovl",C);if(oc)ovlSet(n,{c:oc})}
   let k=0;const wps=W.map(w=>({name:w.snap?String(w.name).slice(0,24):"WP"+(++k),lat:+w.lat.toFixed(6),lon:+w.lon.toFixed(6),vor:""}));
-  P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{}}));store.set("vfr_plans",P);refreshSel();
+  P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{}}));store.set("vfr_plans",P);refreshSel();
   DR.last=n;ovlSet(n,{on:true});if(!plVisOn("ovl")){visSet("ovl",true);visSave()}drEnd();PL_OPEN.add("3");plRender();toast(`บันทึก "${n}" แล้ว — กด ↪ ใช้ ในแผง 📂 เพื่อเปิดเป็นแผน`)}
 function plUsePlan(n){const p=plans()[n];if(!p)return;if(state.wps.length&&!confirm(`เปิด "${n}" เป็นแผนการบิน? (แผนที่เปิดอยู่ตอนนี้ถ้ายังไม่บันทึกจะหายไป)`))return;state=JSON.parse(JSON.stringify(p));fillForm();render();fit();toast("เปิดแผน "+n)}
 map.getContainer().addEventListener("click",e=>{if(!DR.on||e.target.closest(".leaflet-control,.map-tools,.ps-box,.pl-mbtn,.sa-float,.dr-hud"))return;e.stopPropagation();e.preventDefault();const ll=map.mouseEventToLatLng(e);e={latlng:ll};const s=drSnap(e.latlng);drPush(s?{name:s.name,lat:s.lat,lon:s.lon,snap:1}:{name:"จุด "+(DR.W.length+1),lat:e.latlng.lat,lon:e.latlng.lng})},true);
@@ -6475,14 +6478,19 @@ function bxHud(){if(!BX.hud)return;const box=BX.hud.querySelector(".bx-list");if
     ||'<p class="pf-msg" style="color:#cbd5e1">ไม่มีสนาม/จุดในกรอบ — ลองลากกรอบใหม่</p>';
   box.querySelectorAll("[data-ind]").forEach(e=>e.indeterminate=true);BX.hud.querySelector(".bx-act").hidden=false;
   const ns=[...BX.sel].length;BX.hud.querySelector(".bx-n").textContent=`เลือก ${ns} รายการ`}
-function bxRect(){BX.lay.clearLayers();if(BX.a&&BX.b)L.rectangle(BX.b,{color:"#a855f7",weight:2.5,dashArray:"8 6",fillColor:"#a855f7",fillOpacity:.06,interactive:false}).addTo(BX.lay)}
+/* กรอบตั้งตามจอ (หมุนตามแผนที่): มุมทั้ง 4 คิดจากตำแหน่งบนจอ → ได้สี่เหลี่ยมเอียงตามมุมหมุนแผนที่ · contains = จุดอยู่ในสี่เหลี่ยมนั้นจริง */
+function bxPip(P,la,lo){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[yi,xi]=P[i],[yj,xj]=P[j];if((yi>la)!==(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)c=!c}return c}
+function bxShape(a,z){const pa=map.latLngToContainerPoint(a),pb=map.latLngToContainerPoint(z);
+  const poly=[[pa.x,pa.y],[pb.x,pa.y],[pb.x,pb.y],[pa.x,pb.y]].map(p=>{const q=map.containerPointToLatLng(L.point(p[0],p[1]));return[+q.lat.toFixed(6),+q.lng.toFixed(6)]});
+  const B=L.latLngBounds(poly);B.poly=poly;B.contains=function(x){if(x instanceof L.LatLngBounds)return bxPip(poly,x.getSouth(),x.getWest())&&bxPip(poly,x.getNorth(),x.getEast());const q=L.latLng(x);return bxPip(poly,q.lat,q.lng)};return B}
+function bxRect(){BX.lay.clearLayers();if(BX.a&&BX.b)L.polygon(BX.b.poly||[],{color:"#a855f7",weight:2.5,dashArray:"8 6",fillColor:"#a855f7",fillOpacity:.06,interactive:false}).addTo(BX.lay)}
 /* แสดงบนแผนที่เฉพาะที่ติ๊กในกรอบ (ของนอกกรอบในหมวดเดียวกันซ่อน · เส้นทางที่บันทึกไม่ยุ่ง) — แก้ต่อได้ในแผง 📂 */
 function bxApply(){if(!BX.b)return;const T=plTree(),C=ovlCfg(),L=[];T.forEach(r=>L.push(...plLeaves(r).filter(n=>!n.rt&&/^(ap|vfr|nav|my)$/.test(Object.keys(PL_LY).find(k=>PL_LY[k].test(n.k))||""))));
   const {o}=bxItems(BX.b),vk=new Map();o.vfr.forEach(x=>{const n=L.find(y=>y.k===x.k);if(n)vk.set(n.t+"|"+n.ll.join(),BX.sel.has(x.k))});
   L.forEach(n=>{let on=BX.sel.has(n.k);if(/^vp:/.test(n.k)&&n.ll&&BX.b.contains(n.ll)){const v=vk.get(n.t+"|"+n.ll.join());if(v!=null)on=v}on?PL_HIDE.delete(n.k):PL_HIDE.add(n.k)});
   plSave();try{visSet("db",!!BX.db)}catch(e){}plSync(T);plRedraw();try{visSave()}catch(e){}plRender()}
 function bxSend(){if(!BX.b)return;bxApply();const ap=[...BX.sel].filter(k=>/^apm?:/.test(k)).map(k=>k.replace(/^apm?:/,""));
-  state.kbBox={b:[[BX.b.getSouth(),BX.b.getWest()],[BX.b.getNorth(),BX.b.getEast()]],ap};state.kbSel=state.kbSel||{};
+  const rot=typeof mapNorthAng==="function"?Math.round(mapNorthAng()):0;state.kbBox={b:[[BX.b.getSouth(),BX.b.getWest()],[BX.b.getNorth(),BX.b.getEast()]],poly:BX.b.poly,rot,ap};if(rot||state.kbRot)state.kbRot=rot;state.kbSel=state.kbSel||{};
   ap.forEach(id=>{const a=AP[id];if(a)kbItems({...a,id}).forEach(it=>state.kbSel[it.k]=true)});store.set("vfr_current",state);try{kbRender()}catch(e){}bxEnd();kneePrint(true);toast(`ส่ง ${ap.length} สนามในกรอบไป Kneeboard แล้ว`)}
 function bxStart(){if(BX.on)return;if(DR.on)drEnd();if(PIN_MODE)pinMode(false);profClose();BX.on=true;BX.a=BX.b=null;BX.sel=null;BX.lay.addTo(map);document.body.classList.add("bx-mode");
   const h=document.createElement("div");h.className="dr-hud bx-hud";h.innerHTML='<b class="dr-title">⬚ เลือกพื้นที่</b><span class="hint">แตะ 2 มุมของกรอบ · ติ๊กสิ่งที่จะแสดง · แตะแผนที่ใหม่ = เริ่มกรอบใหม่</span><div class="bx-list"></div><div class="bx-act" hidden><span class="bx-n hint"></span><div class="dr-btns"><button type="button" data-bx="show" title="ซ่อนทุกอย่างที่ไม่ได้ติ๊ก แสดงเฉพาะที่ติ๊กในกรอบ">👁 แสดงเฉพาะที่ติ๊ก</button><button type="button" data-bx="kb" class="dr-ok" title="แสดงเฉพาะที่ติ๊ก + ความถี่ของสนามที่ติ๊ก + แผนที่ตามกรอบ">📄 ส่งไป Kneeboard</button></div></div><div class="dr-btns"><button type="button" data-bx="x">✕ ปิด</button></div>';
@@ -6494,14 +6502,14 @@ function bxStart(){if(BX.on)return;if(DR.on)drEnd();if(PIN_MODE)pinMode(false);p
 function bxEnd(){BX.on=false;BX.lay.clearLayers();map.removeLayer(BX.lay);if(BX.hud)BX.hud.remove();BX.hud=null;document.body.classList.remove("bx-mode");map.doubleClickZoom.enable();const b=document.querySelector(".bx-ctl a");if(b)b.classList.remove("on")}
 map.getContainer().addEventListener("click",e=>{if(!BX.on||e.target.closest(".leaflet-control,.map-tools,.ps-box,.pl-mbtn,.sa-float,.dr-hud,.etools,#plPanel"))return;e.stopPropagation();e.preventDefault();const ll=map.mouseEventToLatLng(e);
   if(!BX.a||BX.b){BX.a=ll;BX.b=null;BX.sel=null;BX.lay.clearLayers();L.circleMarker(ll,{radius:5,color:"#a855f7",fillOpacity:1,interactive:false}).addTo(BX.lay);bxHud();return}
-  BX.b=L.latLngBounds(BX.a,ll);bxRect();bxHud()},true);
-map.on("mousemove",e=>{if(!BX.on||!BX.a||BX.b)return;BX.lay.clearLayers();L.rectangle(L.latLngBounds(BX.a,e.latlng),{color:"#a855f7",weight:2,dashArray:"6 4",fill:false,interactive:false}).addTo(BX.lay)});
+  BX.b=bxShape(BX.a,ll);bxRect();bxHud()},true);
+map.on("mousemove",e=>{if(!BX.on||!BX.a||BX.b)return;BX.lay.clearLayers();L.polygon(bxShape(BX.a,e.latlng).poly,{color:"#a855f7",weight:2,dashArray:"6 4",fill:false,interactive:false}).addTo(BX.lay)});
 addEventListener("keydown",e=>{if(BX.on&&e.key==="Escape"&&!e.target.closest("input,textarea,select"))bxEnd()});
 {const bar=L.DomUtil.create("div","leaflet-bar leaflet-control bx-ctl");bar.innerHTML='<a href="#" title="เลือกพื้นที่: ลากกรอบแล้วเลือกสิ่งที่จะแสดง / ส่งไป Kneeboard" role="button">⬚<small>เลือกพื้นที่</small></a>';
   L.DomEvent.disableClickPropagation(bar);bar.querySelector("a").onclick=e=>{e.preventDefault();BX.on?bxEnd():bxStart()};
   const body=map.getContainer().querySelector(".map-tools .mt-body");(body||map.getContainer().querySelector(".leaflet-top.leaflet-right")).appendChild(bar)}
 /* Kneeboard ใช้กรอบ: แผนที่ตามกรอบ · ไม่กรองจุดไกลเส้นทาง · สนามในกรอบได้การ์ดความถี่ */
-function kbFit(){const B=state.kbBox&&state.kbBox.b;if(B)map.fitBounds(B,{padding:[8,8]});else fit()}
+function kbFit(){const K=state.kbBox,B=K&&K.b;if(K&&K.poly&&kbRotBox()){kbRotFit(K.poly,.97);return}if(B)map.fitBounds(B,{padding:[8,8]});else fit()}
 document.addEventListener("click",e=>{if(!e.target.closest("[data-kbbox-clear]"))return;delete state.kbBox;store.set("vfr_current",state);try{kbRender()}catch(er){}const g=e.target.closest(".kc-g");if(g)g.remove();fit();try{kbNearApply()}catch(er){}toast("เลิกใช้กรอบ — Kneeboard กลับไปตามเส้นทาง")});
 /* ---------- 📋 ข้อมูลจุด ↔ Excel (ส่งให้เพื่อนนำเข้าแล้วเห็นชุดเดียวกัน)
    ชีตเพิ่มในเทมเพลต BASE: AIRFIELD (สนามที่เพิ่มเอง) · REPORTING POINT (จุดรายงานที่เพิ่ม) · MY POINTS (จุดของฉัน)
@@ -6569,7 +6577,7 @@ document.addEventListener("click",e=>{const ed=e.target.closest("[data-pded]");i
 function plColAll(){const o=store.get("vfr_plcol");return o&&typeof o==="object"?o:{}}
 const PL_COLS=["#ffd400","#ef4444","#f97316","#22c55e","#06b6d4","#3b82f6","#8b5cf6","#ec4899","#0f172a","#ffffff"];
 function plNode(k){let node=null;const f=a=>a.forEach(n=>{if(node)return;if(n.k===k)node=n;else if(n.kids)f(n.kids)});f(plTree());return node}
-function planFromWps(n,wps){const P=plans();P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{}}));store.set("vfr_plans",P);try{refreshSel()}catch(e){}}
+function planFromWps(n,wps){const P=plans();P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{}}));store.set("vfr_plans",P);try{refreshSel()}catch(e){}}
 async function plColDlg(k,label){const cur=k.startsWith("rt:")?((ovlCfg()[k.slice(3)]||{}).c||""):(plColAll()[k]||"");
   const r=await bkDlg(`<h3>🎨 สี — ${esc(label)}</h3><div class="pl-cols">${PL_COLS.map(c=>`<label><input type="radio" name="c" value="${c}" ${c===cur?"checked":""}><span style="background:${c}"></span></label>`).join("")}</div>
    <label>หรือเลือกเอง<input type="color" name="cc" value="${cur||"#ffd400"}"></label><menu><button value="del" formnovalidate>↺ ค่าเดิม</button><button value="cancel" formnovalidate>ยกเลิก</button><button value="ok" class="primary">ใช้สีนี้</button></menu>`,
