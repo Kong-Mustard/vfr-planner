@@ -2323,7 +2323,14 @@ let EAIP=store.get("vfr_eaip"); /* รุ่นเก่าเก็บใน lo
 function eaipPersist(d){try{CLDB.set("eaip",d).then(()=>{try{localStorage.removeItem("vfr_eaip")}catch(e){}}).catch(()=>{})}catch(e){}return true}
 function applyEaip(){if(!EAIP||!EAIP.airports)return;
   for(const[ic,a]of Object.entries(EAIP.airports)){if(a.lat==null)continue;
-    AP[ic]={...(AP[ic]||{}),id:ic,name:a.name||(AP[ic]&&AP[ic].name)||ic,lat:a.lat,lon:a.lon,elev:a.elev_ft??(AP[ic]&&AP[ic].elev),eaip:a}}}
+    AP[ic]={...(AP[ic]||{}),id:ic,name:a.name||(AP[ic]&&AP[ic].name)||ic,lat:a.lat,lon:a.lon,elev:a.elev_ft??(AP[ic]&&AP[ic].elev),eaip:a}}
+  apSupApply()}
+/* ข้อมูลเสริม (สาธารณะ) ที่ตัวอ่าน eAIP ดึงจาก AD 2.18/2.19 ไม่ได้ — ใช้เฉพาะเมื่อ eAIP ยังว่าง ถ้า eAIP มีข้อมูลเมื่อไรจะใช้ของ eAIP แทนอัตโนมัติ */
+const AP_SUP={
+  VTPT:{comm:[{svc:"TWR",freq:"118.8 / 236.6",callsign:"ตาม chart AD 2.24"}],navaids:[{type:"NDB",id:"TK",freq:"332 KHz",rmk:"ตาม chart AD 2.24"}]},
+  VTUZ:{comm:[{svc:"TWR",freq:"ตาม NOTAM",callsign:"Nam Phong Tower · ต้องขออนุญาต ทอ. ก่อนเข้า ATZ"}]}};
+function apSupApply(){for(const[ic,x]of Object.entries(AP_SUP)){const e=AP[ic]&&AP[ic].eaip;if(!e||e.custom)continue;
+  ["comm","navaids"].forEach(k=>{if(x[k]&&!(e[k]||[]).length)e[k]=x[k].map(o=>({hours:"",rmk:"",...o,sup:1}))})}}
 applyEaip();
 /* ---------- สนามที่กรอกเอง (สนามทหาร) — localStorage เท่านั้น ---------- */
 function custAll(){return store.get("vfr_custom_ap")||{}}
@@ -2356,7 +2363,7 @@ function renderFreq(){
   else st.innerHTML=`<span class="warnc">ยังไม่มีข้อมูลความถี่ — รัน eaip_update.py แล้วกด Import ข้อมูล eAIP</span> · ตอนนี้แสดงเฉพาะรายชื่อสนามใกล้เส้นทาง`;
   $("#freqList").innerHTML=list.map(a=>{const e=a.eaip;
     const comm=e?e.comm.map(c=>`<div class="r"><b>${esc(c.svc)}</b><span>${esc(c.freq)}${typeof psTags==="function"?psTags(c.freq,a.id):""}${c.callsign?`<br><small>${esc(c.callsign)}</small>`:""}</span></div>`).join(""):"";
-    const nav=e?e.navaids.map(n=>`<div class="r"><b>${esc(n.type)}</b><span>${esc(n.id)} ${esc(n.freq)}${typeof psTags==="function"?psTags(n.freq,a.id):""}</span></div>`).join(""):"";
+    const nav=e?e.navaids.map(n=>`<div class="r"><b>${esc(n.type)}</b><span>${esc(n.id)} ${esc(n.freq)}${typeof psTags==="function"?psTags(n.freq,a.id):""}${n.sup&&n.rmk?`<br><small>${esc(n.rmk)}</small>`:""}</span></div>`).join(""):"";
     const R3=e&&e.rmk23,ph=R3&&R3.phones&&R3.phones.length?R3.phones:null,lab=R3?(/\bARO\b|Reporting Office/i.test(R3.text)?"ARO":/Briefing|AIS/i.test(R3.text)?"Briefing":"โทร"):"";
     let rt=R3&&R3.text?esc(R3.text).replace(/\[email\s*protected\]/gi,"(ดูใน eAIP)").replace(/(^|\s)((?:Tel(?:ephone)?|Mobile|Mob|Phone|Fax|Hotline|AFTN|E-?mail)\b\.?\s*:?)/gi,"<br><u>$2</u> ").replace(/^<br>/,""):"";
     if(ph)ph.filter(p=>!/fax/i.test(p.t)).forEach(p=>{const n=esc(p.n);rt=rt.split(n).join(`<a href="tel:${esc(p.n.replace(/[^\d+]/g,""))}">${n}</a>`)});
