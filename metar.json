@@ -1,123 +1,132 @@
 {
-"fetched": "2026-11-30T14:49Z",
+"fetched": "2026-11-30T16:08Z",
 "source": "aviationweather.gov",
 "metar": {
 "VTBU": {
-"raw": "METAR VTBU 301430Z 33007KT 8000 FEW025 27/25 Q1016 NOSIG",
-"time": "2026-11-30T14:30:00.000Z",
+"raw": "METAR VTBU 301600Z 03002KT 8000 FEW025 26/26 Q1016 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
 "cat": "MVFR",
-"wdir": 330,
-"wspd": 7,
-"visib": 4.97,
-"temp": 27
-},
-"VTSS": {
-"raw": "METAR VTSS 301430Z VRB02KT 9999 FEW020 SCT028 BKN100 26/25 Q1014 NOSIG",
-"time": "2026-11-30T14:30:00.000Z",
-"cat": "VFR",
-"wdir": "VRB",
+"wdir": 30,
 "wspd": 2,
-"visib": "6+",
+"visib": 4.97,
 "temp": 26
 },
-"VTBS": {
-"raw": "METAR VTBS 301430Z 35009KT 9999 FEW030 28/21 Q1016 NOSIG",
-"time": "2026-11-30T14:30:00.000Z",
+"VTSM": {
+"raw": "METAR VTSM 301600Z 12006KT 040V210 9999 SCT020 27/25 Q1016 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
 "cat": "VFR",
-"wdir": 350,
-"wspd": 9,
-"visib": "6+",
-"temp": 28
-},
-"VTSP": {
-"raw": "METAR VTSP 301430Z VRB01KT 9999 -RA FEW020 27/25 Q1013 NOSIG",
-"time": "2026-11-30T14:30:00.000Z",
-"cat": "VFR",
-"wdir": "VRB",
-"wspd": 1,
+"wdir": 120,
+"wspd": 6,
 "visib": "6+",
 "temp": 27
 },
-"VTCC": {
-"raw": "METAR VTCC 301430Z 33003KT 290V360 9999 FEW035 24/18 Q1019 NOSIG",
-"time": "2026-11-30T14:30:00.000Z",
-"cat": "VFR",
-"wdir": 330,
-"wspd": 3,
-"visib": "6+",
-"temp": 24
-},
 "VTBD": {
-"raw": "METAR VTBD 301430Z 34005KT 310V020 9999 FEW030 27/21 Q1017 NOSIG",
-"time": "2026-11-30T14:30:00.000Z",
+"raw": "METAR VTBD 301600Z 34005KT 290V010 9999 FEW030 27/22 Q1017 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
 "cat": "VFR",
 "wdir": 340,
 "wspd": 5,
 "visib": "6+",
 "temp": 27
 },
-"VTUD": {
-"raw": "METAR VTUD 301400Z VRB01KT CAVOK 27/19 Q1019 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
+"VTBS": {
+"raw": "METAR VTBS 301600Z 33007KT 9999 FEW030 27/21 Q1016 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
 "cat": "VFR",
-"wdir": "VRB",
-"wspd": 1,
+"wdir": 330,
+"wspd": 7,
 "visib": "6+",
 "temp": 27
 },
-"VTSB": {
-"raw": "METAR VTSB 301400Z 36005KT 9999 FEW020 26/26 Q1014 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
+"VTCC": {
+"raw": "METAR VTCC 301600Z VRB02KT 9999 FEW035 23/19 Q1020 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
 "cat": "VFR",
-"wdir": 360,
-"wspd": 5,
+"wdir": "VRB",
+"wspd": 2,
+"visib": "6+",
+"temp": 23
+},
+"VTSP": {
+"raw": "METAR VTSP 301600Z VRB03KT 9999 FEW020 SCT100 26/25 Q1014 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
+"cat": "VFR",
+"wdir": "VRB",
+"wspd": 3,
 "visib": "6+",
 "temp": 26
 },
-"VTSF": {
-"raw": "METAR VTSF 301400Z 02003KT 9999 FEW018 25/25 Q1014 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
+"VTSS": {
+"raw": "METAR VTSS 301600Z 34003KT 9999 FEW020 SCT028 BKN100 26/25 Q1014 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
 "cat": "VFR",
-"wdir": 20,
+"wdir": 340,
 "wspd": 3,
+"visib": "6+",
+"temp": 26
+},
+"VTCT": {
+"raw": "METAR VTCT 301600Z 28003KT 9999 FEW045 SCT080 19/17 Q1021 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
+"cat": "VFR",
+"wdir": 280,
+"wspd": 3,
+"visib": "6+",
+"temp": 19
+},
+"VTUU": {
+"raw": "METAR VTUU 301600Z 04006KT CAVOK 25/21 Q1017 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
+"cat": "VFR",
+"wdir": 40,
+"wspd": 6,
 "visib": "6+",
 "temp": 25
 },
-"VTSG": {
-"raw": "METAR VTSG 301400Z 01003KT 330V080 9999 FEW020 26/25 Q1013 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
-"cat": "VFR",
-"wdir": 10,
-"wspd": 3,
-"visib": "6+",
-"temp": 26
-},
-"VTSM": {
-"raw": "METAR VTSM 301400Z 10005KT 050V160 9999 -RA SCT018 27/26 Q1016 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
-"cat": "VFR",
-"wdir": 100,
-"wspd": 5,
-"visib": "6+",
-"temp": 27
-},
-"VTCT": {
-"raw": "METAR VTCT 301400Z 25004KT 210V290 9999 FEW045 SCT080 21/18 Q1020 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
-"cat": "VFR",
-"wdir": 250,
-"wspd": 4,
-"visib": "6+",
-"temp": 21
-},
 "VTUK": {
-"raw": "METAR VTUK 301400Z 04006KT 9999 FEW030 BKN100 26/19 Q1019 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
+"raw": "METAR VTUK 301600Z 04006KT 9999 FEW030 26/19 Q1019 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
 "cat": "VFR",
 "wdir": 40,
 "wspd": 6,
 "visib": "6+",
 "temp": 26
+},
+"VTSG": {
+"raw": "METAR VTSG 301600Z VRB02KT 9999 SCT009 BKN018 25/25 Q1015 NOSIG",
+"time": "2026-11-30T16:00:00.000Z",
+"cat": "MVFR",
+"wdir": "VRB",
+"wspd": 2,
+"visib": "6+",
+"temp": 25
+},
+"VTUD": {
+"raw": "METAR VTUD 301500Z 07002KT CAVOK 26/20 Q1019 NOSIG",
+"time": "2026-11-30T15:00:00.000Z",
+"cat": "VFR",
+"wdir": 70,
+"wspd": 2,
+"visib": "6+",
+"temp": 26
+},
+"VTSB": {
+"raw": "METAR VTSB 301500Z 35004KT 9999 FEW020 26/26 Q1014 NOSIG",
+"time": "2026-11-30T15:00:00.000Z",
+"cat": "VFR",
+"wdir": 350,
+"wspd": 4,
+"visib": "6+",
+"temp": 26
+},
+"VTSF": {
+"raw": "METAR VTSF 301500Z 01003KT CAVOK 25/25 Q1014 NOSIG",
+"time": "2026-11-30T15:00:00.000Z",
+"cat": "VFR",
+"wdir": 10,
+"wspd": 3,
+"visib": "6+",
+"temp": 25
 },
 "VTUQ": {
 "raw": "METAR VTUQ 301400Z 01003KT 9999 FEW030 SCT080 25/19 Q1018 NOSIG",
@@ -127,15 +136,6 @@
 "wspd": 3,
 "visib": "6+",
 "temp": 25
-},
-"VTUU": {
-"raw": "METAR VTUU 301400Z 03007KT CAVOK 27/21 Q1017 NOSIG",
-"time": "2026-11-30T14:00:00.000Z",
-"cat": "VFR",
-"wdir": 30,
-"wspd": 7,
-"visib": "6+",
-"temp": 27
 },
 "VTUV": {
 "raw": "METAR VTUV 301400Z 10005KT CAVOK 26/20 Q1018 NOSIG",
@@ -154,69 +154,6 @@
 "wspd": 3,
 "visib": "6+",
 "temp": 25
-},
-"VTCL": {
-"raw": "METAR VTCL 301300Z 00000KT CAVOK 24/21 Q1019 NOSIG",
-"time": "2026-11-30T13:00:00.000Z",
-"cat": "VFR",
-"wdir": 0,
-"wspd": 0,
-"visib": "6+",
-"temp": 24
-},
-"VTCN": {
-"raw": "METAR VTCN 301300Z 04003KT 9999 FEW045 23/22 Q1018 NOSIG",
-"time": "2026-11-30T13:00:00.000Z",
-"cat": "VFR",
-"wdir": 40,
-"wspd": 3,
-"visib": "6+",
-"temp": 23
-},
-"VTPP": {
-"raw": "METAR VTPP 301300Z VRB02KT CAVOK 28/20 Q1017 NOSIG",
-"time": "2026-11-30T13:00:00.000Z",
-"cat": "VFR",
-"wdir": "VRB",
-"wspd": 2,
-"visib": "6+",
-"temp": 28
-},
-"VTST": {
-"raw": "METAR VTST 301300Z 01003KT 9999 FEW025 SCT080 26/26 Q1012 NOSIG",
-"time": "2026-11-30T13:00:00.000Z",
-"cat": "VFR",
-"wdir": 10,
-"wspd": 3,
-"visib": "6+",
-"temp": 26
-},
-"VTUL": {
-"raw": "METAR VTUL 301200Z 00000KT 9999 BKN030 25/22 Q1018 NOSIG",
-"time": "2026-11-30T12:00:00.000Z",
-"cat": "MVFR",
-"wdir": 0,
-"wspd": 0,
-"visib": "6+",
-"temp": 25
-},
-"VTSE": {
-"raw": "METAR VTSE 301200Z 05005KT 8000 -RA FEW018TCU BKN080 25/25 Q1014 TEMPO FM1245 4900 RA",
-"time": "2026-11-30T12:00:00.000Z",
-"cat": "MVFR",
-"wdir": 50,
-"wspd": 5,
-"visib": 4.97,
-"temp": 25
-},
-"VTBO": {
-"raw": "METAR VTBO 301200Z 03005KT 9999 FEW020 28/23 Q1015",
-"time": "2026-11-30T12:00:00.000Z",
-"cat": "VFR",
-"wdir": 30,
-"wspd": 5,
-"visib": "6+",
-"temp": 28
 }
 },
 "taf": {
@@ -244,12 +181,20 @@
 "raw": "TAF VTCH 301100Z 3012/0112 28005KT 9999 FEW025 BECMG 3021/3023 00000KT 0800 FG BECMG 0101/0103 29005KT 9999 NSW",
 "issue": "2026-11-30T11:00:00.000Z"
 },
+"VTCL": {
+"raw": "TAF VTCL 301100Z 3012/0112 01005KT 9999 FEW040",
+"issue": "2026-11-30T11:00:00.000Z"
+},
 "VTCN": {
 "raw": "TAF VTCN 301100Z 3012/0112 36005KT 9999 FEW045 BECMG 3021/3023 00000KT 4000 BR BECMG 0101/0103 01005KT 9999 NSW",
 "issue": "2026-11-30T11:00:00.000Z"
 },
 "VTCP": {
 "raw": "TAF VTCP 301100Z 3012/0112 01005KT 9999 FEW030",
+"issue": "2026-11-30T11:00:00.000Z"
+},
+"VTCT": {
+"raw": "TAF VTCT 301100Z 3012/0118 36005KT 9999 FEW045 BECMG 0102/0104 24005KT BECMG 0110/0112 36005KT",
 "issue": "2026-11-30T11:00:00.000Z"
 },
 "VTPB": {
@@ -292,8 +237,16 @@
 "raw": "TAF VTSG 301100Z 3012/0112 05005KT 9999 SCT020 TEMPO 0108/0112 -TSRA FEW018CB SCT020 BKN100",
 "issue": "2026-11-30T11:00:00.000Z"
 },
+"VTSM": {
+"raw": "TAF VTSM 301100Z 3012/0112 13005KT 9999 SCT020 BKN100 TEMPO 3012/3020 VRB15G25KT 3000 TSRA FEW016CB SCT018 BKN100 TEMPO 0100/0110 VRB15G25KT 4000 TSRA FEW016CB SCT018 BKN100",
+"issue": "2026-11-30T11:00:00.000Z"
+},
 "VTSP": {
 "raw": "TAF VTSP 301100Z 3012/0118 08005KT 9999 SCT020 TEMPO 0108/0114 -TSRA FEW018CB SCT020 BKN100",
+"issue": "2026-11-30T11:00:00.000Z"
+},
+"VTSR": {
+"raw": "TAF VTSR 301100Z 3012/0112 08005KT 9999 SCT020 TEMPO 0106/0112 -TSRA FEW018CB SCT020 BKN100",
 "issue": "2026-11-30T11:00:00.000Z"
 },
 "VTSS": {
@@ -324,6 +277,10 @@
 "raw": "TAF VTUL 301100Z 3012/0112 04005KT 9000 FEW030",
 "issue": "2026-11-30T11:00:00.000Z"
 },
+"VTUO": {
+"raw": "TAF VTUO 301100Z 3012/0112 05006KT 9000 SCT035",
+"issue": "2026-11-30T11:00:00.000Z"
+},
 "VTUQ": {
 "raw": "TAF VTUQ 301100Z 3012/0112 05006KT 9000 SCT030",
 "issue": "2026-11-30T11:00:00.000Z"
@@ -336,28 +293,8 @@
 "raw": "TAF VTUV 301100Z 3012/0112 06006KT 9999 FEW035",
 "issue": "2026-11-30T11:00:00.000Z"
 },
-"VTCL": {
-"raw": "TAF VTCL 301100Z 3012/0112 01005KT 9999 FEW040",
-"issue": "2026-11-30T11:00:00.000Z"
-},
-"VTCT": {
-"raw": "TAF VTCT 301100Z 3012/0118 36005KT 9999 FEW045 BECMG 0102/0104 24005KT BECMG 0110/0112 36005KT",
-"issue": "2026-11-30T11:00:00.000Z"
-},
-"VTUO": {
-"raw": "TAF VTUO 301100Z 3012/0112 05006KT 9000 SCT035",
-"issue": "2026-11-30T11:00:00.000Z"
-},
 "VTUW": {
 "raw": "TAF VTUW 301100Z 3012/0112 06005KT 9000 FEW030",
-"issue": "2026-11-30T11:00:00.000Z"
-},
-"VTSM": {
-"raw": "TAF VTSM 301100Z 3012/0112 13005KT 9999 SCT020 BKN100 TEMPO 3012/3020 VRB15G25KT 3000 TSRA FEW016CB SCT018 BKN100 TEMPO 0100/0110 VRB15G25KT 4000 TSRA FEW016CB SCT018 BKN100",
-"issue": "2026-11-30T11:00:00.000Z"
-},
-"VTSR": {
-"raw": "TAF VTSR 301100Z 3012/0112 08005KT 9999 SCT020 TEMPO 0106/0112 -TSRA FEW018CB SCT020 BKN100",
 "issue": "2026-11-30T11:00:00.000Z"
 }
 }
