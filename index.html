@@ -2431,6 +2431,10 @@ function syncLegs(){wpNum();const need=Math.max(0,state.wps.length-1);while(stat
 /* ล็อกพื้นที่แผนที่: ไทย + ขอบเพื่อนบ้านเล็กน้อย — กันเลื่อนออกไปไกลแล้วต้องโหลดภาพที่ไม่ได้ใช้ */
 const MAP_BOUNDS=L.latLngBounds([3.5,95.0],[22.5,108.5]);
 const map=L.map("map",{zoomControl:false,maxBounds:MAP_BOUNDS,maxBoundsViscosity:1,minZoom:5,rotate:true,bearing:0,rotateControl:false,touchRotate:false,shiftKeyRotate:true}).setView([14.95,100.63],10);
+/* ขอบเขตแผนที่ (maxBounds) ของ Leaflet คิดผิดเมื่อหมุนแผนที่ (leaflet-rotate) → ลากบางทิศไม่ไป/ถูกดึงกลับ · หมุนอยู่ = ปิดขอบเขต, ตั้งตรง = เปิดคืน */
+function mapBoundsSync(){const b=((map.getBearing?map.getBearing():0)%360+360)%360,rot=b>.01&&b<359.99,has=!!map.options.maxBounds;
+  if(rot&&has)map.setMaxBounds(null);else if(!rot&&!has)map.setMaxBounds(MAP_BOUNDS)}
+map.on("rotate",mapBoundsSync);
 L.control.zoom({position:"topright"}).addTo(map);
 const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:18,attribution:"Imagery © Esri"});
 const topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap © OSM"});
@@ -3426,7 +3430,7 @@ function mapRotGet(){return mapRotOk()?kbRotNorm(map.getBearing()):0}
 /* มุมของทิศเหนือบนจอ (องศา ตามเข็มนาฬิกาจากด้านบน) */
 function mapNorthAng(){if(!mapRotOk())return 0;const b=mapRotGet();if(!b)return 0;if(!MROT.s){const c=map.getCenter(),p0=map.latLngToContainerPoint(c),p1=map.latLngToContainerPoint([c.lat+.05,c.lng]);
     const a=Math.atan2(p1.x-p0.x,-(p1.y-p0.y))*R2D;MROT.s=Math.sign(a)===Math.sign(b)?1:-1}return kbRotNorm(MROT.s*b)}
-function mapRotSet(d,save=true){if(!mapRotOk())return;const want=kbRotNorm(d);map.setBearing(MROT.s?MROT.s*want:want);if(!MROT.s&&want){const a=mapNorthAng();if(Math.abs(kbRotNorm(a-want))>1)map.setBearing(-want)}
+function mapRotSet(d,save=true){if(!mapRotOk())return;const want=kbRotNorm(d);map.setBearing(MROT.s?MROT.s*want:want);if(!MROT.s&&want){const a=mapNorthAng();if(Math.abs(kbRotNorm(a-want))>1)map.setBearing(-want)}mapBoundsSync();
   mapRotUi();if(save)try{localStorage.setItem("vfr_maprot",String(mapNorthAng()))}catch(e){}}
 function mapRotUi(){const a=mapNorthAng(),c=document.querySelector(".mrot-ctl");if(!c)return;c.querySelector("svg").style.transform=`rotate(${a}deg)`;c.classList.toggle("on",Math.round(a)!==0);
   const o=c.querySelector(".mrot-deg");if(o)o.textContent=Math.round(a)?`${String(Math.round((360-a)%360)).padStart(3,"0")}°`:"N"}
