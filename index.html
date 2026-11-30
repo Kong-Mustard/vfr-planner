@@ -230,6 +230,15 @@ body.pvprev .pv-ed{outline:1px dashed transparent;cursor:text}body.pvprev .pv-ed
 body.pvprev #pvMap,#pvMap{position:relative}
 #pvMap .pv-schl{position:absolute;inset:0;z-index:901;pointer-events:none;overflow:hidden}
 #pvMap .sch-it{position:absolute;width:0;height:0;transform-origin:0 0}
+#printView.pv-pdf .pv-side,#printView.pv-pdf .pv-blk[data-blk="fic"],#printView.pv-pdf .pv-blk[data-blk="emer"],#printView.pv-pdf .pv-blk[data-blk^="card-"]{display:none!important}
+#printView.pv-pdf .pv-body{grid-template-columns:1fr!important}#printView.pv-pdf .pv-cp [data-cc="rad"]{display:none}
+#printView .fcard.fc-pdf{border:1.4px solid #111!important;border-radius:0!important;background:#fff!important;padding:3px 7px 4px!important;box-shadow:none!important}
+#printView .fc-pdf h3{text-decoration:underline;font-weight:800;margin:0 0 3px!important;color:#111!important}
+#printView .fc-pdf .r{display:block!important;border:0!important;padding:1px 0!important;line-height:1.55;color:#333}
+#printView .fc-pdf .r b{font-weight:400!important;color:inherit}#printView .fc-pdf .r b::after{content:" : "}#printView .fc-pdf .r span{font-weight:400!important;color:inherit;float:none!important;text-align:left!important}
+#pvMap .sch-sum .sch-in{background:#4db3e6;color:#fff;padding:10px 16px;font:600 13px/2.1 var(--f-body,system-ui);white-space:nowrap}
+#pvMap .sch-fic .sch-in{background:#1d5c7a;color:#fff;padding:12px 20px;font:500 14px/1.9 var(--f-body,system-ui);text-align:center;white-space:nowrap}
+#pvMap .sch-leg .sch-in{font:600 13px var(--f-body,system-ui);color:#111;white-space:nowrap}
 #pvMap .sch-in{position:absolute;white-space:nowrap;line-height:1.15;padding:0 1px;font-family:var(--f-body),sans-serif;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
 #pvMap .sch-m{transform:translate(-50%,-50%)}#pvMap .sch-s{transform:translate(0,-50%)}#pvMap .sch-e{transform:translate(-100%,-50%)}#pvMap .sch-tl{white-space:normal;text-shadow:none}
 #pvMap .sch-card .fcard{width:100%;background:#fff;border:1.5px solid #111;border-radius:2px;padding:1mm 1.5mm;font-size:var(--pvfs,7.5pt);box-sizing:border-box;color:#111}#pvMap .sch-card .fcard h3{font-size:9pt;margin:0;color:#111}#pvMap .sch-card .fcard .r{padding:0}
@@ -4360,6 +4369,10 @@ function fcDef(svc,k){if(/\|n\|/.test(k||""))return"";const s=String(svc||"").to
 function kbCards(){const SY=fcSty(),auto=kbLay().fccol!==false;return kbAirports().map(a=>{const its=kbItems(a).filter(it=>kbOn(a,it));if(!its.length)return"";const sy=SY[a.id]||{},rc=sy.r||{};
   /* หัวการ์ด: รหัสสนาม · ความสูง (ft) · ทางวิ่ง — บรรทัดเดียว เช่น VTBH 95' 06-24/01-19 */
   const rw=its.find(it=>it.svc==="RW"),el=a.elev!=null&&a.elev!==""&&isFinite(+a.elev)?`${Math.round(+a.elev)}'`:"",rwt=rw?String(rw.txt).replace(/\s*,\s*/g,"/"):"";
+  if(kbLay().pdf){/* แบบเอกสารเส้นทางบิน: "VTBL (ELEV 133)" · RWY : … · TWR : … · NDB [LB] : 280 */const rwP=rw?String(rw.txt).replace(/-/g," / ").replace(/\s*[,/]\s*(?=\d{2}[LRC]?\s*\/)/g," , "):"";
+    const row=it=>{const c=rc[it.k]!=null?rc[it.k]:auto?fcDef(it.svc,it.k):"";let sv=it.svc,tx=String(it.txt);if(/\|n\|/.test(it.k)){const m=/^(\S+)\s+(.*)$/.exec(tx);if(m&&/[A-Z]/.test(m[1])&&!/^\d/.test(m[1])){sv=`${it.svc} [${m[1]}]`;tx=m[2]}tx=tx.replace(/\s*(KHZ|MHZ)\b/ig,"")}
+      return`<div class="r" data-k="${esc(it.k)}"${c?` style="--rc:${esc(c)}"`:""}><b>${esc(sv)}</b><span>${esc(tx)}</span></div>`};
+    return`<div class="fcard fc-pdf" data-ap="${esc(a.id)}"${sy.bd?` style="--fcbd:${esc(sy.bd)}"`:""}><h3>${esc(a.id)}${el?` (ELEV ${Math.round(+a.elev)})`:""}</h3>${rwP?`<div class="r" data-k="${esc(a.id)}|rwy"><b>RWY</b><span>${esc(rwP)}</span></div>`:""}${its.filter(it=>it!==rw).map(row).join("")}</div>`}
   return`<div class="fcard" data-ap="${esc(a.id)}"${sy.bd?` style="--fcbd:${esc(sy.bd)}"`:""}><h3>${esc(a.id)}${el?` <span class="ap-el">${el}</span>`:""}${rwt?` <span class="ap-rw">${esc(rwt)}</span>`:""}</h3>${its.filter(it=>it!==rw).map(it=>{const c=rc[it.k]!=null?rc[it.k]:auto?fcDef(it.svc,it.k):"";return`<div class="r" data-k="${esc(it.k)}"${c?` style="--rc:${esc(c)}"`:""}><b>${esc(it.svc)}</b><span>${esc(it.txt)}</span></div>`}).join("")}</div>`}).join("")}
 /* แตะบรรทัด/หัวการ์ดตอนดูตัวอย่าง → แถบเลือกสี */
 const FC_COL=["#dc2626","#15803d","#7e22ce","#1d4ed8","#ea580c","#0891b2","#111827"];let FC_SEL=null;
@@ -4388,7 +4401,7 @@ function ficAreas(){const W=(state&&state.wps)||[],out=[];const add=n=>{if(out.a
 function ficMode(){const v=state&&state.unitFreq;return!v||v==="auto"?"auto":v}
 function ficText(){const m=ficMode();if(m==="none")return"";if(m==="auto"){const a=ficAreas();return a.length?`${a.join(" → ")} ${FIC_F}`:""}return m}
 function ficHtml(){const t=ficText();if(!t)return"";const m=t.match(/^(?:FIC )?(.*?)\s+(127\.0.*)$/);return m?`${esc(m[1])}<br><small>${esc(m[2])} MHz</small>`:esc(t)}
-const KB_LAY0={fccol:true,p2cp:true,p2co:true,p2fq:true,p2pt:false,p2nav:false,paper:"A5",wpCall:false,callsz:1,schCards:false,schNear:10,dog:1,rem:"10",mapw:90,maph:140,fill:true,fs:7.5,tbl:true,nav2:true,halo:0,remsz:1,wpsz:0.85,hd:1,tfs:8,line:1,lcol:"#d6198f",ldash:"solid",lop:1,wpc:"#d6198f",rpc:"#ffd400",rpfs:1};
+const KB_LAY0={pdf:false,fccol:true,p2cp:true,p2co:true,p2fq:true,p2pt:false,p2nav:false,paper:"A5",wpCall:false,callsz:1,schCards:false,schNear:10,dog:1,rem:"10",mapw:90,maph:140,fill:true,fs:7.5,tbl:true,nav2:true,halo:0,remsz:1,wpsz:0.85,hd:1,tfs:8,line:1,lcol:"#d6198f",ldash:"solid",lop:1,wpc:"#d6198f",rpc:"#ffd400",rpfs:1};
 /* แถวปรับค่าแบบแถบเลื่อน + ตัวเลข */
 function kcR(t,k,mn,mx,st,KL,u,f){const v=KL[k];return`<label class="kc-r"><span>${t}</span><input type="range" data-kl="${k}" min="${mn}" max="${mx}" step="${st}" value="${v}"><output data-o="${k}">${f?f(v):(+v).toString()+(u||"")}</output></label>`}
 const KC_FMT={halo:v=>+v?v+"×":"ไม่มี",lop:v=>Math.round(v*100)+"%",mapw:v=>v+" mm",maph:v=>v+" mm",fs:v=>v+" pt",tfs:v=>v+" pt"};
@@ -4658,7 +4671,7 @@ function pvRouteRefresh(){const pv=$("#printView");if(!document.body.classList.c
     pvUnitSync(pv);const sel=$("#pvUnit");if(sel&&sel.options[0])sel.options[0].textContent="อัตโนมัติตามเส้นทาง"+(ficAreas().length?" ("+ficAreas().join(" → ")+")":"");
     try{kbRender()}catch(e){}if(window._pvCards)window._pvCards()},30)}
 {const r0=render;render=function(...a){const out=r0.apply(this,a);try{pvRouteRefresh()}catch(e){}return out}}
-function kneePrint(preview){
+function kneePrint(preview){if(kbLay().pdf&&kbMapMode!=="sch"){kbMapMode="sch";try{$("#kbMapSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.km==="sch"))}catch(e){}}
   const KL=kbLay(),res=compute();if(!res.rows.length){toast("ต้องมีอย่างน้อย 2 จุด");return}pvRouteSig="";
   const W=state.wps,pv=$("#printView");
   const prevTab=document.querySelector('.rail .tab[aria-selected="true"]');if(prevTab&&prevTab.dataset.tab!=="plan")document.querySelector('.rail .tab[data-tab="plan"]').click();
@@ -4679,6 +4692,7 @@ function kneePrint(preview){
         <label class="kc-r kc-ck"><span>หน้า 2 (ตาราง)</span><input type="checkbox" data-kl="nav2" ${KL.nav2!==false?"checked":""}></label>
         <label class="kc-r kc-ck" title="APP/TWR แดง · GND เขียว · ATIS ม่วง (แตะบรรทัดบนกระดาษเพื่อเลือกสีเอง)"><span>สีความถี่ตามประเภท</span><input type="checkbox" data-kl="fccol" ${KL.fccol!==false?"checked":""}></label>
         <div class="kc-p2">${[["p2cp","ตาราง CP (HDG · ระยะ · เวลา · ALT)"],["p2co","ตารางพิกัด CP"],["p2fq","ตารางความถี่"],["p2pt","ตาราง POINT (Radial/MGRS/PRESET)"],["p2nav","NAV LOG (GS/TC/MH/ETE/ETA/Fuel)"]].map(([k,t])=>`<label class="kc-r kc-ck kc-sub"><span>${t}</span><input type="checkbox" data-kl="${k}" ${KL[k]?"checked":""}></label>`).join("")}</div>
+        <div class="kc-pdf"><button type="button" class="mini" id="kbPdfPreset" title="แผนผังพื้นขาว เส้นฟ้า จุดน้ำเงิน · การ์ดสนามแบบ RWY : / TWR : · กล่อง DIST/TIME/ALT · กล่อง FIC · สนาม ฮ ฉุกเฉิน · หน้า 2 = ตาราง POINT/Landmark/MGRS/PRESET">📄 แบบเอกสารเส้นทางบิน</button>${KL.pdf?'<button type="button" class="mini" id="kbPdfOff">↺ กลับแบบแผนที่</button>':""}</div>
         <label class="kc-r kc-ck" title="ยืดความสูงแผนที่ให้เต็มหน้ากระดาษอัตโนมัติ"><span>แผนที่เต็มหน้า</span><input type="checkbox" data-kl="fill" ${KL.fill?"checked":""}></label>
         ${kcR("กว้างแผนที่","mapw",60,(KB_PAPER[KL.paper]||KB_PAPER.A5).w-10,2,KL," mm")}${kcR("สูงแผนที่","maph",80,(KB_PAPER[KL.paper]||KB_PAPER.A5).h-20,2,KL," mm")}</div>
       <div class="kc-g"><h4>🧭 หมุนแผนที่</h4><div class="kc-rot"><input type="range" id="kbRotR" min="-180" max="180" step="1" value="${state.kbRot||0}"><input type="number" id="kbRotN" min="-180" max="360" step="1" value="${state.kbRot||0}"><span>°</span><button type="button" class="mini" id="kbRotAuto">🧭 หมุนตามเส้นทาง</button><button type="button" class="mini" id="kbRot0">↺ 0°</button></div><p class="hint" style="margin:4px 0 0">ลากลูกศร N บนแผนที่เพื่อหมุนได้ · ตัวหนังสือ/ป้ายยังตั้งตรง</p></div>
@@ -4708,7 +4722,7 @@ function kneePrint(preview){
   const applyKL=()=>{const P=KB_PAPER[KL.paper]||KB_PAPER.A5;pv.style.setProperty("--pvpw",P.w+"mm");pv.style.setProperty("--pvph",P.h+"mm");setPageSize(KL.paper);
     pv.style.setProperty("--pvrem",KL.remsz);pv.style.setProperty("--pvwp",KL.wpsz);pv.style.setProperty("--pvhd",KL.hd);pv.style.setProperty("--pvtfs",KL.tfs+"pt");pv.style.setProperty("--pvline",KL.line);pv.style.setProperty("--pvhalo",+KL.halo||0);pv.style.setProperty("--pvhaloop",+KL.halo>0?.95:0);{const l=4*KL.line,D={dash:`${3*l} ${2*l}`,dot:`0.1 ${1.8*l}`,dashdot:`${3*l} ${1.5*l} 0.1 ${1.5*l}`};pv.style.setProperty("--pvlcol",KL.lcol||"#d6198f");pv.style.setProperty("--pvldash",D[KL.ldash]||"none");pv.style.setProperty("--pvlop",KL.lop??1);
       const lum=h=>{const n=parseInt(String(h).slice(1),16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255};pv.style.setProperty("--pvwpc",KL.wpc||"#d6198f");pv.style.setProperty("--pvrpc",KL.rpc||"#ffd400");pv.style.setProperty("--pvrptx",lum(KL.rpc||"#ffd400")>.6?"#111":"#fff");pv.style.setProperty("--pvrpfs",KL.rpfs||1)}
-    pv.style.setProperty("--pvmw",KL.mapw+"mm");pv.style.setProperty("--pvmh",KL.maph+"mm");pv.style.setProperty("--pvfs",KL.fs+"pt");["p2cp","p2co","p2fq","p2pt","p2nav"].forEach(k=>pv.classList.toggle("no-"+k,!KL[k]));{const p2=pv.querySelector(".pv-page2");if(p2)p2.hidden=KL.nav2===false}
+    pv.style.setProperty("--pvmw",KL.mapw+"mm");pv.style.setProperty("--pvmh",KL.maph+"mm");pv.style.setProperty("--pvfs",KL.fs+"pt");["p2cp","p2co","p2fq","p2pt","p2nav"].forEach(k=>pv.classList.toggle("no-"+k,!KL[k]));pv.classList.toggle("pv-pdf",!!KL.pdf);{const p2=pv.querySelector(".pv-page2");if(p2)p2.hidden=KL.nav2===false}
     state.boxScale=KL.dog;state.remStep=String(KL.rem);render();map.invalidateSize();
     if(KL.fill&&!pv.classList.contains("pv-free")){const pg0=pv.querySelector(".pv-page"),bd=pv.querySelector(".pv-body");if(pg0&&bd){const z=parseFloat(pg0.style.zoom)||1,lim=P.h*96/25.4;
       const top=pg0.getBoundingClientRect().top,bot=Math.max(...[...pg0.children].map(c=>c.getBoundingClientRect().bottom)),used=(bot-top)/z,bh=bd.getBoundingClientRect().height/z,mhNow=parseFloat(getComputedStyle(pv).getPropertyValue("--pvmh"))||KL.maph;
@@ -4743,6 +4757,11 @@ function kneePrint(preview){
     const reopen=()=>{back();setTimeout(()=>kneePrint(true),60)};
     $("#pvFreeBtn").onclick=()=>{const L=pvFreeLoad(KL.paper);if(pv.classList.contains("pv-free")){L.on=false;pvFreeStore(KL.paper,L);reopen()}else{L.on=true;pvFreeStore(KL.paper,L);pvFreeOn(pv,KL)}};
     $("#pvFreeReset").onclick=()=>{pvFreeStore(KL.paper,{on:true,blocks:{}});reopen()};
+    /* แบบเอกสารเส้นทางบิน (ตาม PDF ของหน่วย): แผนผังพื้นขาว + การ์ดบนแผนผัง + หน้า 2 ตาราง POINT · จัดหน้าใหม่ทั้งหมด */
+    {const kmSet=m=>{kbMapMode=m;$("#kbMapSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.km===m))};
+     const pb=document.getElementById("kbPdfPreset");if(pb)pb.onclick=()=>{Object.assign(KL,{pdf:true,schCards:true,fccol:false,lcol:"#5b9bd5",line:1.8,wpc:"#1f3864",wpsz:1.05,rpfs:1.25,p2cp:false,p2co:false,p2fq:false,p2pt:true,p2nav:false,nav2:true,fill:true,mapw:(KB_PAPER[KL.paper]||KB_PAPER.A5).w-10});
+       kbLaySave(KL);kmSet("sch");state.schEd={};pvFreeStore(KL.paper,{on:true,blocks:{}});reopen()};
+     const po=document.getElementById("kbPdfOff");if(po)po.onclick=()=>{KL.pdf=false;KL.schCards=false;KL.fccol=true;KL.p2cp=KL.p2co=KL.p2fq=true;kbLaySave(KL);kmSet("sat");pvFreeStore(KL.paper,{on:true,blocks:{}});reopen()}}
     /* ลาก/ย่อขยายแต่ละส่วนได้ทันที ไม่ต้องกดเข้าโหมดจัดหน้า */setTimeout(()=>{if(pv.isConnected&&!pv.classList.contains("pv-free"))pvFreeOn(pv,KL)},260);
     const fitView=()=>{const pg=pv.querySelector(".pv-page"),bar=pv.querySelector(".pv-bar");if(bar)pv.style.setProperty("--pvtop",(bar.offsetHeight+18)+"px");if(!pg)return;
       pg.style.zoom="";const avail=pv.clientWidth-(innerWidth>1000?412:32),w=pg.offsetWidth;pg.style.zoom=w>avail?Math.max(.4,avail/w).toFixed(3):"";{const p2=pv.querySelector(".pv-page2");if(p2)p2.style.zoom=pg.style.zoom}map.invalidateSize()};
@@ -7303,13 +7322,17 @@ function schRouteDist(p){const W=state.wps;let d=1e9;for(let i=0;i+1<W.length;i+
 function schFavOn(f,near){const o=state.schFav&&state.schFav[f.n];return o!=null?o:schRouteDist(f)<=near}
 function schFavList(pv){const box=pv&&pv.querySelector("#schFav");if(!box)return;const near=num(kbLay().schNear,10),L=schFavAll().map(f=>({...f,d:schRouteDist(f)})).sort((a,b)=>a.d-b.d);
   box.innerHTML=L.length?L.map(f=>`<label><input type="checkbox" data-fav="${esc(f.n)}" ${schFavOn(f,near)?"checked":""}>${esc(f.n)} <small>${f.d<999?f.d.toFixed(1)+" NM จากเส้นทาง":""}</small><button type="button" data-favdel="${esc(f.n)}" title="ลบออกจากรายการ">ลบ</button></label>`).join(""):'<p class="hint" style="margin:0">ยังไม่มี — เพิ่มชื่อ + พิกัดด้านล่าง (เช่น ราบ11, CAVPAD) ครั้งเดียว ใช้ได้ทุกแผน</p>'}
+/* สัญลักษณ์ลานจอด ฮ (วงแดงขาว + H) สำหรับสนาม ฮ ฉุกเฉิน */
+function schHeli(x,y,r){return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse rx="${r*1.35}" ry="${r*.62}" fill="#fff" stroke="#e11d48" stroke-width="${r*.28}"/><text y="${r*.36}" text-anchor="middle" font-size="${r*.95}" font-weight="900" fill="#e11d48" font-family="Arial">H</text></g>`}
+function schHeliSvg(r){return`<svg width="${r*3}" height="${r*1.6}" viewBox="${-r*1.5} ${-r*.8} ${r*3} ${r*1.6}" style="vertical-align:middle">${schHeli(0,0,r)}</svg>`}
+function schAltFt(){const A=(state.legs||[]).map(l=>num(l&&l.alt,NaN)).filter(isFinite);if(!A.length)return 0;const c={};A.forEach(v=>c[v]=(c[v]||0)+1);return+Object.keys(c).sort((a,b)=>c[b]-c[a]||b-a)[0]}
 function schAltTxt(){if(state.schAlt!=null)return state.schAlt;const v=state.fpl&&state.fpl.v||{};return[v.altn,v.altn2].filter(x=>x&&x!=="ZZZZ").join(", ")}
 function schDraw(pv,KL){const box=pv&&pv.querySelector("#pvMap");if(!box)return;let svg=box.querySelector(".pv-sch");
   const oldl=box.querySelector(".pv-schl");const scC=!!kbLay().schCards;document.body.classList.toggle("sch-cards",kbMapMode==="sch"&&scC);
   if(kbMapMode!=="sch"){if(svg)svg.remove();if(oldl)oldl.remove();box.classList.remove("sch-edit","sch");return}
   const W=state.wps.filter(w=>isFinite(w.lat)&&isFinite(w.lon));if(W.length<2){if(svg)svg.remove();if(oldl)oldl.remove();return}
   const vr=num(state.g&&state.g.var,0),r3=a=>String(Math.round(norm(a))||360).padStart(3,"0")+"°";
-  const alts=brAll().map(b=>({name:b.name,lat:+b.lat,lon:+b.lon}));
+  const alts=brAll().map(b=>({name:b.name,lat:+b.lat,lon:+b.lon,emg:b.emg}));
   /* ค่าจากแผงปรับรูปแบบ (ใช้กับแผนผังด้วย): สี/ความหนา/ลักษณะเส้น · สี/ขนาดหมุด · สีจุดสำรอง · ขนาดตัวอักษร */
   const bw=box.clientWidth||340,bh=box.clientHeight||500,fz=Math.max(.6,Math.min(1.8,num(KL.rpfs,1))),pz=Math.max(.5,Math.min(2,num(KL.wpsz,.85)/.85)),lw=Math.max(.4,num(KL.line,1)),pad=46*fz;
   const lcol=KL.lcol||"#111",wpc=KL.wpc||"#2f6fd6",apc=KL.rpc||"#facc15",dash=pvLDash(KL.ldash,3.2*lw);
@@ -7330,7 +7353,8 @@ function schDraw(pv,KL){const box=pv&&pv.querySelector("#pvMap");if(!box)return;
     const c=norm(trueCourse([w.lat,w.lon],[A.lat,A.lon])+vr);
     g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#9ca3af" stroke-width="${1.6*fz}" stroke-dasharray="${2*fz} ${4*fz}" stroke-linecap="round"/>`;
     if(Math.hypot(b[0]-a[0],b[1]-a[1])>70*fz)legLbl("al:"+A.name,a,b,`< ${r3(c)} / ${bd<10?bd.toFixed(1):Math.round(bd)} / ${r3(c+180)} >`,{fs:8,fw:600,c:"#6b7280"});
-    g+=`<circle cx="${b[0]}" cy="${b[1]}" r="${7*fz*pz}" fill="${apc}" stroke="#444" stroke-width="${1.2*fz}"/>`;T("a:"+A.name,b[0],b[1]+(15*fz*pz),A.name,{fs:9.5,fw:700})});
+    if(KL.pdf){g+=schHeli(b[0],b[1],8*fz*pz);T("a:"+A.name,b[0]+13*fz*pz,b[1]-11*fz*pz,String(A.emg||A.name),{fs:11,fw:700})}
+    else{g+=`<circle cx="${b[0]}" cy="${b[1]}" r="${7*fz*pz}" fill="${apc}" stroke="#444" stroke-width="${1.2*fz}"/>`;T("a:"+A.name,b[0],b[1]+(15*fz*pz),A.name,{fs:9.5,fw:700})}});
   g+=`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${lcol}" stroke-opacity="1" stroke-width="${3.2*lw*fz}" ${dash?`stroke-dasharray="${dash}"`:""} stroke-linejoin="round" stroke-linecap="round"/>`;
   const ndir=pts.map((p,i)=>{let vx=0,vy=0;[pts[i-1],pts[i+1]].forEach(q=>{if(!q)return;const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;vx+=dx/L;vy+=dy/L});
     let L=Math.hypot(vx,vy);if(L<.2){const q=pts[i+1]||pts[i-1],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1;vx=dy/l;vy=-dx/l;L=1}return[-vx/L,-vy/L]});
@@ -7349,6 +7373,13 @@ function schDraw(pv,KL){const box=pv&&pv.querySelector("#pvMap");if(!box)return;
   if(svg)svg.outerHTML=html;else box.insertAdjacentHTML("beforeend",html);
   const lay=document.createElement("div");lay.className="pv-schl";if(oldl)oldl.replaceWith(lay);else box.appendChild(lay);
   lay.innerHTML=IT.map(t=>`<div class="sch-it" data-sk="${esc(t.k)}" data-bx="${t.x.toFixed(1)}" data-by="${t.y.toFixed(1)}" data-br="${t.rot.toFixed(1)}"><div class="sch-in sch-${t.a}" style="font-size:${t.fs.toFixed(2)}px;font-weight:${t.fw};color:${t.c}">${esc(t.txt)}</div></div>`).join("");
+  if(KL.pdf){/* กล่องสรุป · กล่อง FIC · คำอธิบายสัญลักษณ์ — เป็นชิ้นในแผนผัง ย้าย/แก้ได้เหมือนป้ายอื่น */const res=compute(),alt=schAltFt();
+    const add=(k,html,cls)=>{const it=document.createElement("div");it.className="sch-it sch-card sch-box "+cls;it.dataset.sk=k;it.innerHTML=`<div class="sch-in sch-tl">${html}</div>`;lay.appendChild(it);return it};
+    const sb=add("pdf:sum",`<div>DIST = ${res.total.toFixed(1)} NM.</div><div>TIME = ${Math.round(res.cumMin)} Min.</div>${alt?`<div>ALT = ${alt.toLocaleString("en-US")} ft</div>`:""}`,"sch-sum");
+    const fic=ficText();const fb=fic?add("pdf:fic",`<div>${esc((ficAreas()[0]||"RADAR"))}</div><div>${esc(FIC_F)}</div>`,"sch-fic"):null;
+    const lg=brAll().length?add("pdf:leg",`${schHeliSvg(12)} <span>สนาม ฮ ฉุกเฉิน</span>`,"sch-leg"):null;
+    [[sb,.62,.70],[fb,.03,.86],[lg,.60,.62]].forEach(([e,fx,fy])=>{if(!e)return;e.dataset.bx=String(Math.round(bw*fx));e.dataset.by=String(Math.round(bh*fy));e.dataset.br="0";e.style.left=e.dataset.bx+"px";e.style.top=e.dataset.by+"px"})}
+  lay.querySelectorAll(".sch-it").forEach(schApplyEd);/* วางป้ายก่อน แล้วค่อยหาที่ว่างให้การ์ด (ไม่ทับชื่อจุด) */
   if(scC)schPlaceCards(box,lay,bw,bh);
   lay.querySelectorAll(".sch-it").forEach(schApplyEd);box._schW=bw;box._schH=bh;
   /* ขนาดกรอบแผนที่เปลี่ยน (เช่น ซ่อนกล่องด้านข้าง/ปรับกว้าง) → วาดใหม่ให้ป้ายตรงกับเส้น */
@@ -7373,7 +7404,7 @@ function schPlaceCards(box,lay,bw,bh){const html=kbCards();if(!html)return;const
   [...tmp.querySelectorAll(".fcard")].forEach((c,ci)=>{const ic=(c.querySelector("h3")||{}).textContent||("card"+ci);const k="c:"+ic.trim().split(/\s+/)[0];
     const it=document.createElement("div");it.className="sch-it sch-card";it.dataset.sk=k;it.innerHTML=`<div class="sch-in sch-tl"></div>`;it.firstChild.appendChild(c);it.firstChild.style.width=cw+"px";lay.appendChild(it);
     it.style.left="0px";it.style.top="0px";const h=c.offsetHeight;let best=null;
-    for(let y=4;y+h<=bh-4||y===4;y+=6)for(let x=4;x+cw<=bw-4;x+=6){let hit=0;for(const o of occ)if(o[0]<x+cw&&o[2]>x&&o[1]<y+h&&o[3]>y)hit++;
+    for(let y=4;y+h<=bh-4||y===4;y+=6)for(let x=4;x+cw<=bw-4;x+=6){let hit=0;for(const o of occ)if(o[0]<x+cw&&o[2]>x&&o[1]<y+h&&o[3]>y)hit+=1+(Math.min(o[2],x+cw)-Math.max(o[0],x))*(Math.min(o[3],y+h)-Math.max(o[1],y))/50;
       const edge=Math.min(x,bw-cw-x)+Math.min(y,bh-h-y)*.5,sc=hit*1000+edge;if(!best||sc<best.sc)best={x,y,sc}}
     if(!best)best={x:4,y:4};it.dataset.bx=best.x;it.dataset.by=best.y;it.dataset.br=0;occ.push([best.x-4,best.y-4,best.x+cw+4,best.y+h+4])})}
 /* ---------- โหมดแก้ไขแผนผัง (แบบ PowerPoint): แตะเลือก · ลากย้าย · ◯ บนหมุน · ◢ มุมขวาล่างย่อ/ขยาย · แถบเครื่องมือเน้นคำ ---------- */
