@@ -505,6 +505,9 @@ body.printing:not(.pvprev) .hrot,body.pv-snap .hrot{display:none}
 #wxRouteTbl td,#wxRouteTbl th{white-space:nowrap}
 .spread{color:var(--warn);font-weight:700}
 .v3d[hidden]{display:none!important}
+.v3d.v3d-in{inset:auto;padding-top:0;border-radius:inherit;overflow:hidden}.v3d.v3d-in .v3d-bar{position:absolute;left:0;right:0;top:0;z-index:2;background:rgba(19,32,51,.82)}
+.v3d.v3d-in #v3dMap{position:absolute;inset:0}.v3d.v3d-in .v3d-note{display:none}.v3d.v3d-in .v3d-hud{top:64px}
+.v3d .v3d-back{display:none}.v3d.v3d-in .v3d-back{display:inline-flex}
 .v3d{position:fixed;inset:0;z-index:3000;background:#0b1320;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .v3d-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px));background:#132033;color:#e3ebf5}
 .v3d-bar b{font:700 16px var(--f-display);letter-spacing:.06em}
@@ -2257,6 +2260,7 @@ body.cl-on{overflow:hidden}
     <label>ความเร็ว<select id="v3dSpd"><option value="5">×5</option><option value="10" selected>×10</option><option value="30">×30</option><option value="60">×60</option></select></label>
     <button id="v3dTop">มุมมองภาพรวม</button>
     <span class="v3d-ly" id="v3dLy"><button type="button" data-l3="prd" class="on">P/R/D</button><button type="button" data-l3="nt" class="on">NOTAM</button><button type="button" data-l3="pwr">🗼⚡ สายไฟ</button><button type="button" data-l3="rad">🌧 เรดาร์ฝน</button><button type="button" data-l3="wind">💨 ลม</button><button type="button" data-l3="as">🟪 CTR/TMA 3D</button><button type="button" data-l3="vfr">◆ VFR</button></span>
+    <button id="v3dBack" class="v3d-back" title="กลับแผนที่ 2 มิติ ณ ตำแหน่งปัจจุบัน (หรือกดลูกกลิ้งค้างลากลงจนแบน)">⬇ กลับ 2D</button>
     <button id="v3dClose">ปิด ✕</button>
   </div>
   <div id="v3dMap"></div>
@@ -2429,12 +2433,17 @@ function syncLegs(){wpNum();const need=Math.max(0,state.wps.length-1);while(stat
 
 /* ---------- map ---------- */
 /* ล็อกพื้นที่แผนที่: ไทย + ขอบเพื่อนบ้านเล็กน้อย — กันเลื่อนออกไปไกลแล้วต้องโหลดภาพที่ไม่ได้ใช้ */
+L.Marker.prototype.options.keyboard=false; /* หมุดไม่รับโฟกัสคีย์บอร์ด → คลิกแล้วเบราว์เซอร์ไม่เลื่อนกรอบแผนที่ตามโฟกัส */
 const MAP_BOUNDS=L.latLngBounds([3.5,95.0],[22.5,108.5]);
 const map=L.map("map",{zoomControl:false,maxBounds:MAP_BOUNDS,maxBoundsViscosity:1,minZoom:5,rotate:true,bearing:0,rotateControl:false,touchRotate:false,shiftKeyRotate:true}).setView([14.95,100.63],10);
 /* ขอบเขตแผนที่ (maxBounds) ของ Leaflet คิดผิดเมื่อหมุนแผนที่ (leaflet-rotate) → ลากบางทิศไม่ไป/ถูกดึงกลับ · หมุนอยู่ = ปิดขอบเขต, ตั้งตรง = เปิดคืน */
 function mapBoundsSync(){const b=((map.getBearing?map.getBearing():0)%360+360)%360,rot=b>.01&&b<359.99,has=!!map.options.maxBounds;
   if(rot&&has)map.setMaxBounds(null);else if(!rot&&!has)map.setMaxBounds(MAP_BOUNDS)}
 map.on("rotate",mapBoundsSync);
+/* กรอบแผนที่ห้ามถูกเลื่อน (scroll) — เบราว์เซอร์เลื่อนกรอบ overflow:hidden เองได้เมื่อโฟกัสหมุด/คลิก (ยิ่งตอนหมุนแผนที่ ภาพในกรอบใหญ่กว่ากรอบ)
+   ทำให้ทั้งภาพแผนที่ "เด้ง" ทั้งที่ Leaflet ไม่รู้ตัว → ตำแหน่งเมาส์กับแผนที่เพี้ยน ลาก/คลิกผิดที่ · เจอเมื่อไรดีดกลับ 0 ทันที */
+document.addEventListener("scroll",e=>{const t=e.target;if(!t||t.nodeType!==1)return;if((t.classList.contains("leaflet-container")||t.id==="pvMap"||t.classList.contains("leaflet-pane"))&&(t.scrollTop||t.scrollLeft)){t.scrollTop=0;t.scrollLeft=0}},true);
+setInterval(()=>{document.querySelectorAll(".leaflet-container,#pvMap").forEach(c=>{if(c.scrollTop||c.scrollLeft){c.scrollTop=0;c.scrollLeft=0}})},1000);
 L.control.zoom({position:"topright"}).addTo(map);
 const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:18,attribution:"Imagery © Esri"});
 const topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap © OSM"});
@@ -3454,11 +3463,16 @@ if(mapRotOk()){
   try{const v=+localStorage.getItem("vfr_maprot");if(v)setTimeout(()=>mapRotSet(v,false),0)}catch(e){}
   setTimeout(mapRotUi,0)}
 /* บนคอม: กดลูกกลิ้งเมาส์ค้างแล้วลากซ้าย-ขวา = หมุนแผนที่ (แทนการเปิด 3D เดิม — ดู 3D กดปุ่ม "3D เส้นทาง") */
+/* + ลากขึ้น = เอียงเป็นภาพ 3 มิติตรงจุดเดิม (แบบ Google Earth) · ลากลงจนแบนแล้วปล่อย = กลับ 2D */
 {const C=map.getContainer();let md=null;
-  C.addEventListener("mousedown",e=>{if(e.button!==1||!mapRotOk())return;e.preventDefault();md={x:e.clientX,a:mapNorthAng()};C.classList.add("mrot-drag")});
+  C.addEventListener("mousedown",e=>{if(e.button!==1||document.body.classList.contains("printing"))return;e.preventDefault();md={x:e.clientX,y:e.clientY,a:mapNorthAng(),m:null};C.classList.add("mrot-drag")});
   C.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault()});
-  addEventListener("mousemove",e=>{if(!md)return;mapRotSet(Math.round(md.a+(e.clientX-md.x)*.35),false)});
-  addEventListener("mouseup",e=>{if(e.button===1&&md){md=null;C.classList.remove("mrot-drag");mapRotSet(mapNorthAng())}})}
+  addEventListener("mousemove",e=>{if(!md)return;const dx=e.clientX-md.x,dy=e.clientY-md.y;
+    if(!md.m){if(dy<-14&&Math.abs(dy)>Math.abs(dx)*1.2)md.m="3d";else if(Math.abs(dx)>8&&mapRotOk())md.m="rot";else return;
+      if(md.m==="3d"){const m0=md;C.classList.remove("mrot-drag");open3D(null,true,{center:map.getCenter(),zoom:map.getZoom()-1,bearing:-mapNorthAng()}).then(()=>{if(!ml)return;if(md===m0&&ml._mm){ml._mm(m0.lx??e.clientX,m0.ly??e.clientY,m0.x,m0.y);md=null}else ml.easeTo({pitch:45,duration:600})});return}}
+    if(md.m==="3d"){md.lx=e.clientX;md.ly=e.clientY;return}
+    mapRotSet(Math.round(md.a+dx*.35),false)});
+  addEventListener("mouseup",e=>{if(e.button===1&&md){const was=md.m;md=null;C.classList.remove("mrot-drag");if(was==="rot")mapRotSet(mapNorthAng())}})}
 /* ---------- โหมด V (VFR) / I (IFR) + Safety Altitude ----------
    V: ภูมิประเทศสูงสุดในแนวเส้นทาง ±buf NM (AWS Terrain tiles) + 1000 ft ปัดขึ้นทีละ 100
    I: เตรียมไว้สำหรับ MEA / MOCA / MSA จาก eAIP (ยังไม่ได้ดึง) */
@@ -3573,11 +3587,13 @@ map.on("click",e=>{if(!pick)return;if(!pick.a){pick.a=e.latlng;toast("แตะ�
   const bb=L.latLngBounds(pick.a,e.latlng);pick=null;map.getContainer().classList.remove("pick3d");
   if(pickLayer)map.removeLayer(pickLayer);pickLayer=L.rectangle(bb,{color:"#ffd400",weight:2,fill:false,dashArray:"6 4"}).addTo(map);open3D(bb)});
 map.on("mousemove",e=>{if(!pick||!pick.a)return;if(pickLayer)map.removeLayer(pickLayer);pickLayer=L.rectangle(L.latLngBounds(pick.a,e.latlng),{color:"#ffd400",weight:2,fill:false,dashArray:"6 4"}).addTo(map)});
-async function open3D(bb,fromMid){try{await loadML()}catch(e){toast(e.message);return}
-  $("#v3d").hidden=false;document.body.style.overflow="hidden";
+/* in = {center,zoom,bearing}: เปิด 3D ทับกรอบแผนที่แท็บ 1 ตรงตำแหน่ง/ซูม/ทิศเดิม (ลากลูกกลิ้งขึ้นจากแผนที่) */
+async function open3D(bb,fromMid,inp){try{await loadML()}catch(e){toast(e.message);return}
+  const V=$("#v3d");V.hidden=false;V.classList.toggle("v3d-in",!!inp);
+  if(inp){const r=map.getContainer().getBoundingClientRect();Object.assign(V.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"})}else{V.style.left=V.style.top=V.style.width=V.style.height="";document.body.style.overflow="hidden"}
   const route={type:"FeatureCollection",features:[...(state.wps.length>1?[{type:"Feature",geometry:{type:"LineString",coordinates:state.wps.map(w=>[w.lon,w.lat])}}]:[]),
     ...state.wps.map((w,i)=>({type:"Feature",properties:{n:`${i+1} ${w.name}`},geometry:{type:"Point",coordinates:[w.lon,w.lat]}}))]};
-  const b=[[bb.getWest(),bb.getSouth()],[bb.getEast(),bb.getNorth()]];
+  const B0=bb||map.getBounds(),b=[[B0.getWest(),B0.getSouth()],[B0.getEast(),B0.getNorth()]];
   if(ml){ml.remove();ml=null}
   ml=new maplibregl.Map({container:"v3dMap",attributionControl:{compact:true},maxPitch:85,
     style:{version:8,glyphs:"https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
@@ -3589,16 +3605,19 @@ async function open3D(bb,fromMid){try{await loadML()}catch(e){toast(e.message);r
         {id:"wp",type:"circle",source:"route",filter:["==","$type","Point"],paint:{"circle-radius":7,"circle-color":"#ff3db8","circle-stroke-color":"#fff","circle-stroke-width":2}},
         {id:"wpl",type:"symbol",source:"route",filter:["==","$type","Point"],layout:{"text-field":["get","n"],"text-font":["Open Sans Semibold"],"text-size":14,"text-offset":[0,1.4]},paint:{"text-color":"#fff","text-halo-color":"#000","text-halo-width":1.5}}],
       sky:{"sky-color":"#7fb2e8","horizon-color":"#dbe8f5","fog-color":"#c9d6e3","sky-horizon-blend":0.6,"horizon-fog-blend":0.5,"fog-ground-blend":0.4}},
-    bounds:b,fitBoundsOptions:{padding:30}});
+    ...(inp?{center:[inp.center.lng,inp.center.lat],zoom:inp.zoom,bearing:inp.bearing,pitch:0}:{bounds:b,fitBoundsOptions:{padding:30}})});
   ml.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");try{ml.touchPitch.enable();ml.touchZoomRotate.enable()}catch(e){}
   /* คลิกปุ่มลูกกลิ้งค้างแล้วลาก (แบบ Google Earth): ขึ้น-ลง = เอียง · ซ้าย-ขวา = หมุน */
   {const cv=ml.getCanvasContainer();let mm=null;cv.addEventListener("mousedown",e=>{if(e.button!==1)return;e.preventDefault();mm={x:e.clientX,y:e.clientY,p:ml.getPitch(),b:ml.getBearing()}});
    ml._mm=(cx,cy,x0,y0)=>{mm={x:x0,y:y0,p:0,b:ml.getBearing()};ml.jumpTo({pitch:Math.max(0,Math.min(85,-(cy-y0)*.3)),bearing:mm.b+(cx-x0)*.3})};
    cv.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault()});
    addEventListener("mousemove",e=>{if(!mm||!ml)return;ml.jumpTo({pitch:Math.max(0,Math.min(85,mm.p-(e.clientY-mm.y)*.3)),bearing:mm.b+(e.clientX-mm.x)*.3})});
-   addEventListener("mouseup",e=>{if(e.button===1)mm=null})}
+   addEventListener("mouseup",e=>{if(e.button!==1||!mm)return;mm=null;if(ml&&ml._inp&&ml.getPitch()<4)v3dBack2D()})}
   {const m0=ml,tryL=()=>{if(ml===m0&&m0.isStyleLoaded()&&!m0.getSource("prd"))v3dLayers().catch(()=>{})};m0.once("idle",tryL);let k=0;const iv=setInterval(()=>{tryL();if(++k>40||ml!==m0||m0.getSource("prd"))clearInterval(iv)},500)}ml.on("load",()=>{v3dLayers().catch(()=>{});try{ml.setTerrain({source:"dem",exaggeration:V3D_EX})}catch(e){}if(!ml._mm||!ml._fromMid)ml.easeTo({pitch:60,bearing:ml.getBearing(),duration:1200})});
-  ml._box=b;ml._fromMid=!!fromMid}
+  ml._box=b;ml._fromMid=!!fromMid;ml._inp=!!inp}
+/* กลับ 2D ณ ตำแหน่ง/ซูม/ทิศของภาพ 3D (MapLibre ซูม = Leaflet ซูม − 1 · bearing ML = −มุมทิศเหนือบนจอ) */
+function v3dBack2D(){if(!ml){close3D();return}const c=ml.getCenter(),z=ml.getZoom()+1,b=ml.getBearing();close3D();
+  map.setView([c.lat,c.lng],Math.round(z*4)/4,{animate:false});if(typeof mapRotSet==="function"&&mapRotOk())mapRotSet(Math.round(-b))}
 /* ---------- ชั้นข้อมูลในภาพ 3D: P/R/D · NOTAM · สายไฟแรงสูง · เรดาร์ฝน ---------- */
 const V3L=(()=>{try{return{prd:true,nt:true,pwr:false,rad:false,wind:false,as:true,vfr:true,...JSON.parse(localStorage.getItem("vfr_v3l")||"{}")}}catch(e){return{prd:true,nt:true,pwr:false,rad:false}}})();
 function l3Geo(group,props){const F=[];const add=(l,pr)=>{if(l instanceof L.LayerGroup&&!(l instanceof L.FeatureGroup&&l.getLayers===undefined)){l.eachLayer(x=>add(x,pr));return}
@@ -3660,8 +3679,8 @@ let v3dWindMk=[];async function v3dWind(){v3dWindMk.forEach(m=>m.remove());v3dWi
       const el=document.createElement("div");el.className="v3w";el.innerHTML=`<svg viewBox="0 0 60 120" width="60" height="120" style="transform:rotate(${(dir+180)%360}deg)"><path d="M30 4 L52 44 L37 40 L37 116 L23 116 L23 40 L8 44 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="3" stroke-linejoin="round"/></svg><b>${String(Math.round(dir)).padStart(3,"0")}°/${Math.round(sp)} kt</b>`;
       v3dWindMk.push(new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([pts[k][1],pts[k][0]]).addTo(ml))});
     toast(`ลม ${lvT} (Open-Meteo ตอนนี้) — ลูกศรชี้ทิศที่ลมพัดไป`)}catch(e){toast("โหลดข้อมูลลมไม่ได้ (ต้องต่อเน็ต)")}}
-function close3D(){try{v3dWindMk.forEach(m=>m.remove());v3dWindMk=[]}catch(e){}stopFly();$("#v3d").hidden=true;document.body.style.overflow="";if(ml){ml.remove();ml=null}if(pickLayer){map.removeLayer(pickLayer);pickLayer=null}}
-$("#v3dClose").onclick=close3D;
+function close3D(){try{v3dWindMk.forEach(m=>m.remove());v3dWindMk=[]}catch(e){}stopFly();$("#v3d").hidden=true;$("#v3d").classList.remove("v3d-in");document.body.style.overflow="";if(ml){ml.remove();ml=null}if(pickLayer){map.removeLayer(pickLayer);pickLayer=null}}
+$("#v3dClose").onclick=()=>{if(ml&&ml._inp)v3dBack2D();else close3D()};$("#v3dBack").onclick=v3dBack2D;
 
 $("#v3dTop").onclick=()=>{stopFly();if(ml)ml.fitBounds(ml._box,{padding:30,pitch:60,duration:1000})};
 /* บินตามเส้นทาง: กล้องอยู่ที่ ALT ของ leg มองไปข้างหน้า ~1.5 NM */
