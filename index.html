@@ -6884,8 +6884,10 @@ async function kmlImport(f){const doc=new DOMParser().parseFromString(await kmlT
     const ok=rpAdd(ic,{n:nm,lat:c[0],lon:c[1],lm:d.note||""});if(ok==="dup")R.skip.push(`${nm} (${ic} มีใน AIP แล้ว)`);else if(ok)R.rp++});
   store.set("vfr_altpts",F);if(R.my&&!plVisOn("my")){visSet("my",true);visSave()}pinRefresh();ovlDraw();
   repDlg(plReportHtml({...R,skip:R.skip}).replace("📂 ข้อมูลจุดที่นำเข้า","🌍 นำเข้า KML: "+esc(f.name))+(R.rt?`<p>เส้นทาง <b>${R.rt}</b> → โฟลเดอร์ 🛣 เส้นทางที่บันทึก (กด ↪ ใช้ เพื่อเปิดเป็นแผน)</p>`:""));return R}
-{const inp=document.createElement("input");inp.type="file";inp.accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz";inp.hidden=true;inp.id="kmlImport";document.body.appendChild(inp);
-  inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;try{await kmlImport(f)}catch(e){toast("นำเข้า KML ไม่ได้: "+e.message)}}}
+{const inp=document.createElement("input");inp.type="file";/* iPad/iPhone: ระบบไฟล์ของ iOS ไม่รู้จักชนิดไฟล์ .kml → ถ้ากำหนด accept ไฟล์จะเป็นสีเทากดไม่ได้ · บน iOS จึงไม่จำกัดชนิด แล้วตรวจนามสกุลเอง */
+  const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(!iOS)inp.accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz";inp.hidden=true;inp.id="kmlImport";document.body.appendChild(inp);
+  inp.onchange=async()=>{const f=inp.files[0];inp.value="";if(!f)return;if(!/\.km[lz]$/i.test(f.name)){toast("เลือกไฟล์ .kml หรือ .kmz เท่านั้น");return}try{await kmlImport(f)}catch(e){toast("นำเข้า KML ไม่ได้: "+e.message)}}}
 
 /* ---------- 📤 ส่งออก Kneeboard → PowerPoint (แก้ได้ทุกชิ้น) · Excel · Word
    แอปคำนวณ (ทิศ/ระยะ/Radial-DME/MGRS/ความถี่) แล้วส่งให้ไปจัดหน้าต่อเองในโปรแกรม ---------- */
