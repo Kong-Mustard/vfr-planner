@@ -1725,32 +1725,39 @@ body.cl-on{overflow:hidden}
 @media (min-width:1000px){
  body.rib-on .rib{display:block}
  .rib{--rb-panel:var(--panel);--rb-ink:var(--ink);--rb-muted:var(--muted);--rb-line:var(--line);--rb-input:var(--input);--rb-acc:var(--accent,#2563eb);
-   background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10px rgba(0,0,0,.08));overflow:hidden;user-select:none}
- /* แถวแท็บ: ขีดใต้แท็บที่เปิด · สรุปชิดขวา */
- .rib-tabs{display:flex;align-items:center;gap:2px;padding:0 10px 0 6px;min-height:44px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,var(--ink) 8%)}
- .rib-tabs button[data-rt]{position:relative;border:0;background:none;border-radius:0;padding:12px 15px 11px;font:600 13.5px var(--f-body);color:var(--muted);min-height:0;box-shadow:none;transition:color .15s}
- .rib-tabs button[data-rt]:hover{color:var(--ink)}
- .rib-tabs button[data-rt].on{color:var(--rb-acc)}
- .rib-tabs button[data-rt].on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--rb-acc)}
+border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10px rgba(0,0,0,.08));overflow:hidden;user-select:none}
+ /* สีประจำแท็บ */
+ .rib[data-tab=route]{--rb-acc:#2563eb}.rib[data-tab=map]{--rb-acc:#0284c7}.rib[data-tab=ov]{--rb-acc:#0d9488}.rib[data-tab=ed]{--rb-acc:#d97706}.rib[data-tab=tools]{--rb-acc:#7c3aed}
+ .rib{background:linear-gradient(180deg,color-mix(in srgb,var(--rb-acc) 5%,var(--panel)),var(--panel) 70%)}
+ /* แถวแท็บ: แคปซูล + ไอคอน · สรุปชิดขวา */
+ .rib-tabs{display:flex;align-items:center;gap:4px;padding:7px 10px 7px 8px;min-height:50px;border-bottom:1px solid var(--line)}
+ .rib-tabs button[data-rt]{display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;background:none;border-radius:999px;padding:6px 14px 6px 11px;font:600 13px var(--f-body);color:var(--muted);min-height:0;box-shadow:none;transition:color .15s,background .15s}
+ .rib-tabs button[data-rt] svg{width:16px;height:16px;opacity:.8}
+ .rib-tabs button[data-rt]:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+ .rib-tabs button[data-rt].on{color:#fff;background:var(--rb-acc);box-shadow:0 2px 8px color-mix(in srgb,var(--rb-acc) 40%,transparent)}
+ .rib-tabs button[data-rt].on svg{opacity:1}
  .rib-tabs .rib-sp{flex:1;min-width:8px}
- .rib-tabs .rib-min{border:0;background:none;box-shadow:none;min-height:0;font:600 12px var(--f-body);color:var(--muted);padding:6px 8px;border-radius:8px}
+ .rib-tabs .rib-min{white-space:nowrap;border:0;background:none;box-shadow:none;min-height:0;font:600 12px var(--f-body);color:var(--muted);padding:6px 8px;border-radius:8px}
  .rib-tabs .rib-min:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
- .rib-body{display:flex;align-items:stretch;padding:8px 6px 0;min-height:88px;overflow-x:auto;scrollbar-width:thin}
+ .rib-body{display:flex;align-items:stretch;padding:10px 8px 0;min-height:92px;overflow-x:auto;scrollbar-width:thin;animation:ribIn .18s ease}
+ @keyframes ribIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
  .rib.min .rib-body{display:none}
- .rib-g{display:flex;flex-direction:column;padding:0 8px;position:relative}
- .rib-g+.rib-g::before{content:"";position:absolute;left:0;top:4px;bottom:10px;width:1px;background:var(--line)}
- .rib-gb{display:flex;align-items:flex-start;gap:2px;flex:1}
- .rib-gt{font:600 10.5px var(--f-body);letter-spacing:.04em;text-align:center;color:var(--muted);padding:3px 0 6px;white-space:nowrap}
+ .rib-g{display:flex;flex-direction:column;padding:0 10px;position:relative}
+ .rib-g+.rib-g::before{content:"";position:absolute;left:0;top:6px;bottom:12px;width:1px;background:linear-gradient(var(--line),var(--line) 70%,transparent)}
+ .rib-gb{display:flex;align-items:flex-start;gap:4px;flex:1}
+ .rib-gt{font:700 10px var(--f-body);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--muted);opacity:.8;padding:4px 0 7px;white-space:nowrap}
  .rib-gt:empty{display:none}
- /* ปุ่มใหญ่: ไอคอน + ชื่อ */
- .rib-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:62px;max-width:92px;padding:6px 7px 5px;border:1px solid transparent;border-radius:10px;background:none;box-shadow:none;color:var(--ink);font:500 11.5px/1.2 var(--f-body);text-align:center;min-height:0;cursor:pointer;transition:background .12s,border-color .12s}
- .rib-b i{font-style:normal;font-size:21px;line-height:26px;height:26px;display:grid;place-items:center;filter:saturate(.9)}
- .rib-b:hover{background:color-mix(in srgb,var(--rb-acc) 10%,transparent);border-color:color-mix(in srgb,var(--rb-acc) 30%,transparent)}
- .rib-b.on{background:color-mix(in srgb,var(--rb-acc) 18%,transparent);border-color:color-mix(in srgb,var(--rb-acc) 55%,transparent);color:var(--ink)}
- .rib-b:disabled{opacity:.35;cursor:default;background:none;border-color:transparent}
+ /* ปุ่มใหญ่: ไทล์ไอคอนสีตามแท็บ + ชื่อ */
+ .rib-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:64px;max-width:96px;padding:4px 6px 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:var(--ink);font:500 11.5px/1.2 var(--f-body);text-align:center;min-height:0;cursor:pointer}
+ .rib-b .ri{font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;color:var(--rb-acc);background:color-mix(in srgb,var(--rb-acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--rb-acc) 18%,transparent);transition:transform .12s,background .15s,color .15s,box-shadow .15s}
+ .rib-b:hover .ri{background:color-mix(in srgb,var(--rb-acc) 20%,transparent);transform:translateY(-1px)}
+ .rib-b:active .ri{transform:scale(.94)}
+ .rib-b.on .ri{background:var(--rb-acc);color:#fff;border-color:var(--rb-acc);box-shadow:0 3px 10px color-mix(in srgb,var(--rb-acc) 45%,transparent)}
+ .rib-b.on{background:none!important;color:var(--ink)!important}.rib-b.on>span{font-weight:700}
+ .rib-b:disabled{opacity:.35;cursor:default}.rib-b:disabled .ri{transform:none;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted);border-color:transparent}
  /* ชั้นข้อมูล: ชิปเปิด/ปิด สีตามชั้น */
  .rib-ov{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:3px 4px}
- .rib-b.sm{flex-direction:row;justify-content:flex-start;text-align:left;min-width:0;max-width:none;padding:3px 10px 3px 8px;font-size:12px;gap:7px;border-radius:999px;color:var(--muted)}
+ .rib-b.sm{flex-direction:row;justify-content:flex-start;text-align:left;min-width:0;max-width:none;padding:4px 11px 4px 9px;font-size:12px;gap:7px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--panel)}
  .rib-b.sm .dot{width:9px;height:9px;border-radius:50%;flex:none;border:2px solid var(--c,#94a3b8);background:transparent;box-sizing:border-box}
  .rib-b.sm:hover{color:var(--ink)}
  .rib-b.sm.on{color:var(--ink);background:color-mix(in srgb,var(--c,#94a3b8) 16%,transparent);border-color:color-mix(in srgb,var(--c,#94a3b8) 50%,transparent)}
@@ -1761,7 +1768,8 @@ body.cl-on{overflow:hidden}
    display:grid;grid-template-columns:minmax(170px,340px) minmax(170px,340px) auto;gap:3px 14px;align-items:start;margin:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
  .rib .routebox>.rt-row:has(#depIn){grid-area:1/1}.rib .routebox>#depRes{grid-area:2/1}
  .rib .routebox>.rt-row:has(#dstIn){grid-area:1/2}.rib .routebox>#dstRes{grid-area:2/2}
- .rib .routebox>.btns{grid-area:1/3;margin:0;display:flex;flex-wrap:nowrap;gap:6px;white-space:nowrap}.rib .routebox>.procsel{grid-column:1/-1}
+ .rib .routebox>.btns{grid-area:1/3;margin:0;display:flex;flex-wrap:nowrap;gap:6px;white-space:nowrap}
+ .rib .routebox #buildRoute{background:var(--rb-acc);border-color:var(--rb-acc);box-shadow:0 3px 10px color-mix(in srgb,var(--rb-acc) 40%,transparent)}.rib .routebox>.procsel{grid-column:1/-1}
  .rib .routebox .rt-row{display:flex;align-items:center;gap:8px;margin:0}
  .rib .routebox .rt-row input{flex:1;min-width:0;padding:8px 12px;font-size:14px;background:var(--rb-input);color:var(--rb-ink);border:1px solid var(--rb-line);border-radius:10px}
  .rib .routebox .rt-row input:focus{border-color:var(--rb-acc);outline:2px solid color-mix(in srgb,var(--rb-acc) 25%,transparent)}
@@ -1773,7 +1781,7 @@ body.cl-on{overflow:hidden}
  /* สรุประยะ/เวลา ชิดขวาของแถวแท็บ */
  .rib-sumslot{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px}
  .rib-sumslot .summary{display:flex;gap:4px;margin:0}
- .rib-sumslot .summary>div{display:flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:9px;background:var(--input);border:1px solid var(--line);min-height:0;box-shadow:none}
+ .rib-sumslot .summary>div{display:flex;flex-direction:row!important;align-items:baseline;white-space:nowrap;gap:6px;padding:4px 10px;border-radius:9px;background:var(--input);border:1px solid var(--line);min-height:0;box-shadow:none}
  .rib-sumslot .summary>div span{font-size:10.5px;color:var(--muted);text-transform:none}.rib-sumslot .summary>div b{font:700 14px var(--f-mono);color:var(--ink)}
  .rib-sumslot .summary>div.key{background:var(--rb-acc);border-color:var(--rb-acc)}.rib-sumslot .summary>div.key span{color:rgba(255,255,255,.85)}.rib-sumslot .summary>div.key b{color:#fff}
  .rib-sumslot .sum-in{display:flex!important;gap:6px;margin:0 0 0 2px}.rib-sumslot .sum-f{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;margin:0}
@@ -1795,6 +1803,25 @@ body.cl-on{overflow:hidden}
  body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .map-tools.collapsed .mt-body{display:flex}
  body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .vis-ctl{border:0;box-shadow:none;background:none}
 }
+
+/* ---------- พยากรณ์ความกดอากาศ (แท็บ 3) ---------- */
+.px-days{display:inline-flex;background:var(--input);border:1px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+.px-days button{border:0;background:none;box-shadow:none;min-height:30px;padding:4px 12px;border-radius:8px;font:600 12.5px var(--f-body);color:var(--muted)}
+.px-days button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.px-box{display:flex;flex-direction:column;gap:12px}
+.px-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.px-c{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--input);position:relative;overflow:hidden}
+.px-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.px-c h4{margin:0 0 4px;font:700 13px var(--f-body);display:flex;align-items:center;gap:6px}.px-c h4 small{font-weight:500;color:var(--muted)}
+.px-now{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.px-now b{font:800 24px var(--f-mono)}.px-now span{font:700 15px var(--f-mono);color:var(--muted)}
+.px-tr{font-size:12px;color:var(--muted);margin-top:2px}.px-tr .up{color:#16a34a}.px-tr .dn{color:#dc2626}
+.px-chart{width:100%;height:auto;display:block;background:var(--input);border:1px solid var(--line);border-radius:14px}
+.px-chart text{font:600 10.5px var(--f-body);fill:var(--muted)}.px-chart .px-grid{stroke:var(--line);stroke-width:1}
+.px-tblw{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:12px}
+.px-tbl{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+.px-tbl th,.px-tbl td{padding:5px 9px;text-align:center;border-bottom:1px solid var(--line)}.px-tbl thead th{background:var(--input);font-weight:700;position:sticky;top:0}
+.px-tbl td.t{text-align:left;color:var(--muted)}.px-tbl tr.day td{background:color-mix(in srgb,var(--accent) 8%,transparent);font-weight:700;color:var(--ink);text-align:left}
+.px-tbl td.h{font:700 13px var(--f-mono)}.px-tbl td.i{font:600 12.5px var(--f-mono);color:var(--muted)}.px-tbl tr.now td{background:color-mix(in srgb,#f59e0b 14%,transparent)}
 </style>
 </head>
 <body>
@@ -2030,6 +2057,12 @@ body.cl-on{overflow:hidden}
       <div class="btns"><button id="wxRoute">🔄 ดึงพยากรณ์ใหม่</button><button id="wxFill" hidden>ใส่ลม/อุณหภูมิลง NAV LOG</button></div></div>
     <p class="hint">เทียบ 3 โมเดล ณ เวลา ETA ของแต่ละจุดและระดับ ALT ของ leg · ปุ่ม "ใส่ลง NAV LOG" ใช้ค่าเฉลี่ยของโมเดลเป็นค่าตั้งต้นคร่าวๆ — แก้ได้ในแท็บ NAVLOG หลังเช็คอากาศจริง</p>
     <div class="tablewrap"><table id="wxRouteTbl"><tbody><tr><td class="hint" style="padding:14px">กด "ดึงพยากรณ์ตามเส้นทาง"</td></tr></tbody></table></div>
+  </div>
+  <div class="card section" id="pxCard">
+    <div class="sechead"><h2 class="hd hd-sky">📈 พยากรณ์ความกดอากาศ</h2>
+      <div class="btns"><div class="px-days" role="group" aria-label="ช่วงเวลา"><button type="button" data-pxh="24">24 ชม.</button><button type="button" data-pxh="48" class="on">48 ชม.</button><button type="button" data-pxh="72">72 ชม.</button></div><button id="pxRefresh" type="button">🔄 ดึงใหม่</button></div></div>
+    <p class="hint">ความกดอากาศระดับน้ำทะเล (MSL) จากโมเดลพยากรณ์ ใช้ดูแนวโน้มล่วงหน้า · ค่าตั้งเครื่องจริงใช้ QNH จาก ATIS / METAR</p>
+    <div id="pxBox" class="px-box"><p class="hint">ยังไม่มีเส้นทาง</p></div>
   </div>
   <div class="card section mn-card" id="moonCard">
     <div class="sechead"><h2 class="hd hd-indigo">🌙 ดวงจันทร์ &amp; แสงสว่าง</h2><label class="mn-date">วันที่<input id="mnDate" type="date"></label></div>
@@ -7743,7 +7776,7 @@ const RIB_T=[
    ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(true)],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
-   ["จุดของฉัน",[["mypts","📂","จุดของฉัน / แผนที่บันทึก",()=>plOpen(!document.body.classList.contains("pl-open")),()=>document.body.classList.contains("pl-open")]]],
+   ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!document.body.classList.contains("pl-open")),()=>document.body.classList.contains("pl-open")]]],
    ["ตั้งค่า",[["visp","◧","ตั้งค่าเพิ่ม",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
  ["ed","Editors",[
    ["สร้าง / แก้ไข",[["pin","📌","ปักหมุด",()=>ribClick(".pin-ctl a"),()=>!!ribA(".pin-ctl a.on")],["draw","📏","วาด / วัด",()=>ribClick(".draw-ctl a"),()=>!!ribA(".draw-ctl a.on")||document.body.classList.contains("dr-mode")],["bx","⬚","เลือกพื้นที่",()=>ribClick(".bx-ctl a"),()=>!!ribA(".bx-ctl a.on")],["ink","✏️","ปากกา",()=>ribClick(".ink-ctl a"),()=>!!ribA(".ink-ctl a.on")]]],
@@ -7753,14 +7786,40 @@ const RIB_T=[
    ["เอกสาร",[["fpl","📄","Flight Plan PDF",()=>ribClick("#fplOpen")],["kb","🗒","Kneeboard",()=>ribClick("#kneePdf")]]],
    ["ส่งออก / นำเข้า",[["dtd","💾","ไฟล์ DTD",()=>{if(typeof dtdOpen==="function")dtdOpen()}],["kmlo","🌍","ส่งออก KML",()=>kmlExport("all")],["kmli","📥","นำเข้า KML",()=>ribClick("#kmlImport")]]],
    ["แผนที่",[["off","⬇","ออฟไลน์",()=>ribClick(".off-ctl a")]]]]]];
-function ribBtn(id,ic,t,on,en,sm){return`<button type="button" class="rib-b${sm?" sm":""}${on?" on":""}" data-rb="${id}"${en===false?" disabled":""} title="${esc(t)}"><i>${ic}</i><span>${esc(t)}</span></button>`}
+const RIB_IC={zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/>',
+ fit:'<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="3"/>',
+ north:'<circle cx="12" cy="12" r="9"/><path d="M12 5l2.6 7H9.4z" fill="currentColor"/><path d="M12 19l-2.6-7h5.2z"/>',
+ rt:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
+ "base:sat":'<rect x="9" y="9" width="6" height="6" rx="1" transform="rotate(45 12 12)"/><path d="M4 8l4-4 3 3-4 4zM20 16l-4 4-3-3 4-4zM5 19a5 5 0 0 0-2-4"/>',
+ "base:topo":'<path d="M3 20l6-10 4 6 3-4 5 8z"/><path d="M7.5 12.5l1.5 1 1.5-1"/>',"base:osm":'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ "base:chart":'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 16l3-3 2 2 3-3"/>',
+ "3d":'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',full:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+ fly:'<path d="M2 16l20-6-20-6 3 6zM5 10h7"/>',visp:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ allon:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',route:'<path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-10 6-10"/>',
+ mypts:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/>',
+ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+ draw:'<path d="M21.3 15.3L8.7 2.7a1 1 0 0 0-1.4 0L2.7 7.3a1 1 0 0 0 0 1.4l12.6 12.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4z"/><path d="M7.5 10.5l2-2M10.5 13.5l2-2M13.5 16.5l2-2"/>',
+ bx:'<path d="M5 3h2M11 3h2M17 3h2M21 5v2M21 11v2M21 17v2M19 21h-2M13 21h-2M7 21H5M3 19v-2M3 13v-2M3 7V5"/><path d="M9 9h6v6H9z" opacity=".55"/>',
+ ink:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+ redo:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',prof:'<path d="M3 3v18h18"/><path d="M7 15l4-6 3 4 3-5 3 7"/>',
+ fpl:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+ kb:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/>',
+ dtd:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+ kmlo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ kmli:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ off:'<path d="M20 16.6A4.5 4.5 0 0 0 17.5 8h-1.3A7 7 0 1 0 4 14.9"/><path d="M12 12v9M8 17l4 4 4-4"/>',
+ t_route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',t_map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ t_ov:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',t_ed:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ t_tools:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'};
+const ribSvg=k=>RIB_IC[k]?`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RIB_IC[k]}</svg>`:"";
+function ribBtn(id,ic,t,on,en,sm){return`<button type="button" class="rib-b${sm?" sm":""}${on?" on":""}" data-rb="${id}"${en===false?" disabled":""} title="${esc(t)}"><i class="ri">${ribSvg(id)||ic}</i><span>${esc(t)}</span></button>`}
 function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2].map(([gt,items,kind])=>{let body;
     if(kind==="route")body=`<div class="rib-route"></div>`;
     else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
     return`<div class="rib-g"><div class="rib-gb">${body}</div><div class="rib-gt">${esc(gt)}</div></div>`}).join("")}
 function ribFind(id){for(const T of RIB_T)for(const [,items] of T[2]){if(!items)continue;const L=typeof items==="function"?items():items;const x=L.find(b=>b[0]===id);if(x)return x}return null}
-function ribPaint(){const r=document.getElementById("rib");if(!r||!RIB.on)return;r.classList.toggle("min",!!RIB.min);
+function ribPaint(){const r=document.getElementById("rib");if(!r||!RIB.on)return;r.classList.toggle("min",!!RIB.min);r.dataset.tab=RIB.tab;
   r.querySelectorAll(".rib-tabs [data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===RIB.tab&&!RIB.min));const mb=r.querySelector("[data-rmin]");if(mb)mb.textContent=RIB.min?"▾ ขยาย":"▴ ยุบ";
   r.querySelector(".rib-body").innerHTML=ribGroups();ribDock()}
 /* ย้ายช่องต้นทาง/ปลายทาง + สรุประยะ/เวลา จากแผงลอยซ้ายมาไว้ในแถบเมนู (คอม) · มือถือ/จอแคบ ย้ายกลับที่เดิม
@@ -7788,7 +7847,7 @@ function ribApply(){let r=document.getElementById("rib");const top=document.quer
       if(t.dataset.ov){const k=t.dataset.ov;let on=false;try{on=visOn(k)}catch(_){}ribOvSet(k,!on);ribSync();return}
       if(t.dataset.rb){const x=ribFind(t.dataset.rb);if(x){try{x[3]()}catch(err){console.error(err);toast("ทำคำสั่งไม่ได้: "+err.message)}setTimeout(ribSync,60)}}})}
   document.body.classList.toggle("rib-on",!!RIB.on);
-  r.innerHTML=`<div class="rib-tabs" role="tablist">${RIB_T.map(t=>`<button type="button" role="tab" data-rt="${t[0]}">${t[1]}</button>`).join("")}<span class="rib-sp"></span><span class="rib-sumslot"></span><button type="button" class="rib-min" data-rmin title="ยุบ/ขยายแถบเมนู (หรือคลิกแท็บที่เปิดอยู่)">▴ ยุบ</button></div><div class="rib-body"></div>`;
+  r.innerHTML=`<div class="rib-tabs" role="tablist">${RIB_T.map(t=>`<button type="button" role="tab" data-rt="${t[0]}">${ribSvg("t_"+t[0])}<span>${t[1]}</span></button>`).join("")}<span class="rib-sp"></span><span class="rib-sumslot"></span><button type="button" class="rib-min" data-rmin title="ยุบ/ขยายแถบเมนู (หรือคลิกแท็บที่เปิดอยู่)">▴ ยุบ</button></div><div class="rib-body"></div>`;
   ribPaint();ribDock();setTimeout(()=>{try{map.invalidateSize()}catch(e){}},50)}
 ribApply();
 /* สถานะปุ่ม (ปักหมุด/วาด/ย้อนกลับ ฯลฯ) เปลี่ยนจากที่อื่น → วาดแถบใหม่ */
@@ -7796,6 +7855,44 @@ ribApply();
  new MutationObserver(sch).observe(map.getContainer(),{subtree:true,attributes:true,attributeFilter:["class"]});
  new MutationObserver(sch).observe(document.body,{attributes:true,attributeFilter:["class"]});
  const vs=visSync;visSync=function(){const r=vs.apply(this,arguments);sch();return r}}
+
+/* ---------- 📈 พยากรณ์ความกดอากาศ (Open-Meteo · pressure_msl) — ต้นทาง/ปลายทาง · hPa + inHg ---------- */
+const PX={h:48,data:null,key:""};const PX_COL=["#2563eb","#db2777","#16a34a","#f59e0b"];
+function pxPts(){const W=state.wps.filter(w=>isFinite(+w.lat)&&isFinite(+w.lon));if(!W.length)return[];const P=[{n:W[0].name,lat:+W[0].lat,lon:+W[0].lon,k:"ต้นทาง"}];
+  const l=W[W.length-1];if(W.length>1&&gcDistNm([+W[0].lat,+W[0].lon],[+l.lat,+l.lon])>3)P.push({n:l.name,lat:+l.lat,lon:+l.lon,k:"ปลายทาง"});return P}
+const pxIn=h=>h/HPA_PER_INHG;
+async function pxLoad(force){const box=$("#pxBox");if(!box)return;const P=pxPts();if(!P.length){box.innerHTML='<p class="hint">ยังไม่มีเส้นทาง — สร้างเส้นทางในแท็บ 1 ก่อน</p>';return}
+  const key=P.map(p=>p.lat.toFixed(3)+","+p.lon.toFixed(3)).join(";");if(!force&&PX.data&&PX.key===key&&Date.now()-PX.at<30*60000){pxRender();return}
+  box.innerHTML='<p class="hint">กำลังดึงพยากรณ์ความกดอากาศ…</p>';
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p.lat.toFixed(3)).join(",")}&longitude=${P.map(p=>p.lon.toFixed(3)).join(",")}&hourly=pressure_msl&timezone=Asia%2FBangkok&forecast_days=4`);
+    const d=await r.json();if(d.error)throw Error(d.reason);const A=Array.isArray(d)?d:[d];
+    PX.data=P.map((p,i)=>({...p,t:A[i].hourly.time,v:A[i].hourly.pressure_msl}));PX.key=key;PX.at=Date.now();pxRender()}
+  catch(e){box.innerHTML=`<p class="hint">${navigator.onLine?"ดึงพยากรณ์ความกดอากาศไม่ได้ตอนนี้ (เซิร์ฟเวอร์ไม่ตอบ) — กด 🔄 ดึงใหม่":"ไม่ได้ต่อเน็ต — ดึงพยากรณ์ไม่ได้"}</p>`}}
+function pxRender(){const box=$("#pxBox");if(!box||!PX.data)return;const nowS=new Date().toLocaleString("sv-SE",{timeZone:"Asia/Bangkok"}).slice(0,13).replace(" ","T")+":00";
+  const T=PX.data[0].t,i0=Math.max(0,T.indexOf(nowS)),i1=Math.min(T.length-1,i0+PX.h),idx=[];for(let i=i0;i<=i1;i++)idx.push(i);
+  const D=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."],day=s=>{const d=new Date(s+":00+07:00");return`${D[d.getDay()]} ${d.getDate()}`};
+  /* การ์ดสรุปต่อจุด: ตอนนี้ · แนวโน้ม 3 ชม. · ต่ำสุด/สูงสุดในช่วง */
+  const cards=PX.data.map((p,k)=>{const v=p.v[i0],v3=p.v[Math.min(i1,i0+3)],dv=v!=null&&v3!=null?v3-v:0,R=idx.map(i=>p.v[i]).filter(x=>x!=null);
+    const mn=Math.min(...R),mx=Math.max(...R),tr=Math.abs(dv)<.5?"คงที่":dv>0?`<span class="up">▲ ขึ้น ${dv.toFixed(1)} hPa</span>`:`<span class="dn">▼ ลง ${(-dv).toFixed(1)} hPa</span>`;
+    return`<div class="px-c" style="--c:${PX_COL[k]}"><h4>${esc(p.n)} <small>${p.k}</small></h4><div class="px-now"><b>${v!=null?Math.round(v):"–"} hPa</b><span>${v!=null?pxIn(v).toFixed(2):"–"} inHg</span></div>
+      <div class="px-tr">3 ชม. ข้างหน้า: ${tr} · ช่วง ${PX.h} ชม.: ${Math.round(mn)}–${Math.round(mx)} hPa (${pxIn(mn).toFixed(2)}–${pxIn(mx).toFixed(2)})</div></div>`}).join("");
+  /* กราฟ: แกนซ้าย hPa · แกนขวา inHg */
+  const W=1000,H=250,L=50,Rr=56,Tp=28,B=34,all=PX.data.flatMap(p=>idx.map(i=>p.v[i])).filter(x=>x!=null);let lo=Math.floor(Math.min(...all)-1),hi=Math.ceil(Math.max(...all)+1);if(hi-lo<4){lo-=1;hi+=1}
+  const X=j=>L+(W-L-Rr)*j/Math.max(1,idx.length-1),Y=v=>Tp+(H-Tp-B)*(hi-v)/(hi-lo);let g="";
+  const st=Math.max(1,Math.round((hi-lo)/5));for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){g+=`<line class="px-grid" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text><text x="${W-Rr+6}" y="${Y(v)+4}">${pxIn(v).toFixed(2)}</text>`}
+  idx.forEach((i,j)=>{const hh=+T[i].slice(11,13);if(hh===0){g+=`<line class="px-grid" x1="${X(j)}" x2="${X(j)}" y1="${Tp}" y2="${H-B}" stroke-dasharray="3 3"/><text x="${X(j)+3}" y="${H-B+24}" style="fill:var(--ink)">${day(T[i])}</text>`}
+    if(hh%6===0)g+=`<text x="${X(j)}" y="${H-B+12}" text-anchor="middle">${String(hh).padStart(2,"0")}</text>`});
+  PX.data.forEach((p,k)=>{const pts=idx.map((i,j)=>p.v[i]==null?null:`${X(j).toFixed(1)},${Y(p.v[i]).toFixed(1)}`).filter(Boolean);g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${PX_COL[k]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`});
+  g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Tp}" y2="${H-B}" stroke="#f59e0b" stroke-width="2"/><text x="${X(0)+5}" y="${Tp+11}" style="fill:#f59e0b">ตอนนี้</text><text x="${L-6}" y="${Tp-14}" text-anchor="end">hPa</text><text x="${W-Rr+6}" y="${Tp-14}">inHg</text>`;
+  const chart=`<svg class="px-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟพยากรณ์ความกดอากาศ">${g}</svg>`;
+  /* ตาราง ทุก 3 ชม. */
+  let last="",rows="";idx.filter((i,j)=>j===0||+T[i].slice(11,13)%3===0).forEach(i=>{const dd=day(T[i]);if(dd!==last){rows+=`<tr class="day"><td colspan="${1+PX.data.length*2}">${dd}</td></tr>`;last=dd}
+    rows+=`<tr${i===i0?' class="now"':""}><td class="t">${T[i].slice(11,16)}${i===i0?" · ตอนนี้":""}</td>${PX.data.map(p=>{const v=p.v[i];return`<td class="h">${v!=null?Math.round(v):"–"}</td><td class="i">${v!=null?pxIn(v).toFixed(2):"–"}</td>`}).join("")}</tr>`});
+  const tbl=`<div class="px-tblw"><table class="px-tbl"><thead><tr><th rowspan="2">เวลา</th>${PX.data.map((p,k)=>`<th colspan="2" style="color:${PX_COL[k]}">${esc(p.n)}</th>`).join("")}</tr><tr>${PX.data.map(()=>"<th>hPa</th><th>inHg</th>").join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  box.innerHTML=`<div class="px-cards">${cards}</div>${chart}${tbl}`}
+$("#pxRefresh").onclick=()=>pxLoad(true);
+document.querySelector("#pxCard .px-days").addEventListener("click",e=>{const b=e.target.closest("[data-pxh]");if(!b)return;PX.h=+b.dataset.pxh;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pxRender()});
+document.addEventListener("click",e=>{if(e.target.closest('.rail .tab[data-tab="wx"]'))setTimeout(()=>pxLoad(false),80)});
 </script>
 </body>
 </html>
