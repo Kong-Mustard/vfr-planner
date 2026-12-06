@@ -1723,8 +1723,7 @@ body.cl-on{overflow:hidden}
 /* ---------- แถบเมนูแบบ FalconView (Ribbon) — แท็บ 1 บนคอม (จอกว้าง ≥ 1000px) ---------- */
 .rib{display:none}
 @media (min-width:1000px){
- body.rib-on .rib,.rib.off{display:block}
- .rib.off{background:none;border:0;box-shadow:none}.rib.off .rib-tabs{background:none;border:0;padding:0}
+ body.rib-on .rib{display:block}
  .rib{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden;user-select:none}
  .rib-tabs{display:flex;align-items:flex-end;gap:2px;padding:6px 10px 0;background:var(--input);border-bottom:1px solid var(--line)}
  .rib-tabs button{border:1px solid transparent;border-bottom:0;background:none;border-radius:9px 9px 0 0;padding:6px 16px 7px;font:600 13.5px var(--f-body);color:var(--ink);opacity:.75;min-height:0;box-shadow:none}
@@ -1732,6 +1731,24 @@ body.cl-on{overflow:hidden}
  .rib-tabs button.on{opacity:1;background:var(--panel);border-color:var(--line);position:relative;top:1px;color:#2563eb}
  .rib-tabs .rib-sp{flex:1}
  .rib-tabs .rib-min{font-size:12px;padding:4px 10px;opacity:.6}
+ /* แผงลอยซ้ายเดิม: ย้ายของเข้าแถบเมนูแล้ว → ซ่อน · แผนที่กว้างเต็ม */
+ body.rib-dock .top>.side,body.rib-dock .jumpbar .jb-side{display:none!important}
+ .rib-route{padding:2px 4px 0}
+ .rib .routebox{display:grid;grid-template-columns:minmax(230px,330px) minmax(230px,330px) auto;gap:2px 12px;align-items:start;margin:0;padding:0;background:none;border:0;box-shadow:none}
+ .rib .routebox>.rt-row:has(#depIn){grid-area:1/1}.rib .routebox>#depRes{grid-area:2/1}
+ .rib .routebox>.rt-row:has(#dstIn){grid-area:1/2}.rib .routebox>#dstRes{grid-area:2/2}
+ .rib .routebox>.btns{grid-area:1/3;margin:0;display:flex;gap:6px}.rib .routebox>.procsel{grid-column:1/-1}
+ .rib .routebox .rt-row{display:flex;align-items:center;gap:8px;margin:0}.rib .routebox .rt-row input{flex:1;min-width:0;padding:7px 10px;font-size:14px}
+ .rib .routebox .rlab{white-space:nowrap;font-size:13px}.rib .routebox .res{font-size:11.5px;min-height:15px;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rib .routebox .btns button{min-height:34px;padding:6px 14px}
+ .rib-sumslot{display:flex;align-items:center;gap:8px;padding:0 6px 4px;font-size:12.5px}
+ .rib-sumslot .summary{display:flex;gap:4px;margin:0}.rib-sumslot .summary>div{display:flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:8px;background:var(--panel);border:1px solid var(--line);min-height:0}
+ .rib-sumslot .summary>div span{font-size:11px;opacity:.7}.rib-sumslot .summary>div b{font-size:14px}
+ .rib-sumslot .summary>div.key{background:#2563eb;color:#fff;border-color:#2563eb}.rib-sumslot .summary>div.key span{opacity:.85}
+ .rib-sumslot .sum-in{display:flex!important;gap:8px;margin:0}.rib-sumslot .sum-f{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;margin:0}.rib-sumslot #sDepHint{display:none}
+ .rib-tabs{align-items:center}.rib-tabs button[data-rt]{align-self:flex-end}.rib-sumslot .sum-f>span:first-child{font-size:11px;opacity:.7;white-space:nowrap}
+ .rib-sumslot .sum-fi{min-height:0;padding:0 6px;border-radius:8px}.rib-sumslot .sum-fi input{width:64px;padding:3px 4px;font-size:13.5px;min-height:28px}.rib-sumslot #sDep{width:92px}
+ .rib-sumslot .example{margin:0}
  .rib-body{display:flex;align-items:stretch;gap:0;padding:6px 6px 0;min-height:86px;overflow-x:auto}
  .rib.min .rib-body{display:none}
  .rib-g{display:flex;flex-direction:column;border-right:1px solid var(--line);padding:0 6px}
@@ -6311,7 +6328,7 @@ try{const b=localStorage.getItem("vfr_base");if(b)baseSet(b)}catch(e){}
   if(d&&b){if(n>=ACK_N)d.remove();else{b.textContent=`✓ รับทราบ (${n}/${ACK_N})`;b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();n++;try{localStorage.setItem("vfr_ack_n",n)}catch(er){}
     toast(n>=ACK_N?"รับทราบครบ 15 ครั้ง — แถบนี้จะไม่ขึ้นอีก":`รับทราบ ${n}/${ACK_N}`);d.remove()})}}}
 /* ---------- boot ---------- */
-function fitPad(){return innerWidth>=1000&&!$(".top>.side").classList.contains("collapsed")&&!document.body.classList.contains("mapfull")&&!document.body.classList.contains("printing")?{paddingTopLeft:[430,40],paddingBottomRight:[60,40]}:{padding:[40,40]}}
+function fitPad(){return innerWidth>=1000&&!document.body.classList.contains("rib-dock")&&!$(".top>.side").classList.contains("collapsed")&&!document.body.classList.contains("mapfull")&&!document.body.classList.contains("printing")?{paddingTopLeft:[430,40],paddingBottomRight:[60,40]}:{padding:[40,40]}}
 function fit(){if(state.wps.length>1)map.fitBounds(state.wps.map(w=>[w.lat,w.lon]),fitPad());else if(state.wps.length)map.setView([state.wps[0].lat,state.wps[0].lon],11)}
 state=store.get("vfr_current");state=state&&typeof state==="object"?planClean(state):JSON.parse(JSON.stringify(EXAMPLE));
 if(!state.g)state.g={...EXAMPLE.g};
@@ -7675,7 +7692,7 @@ function kbApList(KL,pv){const box=pv.querySelector("#kcAps");if(!box)return;con
 /* ---------- แถบเมนูแบบ FalconView (Ribbon) — แท็บ 1 บนคอม ----------
    ปุ่มทุกปุ่มเรียกปุ่ม/ฟังก์ชันเดิมของแอป (ไม่มีระบบใหม่ซ้อน) · ปุ่มลอยบนแผนที่ถูกซ่อนเมื่อเปิดแถบเมนู แต่กลับมาตอนเต็มจอ/โหมดบิน
    ค่าที่จำ: vfr_rib = {on, tab, min} */
-const RIB=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("vfr_rib")||"{}")}catch(e){}return{on:true,tab:"map",min:false,...o}})();
+const RIB=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("vfr_rib")||"{}")}catch(e){}return{tab:"route",min:false,...o,on:true}})();
 function ribSave(){try{localStorage.setItem("vfr_rib",JSON.stringify(RIB))}catch(e){}}
 function ribA(q){return map.getContainer().querySelector(q)}
 function ribClick(q){const a=typeof q==="string"?(ribA(q)||document.querySelector(q)):q;if(a){a.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}else toast("ไม่พบคำสั่งนี้")}
@@ -7684,6 +7701,8 @@ const RIB_OV=[["ap","สนามบิน / ฮ.","#ef4444"],["ctr","CTR / ATZ 
   ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#111827"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["sav","สิ่งกีดขวาง/พื้นที่ฝึก","#8b5cf6"],["lbl","ชื่อสถานที่","#94a3b8"]];
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
 const RIB_T=[
+ ["route","Route",[
+   ["เส้นทาง",null,"route"]]],
  ["map","Map",[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
@@ -7691,24 +7710,39 @@ const RIB_T=[
    ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(true)],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
+   ["จุดของฉัน",[["mypts","📂","จุดของฉัน / แผนที่บันทึก",()=>plOpen(!document.body.classList.contains("pl-open")),()=>document.body.classList.contains("pl-open")]]],
    ["ตั้งค่า",[["visp","◧","ตั้งค่าเพิ่ม",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
  ["ed","Editors",[
    ["สร้าง / แก้ไข",[["pin","📌","ปักหมุด",()=>ribClick(".pin-ctl a"),()=>!!ribA(".pin-ctl a.on")],["draw","📏","วาด / วัด",()=>ribClick(".draw-ctl a"),()=>!!ribA(".draw-ctl a.on")||document.body.classList.contains("dr-mode")],["bx","⬚","เลือกพื้นที่",()=>ribClick(".bx-ctl a"),()=>!!ribA(".bx-ctl a.on")],["ink","✏️","ปากกา",()=>ribClick(".ink-ctl a"),()=>!!ribA(".ink-ctl a.on")]]],
    ["ประวัติ",[["undo","↶","ย้อนกลับ",()=>ribClick("#btnUndo"),null,()=>!(document.getElementById("btnUndo")||{classList:{contains:()=>1}}).classList.contains("off")],["redo","↷","ทำซ้ำ",()=>ribClick("#btnRedo"),null,()=>!(document.getElementById("btnRedo")||{classList:{contains:()=>1}}).classList.contains("off")]]],
-   ["วิเคราะห์",[["prof","⛰","ความสูงเส้นทาง",()=>ribClick(".pf-ctl a")],["sim","🧪","จำลองการบิน",()=>ribClick("#simFly")]]]]],
+   ["วิเคราะห์",[["prof","⛰","ความสูงเส้นทาง",()=>ribClick(".pf-ctl a")]]]]],
  ["tools","Tools",[
    ["เอกสาร",[["fpl","📄","Flight Plan PDF",()=>ribClick("#fplOpen")],["kb","🗒","Kneeboard",()=>ribClick("#kneePdf")]]],
    ["ส่งออก / นำเข้า",[["dtd","💾","ไฟล์ DTD",()=>{if(typeof dtdOpen==="function")dtdOpen()}],["kmlo","🌍","ส่งออก KML",()=>kmlExport("all")],["kmli","📥","นำเข้า KML",()=>ribClick("#kmlImport")]]],
-   ["แผนที่",[["off","⬇","ออฟไลน์",()=>ribClick(".off-ctl a")]]],
-   ["แถบเมนู",[["ribOff","🗗","ปุ่มลอยแบบเดิม",()=>{RIB.on=false;ribSave();ribApply()}]]]]]];
+   ["แผนที่",[["off","⬇","ออฟไลน์",()=>ribClick(".off-ctl a")]]]]]];
 function ribBtn(id,ic,t,on,en,sm){return`<button type="button" class="rib-b${sm?" sm":""}${on?" on":""}" data-rb="${id}"${en===false?" disabled":""} title="${esc(t)}"><i>${ic}</i><span>${esc(t)}</span></button>`}
 function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2].map(([gt,items,kind])=>{let body;
-    if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
+    if(kind==="route")body=`<div class="rib-route"></div>`;
+    else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
     return`<div class="rib-g"><div class="rib-gb">${body}</div><div class="rib-gt">${esc(gt)}</div></div>`}).join("")}
 function ribFind(id){for(const T of RIB_T)for(const [,items] of T[2]){if(!items)continue;const L=typeof items==="function"?items():items;const x=L.find(b=>b[0]===id);if(x)return x}return null}
 function ribPaint(){const r=document.getElementById("rib");if(!r||!RIB.on)return;r.classList.toggle("min",!!RIB.min);
-  r.querySelectorAll(".rib-tabs [data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===RIB.tab&&!RIB.min));r.querySelector(".rib-body").innerHTML=ribGroups()}
+  r.querySelectorAll(".rib-tabs [data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===RIB.tab&&!RIB.min));const mb=r.querySelector("[data-rmin]");if(mb)mb.textContent=RIB.min?"▾ ขยาย":"▴ ยุบ";
+  r.querySelector(".rib-body").innerHTML=ribGroups();ribDock()}
+/* ย้ายช่องต้นทาง/ปลายทาง + สรุประยะ/เวลา จากแผงลอยซ้ายมาไว้ในแถบเมนู (คอม) · มือถือ/จอแคบ ย้ายกลับที่เดิม
+   ย้าย element เดิม (id/ตัวจัดการเหตุการณ์เดิมตามไปด้วย) — ไม่สร้างช่องซ้ำ */
+const RIB_MQ=matchMedia("(min-width:1000px)");let RIB_HOME=null;
+function ribDock(){const side=document.querySelector(".top>.side"),r=document.getElementById("rib");if(!side||!r)return;
+  if(!RIB_HOME){RIB_HOME={};[["rb",".routebox"],["sm",".summary.sum3"],["si",".sum-in"],["ex","#exampleTag"]].forEach(([k,q])=>{const el=side.querySelector(q);if(el){const ph=document.createComment("rib:"+k);el.parentNode.insertBefore(ph,el);RIB_HOME[k]={el,ph}}})}
+  const dock=RIB_MQ.matches;document.body.classList.toggle("rib-dock",dock);
+  if(dock){const rt=r.querySelector(".rib-route"),ss=r.querySelector(".rib-sumslot");
+    /* แท็บอื่นเปิดอยู่: เก็บช่องไว้ในที่ซ่อนในแถบเมนู (ต้องอยู่ใน DOM เสมอ — โค้ดเดิมอ่าน/เขียน #depIn ตลอด) */
+    let park=r.querySelector(".rib-park");if(!park){park=document.createElement("div");park.className="rib-park";park.hidden=true;r.appendChild(park)}
+    const dst=rt||park;if(RIB_HOME.rb&&RIB_HOME.rb.el.parentNode!==dst)dst.appendChild(RIB_HOME.rb.el);
+    if(ss)["ex","sm","si"].forEach(k=>{const h=RIB_HOME[k];if(h&&h.el.parentNode!==ss)ss.appendChild(h.el)})}
+  else Object.values(RIB_HOME).forEach(h=>{if(h.el.parentNode!==h.ph.parentNode)h.ph.parentNode.insertBefore(h.el,h.ph.nextSibling)})}
+RIB_MQ.addEventListener("change",()=>{ribDock();setTimeout(()=>{try{map.invalidateSize()}catch(e){}},60)});
 /* อัปเดตสถานะปุ่มในที่ (ไม่สร้างปุ่มใหม่ — กันคลิกหลุดระหว่างกด) */
 function ribSync(){const r=document.getElementById("rib");if(!r||!RIB.on||RIB.min)return;
   r.querySelectorAll("[data-rb]").forEach(b=>{const x=ribFind(b.dataset.rb);if(!x)return;let on=false,en=true;try{on=x[4]?!!x[4]():false;en=x[5]?!!x[5]():true}catch(e){}b.classList.toggle("on",on);b.disabled=!en});
@@ -7718,13 +7752,11 @@ function ribApply(){let r=document.getElementById("rib");const top=document.quer
     r.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
       if(t.dataset.rt){if(RIB.tab===t.dataset.rt&&!RIB.min)RIB.min=true;else{RIB.tab=t.dataset.rt;RIB.min=false}ribSave();ribPaint();return}
       if(t.dataset.rmin!=null){RIB.min=!RIB.min;ribSave();ribPaint();return}
-      if(t.dataset.ron!=null){RIB.on=true;ribSave();ribApply();return}
       if(t.dataset.ov){const k=t.dataset.ov;let on=false;try{on=visOn(k)}catch(_){}ribOvSet(k,!on);ribSync();return}
       if(t.dataset.rb){const x=ribFind(t.dataset.rb);if(x){try{x[3]()}catch(err){console.error(err);toast("ทำคำสั่งไม่ได้: "+err.message)}setTimeout(ribSync,60)}}})}
-  document.body.classList.toggle("rib-on",!!RIB.on);r.classList.toggle("off",!RIB.on);
-  r.innerHTML=RIB.on?`<div class="rib-tabs" role="tablist">${RIB_T.map(t=>`<button type="button" role="tab" data-rt="${t[0]}">${t[1]}</button>`).join("")}<span class="rib-sp"></span><button type="button" class="rib-min" data-rmin title="ยุบ/ขยายแถบเมนู (หรือคลิกแท็บที่เปิดอยู่)">${RIB.min?"▾ ขยาย":"▴ ยุบ"}</button></div><div class="rib-body"></div>`
-    :`<div class="rib-tabs"><span class="rib-sp"></span><button type="button" class="rib-min" data-ron>☰ ใช้แถบเมนูแบบ FalconView</button></div>`;
-  if(RIB.on)ribPaint();setTimeout(()=>{try{map.invalidateSize()}catch(e){}},50)}
+  document.body.classList.toggle("rib-on",!!RIB.on);
+  r.innerHTML=`<div class="rib-tabs" role="tablist">${RIB_T.map(t=>`<button type="button" role="tab" data-rt="${t[0]}">${t[1]}</button>`).join("")}<span class="rib-sp"></span><span class="rib-sumslot"></span><button type="button" class="rib-min" data-rmin title="ยุบ/ขยายแถบเมนู (หรือคลิกแท็บที่เปิดอยู่)">▴ ยุบ</button></div><div class="rib-body"></div>`;
+  ribPaint();ribDock();setTimeout(()=>{try{map.invalidateSize()}catch(e){}},50)}
 ribApply();
 /* สถานะปุ่ม (ปักหมุด/วาด/ย้อนกลับ ฯลฯ) เปลี่ยนจากที่อื่น → วาดแถบใหม่ */
 {let tm=0;const sch=()=>{clearTimeout(tm);tm=setTimeout(ribSync,80)};
