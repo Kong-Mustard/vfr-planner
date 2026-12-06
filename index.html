@@ -1724,47 +1724,67 @@ body.cl-on{overflow:hidden}
 .rib{display:none}
 @media (min-width:1000px){
  body.rib-on .rib{display:block}
- .rib{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden;user-select:none}
- .rib-tabs{display:flex;align-items:flex-end;gap:2px;padding:6px 10px 0;background:var(--input);border-bottom:1px solid var(--line)}
- .rib-tabs button{border:1px solid transparent;border-bottom:0;background:none;border-radius:9px 9px 0 0;padding:6px 16px 7px;font:600 13.5px var(--f-body);color:var(--ink);opacity:.75;min-height:0;box-shadow:none}
- .rib-tabs button:hover{opacity:1;background:rgba(127,127,127,.08)}
- .rib-tabs button.on{opacity:1;background:var(--panel);border-color:var(--line);position:relative;top:1px;color:#2563eb}
- .rib-tabs .rib-sp{flex:1}
- .rib-tabs .rib-min{font-size:12px;padding:4px 10px;opacity:.6}
- /* แผงลอยซ้ายเดิม: ย้ายของเข้าแถบเมนูแล้ว → ซ่อน · แผนที่กว้างเต็ม */
- body.rib-dock .top>.side,body.rib-dock .jumpbar .jb-side{display:none!important}
- .rib-route{padding:2px 4px 0}
- .rib .routebox{display:grid;grid-template-columns:minmax(230px,330px) minmax(230px,330px) auto;gap:2px 12px;align-items:start;margin:0;padding:0;background:none;border:0;box-shadow:none}
+ .rib{--rb-panel:var(--panel);--rb-ink:var(--ink);--rb-muted:var(--muted);--rb-line:var(--line);--rb-input:var(--input);--rb-acc:var(--accent,#2563eb);
+   background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10px rgba(0,0,0,.08));overflow:hidden;user-select:none}
+ /* แถวแท็บ: ขีดใต้แท็บที่เปิด · สรุปชิดขวา */
+ .rib-tabs{display:flex;align-items:center;gap:2px;padding:0 10px 0 6px;min-height:44px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,var(--ink) 8%)}
+ .rib-tabs button[data-rt]{position:relative;border:0;background:none;border-radius:0;padding:12px 15px 11px;font:600 13.5px var(--f-body);color:var(--muted);min-height:0;box-shadow:none;transition:color .15s}
+ .rib-tabs button[data-rt]:hover{color:var(--ink)}
+ .rib-tabs button[data-rt].on{color:var(--rb-acc)}
+ .rib-tabs button[data-rt].on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--rb-acc)}
+ .rib-tabs .rib-sp{flex:1;min-width:8px}
+ .rib-tabs .rib-min{border:0;background:none;box-shadow:none;min-height:0;font:600 12px var(--f-body);color:var(--muted);padding:6px 8px;border-radius:8px}
+ .rib-tabs .rib-min:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+ .rib-body{display:flex;align-items:stretch;padding:8px 6px 0;min-height:88px;overflow-x:auto;scrollbar-width:thin}
+ .rib.min .rib-body{display:none}
+ .rib-g{display:flex;flex-direction:column;padding:0 8px;position:relative}
+ .rib-g+.rib-g::before{content:"";position:absolute;left:0;top:4px;bottom:10px;width:1px;background:var(--line)}
+ .rib-gb{display:flex;align-items:flex-start;gap:2px;flex:1}
+ .rib-gt{font:600 10.5px var(--f-body);letter-spacing:.04em;text-align:center;color:var(--muted);padding:3px 0 6px;white-space:nowrap}
+ .rib-gt:empty{display:none}
+ /* ปุ่มใหญ่: ไอคอน + ชื่อ */
+ .rib-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:62px;max-width:92px;padding:6px 7px 5px;border:1px solid transparent;border-radius:10px;background:none;box-shadow:none;color:var(--ink);font:500 11.5px/1.2 var(--f-body);text-align:center;min-height:0;cursor:pointer;transition:background .12s,border-color .12s}
+ .rib-b i{font-style:normal;font-size:21px;line-height:26px;height:26px;display:grid;place-items:center;filter:saturate(.9)}
+ .rib-b:hover{background:color-mix(in srgb,var(--rb-acc) 10%,transparent);border-color:color-mix(in srgb,var(--rb-acc) 30%,transparent)}
+ .rib-b.on{background:color-mix(in srgb,var(--rb-acc) 18%,transparent);border-color:color-mix(in srgb,var(--rb-acc) 55%,transparent);color:var(--ink)}
+ .rib-b:disabled{opacity:.35;cursor:default;background:none;border-color:transparent}
+ /* ชั้นข้อมูล: ชิปเปิด/ปิด สีตามชั้น */
+ .rib-ov{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:3px 4px}
+ .rib-b.sm{flex-direction:row;justify-content:flex-start;text-align:left;min-width:0;max-width:none;padding:3px 10px 3px 8px;font-size:12px;gap:7px;border-radius:999px;color:var(--muted)}
+ .rib-b.sm .dot{width:9px;height:9px;border-radius:50%;flex:none;border:2px solid var(--c,#94a3b8);background:transparent;box-sizing:border-box}
+ .rib-b.sm:hover{color:var(--ink)}
+ .rib-b.sm.on{color:var(--ink);background:color-mix(in srgb,var(--c,#94a3b8) 16%,transparent);border-color:color-mix(in srgb,var(--c,#94a3b8) 50%,transparent)}
+ .rib-b.sm.on .dot{background:var(--c,#94a3b8)}
+ /* แท็บ Route: ช่องต้นทาง/ปลายทาง ใช้ธีมเดียวกับแถบเมนู (ล้างธีมขาวของแผงเดิม) */
+ .rib-route{padding:0 4px 8px}
+ .rib .routebox{--panel:var(--rb-panel);--ink:var(--rb-ink);--muted:var(--rb-muted);--line:var(--rb-line);--input:var(--rb-input);color-scheme:inherit;color:var(--rb-ink);
+   display:grid;grid-template-columns:minmax(170px,340px) minmax(170px,340px) auto;gap:3px 14px;align-items:start;margin:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
  .rib .routebox>.rt-row:has(#depIn){grid-area:1/1}.rib .routebox>#depRes{grid-area:2/1}
  .rib .routebox>.rt-row:has(#dstIn){grid-area:1/2}.rib .routebox>#dstRes{grid-area:2/2}
- .rib .routebox>.btns{grid-area:1/3;margin:0;display:flex;gap:6px}.rib .routebox>.procsel{grid-column:1/-1}
- .rib .routebox .rt-row{display:flex;align-items:center;gap:8px;margin:0}.rib .routebox .rt-row input{flex:1;min-width:0;padding:7px 10px;font-size:14px}
- .rib .routebox .rlab{white-space:nowrap;font-size:13px}.rib .routebox .res{font-size:11.5px;min-height:15px;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .rib .routebox .btns button{min-height:34px;padding:6px 14px}
- .rib-sumslot{display:flex;align-items:center;gap:8px;padding:0 6px 4px;font-size:12.5px}
- .rib-sumslot .summary{display:flex;gap:4px;margin:0}.rib-sumslot .summary>div{display:flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:8px;background:var(--panel);border:1px solid var(--line);min-height:0}
- .rib-sumslot .summary>div span{font-size:11px;opacity:.7}.rib-sumslot .summary>div b{font-size:14px}
- .rib-sumslot .summary>div.key{background:#2563eb;color:#fff;border-color:#2563eb}.rib-sumslot .summary>div.key span{opacity:.85}
- .rib-sumslot .sum-in{display:flex!important;gap:8px;margin:0}.rib-sumslot .sum-f{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;margin:0}.rib-sumslot #sDepHint{display:none}
- .rib-tabs{align-items:center}.rib-tabs button[data-rt]{align-self:flex-end}.rib-sumslot .sum-f>span:first-child{font-size:11px;opacity:.7;white-space:nowrap}
- .rib-sumslot .sum-fi{min-height:0;padding:0 6px;border-radius:8px}.rib-sumslot .sum-fi input{width:64px;padding:3px 4px;font-size:13.5px;min-height:28px}.rib-sumslot #sDep{width:92px}
- .rib-sumslot .example{margin:0}
- .rib-body{display:flex;align-items:stretch;gap:0;padding:6px 6px 0;min-height:86px;overflow-x:auto}
- .rib.min .rib-body{display:none}
- .rib-g{display:flex;flex-direction:column;border-right:1px solid var(--line);padding:0 6px}
- .rib-g:last-child{border-right:0}
- .rib-gb{display:flex;align-items:flex-start;gap:2px;flex:1}
- .rib-gt{font:500 11px var(--f-body);text-align:center;opacity:.6;padding:2px 0 5px;white-space:nowrap}
- .rib-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:58px;max-width:84px;padding:5px 6px;border:1px solid transparent;border-radius:9px;background:none;box-shadow:none;color:var(--ink);font:500 11.5px/1.15 var(--f-body);text-align:center;min-height:0;cursor:pointer}
- .rib-b i{font-style:normal;font-size:23px;line-height:1.1}
- .rib-b:hover{background:rgba(37,99,235,.08);border-color:rgba(37,99,235,.25)}
- .rib-b.on{background:#fde68a;border-color:#f59e0b;color:#111}
- .rib-b:disabled{opacity:.35;cursor:default;background:none;border-color:transparent}
- .rib-b.sm{flex-direction:row;min-width:0;max-width:none;padding:3px 8px;font-size:12px;gap:5px}.rib-b.sm i{font-size:15px}
- .rib-col{display:flex;flex-direction:column;gap:1px}
- .rib-ov{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:1px 2px}
- .rib-ov .rib-b{justify-content:flex-start;text-align:left}
- .rib-ov .rib-b .dot{width:9px;height:9px;border-radius:50%;background:var(--c,#94a3b8);flex:none}
+ .rib .routebox>.btns{grid-area:1/3;margin:0;display:flex;flex-wrap:nowrap;gap:6px;white-space:nowrap}.rib .routebox>.procsel{grid-column:1/-1}
+ .rib .routebox .rt-row{display:flex;align-items:center;gap:8px;margin:0}
+ .rib .routebox .rt-row input{flex:1;min-width:0;padding:8px 12px;font-size:14px;background:var(--rb-input);color:var(--rb-ink);border:1px solid var(--rb-line);border-radius:10px}
+ .rib .routebox .rt-row input:focus{border-color:var(--rb-acc);outline:2px solid color-mix(in srgb,var(--rb-acc) 25%,transparent)}
+ .rib .routebox .rlab{white-space:nowrap;font-size:12.5px;min-width:58px}
+ .rib .routebox .res{margin:0;font-size:11.5px;min-height:16px;padding-left:66px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rb-muted)}
+ .rib .routebox .res b{color:var(--rb-ink)}
+ .rib .routebox .btns button{min-height:36px;padding:6px 14px;border-radius:10px}
+ .rib .routebox .swapbtn,.rib .routebox #simFly{background:var(--rb-input);color:var(--rb-ink);border:1px solid var(--rb-line)}
+ /* สรุประยะ/เวลา ชิดขวาของแถวแท็บ */
+ .rib-sumslot{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px}
+ .rib-sumslot .summary{display:flex;gap:4px;margin:0}
+ .rib-sumslot .summary>div{display:flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:9px;background:var(--input);border:1px solid var(--line);min-height:0;box-shadow:none}
+ .rib-sumslot .summary>div span{font-size:10.5px;color:var(--muted);text-transform:none}.rib-sumslot .summary>div b{font:700 14px var(--f-mono);color:var(--ink)}
+ .rib-sumslot .summary>div.key{background:var(--rb-acc);border-color:var(--rb-acc)}.rib-sumslot .summary>div.key span{color:rgba(255,255,255,.85)}.rib-sumslot .summary>div.key b{color:#fff}
+ .rib-sumslot .sum-in{display:flex!important;gap:6px;margin:0 0 0 2px}.rib-sumslot .sum-f{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;margin:0}
+ .rib-sumslot .sum-f>span:first-child{font-size:10.5px;color:var(--muted);white-space:nowrap}.rib-sumslot #sDepHint{display:none}
+ .rib-sumslot .sum-fi{min-height:0;padding:0 8px;border-radius:9px;background:var(--input)!important;border:1px solid var(--line)}
+ .rib-sumslot .sum-fi input{width:52px;padding:4px 2px;font:700 13.5px var(--f-mono);min-height:28px;background:none!important;color:var(--ink)!important;border:0}
+ .rib-sumslot #sDep{width:84px}.rib-sumslot .sum-fi small{color:var(--muted)}
+ .rib-sumslot .example{margin:0;white-space:nowrap}
+ @media (max-width:1359px){.rib-sumslot .summary>div span,.rib-sumslot .sum-f>span:first-child,.rib-sumslot .example{display:none}}
+ @media (max-width:1139px){.rib-tabs button[data-rt]{padding:12px 10px 11px}.rib-sumslot .summary>div:not(.key){display:none}.rib .routebox .rlab{min-width:0}.rib .routebox .res{padding-left:4px}}
+ body.rib-dock .top>.side,body.rib-dock .jumpbar .jb-side{display:none!important}
  /* ซ่อนปุ่มลอยบนแผนที่เมื่อใช้แถบเมนู (ยกเว้นตอนเต็มจอ / โหมดบิน / Kneeboard ที่ไม่มีแถบเมนูให้กด) */
  body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .etools,
  body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .map-tools>.mt-toggle,
@@ -3456,11 +3476,23 @@ function wxSumRender(){const box=$("#wxSum");if(!box)return;const W=state.wps;if
 $("#wxSumRefresh").onclick=()=>{wxAuto(true);metarLoad();wxLoadRadar()};
 $("#wxFill2").onclick=()=>$("#wxFill").click();
 /* METAR/TAF จาก metar.json (GitHub ดึงทุก 30 นาที) */
+/* METAR/TAF: ไฟล์ metar.json (GitHub Actions ดึงให้ทุก 30 นาที — แต่ GitHub มักเลื่อนรอบ/ข้ามรอบ)
+   ถ้าไฟล์เก่ากว่า 60 นาที → ลองดึงตรงจาก aviationweather.gov ในเบราว์เซอร์ แล้วใช้อันที่ใหม่กว่า */
+function metarAge(d){const t=new Date(String(d&&d.fetched||"").replace(/Z$/,":00Z"));return(Date.now()-t)/60000}
+async function metarDirect(){const ids=Object.keys(AP).filter(k=>/^VT[A-Z]{2}$/.test(k)&&AP[k].eaip&&!AP[k].eaip.custom).sort();if(!ids.length)return null;
+  const get=async kind=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);try{const r=await fetch(`https://aviationweather.gov/api/data/${kind}?ids=${ids.join(",")}&format=json${kind==="metar"?"&hours=3":""}`,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(tm)}};
+  const n=new Date(),p=x=>String(x).padStart(2,"0");const out={fetched:`${n.getUTCFullYear()}-${p(n.getUTCMonth()+1)}-${p(n.getUTCDate())}T${p(n.getUTCHours())}:${p(n.getUTCMinutes())}Z`,source:"aviationweather.gov (ดึงตรง)",metar:{},taf:{}};
+  for(const m of await get("metar")){const i=m.icaoId;if(i&&!out.metar[i])out.metar[i]={raw:m.rawOb,time:m.reportTime,cat:m.fltCat,wdir:m.wdir,wspd:m.wspd,visib:m.visib,temp:m.temp}}
+  try{for(const t of await get("taf")){const i=t.icaoId;if(i&&!out.taf[i])out.taf[i]={raw:t.rawTAF,issue:t.issueTime}}}catch(e){}
+  return Object.keys(out.metar).length?out:null}
+async function metarGet(){let d=null;try{d=await(await fetch("metar.json",{cache:"no-cache"})).json()}catch(e){}
+  if(!d||!(metarAge(d)<60)){try{const x=await metarDirect();if(x){if(d&&d.taf)for(const k in d.taf)if(!x.taf[k])x.taf[k]=d.taf[k];d=x}}catch(e){window._metarDirectErr=String(e&&e.message||e)}}
+  if(!d)throw Error("no metar");return d}
 async function metarLoad(){const box=$("#metarList");
-  try{const d=await(await fetch("metar.json",{cache:"no-cache"})).json();const W=state.wps.map(w=>w.name.toUpperCase());
+  try{const d=await metarGet();const W=state.wps.map(w=>w.name.toUpperCase());
     const near=routeAirports(num($("#corridor").value,25)).map(a=>a.id);const ids=[...new Set([...W,...near])].filter(i=>d.metar[i]||d.taf[i]);
     const age=Math.round((Date.now()-new Date(d.fetched.replace("Z",":00Z")))/60000);
-    $("#metarSrc").textContent=`aviationweather.gov · อัปเดต ${age} นาทีที่แล้ว · สนามตามเส้นทาง`;
+    $("#metarSrc").textContent=`${d.source||"aviationweather.gov"} · อัปเดต ${age} นาทีที่แล้ว · สนามตามเส้นทาง`;
     metarCache=d;wxSumRender();setTimeout(()=>typeof staleCheck==="function"&&staleCheck(),0);
     box.innerHTML=ids.length?ids.map(i=>{const m=d.metar[i],t=d.taf[i];const qh=m?metarQnh(m.raw):null;return`<div class="metar"><div class="metar-h"><b>${i}</b>${m&&m.cat?`<span class="fc ${m.cat}">${m.cat}</span>`:""}${qh?`<span class="qnhchip">QNH ${(qh/HPA_PER_INHG).toFixed(2)} / ${Math.round(qh)}</span><button class="mini qnhuse" data-qnh="${qh}">ใช้ QNH นี้</button>`:""}</div>
       ${m?metarDecode(m.raw):'<p class="hint">ไม่มี METAR</p>'}<details><summary>ข้อความดิบ METAR${t?" / TAF":""}</summary><code>${m?esc(m.raw):""}</code>${t?`<br><code style="color:var(--muted)">${esc(t.raw)}</code>`:""}</details></div>`}).join("")
@@ -7534,7 +7566,8 @@ function staleCheck(){const bar=$("#staleBar");if(!bar)return;const age=f=>{cons
   const na=window._ntFetched?age(window._ntFetched):null;if(na==null&&window._ntTried)L.push("<b>NOTAM</b> ยังโหลดไม่ได้");else if(na!=null&&na>120)L.push(`<b>NOTAM</b> อายุ ${fmt(na)}`);
   const key=L.join("|");if(!L.length||key===staleDismiss){bar.hidden=true;return}
   bar.innerHTML=`<span>⚠ ข้อมูลไม่อัปเดต: ${L.join(" · ")}${navigator.onLine?"":" — <b>ตอนนี้ออฟไลน์</b>"} · ใช้ประกอบการตัดสินใจด้วยความระวัง</span><button type="button" data-st="r">↻ ดึงใหม่</button><button type="button" data-st="x" aria-label="ซ่อน">✕</button>`;bar.hidden=false;
-  bar.onclick=async e=>{const b=e.target.closest("[data-st]");if(!b)return;if(b.dataset.st==="x"){staleDismiss=key;bar.hidden=true;return}b.textContent="⏳";try{await metarLoad()}catch(x){}try{await ntLoadAuto(true)}catch(x){}staleCheck();toast(bar.hidden?"อัปเดตข้อมูลแล้ว":"ยังดึงข้อมูลใหม่ไม่ได้ — ตรวจการเชื่อมต่อ")}}
+  bar.onclick=async e=>{const b=e.target.closest("[data-st]");if(!b)return;if(b.dataset.st==="x"){staleDismiss=key;bar.hidden=true;return}b.textContent="⏳";try{await metarLoad()}catch(x){}try{await ntLoadAuto(true)}catch(x){}staleCheck();
+    toast(bar.hidden?"อัปเดตข้อมูลแล้ว":!navigator.onLine?"ยังดึงข้อมูลใหม่ไม่ได้ — เครื่องออฟไลน์อยู่":"เครื่องต่อเน็ตได้ปกติ แต่แหล่งข้อมูลยังไม่มีรอบใหม่ (ระบบดึงอัตโนมัติล่าช้า/เซิร์ฟเวอร์ METAR ไม่ตอบ) — ลองอีกครั้งภายหลัง",5000)}}
 setInterval(staleCheck,5*60000);addEventListener("online",()=>{metarLoad&&metarLoad().catch(()=>{});staleCheck()});addEventListener("offline",staleCheck);setTimeout(staleCheck,6000);
 /* ---------- ✈ โหมดบิน — หน้าจอเดียวสำหรับใช้ขณะบิน (ครอบ GPS ไว้ ไม่ได้แทน) ----------
    แผนที่เต็มจอ + ตัวเลขใหญ่ด้านบน + ปุ่มใหญ่ด้านข้าง · ออกด้วยการกดค้าง กันกดพลาด · จอไม่ดับ */
@@ -7698,11 +7731,11 @@ function ribA(q){return map.getContainer().querySelector(q)}
 function ribClick(q){const a=typeof q==="string"?(ribA(q)||document.querySelector(q)):q;if(a){a.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}else toast("ไม่พบคำสั่งนี้")}
 const RIB_OV=[["ap","สนามบิน / ฮ.","#ef4444"],["ctr","CTR / ATZ / TMA","#a855f7"],["vfr","จุดรายงาน VFR","#eab308"],["nav","VOR / NDB","#22c55e"],["db","Waypoint หน่วย","#0ea5e9"],["my","จุดของฉัน","#f97316"],
   ["P","Prohibited","#d1242f"],["R","Restricted","#e07a00"],["D","Danger","#2f6fd6"],["nt","NOTAM","#fb923c"],["enr","Airway","#64748b"],["ifr","จุดรายงาน IFR","#334155"],
-  ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#111827"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["sav","สิ่งกีดขวาง/พื้นที่ฝึก","#8b5cf6"],["lbl","ชื่อสถานที่","#94a3b8"]];
+  ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#64748b"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["sav","สิ่งกีดขวาง/พื้นที่ฝึก","#8b5cf6"],["lbl","ชื่อสถานที่","#94a3b8"]];
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
 const RIB_T=[
  ["route","Route",[
-   ["เส้นทาง",null,"route"]]],
+   ["",null,"route"]]],
  ["map","Map",[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
