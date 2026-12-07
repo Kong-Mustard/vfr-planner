@@ -82,7 +82,7 @@ button:hover{filter:brightness(.97)}
 .rt-row{display:grid!important;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:6px}.rt-row input{min-height:36px;padding:6px 10px}.routebox .res{margin:-2px 0 2px 90px;font-size:12.5px}
 .docbar .fpl-cta,.docbar .kb-cta{padding:7px 12px!important;gap:8px!important;min-height:0}.docbar .fpl-ic{font-size:20px!important}.docbar .fpl-tx b{font-size:14px}.docbar .fpl-go{display:none}
 .lt{--bg:#f2f4f7;--panel:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#0a6cff;--accent-soft:#e8f0ff;--nav:#0a6cff;--input:#f2f4f7;--calc:#eef4ff;--calc-ink:#0b4fc0;--warn:#d97706;--bad:#dc2626;--good:#059669;--hl:#fff4c2;--hl-ink:#7a5200;color-scheme:light;background:var(--panel)!important;color:var(--ink)}
-#wpCard #wpTable td,#wpCard #wpTable th{padding-top:4px!important;padding-bottom:4px!important;vertical-align:middle!important}#wpCard #wpTable th{text-align:center!important}#wpCard #wpTable input{height:34px;min-height:34px;padding:0 9px!important;line-height:34px;box-sizing:border-box;vertical-align:middle}#wpCard #wpTable .mgrs{display:block;margin-top:2px;line-height:1.2}#wpCard .sechead{margin-bottom:6px}
+#wpCard #wpTable td,#wpCard #wpTable th{padding-top:2px!important;padding-bottom:2px!important;vertical-align:middle!important}#wpCard #wpTable th{text-align:center!important}#wpCard #wpTable input{height:30px;min-height:30px;padding:0 9px!important;line-height:30px;box-sizing:border-box;vertical-align:middle}#wpCard #wpTable .mgrs{display:block;margin-top:1px;line-height:1.15}@media (min-width:1000px){#wpCard #wpTable td.coord{white-space:nowrap}#wpCard #wpTable td.coord input{width:calc(100% - 175px);min-width:170px}#wpCard #wpTable td.coord .mgrs{display:inline-block;width:165px;margin:0 0 0 8px;text-align:left;vertical-align:middle}}#wpCard .sechead{margin-bottom:6px}
 .summary div{background:var(--input);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 .summary b{display:block;font:600 18px var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
 .summary span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
@@ -1859,6 +1859,19 @@ body.wp-dragging,body.wp-dragging *{cursor:grabbing!important;user-select:none!i
 .mspk.on{background:#2563eb;color:#fff}
 @media (prefers-reduced-motion:reduce){.summary>div.chg,#cmdk{animation:none}}
 body.kb-rotating,body.kb-rotating *{cursor:grabbing!important;user-select:none!important}
+
+/* v209: ปุ่ม "ไปที่" ย้ายขึ้นแถบเมนู · ความถี่เปิดเป็นหน้าต่างลอย · ตารางจุดเส้นทางแน่นขึ้น */
+body.rib-dock #jumpBar{display:none}
+.rib-go{display:grid;grid-template-columns:repeat(2,auto);gap:4px 6px;align-content:center;padding:0 2px}
+.rib-go button{display:flex;align-items:center;gap:6px;min-height:0;padding:4px 10px 4px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12px var(--f-body);white-space:nowrap;cursor:pointer;box-shadow:none}
+.rib-go button i{font-style:normal;font-size:13px}.rib-go button:hover{border-color:var(--rb-acc,#2563eb);color:var(--rb-acc,#2563eb)}
+@media (max-width:1359px){.rib-go button span{display:none}.rib-go button{padding:5px 8px}}
+#fqPop{position:fixed;inset:0;z-index:4000;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 2vw;overflow:auto;animation:ckIn .14s ease-out}
+#fqPop .fq-box{position:relative;width:min(1400px,96vw);margin:auto 0}
+#fqPop #freqCard{margin:0;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#fqPop .fq-x{position:absolute;right:-6px;top:-12px;z-index:2;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+body.fq-open{overflow:hidden}
+#wpCard #wpTable td button{min-height:0!important;height:26px}
 </style>
 </head>
 <body>
@@ -6421,8 +6434,17 @@ setInterval(()=>{if(!state.sumDep&&!document.hidden)sumRender()},30000);
 function pmSumRender(){const el=$("#pmSum");if(!el||!state)return;const g=state.g||{};
   el.innerHTML=[state.depTime&&`🕗 ${esc(state.depTime)}`,state.fuel0!=null&&state.fuel0!==""&&`⛽ ${esc(state.fuel0)} lb`,g.alt!=null&&`ALT ${esc(g.alt)}`,g.cas!=null&&`CAS ${esc(g.cas)}`,(g.wd!=null&&g.wv!=null)&&`💨 ${esc(g.wd)}°/${esc(g.wv)}`,state.sa&&`SA ${esc(state.sa)}`].filter(Boolean).map(x=>`<i>${x}</i>`).join("")}
 /* แถบลัดไปหัวข้อ + ปุ่มกลับขึ้นบน */
-$("#jumpBar").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;const t=document.querySelector(b.dataset.jump);if(!t)return;
-  const y=t.getBoundingClientRect().top+scrollY-10;scrollTo({top:y,behavior:"smooth"});t.classList.remove("jump-hit");void t.offsetWidth;t.classList.add("jump-hit")});
+/* ไปยังหัวข้อ: ความถี่ = เปิดเป็นหน้าต่างลอย (ตารางเดียวกัน) · หัวข้ออื่น = เลื่อนลงไป */
+function jumpTo(sel){if(sel==="#freqCard"){fqPopOpen();return}const t=document.querySelector(sel);if(!t)return;
+  const y=t.getBoundingClientRect().top+scrollY-10;scrollTo({top:y,behavior:"smooth"});t.classList.remove("jump-hit");void t.offsetWidth;t.classList.add("jump-hit")}
+$("#jumpBar").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b)jumpTo(b.dataset.jump)});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".rib-go [data-go]");if(b)jumpTo(b.dataset.go)});
+function fqPopOpen(){const card=$("#freqCard");if(!card||$("#fqPop"))return;const ph=document.createComment("freqCard-home");card.before(ph);
+  const d=document.createElement("div");d.id="fqPop";d.innerHTML='<div class="fq-box" role="dialog" aria-label="ความถี่ตามเส้นทาง"><button type="button" class="fq-x" aria-label="ปิด" title="ปิด (Esc)">✕</button></div>';
+  document.body.appendChild(d);d.querySelector(".fq-box").appendChild(card);document.body.classList.add("fq-open");
+  const close=()=>{removeEventListener("keydown",key,true);ph.replaceWith(card);d.remove();document.body.classList.remove("fq-open")};
+  const key=e=>{if(e.key==="Escape"&&!document.getElementById("cmdk")){e.preventDefault();close()}};addEventListener("keydown",key,true);
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest(".fq-x"))close()});fqPopOpen.close=close}
 {const tt=$("#toTop");let sh=false;const on=()=>{const v=scrollY>500;if(v===sh)return;sh=v;if(v){tt.hidden=false;requestAnimationFrame(()=>tt.classList.add("show"))}else{tt.classList.remove("show");setTimeout(()=>{if(!sh)tt.hidden=true},200)}};
   addEventListener("scroll",on,{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:"smooth"})}
 try{const b=localStorage.getItem("vfr_base");if(b)baseSet(b)}catch(e){}
@@ -7812,9 +7834,10 @@ const RIB_OV=[["ap","สนามบิน / ฮ.","#ef4444"],["ctr","CTR / ATZ 
   ["P","Prohibited","#d1242f"],["R","Restricted","#e07a00"],["D","Danger","#2f6fd6"],["nt","NOTAM","#fb923c"],["enr","Airway","#64748b"],["ifr","จุดรายงาน IFR","#334155"],
   ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#64748b"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["sav","สิ่งกีดขวาง/พื้นที่ฝึก","#8b5cf6"],["lbl","ชื่อสถานที่","#94a3b8"]];
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
+const JUMPS=[["#wpCard","📍","จุดเส้นทาง"],["#freqCard","📡","ความถี่"],["#procCard","🛬","Charts เข้า-ออก"],["#areaCard","⚠️","P/R/D · NOTAM"]];
 const RIB_T=[
  ["route","Route",[
-   ["",null,"route"],["แสงอาทิตย์",null,"sun"]]],
+   ["",null,"route"],["ไปที่",null,"go"],["แสงอาทิตย์",null,"sun"]]],
  ["map","Map",[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
@@ -7862,6 +7885,7 @@ function ribBtn(id,ic,t,on,en,sm){return`<button type="button" class="rib-b${sm?
 function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2].map(([gt,items,kind])=>{let body;
     if(kind==="route")body=`<div class="rib-route"></div>`;
     else if(kind==="sun")body=`<div class="rib-sun"></div>`;
+    else if(kind==="go")body=`<div class="rib-go">${JUMPS.map(([sel,ic,t])=>`<button type="button" data-go="${sel}" title="${esc(t)}"><i>${ic}</i><span>${esc(t)}</span></button>`).join("")}</div>`;
     else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
     return`<div class="rib-g"><div class="rib-gb">${body}</div><div class="rib-gt">${esc(gt)}</div></div>`}).join("")}
