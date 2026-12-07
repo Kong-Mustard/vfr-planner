@@ -4382,10 +4382,10 @@ function fplAuto(){const res=compute(),W=state.wps,F=fplData().v,a={};if(W.lengt
   const off=F.utc7?420:0;let t=res.dep-off,dayShift=0;if(t<0){t+=1440;dayShift=-1}
   a.dep=fplAd(W[0]);a.dest=fplAd(W[W.length-1]);a.eobt=isFinite(t)?pad(Math.floor(t/60),2)+pad(t%60,2):"";
   const d=state.date?new Date(state.date+"T00:00:00"):new Date();d.setDate(d.getDate()+dayShift);a.dof=String(d.getFullYear()%100).padStart(2,"0")+pad(d.getMonth()+1,2)+pad(d.getDate(),2);
-  const r0=res.rows[0];a.speed=r0?"N"+pad(r0.tas,4):"";a.level=state.g.alt?"A"+pad(num(state.g.alt,0)/100,3):"";
+  const r0=res.rows[0];a.speed=r0?"N"+pad(r0.tas,4):"";a.level="A015";/* ค่าเริ่มต้นตามแบบฟอร์มหน่วย (แก้เองได้ในช่อง) */
   const mid=W.slice(1,-1).map(fplPt);a.route=mid.length?"DCT "+mid.join(" DCT "):"DCT";
   a.eet=res.rows.length?pad(Math.floor(Math.round(res.cumMin)/60),2)+pad(Math.round(res.cumMin)%60,2):"";
-  const fu=num(state.fuel0,0),bu=num(state.burn,0);a.endur=fu>0&&bu>0?pad(Math.floor(fu/bu/60),2)+pad(Math.floor(fu/bu)%60,2):"";return a}
+  a.endur="0220";/* ค่าเริ่มต้น UH-60M 2:20 ชม. (แก้เองได้ในช่อง) */return a}
 function fplVal(k){const D=fplData();if(FPL_DING.includes(k)&&D.v.dAll)return"";return FPL_SYNC.includes(k)&&!D.ovr[k]?(fplAuto()[k]||""):(D.v[k]??"")}
 function fplItem18(){const g=fplVal,W=state.wps,p=[];
   const asc=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9 ]/g,"").trim();
