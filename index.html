@@ -8083,6 +8083,14 @@ function kbInMap(e){return document.body.classList.contains("pvprev")&&e.target.
 document.addEventListener("wheel",e=>{if(kbMapMode!=="sch"||e.ctrlKey||!kbInMap(e)||e.target.closest(".kbrose"))return;e.preventDefault();e.stopPropagation();
   const dy=e.deltaY||e.deltaX;if(!dy)return;const now=Date.now();if(kbInMap._wt&&now-kbInMap._wt<35&&Math.abs(dy)<40)return;kbInMap._wt=now;
   kbRotSet(kbRotNorm(state.kbRot)+(dy>0?1:-1)*(e.shiftKey?10:1),false);clearTimeout(kbInMap._ws);kbInMap._ws=setTimeout(()=>kbRotSave(),400)},{capture:true,passive:false});
+
+/* Kneeboard หมุนแผนที่: กล่อง popup ของ Leaflet (เช่น กล่องจุดของฉัน ลบ/เพิ่มเป็นจุดเส้นทาง/แก้) หมุนตามแผนที่จนกลับหัว
+   → หมุนกลับรอบปลายลูกศรของกล่อง (จุดที่ชี้บนแผนที่) ให้ตั้งตรงเสมอ */
+function kbPopFix(){document.querySelectorAll("#pvMap .leaflet-popup").forEach(pp=>{const on=!!pp.closest("#pvMap.kbrot");
+  const H=pp.offsetHeight+(parseFloat(getComputedStyle(pp).marginBottom)||0),W=pp.offsetWidth;
+  [...pp.children].forEach(c=>{if(on){c.style.transformOrigin=`${W/2-c.offsetLeft}px ${H-c.offsetTop}px`;c.style.rotate="calc(var(--pvrot,0deg)*-1)"}else{c.style.transformOrigin="";c.style.rotate=""}})})}
+map.on("popupopen",()=>requestAnimationFrame(kbPopFix));
+{const _ra=kbRotApply;kbRotApply=function(){const r=_ra.apply(this,arguments);try{kbPopFix()}catch(e){}return r}}
 </script>
 </body>
 </html>
