@@ -1858,6 +1858,7 @@ body.wp-dragging,body.wp-dragging *{cursor:grabbing!important;user-select:none!i
 @keyframes sumChg{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rb-acc,#2563eb) 70%,transparent);transform:scale(1.035)}100%{box-shadow:0 0 0 10px transparent;transform:none}}
 .mspk.on{background:#2563eb;color:#fff}
 @media (prefers-reduced-motion:reduce){.summary>div.chg,#cmdk{animation:none}}
+body.kb-rotating,body.kb-rotating *{cursor:grabbing!important;user-select:none!important}
 </style>
 </head>
 <body>
@@ -8045,6 +8046,19 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     set.forEach(n=>{const tx=n.innerText;if(seen.get(n)===tx)return;const had=seen.has(n);seen.set(n,tx);if(!had)return;n.classList.remove("chg");void n.offsetWidth;n.classList.add("chg");setTimeout(()=>n.classList.remove("chg"),950)})});
   document.querySelectorAll(".summary").forEach(s=>{[...s.children].forEach(c=>seen.set(c,c.innerText));mo.observe(s,{subtree:true,childList:true,characterData:true})})})();
 
+
+/* Kneeboard: หมุนแผนที่/แผนผังด้วยเมาส์
+   · คลิกเมาส์กลาง (ล้อ) ค้างแล้วลากวนรอบกลางแผนที่ = หมุน (เดิมกลายเป็นเลื่อนแผนที่ / autoscroll ของ Windows)
+   · โหมดแผนผังเส้นทาง: หมุนล้อบนแผนผัง = หมุนทีละ 1° (Shift = 10°) เพราะโหมดนี้ไม่มีการซูม */
+function kbInMap(e){return document.body.classList.contains("pvprev")&&e.target.closest&&e.target.closest("#printView #pvMap")}
+["pointerdown","mousedown","auxclick"].forEach(t=>document.addEventListener(t,e=>{if(e.button!==1||!kbInMap(e))return;e.preventDefault();e.stopPropagation();
+  if(t!=="pointerdown")return;const b=kbRotBox()||$("#pvMap");if(!b)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,ang=ev=>Math.atan2(ev.clientX-cx,-(ev.clientY-cy))*180/Math.PI,a0=ang(e),d0=kbRotNorm(state.kbRot);
+  document.body.classList.add("kb-rotating");const mv=ev=>{ev.preventDefault();ev.stopPropagation();kbRotSet(kbRotNorm(Math.round(d0+ang(ev)-a0)),false)};
+  const up=ev=>{removeEventListener("pointermove",mv,true);removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true);document.body.classList.remove("kb-rotating");kbRotSave();if(ev)ev.stopPropagation()};
+  addEventListener("pointermove",mv,true);addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true)},true));
+document.addEventListener("wheel",e=>{if(kbMapMode!=="sch"||e.ctrlKey||!kbInMap(e)||e.target.closest(".kbrose"))return;e.preventDefault();e.stopPropagation();
+  const dy=e.deltaY||e.deltaX;if(!dy)return;const now=Date.now();if(kbInMap._wt&&now-kbInMap._wt<35&&Math.abs(dy)<40)return;kbInMap._wt=now;
+  kbRotSet(kbRotNorm(state.kbRot)+(dy>0?1:-1)*(e.shiftKey?10:1),false);clearTimeout(kbInMap._ws);kbInMap._ws=setTimeout(()=>kbRotSave(),400)},{capture:true,passive:false});
 </script>
 </body>
 </html>
