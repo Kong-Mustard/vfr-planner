@@ -1877,6 +1877,21 @@ body.fq-open{overflow:hidden}
 #undoBar [data-undo]{min-height:0;padding:6px 14px;border-radius:10px;border:0;background:#3b82f6;color:#fff;font:700 13px var(--f-body);cursor:pointer;white-space:nowrap}
 #undoBar [data-undox]{min-height:0;width:30px;height:30px;padding:0;border-radius:8px;border:0;background:transparent;color:#94a3b8;font-size:14px;cursor:pointer}
 body.printing #undoBar{display:none}
+
+/* v216 */
+.pl-head .pl-title{font-size:15px;font-weight:800;padding:4px 6px}
+body.rib-dock #tab-plan :is(#wpCard,#freqCard,#procCard,#areaCard,#ctRouteCard){display:none}
+.rib[data-tab=eaip]{--rb-acc:#ea580c}
+.rib-eaip{display:flex;gap:4px;align-items:stretch;flex-wrap:nowrap}
+.rib-e{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:74px;min-height:0;padding:5px 6px 4px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);font:600 11px/1.15 var(--f-body);text-align:center;cursor:pointer;box-shadow:none}
+.rib-e i{width:34px;height:34px;display:block}.rib-e i svg{width:100%;height:100%;display:block}
+.rib-e span{white-space:nowrap}.rib-e:hover{background:color-mix(in srgb,#ea580c 10%,transparent)}
+.rib-e:not(.on) i{opacity:.45;filter:grayscale(.6)}.rib-e:not(.on) span{color:var(--muted)}
+.rib-e.on{background:linear-gradient(#fde68a,#fbbf24);border-color:#d97706;color:#111}.rib-e.on span{color:#111}
+@media (max-width:1359px){.rib-e{min-width:62px;font-size:10px}.rib-e i{width:28px;height:28px}}
+.leaflet-marker-icon .wpicon:not(.rpt){width:32px;height:32px;margin:-4px 0 0 -4px;box-sizing:border-box;background:transparent!important;border:3.5px solid var(--wpc,#d6198f)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.95)!important;color:transparent!important;font-size:0!important;position:relative;overflow:visible}
+.leaflet-marker-icon .wpicon:not(.rpt)::after{content:attr(data-n);position:absolute;left:100%;bottom:62%;margin-left:2px;font:800 18px/1 var(--f-body);color:var(--wpc,#d6198f);white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
+body.printing #pvMap .leaflet-marker-icon .wpicon.wpicon:not(.rpt):not(.zz){--wpc:var(--pvwpc,#d6198f);background:transparent!important}
 </style>
 </head>
 <body>
@@ -2787,7 +2802,7 @@ function plDests(){const out=[["my","🟡 จุดของฉัน"]],E=Objec
 async function plMoveDlg(src){const D=plDests();const r=await bkDlg(`<h3>ย้าย / คัดลอก "${esc(src.wp.name)}" ไปที่…</h3><label>ปลายทาง<select name="d">${D.map(d=>`<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</select></label>
   <p class="hint">จุดรายงานที่เพิ่มให้สนาม AIP เก็บแยก ไม่ทับข้อมูล AIP · สนามที่ไม่มีใน AIP ให้ 📍 ปักหมุดเพิ่มก่อน</p><menu><button value="cancel" formnovalidate>ยกเลิก</button><button value="ok" class="primary">ตกลง</button></menu>`);if(r&&r.d)plMove(src,r.d)}
 function plOpen(on){document.body.classList.toggle("pl-open",on);if(on)plRender()}
-{const d=document.createElement("div");d.id="plPanel";d.innerHTML=`<div class="pl-head"><div class="pl-tabs"><button type="button" data-pltab="plan">✈ แผนการบิน</button><button type="button" class="on" data-pltab="pl">📂 จุดของฉัน</button></div><button type="button" class="pl-x" aria-label="ปิด">✕</button></div>
+{const d=document.createElement("div");d.id="plPanel";d.innerHTML=`<div class="pl-head"><b class="pl-title">📂 จุดของฉัน</b><button type="button" class="pl-x" aria-label="ปิด">✕</button></div>
   <div class="pl-selbar" id="plSelBar" hidden><span class="psb-n"></span><button type="button" class="psb-del" id="plSelDel">🗑 ลบที่เลือก</button><button type="button" class="psb-x" id="plSelX" title="ยกเลิกการเลือก">✕</button><small>Ctrl+คลิก = เลือกเพิ่ม · Shift+คลิก = เป็นช่วง</small></div><div class="pl-q"><input id="plQ" type="search" placeholder="🔍 ค้นหาชื่อในรายการ · คลิกขวา / กดค้าง = เมนู" aria-label="ค้นหาชื่อในรายการ"></div><div id="plTree" class="pl-tree"></div><div class="pl-foot"><div class="pl-kml"><button type="button" data-kml="out" title="ส่งออกจุด/เส้นทางของเราเป็น KML เปิดใน Google Earth Pro">🌍 ส่งออก KML</button><button type="button" data-kml="in" title="นำเข้า KML / KMZ จาก Google Earth Pro">🌍 นำเข้า KML/KMZ</button></div></div>`;
   (document.querySelector(".top")||document.body).appendChild(d);
   d.addEventListener("toggle",e=>{const f=e.target;if(!f.matches||!f.matches("details.pl-f"))return;const id=f.dataset.pid;if(f.open){if(!PL_OPEN.has(id)){PL_OPEN.add(id);plRender()}}else PL_OPEN.delete(id)},true);
@@ -2880,7 +2895,7 @@ function drawMap(rows){
   state.wps.forEach((w,i)=>{
     const dm=typeof dbMatch==="function"?dbMatch(w):null;if(dm&&/^WP\d*$/i.test(String(w.name||"").trim())&&dm.name)w.name=dm.name;
     /* จุดรายงาน (▲ ชื่อ) ที่ตรงกับ Waypoint หน่วย: แสดงป้ายเดียว ไม่ซ้อนชื่อ BASE (เลข preset ยังอยู่) */if(dm&&dm.name&&!w.rp&&String(dm.name).toUpperCase()!==String(w.name).toUpperCase())L.marker([w.lat,w.lon],{interactive:false,icon:L.divIcon({className:"",html:`<span class="wpdbl">${esc(dm.name)}</span>`,iconSize:null,iconAnchor:[-14,-4]})}).addTo(routeLayer);
-    const m=L.marker([w.lat,w.lon],{draggable:true,icon:L.divIcon({className:"",html:(()=>{const cp=cpNoFor(w);const ic=String(w.name||"").toUpperCase(),isAp=/^VT[A-Z]{2}$/.test(ic)&&AP[ic];return`<div class="wpicon${w.rp?" rpt":""}${cp?" cp":" seq"}" title="${cp?"Preset "+esc(cp):"ลำดับที่ "+(i+1)}">${cp?esc(cp):i+1}</div>${isAp?`<span class="wpap">${esc(ic)}</span>`:""}`})(),iconSize:[24,24],iconAnchor:[12,12]})})
+    const m=L.marker([w.lat,w.lon],{draggable:true,icon:L.divIcon({className:"",html:(()=>{const cp=cpNoFor(w);const ic=String(w.name||"").toUpperCase(),isAp=/^VT[A-Z]{2}$/.test(ic)&&AP[ic];return`<div class="wpicon${w.rp?" rpt":""}${cp?" cp":" seq"}" data-n="${cp?esc(cp):i+1}" title="${cp?"Preset "+esc(cp):"ลำดับที่ "+(i+1)}">${cp?esc(cp):i+1}</div>${isAp?`<span class="wpap">${esc(ic)}</span>`:""}`})(),iconSize:[24,24],iconAnchor:[12,12]})})
       .bindTooltip(`${i+1}. ${esc(w.name||"WP")}${w.rp?" (จุดรายงาน)":""}<br>${fmtMgrs(toMgrs(w.lat,w.lon))}`).addTo(routeLayer);
     if(w.rp)L.marker([w.lat,w.lon],{interactive:false,icon:L.divIcon({className:"",html:`<span class="rplabel">▲ ${esc(w.name)}</span>`,iconSize:null,iconAnchor:[-14,26]})}).addTo(routeLayer);
     m.on("drag",e=>ifrSnapHint(e.target.getLatLng()));
@@ -6442,12 +6457,12 @@ function pmSumRender(){const el=$("#pmSum");if(!el||!state)return;const g=state.
   el.innerHTML=[state.depTime&&`🕗 ${esc(state.depTime)}`,state.fuel0!=null&&state.fuel0!==""&&`⛽ ${esc(state.fuel0)} lb`,g.alt!=null&&`ALT ${esc(g.alt)}`,g.cas!=null&&`CAS ${esc(g.cas)}`,(g.wd!=null&&g.wv!=null)&&`💨 ${esc(g.wd)}°/${esc(g.wv)}`,state.sa&&`SA ${esc(state.sa)}`].filter(Boolean).map(x=>`<i>${x}</i>`).join("")}
 /* แถบลัดไปหัวข้อ + ปุ่มกลับขึ้นบน */
 /* ไปยังหัวข้อ: ความถี่ = เปิดเป็นหน้าต่างลอย (ตารางเดียวกัน) · หัวข้ออื่น = เลื่อนลงไป */
-function jumpTo(sel){if(sel==="#freqCard"){fqPopOpen();return}const t=document.querySelector(sel);if(!t)return;
+function jumpTo(sel){if(document.body.classList.contains("rib-dock")||sel==="#freqCard"){fqPopOpen(sel);return}const t=document.querySelector(sel);if(!t)return;
   const y=t.getBoundingClientRect().top+scrollY-10;scrollTo({top:y,behavior:"smooth"});t.classList.remove("jump-hit");void t.offsetWidth;t.classList.add("jump-hit")}
 $("#jumpBar").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b)jumpTo(b.dataset.jump)});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".rib-go [data-go]");if(b)jumpTo(b.dataset.go)});
-function fqPopOpen(){const card=$("#freqCard");if(!card||$("#fqPop"))return;const ph=document.createComment("freqCard-home");card.before(ph);
-  const d=document.createElement("div");d.id="fqPop";d.innerHTML='<div class="fq-box" role="dialog" aria-label="ความถี่ตามเส้นทาง"><button type="button" class="fq-x" aria-label="ปิด" title="ปิด (Esc)">✕</button></div>';
+function fqPopOpen(sel){sel=sel||"#freqCard";if($("#fqPop")){try{fqPopOpen.close()}catch(_){}}const card=$(sel);if(!card)return;const ph=document.createComment("freqCard-home");card.before(ph);
+  const d=document.createElement("div");d.id="fqPop";d.innerHTML='<div class="fq-box" role="dialog" aria-label="หัวข้อตามเส้นทาง"><button type="button" class="fq-x" aria-label="ปิด" title="ปิด (Esc)">✕</button></div>';
   document.body.appendChild(d);d.querySelector(".fq-box").appendChild(card);document.body.classList.add("fq-open");
   const close=()=>{removeEventListener("keydown",key,true);ph.replaceWith(card);d.remove();document.body.classList.remove("fq-open")};
   const key=e=>{if(e.key==="Escape"&&!document.getElementById("cmdk")){e.preventDefault();close()}};addEventListener("keydown",key,true);
@@ -7873,8 +7888,18 @@ const RIB=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("vfr_rib")||"{}")
 function ribSave(){try{localStorage.setItem("vfr_rib",JSON.stringify(RIB))}catch(e){}}
 function ribA(q){return map.getContainer().querySelector(q)}
 function ribClick(q){const a=typeof q==="string"?(ribA(q)||document.querySelector(q)):q;if(a){a.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}else toast("ไม่พบคำสั่งนี้")}
-const RIB_OV=[["ap","สนามบิน / ฮ.","#ef4444"],["ctr","CTR / ATZ / TMA","#a855f7"],["vfr","จุดรายงาน VFR","#eab308"],["nav","VOR / NDB","#22c55e"],["db","Waypoint หน่วย","#0ea5e9"],["my","จุดของฉัน","#f97316"],
-  ["P","Prohibited","#d1242f"],["R","Restricted","#e07a00"],["D","Danger","#2f6fd6"],["nt","NOTAM","#fb923c"],["enr","Airway","#64748b"],["ifr","จุดรายงาน IFR","#334155"],
+const RIB_EAIP=[
+ ["ap","Airports<br>สนามบิน / ฮ.",'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/><path d="M10 22L22 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'],
+ ["ctr","Airspace<br>CTR / ATZ / TMA",'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><path d="M6 11h20M5 16h22M6 21h20" stroke="#2563eb" stroke-width="2.2"/></svg>'],
+ ["enr","Airways<br>เส้นทางบิน",'<svg viewBox="0 0 32 32"><path d="M4 6l24 20M4 26L28 6" stroke="#2563eb" stroke-width="2.5"/><rect x="2" y="3" width="6" height="6" fill="#0ea5e9" stroke="#0369a1"/><rect x="24" y="3" width="6" height="6" fill="#0ea5e9" stroke="#0369a1"/><rect x="13" y="13" width="6" height="6" fill="#22c55e" stroke="#15803d"/></svg>'],
+ ["nav","Navaids<br>VOR / NDB",'<svg viewBox="0 0 32 32"><path d="M16 4l11 6v12l-11 6-11-6V10z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><circle cx="16" cy="16" r="4.5" fill="#fff"/></svg>'],
+ ["vfr","Waypoints<br>จุดรายงาน VFR",'<svg viewBox="0 0 32 32"><path d="M16 4l13 23H3z" fill="#fff" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/></svg>'],
+ ["ifr","Waypoints<br>จุดรายงาน IFR",'<svg viewBox="0 0 32 32"><path d="M16 4l13 23H3z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/></svg>'],
+ ["P","Prohibited<br>พื้นที่ห้าม",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#fee2e2" stroke="#d1242f" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#d1242f" font-family="sans-serif">P</text></svg>'],
+ ["R","Restricted<br>พื้นที่จำกัด",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#ffedd5" stroke="#e07a00" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#e07a00" font-family="sans-serif">R</text></svg>'],
+ ["D","Danger<br>พื้นที่อันตราย",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#dbeafe" stroke="#2f6fd6" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#2f6fd6" font-family="sans-serif">D</text></svg>'],
+ ["nt","NOTAM<br>ตามเส้นทาง",'<svg viewBox="0 0 32 32"><path d="M16 3l14 25H2z" fill="#fb923c" stroke="#9a3412" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 11v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="23.5" r="1.8" fill="#fff"/></svg>']];
+const RIB_OV=[["db","Waypoint หน่วย","#0ea5e9"],["my","จุดของฉัน","#f97316"],
   ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#64748b"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["sav","สิ่งกีดขวาง/พื้นที่ฝึก","#8b5cf6"],["lbl","ชื่อสถานที่","#94a3b8"]];
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
 const JUMPS=[["#wpCard","📍","จุดเส้นทาง"],["#freqCard","📡","ความถี่"],["#procCard","🛬","Charts เข้า-ออก"],["#areaCard","⚠️","P/R/D · NOTAM"]];
@@ -7890,6 +7915,8 @@ const RIB_T=[
    ["ชั้นข้อมูล",null,"ov"],
    ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!document.body.classList.contains("pl-open")),()=>document.body.classList.contains("pl-open")]]],
    ["ตั้งค่า",[["visp","◧","ตั้งค่าเพิ่ม",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
+ ["eaip","eAIP",[
+   ["ข้อมูลจาก eAIP Thailand (AIP)",null,"eaip"]]],
  ["ed","Editors",[
    ["สร้าง / แก้ไข",[["pin","📌","ปักหมุด",()=>ribClick(".pin-ctl a"),()=>!!ribA(".pin-ctl a.on")],["draw","📏","วาด / วัด",()=>ribClick(".draw-ctl a"),()=>!!ribA(".draw-ctl a.on")||document.body.classList.contains("dr-mode")],["bx","⬚","เลือกพื้นที่",()=>ribClick(".bx-ctl a"),()=>!!ribA(".bx-ctl a.on")],["ink","✏️","ปากกา",()=>ribClick(".ink-ctl a"),()=>!!ribA(".ink-ctl a.on")]]],
    ["ประวัติ",[["undo","↶","ย้อนกลับ",()=>ribClick("#btnUndo"),null,()=>!(document.getElementById("btnUndo")||{classList:{contains:()=>1}}).classList.contains("off")],["redo","↷","ทำซ้ำ",()=>ribClick("#btnRedo"),null,()=>!(document.getElementById("btnRedo")||{classList:{contains:()=>1}}).classList.contains("off")]]],
@@ -7921,13 +7948,14 @@ const RIB_IC={zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v
  kmli:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
  off:'<path d="M20 16.6A4.5 4.5 0 0 0 17.5 8h-1.3A7 7 0 1 0 4 14.9"/><path d="M12 12v9M8 17l4 4 4-4"/>',
  t_route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',t_map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
- t_ov:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',t_ed:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ t_eaip:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',t_ov:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',t_ed:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
  t_tools:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'};
 const ribSvg=k=>RIB_IC[k]?`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RIB_IC[k]}</svg>`:"";
 function ribBtn(id,ic,t,on,en,sm){return`<button type="button" class="rib-b${sm?" sm":""}${on?" on":""}" data-rb="${id}"${en===false?" disabled":""} title="${esc(t)}"><i class="ri">${ribSvg(id)||ic}</i><span>${esc(t)}</span></button>`}
 function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2].map(([gt,items,kind])=>{let body;
     if(kind==="route")body=`<div class="rib-route"></div>`;
     else if(kind==="sun")body=`<div class="rib-sun"></div>`;
+    else if(kind==="eaip")body=`<div class="rib-eaip">${RIB_EAIP.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,ic])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-e${on?" on":""}" data-ov="${k}" aria-pressed="${on}" title="${esc(t)} — กดเพื่อแสดง/ซ่อน"><i>${ic}</i><span>${t}</span></button>`}).join("")}</div>`;
     else if(kind==="go")body=`<div class="rib-go">${JUMPS.map(([sel,ic,t])=>`<button type="button" data-go="${sel}" title="${esc(t)}"><i>${ic}</i><span>${esc(t)}</span></button>`).join("")}</div>`;
     else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
