@@ -2673,7 +2673,7 @@ function lmkDraw(){lmkLayer.clearLayers();const lc=(plColAll()||{}).my;schFavAll
     d.onclick=async e=>{const b=e.target.closest("[data-lm]");if(!b)return;map.closePopup();
       if(b.dataset.lm==="wp"){state.wps.push({name:f.n.slice(0,24),lat:+f.lat,lon:+f.lon,vor:""});markEdited();render();toast("เพิ่มเป็นจุดที่ "+state.wps.length)}
       if(b.dataset.lm==="ed"){const r=await lmkDlg({...f,edit:1});if(r)lmkSave(f.n,{...f,...r})}
-      if(b.dataset.lm==="hide"){PL_HIDE.add("my:"+f.n);plSave();lmkDraw();try{plRender()}catch(_){}toast(`ซ่อน "${f.n}" แล้ว — เปิดกลับได้ที่ 📂 จุดของฉัน`)}
+      if(b.dataset.lm==="hide"){PL_HIDE.add("my:"+f.n);plSave();lmkDraw();/* อย่าเรียก plRender ใน Kneeboard: plSync จะเปิดชั้นข้อมูลอื่น (VFR/สนาม) ที่ Kneeboard ปิดไว้กลับขึ้นมา */if(document.body.classList.contains("pl-open")&&!document.body.classList.contains("pvprev"))try{plRender()}catch(_){}toast(`ซ่อน "${f.n}" แล้ว — เปิดกลับได้ที่ 📂 จุดของฉัน`)}
       if(b.dataset.lm==="del"&&confirm(`ลบจุด "${f.n}" ออกจากเครื่องนี้?`)){store.set("vfr_altpts",schFavAll().filter(x=>x.n!==f.n));lmkDraw()}};return d},{maxWidth:290});lmkLayer.addLayer(mk)})}
 const apLayer=L.layerGroup();
 /* สัญลักษณ์สนาม: วงกลมขาวขอบแดง + เครื่องบินแดง · ฮ. = ขอบน้ำเงินตัว H · ชื่ออยู่ในป้ายพื้นเข้ม — เห็นชัดทั้งบนภาพดาวเทียมและแผนที่ถนน */
