@@ -1872,6 +1872,11 @@ body.rib-dock #jumpBar{display:none}body.rib-dock .top{margin-bottom:12px!import
 #fqPop .fq-x{position:absolute;right:-6px;top:-12px;z-index:2;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 body.fq-open{overflow:hidden}
 #wpCard #wpTable td button{min-height:0!important;height:26px}
+#undoBar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:6000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:14px;background:#0f172a;color:#f8fafc;font:600 14px var(--f-body);box-shadow:0 12px 32px rgba(0,0,0,.35);transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.3,1.2);max-width:92vw}
+#undoBar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}#undoBar small{opacity:.7}
+#undoBar [data-undo]{min-height:0;padding:6px 14px;border-radius:10px;border:0;background:#3b82f6;color:#fff;font:700 13px var(--f-body);cursor:pointer;white-space:nowrap}
+#undoBar [data-undox]{min-height:0;width:30px;height:30px;padding:0;border-radius:8px;border:0;background:transparent;color:#94a3b8;font-size:14px;cursor:pointer}
+body.printing #undoBar{display:none}
 </style>
 </head>
 <body>
@@ -2673,7 +2678,7 @@ function lmkDraw(){lmkLayer.clearLayers();const lc=(plColAll()||{}).my;schFavAll
     d.onclick=async e=>{const b=e.target.closest("[data-lm]");if(!b)return;map.closePopup();
       if(b.dataset.lm==="wp"){state.wps.push({name:f.n.slice(0,24),lat:+f.lat,lon:+f.lon,vor:""});markEdited();render();toast("เพิ่มเป็นจุดที่ "+state.wps.length)}
       if(b.dataset.lm==="ed"){const r=await lmkDlg({...f,edit:1});if(r)lmkSave(f.n,{...f,...r})}
-      if(b.dataset.lm==="hide"){PL_HIDE.add("my:"+f.n);plSave();lmkDraw();/* อย่าเรียก plRender ใน Kneeboard: plSync จะเปิดชั้นข้อมูลอื่น (VFR/สนาม) ที่ Kneeboard ปิดไว้กลับขึ้นมา */if(document.body.classList.contains("pl-open")&&!document.body.classList.contains("pvprev"))try{plRender()}catch(_){}toast(`ซ่อน "${f.n}" แล้ว — เปิดกลับได้ที่ 📂 จุดของฉัน`)}
+      if(b.dataset.lm==="hide"){PL_HIDE.add("my:"+f.n);plSave();lmkDraw();/* อย่าเรียก plRender ใน Kneeboard: plSync จะเปิดชั้นข้อมูลอื่น (VFR/สนาม) ที่ Kneeboard ปิดไว้กลับขึ้นมา */if(document.body.classList.contains("pl-open")&&!document.body.classList.contains("pvprev"))try{plRender()}catch(_){}undoBar(`ซ่อน "${f.n}" แล้ว`,()=>{PL_HIDE.delete("my:"+f.n);plSave();lmkDraw();if(document.body.classList.contains("pl-open")&&!document.body.classList.contains("pvprev"))try{plRender()}catch(_){}toast(`แสดง "${f.n}" กลับแล้ว`)})}
       if(b.dataset.lm==="del"&&confirm(`ลบจุด "${f.n}" ออกจากเครื่องนี้?`)){store.set("vfr_altpts",schFavAll().filter(x=>x.n!==f.n));lmkDraw()}};return d},{maxWidth:290});lmkLayer.addLayer(mk)})}
 const apLayer=L.layerGroup();
 /* สัญลักษณ์สนาม: วงกลมขาวขอบแดง + เครื่องบินแดง · ฮ. = ขอบน้ำเงินตัว H · ชื่ออยู่ในป้ายพื้นเข้ม — เห็นชัดทั้งบนภาพดาวเทียมและแผนที่ถนน */
@@ -8092,6 +8097,18 @@ function kbPopFix(){document.querySelectorAll("#pvMap .leaflet-popup").forEach(p
   [...pp.children].forEach(c=>{if(on){c.style.transformOrigin=`${W/2-c.offsetLeft}px ${H-c.offsetTop}px`;c.style.rotate="calc(var(--pvrot,0deg)*-1)"}else{c.style.transformOrigin="";c.style.rotate=""}})})}
 map.on("popupopen",()=>requestAnimationFrame(kbPopFix));
 {const _ra=kbRotApply;kbRotApply=function(){const r=_ra.apply(this,arguments);try{kbPopFix()}catch(e){}return r}}
+
+/* แถบ "เลิกทำ" ชั่วคราว (เช่น หลังกดซ่อนจุด) · กดปุ่ม หรือ Ctrl/⌘+Z ขณะแถบยังแสดง · ซ่อนหลายจุดติดกัน = เลิกทำย้อนทีละจุด */
+const UNDO_Q=[];
+function undoBar(msg,fn){UNDO_Q.push({msg,fn});let b=document.getElementById("undoBar");if(!b){b=document.createElement("div");b.id="undoBar";b.setAttribute("role","status");document.body.appendChild(b);
+    b.addEventListener("click",e=>{if(e.target.closest("[data-undo]"))undoRun();else if(e.target.closest("[data-undox]"))undoHide()})}
+  undoPaint();b.classList.add("show");clearTimeout(undoBar._t);undoBar._t=setTimeout(undoHide,8000)}
+function undoPaint(){const b=document.getElementById("undoBar");if(!b)return;const it=UNDO_Q[UNDO_Q.length-1];if(!it){undoHide();return}
+  b.innerHTML=`<span>🙈 ${esc(it.msg)}${UNDO_Q.length>1?` <small>(+${UNDO_Q.length-1})</small>`:""}</span><button type="button" data-undo title="เลิกทำ (Ctrl/⌘+Z)">↶ เลิกทำ</button><button type="button" data-undox aria-label="ปิด" title="ปิด">✕</button>`}
+function undoRun(){const it=UNDO_Q.pop();if(!it)return;try{it.fn()}catch(e){console.error(e)}if(UNDO_Q.length){undoPaint();clearTimeout(undoBar._t);undoBar._t=setTimeout(undoHide,8000)}else undoHide()}
+function undoHide(){UNDO_Q.length=0;const b=document.getElementById("undoBar");if(b)b.classList.remove("show")}
+document.addEventListener("keydown",e=>{const b=document.getElementById("undoBar");if(!b||!b.classList.contains("show")||!UNDO_Q.length)return;
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==="z"||e.key==="Z")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||"")){e.preventDefault();e.stopImmediatePropagation();undoRun()}},true);
 </script>
 </body>
 </html>
