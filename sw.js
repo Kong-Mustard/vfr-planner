@@ -2,7 +2,7 @@
    - แอป/ไลบรารี: เก็บไว้ล่วงหน้า
    - ข้อมูล (eAIP, METAR): ใช้ของใหม่ถ้าต่อเน็ตได้ ไม่ได้ใช้ของล่าสุดที่เก็บไว้
    - ภาพแผนที่: เก็บภาพที่เคยเปิดดู (สูงสุด ~6000 ภาพ) */
-const V = "vfr-v203";
+const V = "vfr-v204";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "eaip_data.json", "metar.json", "notam.json", "BASE_template.xlsx", "contacts_template.xlsx", "provinces.json", "ppc_tpl.json",
   "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css",
   "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js",
@@ -57,6 +57,6 @@ self.addEventListener("fetch", e => {
   // หน้าแอปและข้อมูลของแอป + พยากรณ์: network-first
   if (url.origin === location.origin || url.hostname.includes("open-meteo.com") || url.hostname.includes("rainviewer.com")) {
     e.respondWith(fetch(req).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(req, cp)); } return res; })
-      .catch(() => caches.match(req, { ignoreSearch: url.origin === location.origin }).then(hit => hit || caches.match("index.html"))));
+      .catch(() => caches.match(req, { ignoreSearch: url.origin === location.origin }).then(hit => hit || (url.origin === location.origin ? caches.match("index.html") : Response.error()))));
   }
 });

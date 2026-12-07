@@ -7900,12 +7900,24 @@ function pxPts(){const W=state.wps.filter(w=>isFinite(+w.lat)&&isFinite(+w.lon))
   const l=W[W.length-1];if(W.length>1&&gcDistNm([+W[0].lat,+W[0].lon],[+l.lat,+l.lon])>3)P.push({n:l.name,lat:+l.lat,lon:+l.lon,k:"ปลายทาง"});return P}
 const pxIn=h=>h/HPA_PER_INHG;
 async function pxLoad(force){const box=$("#pxBox");if(!box)return;const P=pxPts();if(!P.length){box.innerHTML='<p class="hint">ยังไม่มีเส้นทาง — สร้างเส้นทางในแท็บ 1 ก่อน</p>';return}
-  const key=P.map(p=>p.lat.toFixed(3)+","+p.lon.toFixed(3)).join(";");if(!force&&PX.data&&PX.key===key&&Date.now()-PX.at<30*60000){pxRender();return}
+  const key=P.map(p=>p.lat.toFixed(3)+","+p.lon.toFixed(3)).join(";");if(!force&&PX.data&&PX.key===key&&Date.now()-PX.at<30*60000){pxSafeRender();return}
   box.innerHTML='<p class="hint">กำลังดึงพยากรณ์ความกดอากาศ…</p>';
-  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p.lat.toFixed(3)).join(",")}&longitude=${P.map(p=>p.lon.toFixed(3)).join(",")}&hourly=pressure_msl&timezone=Asia%2FBangkok&forecast_days=4`);
-    const d=await r.json();if(d.error)throw Error(d.reason);const A=Array.isArray(d)?d:[d];
-    PX.data=P.map((p,i)=>({...p,t:A[i].hourly.time,v:A[i].hourly.pressure_msl}));PX.key=key;PX.at=Date.now();pxRender()}
-  catch(e){box.innerHTML=`<p class="hint">${navigator.onLine?"ดึงพยากรณ์ความกดอากาศไม่ได้ตอนนี้ (เซิร์ฟเวอร์ไม่ตอบ) — กด 🔄 ดึงใหม่":"ไม่ได้ต่อเน็ต — ดึงพยากรณ์ไม่ได้"}</p>`}}
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p.lat.toFixed(3)).join(",")}&longitude=${P.map(p=>p.lon.toFixed(3)).join(",")}&hourly=pressure_msl&timezone=Asia%2FBangkok&forecast_days=4`;
+  let err="";
+  for(let a=0;a<2;a++){if(a)await new Promise(r=>setTimeout(r,1500));
+    try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);let r;try{r=await fetch(url,{signal:ac.signal,cache:"no-store"})}finally{clearTimeout(to)}
+      const tx=await r.text();let d;try{d=JSON.parse(tx)}catch(_){throw Error(`HTTP ${r.status} · ตอบกลับไม่ใช่ข้อมูลพยากรณ์`)}
+      if(!r.ok||d.error)throw Error(`HTTP ${r.status}${d.reason?" · "+d.reason:""}`);const A=Array.isArray(d)?d:[d];
+      if(A.length<P.length||!A.every(x=>x&&x.hourly&&Array.isArray(x.hourly.time)&&Array.isArray(x.hourly.pressure_msl)))throw Error("รูปแบบข้อมูลไม่ครบ");
+      PX.data=P.map((p,i)=>({...p,t:A[i].hourly.time,v:A[i].hourly.pressure_msl}));PX.key=key;PX.at=Date.now();PX.stale=0;
+      try{localStorage.setItem("vfr_px",JSON.stringify({key,at:PX.at,data:PX.data}))}catch(_){}
+      pxSafeRender();return}
+    catch(e){const m=e.message||String(e);err=e.name==="AbortError"?"หมดเวลารอ 12 วินาที":/failed to fetch|load failed|networkerror/i.test(m)?`ติดต่อ api.open-meteo.com ไม่ได้ — เครือข่ายนี้/ตัวบล็อกโฆษณาอาจบล็อก หรือเซิร์ฟเวอร์ล่ม (${m})`:m}}
+  /* ดึงไม่ได้: ใช้ข้อมูลชุดล่าสุดที่เคยดึงได้ (ถ้าเป็นจุดเดิมและอายุไม่เกิน 3 วัน) */
+  try{const c=JSON.parse(localStorage.getItem("vfr_px")||"null");if(c&&c.key===key&&Date.now()-c.at<72*3600e3){PX.data=c.data;PX.key=key;PX.at=c.at;PX.stale=1;pxSafeRender();
+    box.insertAdjacentHTML("afterbegin",`<p class="hint" style="color:#d97706">⚠ ใช้ข้อมูลที่ดึงไว้เมื่อ ${Math.round((Date.now()-c.at)/6e4)} นาทีก่อน (ดึงใหม่ไม่ได้: ${esc(err)})</p>`);return}}catch(_){}
+  box.innerHTML=`<p class="hint">${navigator.onLine?"ดึงพยากรณ์ความกดอากาศไม่ได้":"ไม่ได้ต่อเน็ต — ดึงพยากรณ์ไม่ได้"} — กด 🔄 ดึงใหม่<br><small style="opacity:.75">สาเหตุ: ${esc(err||"ไม่ทราบ")}</small></p>`}
+function pxSafeRender(){try{pxRender()}catch(e){const box=$("#pxBox");if(box)box.innerHTML=`<p class="hint">แสดงกราฟไม่ได้ (${esc(e.message||String(e))})</p>`;console.error(e)}}
 function pxRender(){const box=$("#pxBox");if(!box||!PX.data)return;const nowS=new Date().toLocaleString("sv-SE",{timeZone:"Asia/Bangkok"}).slice(0,13).replace(" ","T")+":00";
   const T=PX.data[0].t,i0=Math.max(0,T.indexOf(nowS)),i1=Math.min(T.length-1,i0+PX.h),idx=[];for(let i=i0;i<=i1;i++)idx.push(i);
   const D=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."],day=s=>{const d=new Date(s+":00+07:00");return`${D[d.getDay()]} ${d.getDate()}`};
@@ -7946,7 +7958,7 @@ function pxScrubInit(box){const sv=box.querySelector(".px-chart");if(!sv)return;
   box.querySelector(".px-read").addEventListener("click",e=>{if(e.target.closest(".px-rnow"))pxScrubAt(box,0)});
   pxScrubAt(box,PX.sj!=null&&PX.sj<PX.geo.idx.length?PX.sj:0)}
 $("#pxRefresh").onclick=()=>pxLoad(true);
-document.querySelector("#pxCard .px-days").addEventListener("click",e=>{const b=e.target.closest("[data-pxh]");if(!b)return;PX.h=+b.dataset.pxh;PX.sj=0;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pxRender()});
+document.querySelector("#pxCard .px-days").addEventListener("click",e=>{const b=e.target.closest("[data-pxh]");if(!b)return;PX.h=+b.dataset.pxh;PX.sj=0;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pxSafeRender()});
 document.addEventListener("click",e=>{if(e.target.closest('.rail .tab[data-tab="wx"]'))setTimeout(()=>pxLoad(false),80)});
 
 /* ===================== ลูกเล่น JS (v203) ===================== */
