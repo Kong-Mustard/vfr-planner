@@ -4948,12 +4948,16 @@ function kbRotZ(){const b=kbRotBox();if(!b||!b.offsetWidth)return 1;return b.get
     const b=c.getBoundingClientRect(),z=kbRotZ(),dx=(e.clientX-(b.left+b.width/2))/z,dy=(e.clientY-(b.top+b.height/2))/z,co=Math.cos(r),si=Math.sin(r);
     return L.point(dx*co+dy*si+c.clientWidth/2,-dx*si+dy*co+c.clientHeight/2)}})();
 function kbRotInit(){const b=kbRotBox();if(!b)return;if(!b.querySelector(".kbrose")){
-    b.insertAdjacentHTML("beforeend",'<div class="kbrose" title="ลากเพื่อหมุนแผนที่ · แตะสองครั้ง = 0°"><svg viewBox="-20 -20 40 40"><circle r="18" fill="#fff" fill-opacity=".85" stroke="#111" stroke-width="1.5"/><path d="M0-15L6 6 0 2-6 6Z" fill="#111"/><path d="M0-15L0 2-6 6Z" fill="#fff" stroke="#111" stroke-width="1"/><text y="15.5" text-anchor="middle" font-size="9" font-weight="800" fill="#111">N</text></svg></div><div class="kbrot-ui"><button type="button" data-kbz="1" aria-label="ซูมเข้า">+</button><button type="button" data-kbz="-1" aria-label="ซูมออก">−</button></div>');
+    b.insertAdjacentHTML("beforeend",'<div class="kbrose" title="ลากหรือหมุนล้อเมาส์เพื่อหมุนแผนที่ (Shift = ทีละ 10°) · แตะสองครั้ง = 0°"><svg viewBox="-20 -20 40 40"><circle r="18" fill="#fff" fill-opacity=".85" stroke="#111" stroke-width="1.5"/><path d="M0-15L6 6 0 2-6 6Z" fill="#111"/><path d="M0-15L0 2-6 6Z" fill="#fff" stroke="#111" stroke-width="1"/><text y="15.5" text-anchor="middle" font-size="9" font-weight="800" fill="#111">N</text></svg></div><div class="kbrot-ui"><button type="button" data-kbz="1" aria-label="ซูมเข้า">+</button><button type="button" data-kbz="-1" aria-label="ซูมออก">−</button></div>');
     const rose=b.querySelector(".kbrose");let drag=null;
     rose.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();rose.setPointerCapture(e.pointerId);drag=1});
     rose.addEventListener("pointermove",e=>{if(!drag)return;const r=rose.getBoundingClientRect(),a=Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI;kbRotSet(Math.round(a),false)});
     rose.addEventListener("pointerup",()=>{if(drag){drag=null;kbRotSave()}});rose.addEventListener("dblclick",e=>{e.stopPropagation();kbRotSet(0)});
-    ["click","mousedown","touchstart","wheel"].forEach(t=>rose.addEventListener(t,e=>e.stopPropagation()));
+    ["click","mousedown","touchstart"].forEach(t=>rose.addEventListener(t,e=>e.stopPropagation()));
+    /* หมุนล้อเมาส์บนเข็มทิศ = หมุนแผนที่/แผนผัง ทีละ 1° (กด Shift ค้าง = ทีละ 10°) · ล้อลง = ตามเข็มนาฬิกา */
+    rose.addEventListener("wheel",e=>{e.preventDefault();e.stopPropagation();const dy=e.deltaY||e.deltaX;if(!dy)return;const now=Date.now();
+      if(rose._wt&&now-rose._wt<35&&Math.abs(dy)<40)return;rose._wt=now;const st=e.shiftKey?10:1;kbRotSet(kbRotNorm(state.kbRot)+(dy>0?st:-st),false);
+      rose.title=`หมุน ${kbRotNorm(state.kbRot)}° · ล้อเมาส์ = ทีละ 1° (Shift = 10°) · ลากเพื่อหมุน · แตะสองครั้ง = 0°`;clearTimeout(rose._ws);rose._ws=setTimeout(()=>kbRotSave(),400)},{passive:false});
     b.querySelector(".kbrot-ui").addEventListener("click",e=>{const k=e.target.closest("[data-kbz]");if(k){e.stopPropagation();map.setZoom(map.getZoom()+(+k.dataset.kbz)*(map.options.zoomDelta||1))}});
     if(window.ResizeObserver&&!b._kbRo){b._kbRo=new ResizeObserver(()=>kbRotApply());b._kbRo.observe(b)}}
   kbRotApply()}
@@ -8040,6 +8044,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     ms.forEach(m=>{let n=m.target.nodeType===1?m.target:m.target.parentElement;while(n&&!(n.parentElement&&n.parentElement.classList.contains("summary")))n=n.parentElement;if(n)set.add(n)});
     set.forEach(n=>{const tx=n.innerText;if(seen.get(n)===tx)return;const had=seen.has(n);seen.set(n,tx);if(!had)return;n.classList.remove("chg");void n.offsetWidth;n.classList.add("chg");setTimeout(()=>n.classList.remove("chg"),950)})});
   document.querySelectorAll(".summary").forEach(s=>{[...s.children].forEach(c=>seen.set(c,c.innerText));mo.observe(s,{subtree:true,childList:true,characterData:true})})})();
+
 </script>
 </body>
 </html>
