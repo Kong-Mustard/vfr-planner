@@ -4377,7 +4377,9 @@ function fplPt(w){const n=String(w.name||"").toUpperCase().trim();
   const sp=/^[A-Z]{5}$/.test(n)&&typeof sigPoint==="function"&&sigPoint(n);if(sp&&gcDistNm([sp.lat,sp.lon],[w.lat,w.lon])<2)return n;
   const nv=/^[A-Z]{2,3}$/.test(n)&&((EAIP&&EAIP.navaids)||[]).find(x=>x.id===n&&x.lat!=null&&gcDistNm([x.lat,x.lon],[w.lat,w.lon])<2);if(nv)return n;
   return fplCoord(w)}
-function fplAd(w){if(!w)return"";const n=String(w.name||"").toUpperCase().trim();return/^[A-Z]{4}$/.test(n)&&AP[n]?n:"ZZZZ"}
+/* ใช้รหัส 4 ตัวได้เฉพาะสนามที่มีรหัส ICAO จริง (อยู่ในฐานข้อมูลสนามสากลของแอป หรือ eAIP) · สนามที่ผู้ใช้เพิ่มเอง เช่น VTBG = ZZZZ แล้วไปใส่ DEP/ DEST/ ใน Item 18 */
+const FPL_ICAO_OK=ic=>AIRPORTS.some(a=>a[0]===ic)||!!(EAIP&&EAIP.airports&&EAIP.airports[ic]);
+function fplAd(w){if(!w)return"";const n=String(w.name||"").toUpperCase().trim();return/^[A-Z]{4}$/.test(n)&&AP[n]&&FPL_ICAO_OK(n)?n:"ZZZZ"}
 function fplAuto(){const res=compute(),W=state.wps,F=fplData().v,a={};if(W.length<2)return a;
   const off=F.utc7?420:0;let t=res.dep-off,dayShift=0;if(t<0){t+=1440;dayShift=-1}
   a.dep=fplAd(W[0]);a.dest=fplAd(W[W.length-1]);a.eobt=isFinite(t)?pad(Math.floor(t/60),2)+pad(t%60,2):"";
@@ -4389,8 +4391,10 @@ function fplAuto(){const res=compute(),W=state.wps,F=fplData().v,a={};if(W.lengt
 function fplVal(k){const D=fplData();if(FPL_DING.includes(k)&&D.v.dAll)return"";return FPL_SYNC.includes(k)&&!D.ovr[k]?(fplAuto()[k]||""):(D.v[k]??"")}
 function fplItem18(){const g=fplVal,W=state.wps,p=[];
   const asc=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9 ]/g,"").trim();
-  if(g("dep")==="ZZZZ"&&W[0])p.push("DEP/"+[asc(W[0].name),fplCoord(W[0])].filter(Boolean).join(" "));
-  if(g("dest")==="ZZZZ"&&W.length>1){const w=W[W.length-1];p.push("DEST/"+[asc(w.name),fplCoord(w)].filter(Boolean).join(" "))}
+  /* ชื่อสนาม: รหัส (ถ้ามี) + ชื่อภาษาอังกฤษของสนาม (ตัดอักษรไทยออก) + พิกัด */
+  const adName=w=>{const n=asc(w.name),a=/^[A-Z]{4}$/.test(n)&&AP[n],an=a?asc(a.name).replace(/\bAIRPORT\b/g,"").replace(/\s+/g," ").trim():"";return[n,an&&an!==n?an:""].filter(Boolean).join(" ")};
+  if(g("dep")==="ZZZZ"&&W[0])p.push("DEP/"+[adName(W[0]),fplCoord(W[0])].filter(Boolean).join(" "));
+  if(g("dest")==="ZZZZ"&&W.length>1){const w=W[W.length-1];p.push("DEST/"+[adName(w),fplCoord(w)].filter(Boolean).join(" "))}
   if(g("dof"))p.push("DOF/"+g("dof"));if(g("o18"))p.push(g("o18"));return p.join(" ").toUpperCase()}
 function fplMsg(){const g=k=>String(fplVal(k)||"").toUpperCase();
   return`(FPL-${g("acid")}-${g("rules")}${g("tof")}\n-${g("num")}${g("type")}/${g("wake")}-${g("equip")}/${g("surv")}\n-${g("dep")}${g("eobt")}\n-${g("speed")}${g("level")} ${g("route")}\n-${g("dest")}${g("eet")} ${g("altn")}${g("altn2")?" "+g("altn2"):""}\n-${fplItem18()||"0"})`}
