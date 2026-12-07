@@ -1755,6 +1755,9 @@ border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10
  .rib-b.on .ri{background:var(--rb-acc);color:#fff;border-color:var(--rb-acc);box-shadow:0 3px 10px color-mix(in srgb,var(--rb-acc) 45%,transparent)}
  .rib-b.on{background:none!important;color:var(--ink)!important}.rib-b.on>span{font-weight:700}
  .rib-b:disabled{opacity:.35;cursor:default}.rib-b:disabled .ri{transform:none;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted);border-color:transparent}
+ /* Flight Plan / Kneeboard = เอกสารกระดาษ → ไทล์สีขาวทั้ง 2 ธีม */
+ .rib-b[data-rb=fpl] .ri,.rib-b[data-rb=kb] .ri{background:#fff;color:var(--rb-acc);border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(15,23,42,.18)}
+ .rib-b[data-rb=fpl]:hover .ri,.rib-b[data-rb=kb]:hover .ri{background:#fff;box-shadow:0 4px 10px rgba(15,23,42,.22)}
  /* ชั้นข้อมูล: ชิปเปิด/ปิด สีตามชั้น */
  .rib-ov{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:3px 4px}
  .rib-b.sm{flex-direction:row;justify-content:flex-start;text-align:left;min-width:0;max-width:none;padding:4px 11px 4px 9px;font-size:12px;gap:7px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:var(--panel)}
@@ -1790,6 +1793,7 @@ border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10
  .rib-sumslot .sum-fi input{width:52px;padding:4px 2px;font:700 13.5px var(--f-mono);min-height:28px;background:none!important;color:var(--ink)!important;border:0}
  .rib-sumslot #sDep{width:84px}.rib-sumslot .sum-fi small{color:var(--muted)}
  .rib-sumslot .example{margin:0;white-space:nowrap}
+  @media (max-width:1499px){.rib-sumslot .sum-f>span:first-child{display:none}}
  @media (max-width:1359px){.rib-sumslot .summary>div span,.rib-sumslot .sum-f>span:first-child,.rib-sumslot .example{display:none}}
  @media (max-width:1139px){.rib-tabs button[data-rt]{padding:12px 10px 11px}.rib-sumslot .summary>div:not(.key){display:none}.rib .routebox .rlab{min-width:0}.rib .routebox .res{padding-left:4px}}
  body.rib-dock .top>.side,body.rib-dock .jumpbar .jb-side{display:none!important}
@@ -1815,6 +1819,14 @@ border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10
 .px-c h4{margin:0 0 4px;font:700 13px var(--f-body);display:flex;align-items:center;gap:6px}.px-c h4 small{font-weight:500;color:var(--muted)}
 .px-now{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.px-now b{font:800 24px var(--f-mono)}.px-now span{font:700 15px var(--f-mono);color:var(--muted)}
 .px-tr{font-size:12px;color:var(--muted);margin-top:2px}.px-tr .up{color:#16a34a}.px-tr .dn{color:#dc2626}
+.px-chart{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.px-chart .px-hit{fill:transparent}.px-chart .px-sl{stroke:var(--ink);stroke-width:1.6;opacity:.85}.px-chart .px-sd{fill:#fff;stroke-width:3;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));transition:cy .08s}
+.px-chart.drag .px-sd{r:8}
+.px-read{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 18px;margin:12px 4px 2px;min-height:62px}
+.px-rt{font-size:15px;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:8px}.px-rt em{font-style:normal;color:#f59e0b;font-weight:800}
+.px-rnow{font:inherit;font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.px-rv{display:flex;gap:22px;flex-wrap:wrap}.px-rv>div{border-left:3px solid var(--c);padding-left:9px;line-height:1.15}.px-rv small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.px-rv b{font-size:28px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.px-rv b u{text-decoration:none;font-size:13px;font-weight:700;margin-left:4px;color:var(--muted)}.px-rv span{display:block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .px-chart{width:100%;height:auto;display:block;background:var(--input);border:1px solid var(--line);border-radius:14px}
 .px-chart text{font:600 10.5px var(--f-body);fill:var(--muted)}.px-chart .px-grid{stroke:var(--line);stroke-width:1}
 .px-tblw{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:12px}
@@ -1822,6 +1834,30 @@ border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10
 .px-tbl th,.px-tbl td{padding:5px 9px;text-align:center;border-bottom:1px solid var(--line)}.px-tbl thead th{background:var(--input);font-weight:700;position:sticky;top:0}
 .px-tbl td.t{text-align:left;color:var(--muted)}.px-tbl tr.day td{background:color-mix(in srgb,var(--accent) 8%,transparent);font-weight:700;color:var(--ink);text-align:left}
 .px-tbl td.h{font:700 13px var(--f-mono)}.px-tbl td.i{font:600 12.5px var(--f-mono);color:var(--muted)}.px-tbl tr.now td{background:color-mix(in srgb,#f59e0b 14%,transparent)}
+
+/* ===== ลูกเล่น JS (v203) ===== */
+#wpTable .wpnum{cursor:grab;touch-action:none}#wpTable tr.wp-drag{opacity:.45}#wpTable tr.wp-ins-top td{box-shadow:inset 0 3px 0 #2563eb}#wpTable tr.wp-ins-bot td{box-shadow:inset 0 -3px 0 #2563eb}
+body.wp-dragging,body.wp-dragging *{cursor:grabbing!important;user-select:none!important}
+.rib-sun{display:flex;flex-direction:column;gap:3px;min-width:150px;font:600 12px/1.25 var(--f-body);color:var(--ink);padding:2px 4px}
+.rib-sun .sn-r{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.rib-sun b{font:800 15px var(--f-mono)}.rib-sun small{color:var(--muted);font-weight:600}
+.rib-sun .sn-c{font:700 12px var(--f-mono);padding:1px 7px;border-radius:99px;background:color-mix(in srgb,#f59e0b 16%,transparent);color:#b45309}
+:root[data-theme=dark] .rib-sun .sn-c{color:#fbbf24}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rib-sun .sn-c{color:#fbbf24}}
+.rib-sun .sn-w{color:#dc2626;font-weight:700}
+.rib-k{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0!important;gap:5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;padding:4px 8px;font:600 11px var(--f-body);cursor:pointer;margin-left:6px;min-height:0;box-shadow:none}
+@media (max-width:1279px){.rib-g:has(.rib-sun){display:none}}
+.rib-k kbd{font:700 10px var(--f-mono);background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 4px;border-radius:4px}.rib-k:hover{color:var(--ink)}
+#cmdk{position:fixed;inset:0;z-index:5000;background:rgba(15,23,42,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh;animation:ckIn .14s ease-out}
+#cmdk .ck{width:min(620px,92vw);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+#cmdk input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 17px var(--f-body);padding:16px 18px;outline:none}
+#cmdk ul{list-style:none;margin:0;padding:6px;max-height:min(52vh,420px);overflow:auto}
+#cmdk li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:14px}#cmdk li i{font-style:normal;width:22px;text-align:center}
+#cmdk li small{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}#cmdk li.on{background:color-mix(in srgb,#2563eb 14%,transparent)}
+#cmdk .ck-f{font-size:11px;color:var(--muted);padding:7px 14px;border-top:1px solid var(--line)}
+@keyframes ckIn{from{opacity:0}to{opacity:1}}
+.summary>div.chg{animation:sumChg .9s ease-out}
+@keyframes sumChg{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rb-acc,#2563eb) 70%,transparent);transform:scale(1.035)}100%{box-shadow:0 0 0 10px transparent;transform:none}}
+.mspk.on{background:#2563eb;color:#fff}
+@media (prefers-reduced-motion:reduce){.summary>div.chg,#cmdk{animation:none}}
 </style>
 </head>
 <body>
@@ -2816,7 +2852,7 @@ function drawMap(rows){
     L.polyline([[w.lat,w.lon],[+b.lat,+b.lon]],{color:"#6b7280",weight:2.5,dashArray:"3 7",lineCap:"round",interactive:false}).addTo(routeLayer);
     L.marker([+b.lat,+b.lon],{interactive:true,icon:L.divIcon({className:"",html:`<div class="br-mk"><i></i><span>${esc(b.name)}</span></div>`,iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(esc(brInfo(b)),{direction:"top"}).addTo(routeLayer)});
   const pts=state.wps.map(w=>[w.lat,w.lon]);
-  if(pts.length>1){L.polyline(pts,{color:"#ffffff",weight:9,opacity:0,interactive:false,className:"rt-halo"}).addTo(routeLayer);L.polyline(pts,{color:"#d6198f",weight:4,opacity:.95,interactive:false}).addTo(routeLayer)}
+  if(pts.length>1){L.polyline(pts,{color:"#ffffff",weight:9,opacity:0,interactive:false,className:"rt-halo"}).addTo(routeLayer);L.polyline(pts,{color:"#d6198f",weight:4,opacity:.95,interactive:false,className:"rt-main"}).addTo(routeLayer);if(window.RT_ANIM&&Date.now()<window.RT_ANIM){try{rtAnim()}catch(e){}}}
   /* ลากกลางเส้นเพื่อแทรกจุด (แบบ SkyVector): เส้นโปร่งใสกว้างๆ ไว้จับง่าย */
   for(let i=0;i<pts.length-1;i++){const hit=L.polyline([pts[i],pts[i+1]],{color:"#d6198f",weight:22,opacity:0,bubblingMouseEvents:false,className:"leghit"}).addTo(routeLayer);
     hit.bindTooltip("ลากเพื่อแทรกจุด",{sticky:true,direction:"top",offset:[0,-8]});
@@ -3258,7 +3294,7 @@ $("#buildRoute").onclick=()=>{
   const P=(p,def)=>({name:p.name||def,lat:p.lat,lon:p.lon,vor:""});
   if(state.example||state.wps.length<2){state.wps=[P(d,"DEP"),P(a,"DEST")];state.legs=[]}
   else{state.wps[0]=P(d,"DEP");state.wps[state.wps.length-1]=P(a,"DEST")}
-  applyProcs();markEdited();showRes($("#depRes"),d,"x");showRes($("#dstRes"),a,"x");render();fit();
+  window.RT_ANIM=Date.now()+900;window.RT_ANIM_T=0;applyProcs();markEdited();showRes($("#depRes"),d,"x");showRes($("#dstRes"),a,"x");render();fit();
   toast(`${state.wps[0].name} → ${state.wps.at(-1).name}`)};
 $("#swapRoute").onclick=()=>{const t=$("#depIn").value;$("#depIn").value=$("#dstIn").value;$("#dstIn").value=t;
   ["dep","dst"].forEach(k=>{state[k+"In"]=$("#"+k+"In").value;showRes($("#"+k+"Res"),resolvePoint(state[k+"In"],false),state[k+"In"])})};
@@ -3527,9 +3563,10 @@ async function metarLoad(){const box=$("#metarList");
     const age=Math.round((Date.now()-new Date(d.fetched.replace("Z",":00Z")))/60000);
     $("#metarSrc").textContent=`${d.source||"aviationweather.gov"} · อัปเดต ${age} นาทีที่แล้ว · สนามตามเส้นทาง`;
     metarCache=d;wxSumRender();setTimeout(()=>typeof staleCheck==="function"&&staleCheck(),0);
-    box.innerHTML=ids.length?ids.map(i=>{const m=d.metar[i],t=d.taf[i];const qh=m?metarQnh(m.raw):null;return`<div class="metar"><div class="metar-h"><b>${i}</b>${m&&m.cat?`<span class="fc ${m.cat}">${m.cat}</span>`:""}${qh?`<span class="qnhchip">QNH ${(qh/HPA_PER_INHG).toFixed(2)} / ${Math.round(qh)}</span><button class="mini qnhuse" data-qnh="${qh}">ใช้ QNH นี้</button>`:""}</div>
+    box.innerHTML=ids.length?ids.map(i=>{const m=d.metar[i],t=d.taf[i];const qh=m?metarQnh(m.raw):null;return`<div class="metar"><div class="metar-h"><b>${i}</b>${m&&m.cat?`<span class="fc ${m.cat}">${m.cat}</span>`:""}${m?`<button type="button" class="mini mspk" data-spk="${i}" title="อ่านออกเสียง METAR" aria-label="อ่านออกเสียง METAR ${i}">🔊</button>`:""}${qh?`<span class="qnhchip">QNH ${(qh/HPA_PER_INHG).toFixed(2)} / ${Math.round(qh)}</span><button class="mini qnhuse" data-qnh="${qh}">ใช้ QNH นี้</button>`:""}</div>
       ${m?metarDecode(m.raw):'<p class="hint">ไม่มี METAR</p>'}<details><summary>ข้อความดิบ METAR${t?" / TAF":""}</summary><code>${m?esc(m.raw):""}</code>${t?`<br><code style="color:var(--muted)">${esc(t.raw)}</code>`:""}</details></div>`}).join("")
-      :`<p class="hint">ไม่มี METAR/TAF ของสนามตามเส้นทาง (สนามทหารบางแห่งไม่มีในระบบสากล)</p>`}
+      :`<p class="hint">ไม่มี METAR/TAF ของสนามตามเส้นทาง (สนามทหารบางแห่งไม่มีในระบบสากล)</p>`
+    try{catWatch(d,ids)}catch(e){}}
   catch(e){box.innerHTML=`<p class="hint">ยังไม่มีไฟล์ METAR/TAF หรือออฟไลน์อยู่</p>`}}
 
 /* ---------- ภาพ 3 มิติ (MapLibre + terrain) ---------- */
@@ -6363,7 +6400,7 @@ $("#cpTplDl").onclick=async()=>{try{const b=await(await fetch("BASE_template.xls
 /* สรุปแท็บ 1: ความเร็ว (CAS) + เวลาเริ่ม ของแท็บนี้เอง — ไม่เชื่อม NAVLOG แท็บ 2 · ไม่คิดลม · เวลาเริ่มว่าง = เวลาปัจจุบันของเครื่อง (อัปเดตทุก 30 วินาที) */
 function sumTas(){const v=+state.sumTas;return v>=30&&v<=300?v:130}
 function sumDepMin(){const t=state.sumDep;if(/^\d{1,2}:\d{2}$/.test(t||"")){const[h,m]=t.split(":").map(Number);return h*60+m}const n=new Date();return n.getHours()*60+n.getMinutes()+n.getSeconds()/60}
-function sumRender(){const ti=$("#sTas"),di=$("#sDep");if(ti&&document.activeElement!==ti)ti.value=sumTas();if(di&&document.activeElement!==di)di.value=state.sumDep||"";
+function sumRender(){setTimeout(()=>{try{sunRender()}catch(e){}},0);const ti=$("#sTas"),di=$("#sDep");if(ti&&document.activeElement!==ti)ti.value=sumTas();if(di&&document.activeElement!==di)di.value=state.sumDep||"";
   const live=!state.sumDep;$("#sDepClr").hidden=live;$("#sDepHint").textContent=live?"ว่าง = ใช้เวลาตอนนี้":"กำหนดเอง";
   const W=(state.wps||[]).filter(w=>isFinite(+w.lat));let d=0;for(let i=1;i<W.length;i++)d+=gcDistNm([+W[i-1].lat,+W[i-1].lon],[+W[i].lat,+W[i].lon]);const ok=W.length>1,min=d/sumTas()*60;
   $("#sDist").textContent=ok?d.toFixed(1)+" NM":"–";$("#sEte").textContent=ok?mmss(min):"–";$("#sEta").textContent=ok?hhmm(Math.floor(sumDepMin()+min)):"–";$("#sEta").title=live?"เวลาปัจจุบัน + เวลารวม":"เวลาเริ่ม + เวลารวม"}
@@ -7768,7 +7805,7 @@ const RIB_OV=[["ap","สนามบิน / ฮ.","#ef4444"],["ctr","CTR / ATZ 
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
 const RIB_T=[
  ["route","Route",[
-   ["",null,"route"]]],
+   ["",null,"route"],["แสงอาทิตย์",null,"sun"]]],
  ["map","Map",[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
@@ -7815,13 +7852,14 @@ const ribSvg=k=>RIB_IC[k]?`<svg viewBox="0 0 24 24" width="20" height="20" fill=
 function ribBtn(id,ic,t,on,en,sm){return`<button type="button" class="rib-b${sm?" sm":""}${on?" on":""}" data-rb="${id}"${en===false?" disabled":""} title="${esc(t)}"><i class="ri">${ribSvg(id)||ic}</i><span>${esc(t)}</span></button>`}
 function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2].map(([gt,items,kind])=>{let body;
     if(kind==="route")body=`<div class="rib-route"></div>`;
+    else if(kind==="sun")body=`<div class="rib-sun"></div>`;
     else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
     return`<div class="rib-g"><div class="rib-gb">${body}</div><div class="rib-gt">${esc(gt)}</div></div>`}).join("")}
 function ribFind(id){for(const T of RIB_T)for(const [,items] of T[2]){if(!items)continue;const L=typeof items==="function"?items():items;const x=L.find(b=>b[0]===id);if(x)return x}return null}
 function ribPaint(){const r=document.getElementById("rib");if(!r||!RIB.on)return;r.classList.toggle("min",!!RIB.min);r.dataset.tab=RIB.tab;
   r.querySelectorAll(".rib-tabs [data-rt]").forEach(b=>b.classList.toggle("on",b.dataset.rt===RIB.tab&&!RIB.min));const mb=r.querySelector("[data-rmin]");if(mb)mb.textContent=RIB.min?"▾ ขยาย":"▴ ยุบ";
-  r.querySelector(".rib-body").innerHTML=ribGroups();ribDock()}
+  r.querySelector(".rib-body").innerHTML=ribGroups();ribDock();try{sunRender()}catch(e){}}
 /* ย้ายช่องต้นทาง/ปลายทาง + สรุประยะ/เวลา จากแผงลอยซ้ายมาไว้ในแถบเมนู (คอม) · มือถือ/จอแคบ ย้ายกลับที่เดิม
    ย้าย element เดิม (id/ตัวจัดการเหตุการณ์เดิมตามไปด้วย) — ไม่สร้างช่องซ้ำ */
 const RIB_MQ=matchMedia("(min-width:1000px)");let RIB_HOME=null;
@@ -7847,7 +7885,7 @@ function ribApply(){let r=document.getElementById("rib");const top=document.quer
       if(t.dataset.ov){const k=t.dataset.ov;let on=false;try{on=visOn(k)}catch(_){}ribOvSet(k,!on);ribSync();return}
       if(t.dataset.rb){const x=ribFind(t.dataset.rb);if(x){try{x[3]()}catch(err){console.error(err);toast("ทำคำสั่งไม่ได้: "+err.message)}setTimeout(ribSync,60)}}})}
   document.body.classList.toggle("rib-on",!!RIB.on);
-  r.innerHTML=`<div class="rib-tabs" role="tablist">${RIB_T.map(t=>`<button type="button" role="tab" data-rt="${t[0]}">${ribSvg("t_"+t[0])}<span>${t[1]}</span></button>`).join("")}<span class="rib-sp"></span><span class="rib-sumslot"></span><button type="button" class="rib-min" data-rmin title="ยุบ/ขยายแถบเมนู (หรือคลิกแท็บที่เปิดอยู่)">▴ ยุบ</button></div><div class="rib-body"></div>`;
+  r.innerHTML=`<div class="rib-tabs" role="tablist">${RIB_T.map(t=>`<button type="button" role="tab" data-rt="${t[0]}">${ribSvg("t_"+t[0])}<span>${t[1]}</span></button>`).join("")}<button type="button" class="rib-k" data-rk title="ค้นหาคำสั่ง (Ctrl/⌘ + K)" aria-label="ค้นหาคำสั่ง"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><span class="rib-sp"></span><span class="rib-sumslot"></span><button type="button" class="rib-min" data-rmin title="ยุบ/ขยายแถบเมนู (หรือคลิกแท็บที่เปิดอยู่)">▴ ยุบ</button></div><div class="rib-body"></div>`;
   ribPaint();ribDock();setTimeout(()=>{try{map.invalidateSize()}catch(e){}},50)}
 ribApply();
 /* สถานะปุ่ม (ปักหมุด/วาด/ย้อนกลับ ฯลฯ) เปลี่ยนจากที่อื่น → วาดแถบใหม่ */
@@ -7882,17 +7920,110 @@ function pxRender(){const box=$("#pxBox");if(!box||!PX.data)return;const nowS=ne
   const st=Math.max(1,Math.round((hi-lo)/5));for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){g+=`<line class="px-grid" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text><text x="${W-Rr+6}" y="${Y(v)+4}">${pxIn(v).toFixed(2)}</text>`}
   idx.forEach((i,j)=>{const hh=+T[i].slice(11,13);if(hh===0){g+=`<line class="px-grid" x1="${X(j)}" x2="${X(j)}" y1="${Tp}" y2="${H-B}" stroke-dasharray="3 3"/><text x="${X(j)+3}" y="${H-B+24}" style="fill:var(--ink)">${day(T[i])}</text>`}
     if(hh%6===0)g+=`<text x="${X(j)}" y="${H-B+12}" text-anchor="middle">${String(hh).padStart(2,"0")}</text>`});
-  PX.data.forEach((p,k)=>{const pts=idx.map((i,j)=>p.v[i]==null?null:`${X(j).toFixed(1)},${Y(p.v[i]).toFixed(1)}`).filter(Boolean);g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${PX_COL[k]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`});
+  PX.data.forEach((p,k)=>{const pts=idx.map((i,j)=>p.v[i]==null?null:`${X(j).toFixed(1)},${Y(p.v[i]).toFixed(1)}`).filter(Boolean);if(pts.length>1)g+=`<polygon points="${pts[0].split(",")[0]},${H-B} ${pts.join(" ")} ${pts[pts.length-1].split(",")[0]},${H-B}" fill="${PX_COL[k]}" opacity="${PX.data.length>1?.07:.14}"/>`;g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${PX_COL[k]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`});
   g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Tp}" y2="${H-B}" stroke="#f59e0b" stroke-width="2"/><text x="${X(0)+5}" y="${Tp+11}" style="fill:#f59e0b">ตอนนี้</text><text x="${L-6}" y="${Tp-14}" text-anchor="end">hPa</text><text x="${W-Rr+6}" y="${Tp-14}">inHg</text>`;
-  const chart=`<svg class="px-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟพยากรณ์ความกดอากาศ">${g}</svg>`;
+  /* ตัวอ่านค่าแบบลาก (scrub): เส้นตั้ง + จุดบนแต่ละเส้น */
+  g+=`<g class="px-scr"><line class="px-sl" y1="${Tp}" y2="${H-B}"/>${PX.data.map((p,k)=>`<circle class="px-sd" r="6.5" style="stroke:${PX_COL[k]}"/>`).join("")}</g><rect class="px-hit" x="${L}" y="0" width="${W-L-Rr}" height="${H}"/>`;
+  PX.geo={idx,T,X,Y,i0};
+  const chart=`<div class="px-read" aria-live="polite"></div><svg class="px-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟพยากรณ์ความกดอากาศ — ลากเพื่อดูค่าตามเวลา">${g}</svg>`;
   /* ตาราง ทุก 3 ชม. */
   let last="",rows="";idx.filter((i,j)=>j===0||+T[i].slice(11,13)%3===0).forEach(i=>{const dd=day(T[i]);if(dd!==last){rows+=`<tr class="day"><td colspan="${1+PX.data.length*2}">${dd}</td></tr>`;last=dd}
     rows+=`<tr${i===i0?' class="now"':""}><td class="t">${T[i].slice(11,16)}${i===i0?" · ตอนนี้":""}</td>${PX.data.map(p=>{const v=p.v[i];return`<td class="h">${v!=null?Math.round(v):"–"}</td><td class="i">${v!=null?pxIn(v).toFixed(2):"–"}</td>`}).join("")}</tr>`});
   const tbl=`<div class="px-tblw"><table class="px-tbl"><thead><tr><th rowspan="2">เวลา</th>${PX.data.map((p,k)=>`<th colspan="2" style="color:${PX_COL[k]}">${esc(p.n)}</th>`).join("")}</tr><tr>${PX.data.map(()=>"<th>hPa</th><th>inHg</th>").join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
-  box.innerHTML=`<div class="px-cards">${cards}</div>${chart}${tbl}`}
+  box.innerHTML=`<div class="px-cards">${cards}</div>${chart}${tbl}`;pxScrubInit(box)}
+/* ลากนิ้ว/เมาส์บนกราฟเพื่ออ่านค่า ณ เวลานั้น (แบบแอปสภาพอากาศ iPhone) · ปล่อยแล้วค้างที่จุดนั้น · แตะ "ตอนนี้" เพื่อกลับ */
+function pxScrubAt(box,j){const G=PX.geo;if(!G)return;j=Math.max(0,Math.min(G.idx.length-1,j));PX.sj=j;const i=G.idx[j],x=G.X(j),sv=box.querySelector(".px-chart");if(!sv)return;
+  const ln=sv.querySelector(".px-sl");ln.setAttribute("x1",x);ln.setAttribute("x2",x);
+  sv.querySelectorAll(".px-sd").forEach((c,k)=>{const v=PX.data[k].v[i];c.style.display=v==null?"none":"";if(v!=null){c.setAttribute("cx",x);c.setAttribute("cy",G.Y(v))}});
+  const t=G.T[i],d=new Date(t+":00+07:00"),D=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."],isNow=j===0;
+  box.querySelector(".px-read").innerHTML=`<div class="px-rt">${D[d.getDay()]} ${d.getDate()} · ${t.slice(11,16)} น.${isNow?' <em>ตอนนี้</em>':` <button type="button" class="px-rnow">↺ ตอนนี้</button>`}</div><div class="px-rv">${PX.data.map((p,k)=>{const v=p.v[i];return`<div style="--c:${PX_COL[k]}"><small>${esc(p.n)}</small><b>${v!=null?pxIn(v).toFixed(2):"–"}<u>inHg</u></b><span>${v!=null?v.toFixed(1):"–"} hPa</span></div>`}).join("")}</div>`}
+function pxScrubInit(box){const sv=box.querySelector(".px-chart");if(!sv)return;let drag=false;
+  const at=e=>{const r=sv.getBoundingClientRect(),G=PX.geo,vx=(e.clientX-r.left)*1000/r.width,n=G.idx.length;let best=0,bd=1e9;for(let j=0;j<n;j++){const dd=Math.abs(G.X(j)-vx);if(dd<bd){bd=dd;best=j}}
+    if(best!==PX.sj){pxScrubAt(box,best);if(drag&&navigator.vibrate&&+PX.geo.T[PX.geo.idx[best]].slice(11,13)%6===0)try{navigator.vibrate(4)}catch(_){}}};
+  sv.addEventListener("pointerdown",e=>{drag=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}sv.classList.add("drag");at(e)});
+  sv.addEventListener("pointermove",e=>{if(drag||e.pointerType==="mouse")at(e)});
+  const up=()=>{drag=false;sv.classList.remove("drag")};sv.addEventListener("pointerup",up);sv.addEventListener("pointercancel",up);
+  box.querySelector(".px-read").addEventListener("click",e=>{if(e.target.closest(".px-rnow"))pxScrubAt(box,0)});
+  pxScrubAt(box,PX.sj!=null&&PX.sj<PX.geo.idx.length?PX.sj:0)}
 $("#pxRefresh").onclick=()=>pxLoad(true);
-document.querySelector("#pxCard .px-days").addEventListener("click",e=>{const b=e.target.closest("[data-pxh]");if(!b)return;PX.h=+b.dataset.pxh;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pxRender()});
+document.querySelector("#pxCard .px-days").addEventListener("click",e=>{const b=e.target.closest("[data-pxh]");if(!b)return;PX.h=+b.dataset.pxh;PX.sj=0;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pxRender()});
 document.addEventListener("click",e=>{if(e.target.closest('.rail .tab[data-tab="wx"]'))setTimeout(()=>pxLoad(false),80)});
+
+/* ===================== ลูกเล่น JS (v203) ===================== */
+const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 1) เส้นทางค่อยๆ ลากตัวเองตอนกด "สร้างเส้นทาง" (รอแผนที่ซูมพอดีเส้นทางก่อน) */
+function rtAnim(){if(RM())return;const go=()=>{const p=document.querySelector("path.rt-main");if(!p||!p.getTotalLength)return;const Ln=p.getTotalLength();if(!(Ln>20))return;
+    p.style.transition="none";p.style.strokeDasharray=Ln;p.style.strokeDashoffset=Ln;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s cubic-bezier(.45,0,.25,1)";p.style.strokeDashoffset="0";
+    setTimeout(()=>{p.style.transition="";p.style.strokeDasharray="";p.style.strokeDashoffset=""},1350)};
+  const p0=document.querySelector("path.rt-main");if(p0)p0.style.opacity="0";if(window.RT_ANIM_T)return;window.RT_ANIM_T=1;let done=false;
+  const run=()=>{if(done)return;done=true;window.RT_ANIM=0;const p=document.querySelector("path.rt-main");if(p)p.style.opacity="";go()};
+  map.once("moveend",()=>setTimeout(run,30));setTimeout(run,950)}
+/* 2) ลากเลข waypoint ในตารางจุดเพื่อเรียงลำดับใหม่ */
+$("#wpTable").addEventListener("pointerdown",e=>{const h=e.target.closest(".wpnum");if(!h||e.button>0)return;const tr=h.closest("tr"),rows=[...tr.parentNode.children].filter(r=>r.querySelector(".wpnum")),from=rows.indexOf(tr);
+  if(from<0||rows.length<2)return;e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}let ins=from;tr.classList.add("wp-drag");document.body.classList.add("wp-dragging");
+  const clr=()=>rows.forEach(r=>r.classList.remove("wp-ins-top","wp-ins-bot"));
+  const mv=ev=>{const y=ev.clientY;ins=rows.length;for(let k=0;k<rows.length;k++){const r=rows[k].getBoundingClientRect();if(y<r.top+r.height/2){ins=k;break}}clr();if(ins===from||ins===from+1)return;
+    if(ins<rows.length)rows[ins].classList.add("wp-ins-top");else rows[rows.length-1].classList.add("wp-ins-bot")};
+  const up=()=>{h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);clr();tr.classList.remove("wp-drag");document.body.classList.remove("wp-dragging");
+    const to=ins>from?ins-1:ins;if(to===from||to<0)return;const W=state.wps,[w]=W.splice(from,1);W.splice(Math.min(to,W.length),0,w);markEdited();render();toast(`ย้ายจุด ${from+1} → ${to+1}`)};
+  h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)});
+document.addEventListener("mouseover",e=>{const h=e.target.closest&&e.target.closest("#wpTable .wpnum");if(h&&!h.title.includes("ลาก"))h.title=(h.title?h.title+" · ":"")+"ลากเพื่อเรียงลำดับ"});
+/* 3) แสงอาทิตย์ปลายทาง: เวลาตก · สิ้นแสง (civil dusk) · นับถอยหลัง · เตือนถ้า ETA หลังตก */
+function sunPt(){const W=state.wps;return W.length?W[W.length-1]:{lat:14.95,lon:100.6,name:""}}
+function sunEtaMin(){try{const t=$(".rib-sumslot .summary")||$(".summary.sum3");const m=t&&t.innerText.match(/ETA\)?\s*(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null}catch(e){return null}}
+function sunRender(){const box=document.querySelector(".rib-sun");if(!box)return;const P=sunPt(),now=new Date(),bk=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Bangkok"}));
+  const ds=(state.date&&/^\d{4}-\d{2}-\d{2}$/.test(state.date))?state.date:now.toLocaleString("sv-SE",{timeZone:"Asia/Bangkok"}).slice(0,10),noon=new Date(ds+"T12:00:00+07:00");let S;try{S=ASTRO.sunTimes(noon,P.lat,P.lon)}catch(e){return}
+  const f=d=>d&&isFinite(d)?d.toLocaleTimeString("en-GB",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"}):"–",today=ds===now.toLocaleString("sv-SE",{timeZone:"Asia/Bangkok"}).slice(0,10);
+  let cd="";if(today){const ms=S.set-now;cd=ms>0?`อีก ${Math.floor(ms/36e5)}:${String(Math.floor(ms%36e5/6e4)).padStart(2,"0")} ชม.`:(S.dusk-now>0?"ตกแล้ว · ยังมีแสง":"มืดแล้ว")}
+  const sm=+f(S.set).slice(0,2)*60+ +f(S.set).slice(3),eta=sunEtaMin(),late=eta!=null&&state.wps.length>1&&eta>sm;
+  box.innerHTML=`<div class="sn-r">🌇 <small>ตก</small><b>${f(S.set)}</b>${cd?`<span class="sn-c">${cd}</span>`:""}</div><div class="sn-r">🌆 <small>สิ้นแสง (civil)</small><b>${f(S.dusk)}</b></div>`+
+    (late?`<div class="sn-r sn-w">⚠ ETA หลังพระอาทิตย์ตก</div>`:`<div class="sn-r"><small>${P.name?esc(String(P.name).slice(0,18))+" · ":""}${today?"วันนี้":ds}</small></div>`)}
+setInterval(sunRender,30000);
+/* 4) ค้นหาคำสั่ง Ctrl/⌘+K */
+function ckItems(){const out=[];document.querySelectorAll(".rail .tab[data-tab]").forEach(t=>{const n=t.innerText.replace(/\s+/g," ").trim();out.push({ic:"📑",t:`ไปแท็บ ${n}`,k:"แท็บ",run:()=>t.click()})});
+  for(const T of RIB_T)for(const [gt,items] of T[2]){if(!items)continue;const Ls=typeof items==="function"?items():items;Ls.forEach(([id,ic,t,fn])=>out.push({ic:typeof ic==="string"?ic:"•",t,k:`${T[1]}${gt?" › "+gt:""}`,run:()=>{try{fn()}catch(e){toast("ทำคำสั่งนี้ไม่ได้")}setTimeout(()=>{try{ribSync()}catch(_){}},60)}}))}
+  out.push({ic:"🔊",t:"อ่าน METAR ปลายทางออกเสียง",k:"อากาศ",run:()=>{const W=state.wps,id=W.length?String(W[W.length-1].name).toUpperCase():"";metarSpeak(id)}});
+  return out}
+function ckOpen(){if(document.getElementById("cmdk"))return;const base=ckItems(),d=document.createElement("div");d.id="cmdk";
+  d.innerHTML=`<div class="ck" role="dialog" aria-label="ค้นหาคำสั่ง"><input placeholder="พิมพ์คำสั่ง / แท็บ / รหัสสนาม เช่น kneeboard, VTBD…" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="ck-f">↑↓ เลือก · Enter ทำ · Esc ปิด · รหัสสนาม 4 ตัว = ไปที่สนาม / ตั้งเป็นต้นทาง-ปลายทาง</div></div>`;
+  document.body.appendChild(d);const inp=d.querySelector("input"),ul=d.querySelector("ul");let cur=[],sel=0;
+  const close=()=>{d.remove();document.removeEventListener("keydown",key,true)};
+  const draw=()=>{const q=inp.value.trim().toLowerCase(),tk=q.split(/\s+/).filter(Boolean);cur=base.filter(x=>tk.every(w=>(x.t+" "+x.k).toLowerCase().includes(w)));
+    if(q.length>=2){const Q=q.toUpperCase(),aps=Object.values(AP).filter(a=>a.id.startsWith(Q)||String(a.name||"").toUpperCase().includes(Q)).slice(0,6);
+      aps.forEach((a,n)=>{cur.push({ic:"🛬",t:`${a.id} ${a.name||""}`,k:"ไปที่สนาม",run:()=>map.setView([a.lat,a.lon],12)});if(n===0&&a.id.length===4){
+        cur.push({ic:"🟢",t:`ตั้ง ${a.id} เป็นต้นทาง`,k:"เส้นทาง",run:()=>{const x=$("#depIn");x.value=a.id;x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}));toast("ต้นทาง "+a.id+" — กด สร้างเส้นทาง")}});
+        cur.push({ic:"🟣",t:`ตั้ง ${a.id} เป็นปลายทาง`,k:"เส้นทาง",run:()=>{const x=$("#dstIn");x.value=a.id;x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}));toast("ปลายทาง "+a.id+" — กด สร้างเส้นทาง")}})}})}
+    cur=cur.slice(0,40);sel=Math.min(sel,Math.max(0,cur.length-1));
+    ul.innerHTML=cur.length?cur.map((x,n)=>`<li role="option" data-n="${n}"${n===sel?' class="on" aria-selected="true"':""}><i>${x.ic}</i><span>${esc(x.t)}</span><small>${esc(x.k)}</small></li>`).join(""):`<li style="color:var(--muted)">ไม่พบ</li>`;
+    const on=ul.querySelector("li.on");if(on)on.scrollIntoView({block:"nearest"})};
+  const doIt=n=>{const x=cur[n];if(!x)return;close();x.run()};
+  const key=e=>{if(e.key==="Escape"){e.preventDefault();close()}else if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(cur.length-1,sel+1);draw()}else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==="Enter"){e.preventDefault();doIt(sel)}};
+  document.addEventListener("keydown",key,true);inp.addEventListener("input",()=>{sel=0;draw()});ul.addEventListener("click",e=>{const li=e.target.closest("li[data-n]");if(li)doIt(+li.dataset.n)});
+  d.addEventListener("pointerdown",e=>{if(e.target===d)close()});draw();inp.focus();setTimeout(()=>inp.focus(),0)}
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==="k"||e.key==="K")){e.preventDefault();ckOpen()}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-rk]"))ckOpen()});
+/* 5) แจ้งเตือนเมื่อหมวด METAR ของสนามตามเส้นทางเปลี่ยน (เช่น VFR → MVFR) */
+const CAT_ORD={VFR:0,MVFR:1,IFR:2,LIFR:3};
+function catWatch(d,ids){let old={};try{old=JSON.parse(localStorage.getItem("vfr_cat")||"{}")}catch(e){}const msg=[],nw={...old};
+  ids.forEach(i=>{const m=d.metar[i];if(!m||!m.cat)return;const o=old[i];if(o&&o.c!==m.cat&&o.r!==m.raw)msg.push({i,a:o.c,b:m.cat,worse:(CAT_ORD[m.cat]||0)>(CAT_ORD[o.c]||0)});nw[i]={c:m.cat,r:m.raw}});
+  try{localStorage.setItem("vfr_cat",JSON.stringify(nw))}catch(e){}if(!msg.length)return;
+  const t=msg.map(x=>`${x.worse?"⚠":"✓"} ${x.i}: ${x.a} → ${x.b}`).join(" · ");toast("METAR เปลี่ยนหมวด — "+t);
+  try{if(window.Notification&&Notification.permission==="granted")new Notification("METAR เปลี่ยนหมวด",{body:t,tag:"vfr-cat"})}catch(e){}}
+/* 6) อ่าน METAR ออกเสียง (ภาษาไทย ใช้เสียงในเครื่อง) */
+function metarSpeakText(id,raw){const o=metarParts(raw),th=v=>String(v||"").replace(/≥\s*10 km/g,"10 กิโลเมตรขึ้นไป").replace(/(\d)\s*km/g,"$1 กิโลเมตร").replace(/(\d)\s*m\b/g,"$1 เมตร").replace(/kt/g,"น็อต").replace(/ft/g,"ฟุต").replace(/°C/g," องศาเซลเซียส").replace(/°/g," องศา").replace(/,/g,"").replace(/\bFEW\b/g,"เมฆเล็กน้อย").replace(/\bSCT\b/g,"เมฆกระจาย").replace(/\bBKN\b/g,"เมฆมาก").replace(/\bOVC\b/g,"เมฆเต็มท้องฟ้า").replace(/\bCB\b/g,"คิวมูโลนิมบัส").replace(/\(CAVOK\)/,"");
+  const q=metarQnh(raw),tm=o.time&&o.time.match(/\((\d{2}):(\d{2})/);const p=[`${id.split("").join(" ")}`,tm?`เวลา ${+tm[1]} นาฬิกา ${+tm[2]} นาที`:"",o.wind?`ลม ${th(o.wind)}`:"",o.vis?`ทัศนวิสัย ${th(o.vis)}`:"",o.cloud?th(o.cloud):"",o.wx?`สภาพอากาศ ${th(o.wx)}`:"",o.temp?`อุณหภูมิ ${th(o.temp)}`:"",q?`คิว เอ็น เอช ${(q/HPA_PER_INHG).toFixed(2).replace("."," จุด ")} นิ้วปรอท หรือ ${Math.round(q)} เฮกโตปาสคาล`:""];
+  return p.filter(Boolean).join(" . ")}
+function metarSpeak(id){if(!window.speechSynthesis){toast("อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง");return}const S=speechSynthesis;
+  if(S.speaking){S.cancel();document.querySelectorAll(".mspk.on").forEach(b=>b.classList.remove("on"));return}
+  const m=metarCache&&metarCache.metar&&metarCache.metar[id];if(!m){toast("ไม่มี METAR ของ "+(id||"สนามนี้"));return}
+  const u=new SpeechSynthesisUtterance(metarSpeakText(id,m.raw));u.lang="th-TH";u.rate=.95;const v=S.getVoices().find(x=>/^th/i.test(x.lang));if(v)u.voice=v;
+  const b=document.querySelector(`.mspk[data-spk="${id}"]`);if(b)b.classList.add("on");u.onend=u.onerror=()=>{if(b)b.classList.remove("on")};S.speak(u)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".mspk");if(b){e.preventDefault();metarSpeak(b.dataset.spk)}});
+/* 7) กล่องสรุป (ระยะ/เวลา/ETA) กระพริบเบาๆ เมื่อค่าเปลี่ยน */
+(()=>{const t0=Date.now(),seen=new WeakMap();const mo=new MutationObserver(ms=>{if(Date.now()-t0<2500||RM())return;const set=new Set();
+    ms.forEach(m=>{let n=m.target.nodeType===1?m.target:m.target.parentElement;while(n&&!(n.parentElement&&n.parentElement.classList.contains("summary")))n=n.parentElement;if(n)set.add(n)});
+    set.forEach(n=>{const tx=n.innerText;if(seen.get(n)===tx)return;const had=seen.has(n);seen.set(n,tx);if(!had)return;n.classList.remove("chg");void n.offsetWidth;n.classList.add("chg");setTimeout(()=>n.classList.remove("chg"),950)})});
+  document.querySelectorAll(".summary").forEach(s=>{[...s.children].forEach(c=>seen.set(c,c.innerText));mo.observe(s,{subtree:true,childList:true,characterData:true})})})();
 </script>
 </body>
 </html>
