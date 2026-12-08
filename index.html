@@ -1964,6 +1964,11 @@ body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 /* ชื่อปุ่มบนแถบเมนูยาว (เช่น ชื่อแผนที่ออฟไลน์) → ตัดเป็น 2 บรรทัด ไม่ล้นทับปุ่มข้างๆ · ชี้เมาส์เห็นชื่อเต็ม */
 .rib-body>.rib-g,.rib-gb>.rib-b{flex-shrink:0!important}
 .rib-b:not(.sm)>span{max-width:100%;white-space:normal!important;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+
+.pm-sh{margin:12px 0 6px;font:800 13px var(--f-body);color:#e2e8f0}.pm-sh small{font-weight:500;color:#94a3b8}
+.pm-vis{display:flex;flex-wrap:wrap;gap:6px}.pm-v{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 11px;border-radius:999px;background:#0f172a;border:1px solid #334155;font:600 12.5px var(--f-body)}
+.pm-v em{font-style:normal;color:#22c55e;font-size:11px}.pm-v button{min-height:0;width:24px;height:24px;padding:0;border-radius:50%;border:0;background:#334155;color:#e2e8f0;font:700 12px var(--f-body);cursor:pointer}
+.pm-v.off{opacity:.55;border-style:dashed}.pm-v.off span{text-decoration:line-through}.pm-v.off button{background:#0d9488;color:#fff}
 </style>
 </head>
 <body>
@@ -2726,6 +2731,9 @@ const layerCtl=L.control.layers({"ดาวเทียม":sat,"ภูมิป
 const BASES=[["sat","ดาวเทียม",sat],["topo","ภูมิประเทศ",topo],["osm","ถนน (OSM)",osm],["chart","พื้นขาวชาร์ต",chartBase]];
 function baseSet(k){const b=BASES.find(x=>x[0]===k)||BASES[0];BASES.forEach(x=>{if(x!==b&&map.hasLayer(x[2]))map.removeLayer(x[2])});if(!map.hasLayer(b[2]))b[2].addTo(map);b[2].bringToBack&&b[2].bringToBack();try{localStorage.setItem("vfr_basemap",b[0])}catch(e){}document.querySelectorAll("#visPanel [data-base]").forEach(x=>x.classList.toggle("on",x.dataset.base===b[0]))}
 function baseCur(){const b=BASES.find(x=>map.hasLayer(x[2]));return b?b[0]:"sat"}
+/* แผนที่ฐานที่ซ่อนจากแถบเมนู (ไม่ได้ใช้) — ตั้งในหน้า 🗂 แผนที่ในเครื่อง · แผนที่ที่ใช้อยู่แสดงเสมอ */
+function baseHid(){try{return new Set(JSON.parse(localStorage.getItem("vfr_base_hide")||"[]"))}catch(e){return new Set()}}
+function baseShown(){const H=baseHid(),c=baseCur(),L=BASES.filter(b=>!H.has(b[0])||b[0]===c);return L.length?L:BASES.slice(0,1)}
 L.control.scale({imperial:true,metric:true,position:"bottomright"}).addTo(map);
 const routeLayer=L.layerGroup().addTo(map),ovlLayer=L.layerGroup(),lmkLayer=L.layerGroup();
 /* ---------- เส้นทางซ้อน: แผนที่บันทึกไว้ แสดงทับคนละสี (เทียบเส้นหลัก/สำรอง) ---------- */
@@ -6192,7 +6200,7 @@ function visPreset(name){if(name==="ทั้งหมด"&&visAllOn())name="ซ
 const CtlVis=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","leaflet-bar vis-ctl");
   const groups=[...new Set(VIS.map(v=>v.g))];
   d.innerHTML=`<a href="#" class="btn3d" id="visBtn" title="เลือกชั้นข้อมูลที่จะแสดง">◧ ชั้นข้อมูล</a><div id="visPanel" class="vis-panel" hidden>
-    <div class="vis-g"><b>แผนที่ฐาน</b><div class="vis-base">${BASES.map(b=>`<button type="button" data-base="${b[0]}" class="${baseCur()===b[0]?"on":""}">${b[1]}</button>`).join("")}</div><div class="vis-pm"><button type="button" data-pm="imp">📥 นำเข้าแผนที่</button><button type="button" data-pm="man">🗂 แผนที่ในเครื่อง</button></div></div>
+    <div class="vis-g"><b>แผนที่ฐาน</b><div class="vis-base">${baseShown().map(b=>`<button type="button" data-base="${b[0]}" class="${baseCur()===b[0]?"on":""}">${b[1]}</button>`).join("")}</div><div class="vis-pm"><button type="button" data-pm="imp">📥 นำเข้าแผนที่</button><button type="button" data-pm="man">🗂 จัดการแผนที่</button></div></div>
     <div class="vis-mode hint"></div>
     ${groups.map(g=>`<div class="vis-g" data-g="${g}"><b>${g}</b>${VIS.filter(v=>v.g===g&&v.m!=="X"&&!v.pl).map(v=>`<label><input type="checkbox" data-vis="${v.k}">${v.c?`<i style="background:${v.c}"></i>`:""}${v.t}</label>`).join("")}</div>`).join("")}
     <div class="vis-g vis-ovl"><b>เส้นทางซ้อน — เลือกแผน</b><div id="ovlList"></div></div></div>`;
@@ -7998,8 +8006,8 @@ const RIB_T=[
  ["map","Map",[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
-   ["แผนที่ฐาน",()=>BASES.map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
-   ["แผนที่ออฟไลน์",[["pmimp","📥","นำเข้าแผนที่",()=>pmPick()],["pmman","🗂","แผนที่ในเครื่อง",()=>pmMan()]]],
+   ["แผนที่ฐาน",()=>baseShown().map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
+   ["แผนที่ออฟไลน์",[["pmimp","📥","นำเข้าแผนที่",()=>pmPick()],["pmman","🗂","จัดการแผนที่",()=>pmMan()]]],
    ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
@@ -8334,7 +8342,7 @@ async function pmLoadAll(){if(!pmOK())return;let dir;try{dir=await pmDir()}catch
   if(!todo.length)return;try{await pmLib()}catch(e){toast("โหลดแผนที่ออฟไลน์ไม่ได้: ต้องต่อเน็ตครั้งแรกเพื่อโหลดตัวอ่านไฟล์");return}
   for(const [name,h] of todo){try{const f=await h.getFile();if(ok[name]!==f.size)continue;/* คัดลอกไม่ครบ → ข้าม (ลบได้ในหน้าจัดการ) */await pmOpen(name,h)}catch(e){console.warn("pmtiles",name,e)}}
   const want=localStorage.getItem("vfr_basemap");if(want&&/^pm:/.test(want)&&BASES.some(b=>b[0]===want))baseSet(want);pmUiRefresh()}
-function pmUiRefresh(){try{if(typeof RIB!=="undefined"&&RIB.tab==="map")ribPaint();else ribSync()}catch(e){}try{const vb=document.querySelector("#visPanel .vis-base");if(vb)vb.innerHTML=BASES.map(b=>`<button type="button" data-base="${esc(b[0])}" class="${baseCur()===b[0]?"on":""}">${esc(b[1])}</button>`).join("")}catch(e){}if(document.getElementById("pmDlg"))pmManPaint()}
+function pmUiRefresh(){try{if(typeof RIB!=="undefined"&&RIB.tab==="map")ribPaint();else ribSync()}catch(e){}try{const vb=document.querySelector("#visPanel .vis-base");if(vb)vb.innerHTML=baseShown().map(b=>`<button type="button" data-base="${esc(b[0])}" class="${baseCur()===b[0]?"on":""}">${esc(b[1])}</button>`).join("")}catch(e){}if(document.getElementById("pmDlg"))pmManPaint()}
 function pmPick(){if(!pmOK()){alert("เบราว์เซอร์นี้เก็บแผนที่ในเครื่องไม่ได้ (ต้องใช้ Chrome/Edge หรือ Safari 17 ขึ้นไป)");return}const i=$("#pmFile");i.value="";i.click()}
 $("#pmFile").addEventListener("change",e=>{const fs=[...e.target.files].filter(f=>/\.pmtiles$/i.test(f.name));if(fs.length)pmImport(fs);else if(e.target.files.length)toast("เลือกได้เฉพาะไฟล์ .pmtiles")});
 /* เขียนไฟล์ลง OPFS แบบ stream — Chrome/Edge: createWritable · Safari: worker + createSyncAccessHandle */
@@ -8369,11 +8377,12 @@ async function pmImport(files){let persisted=false;try{persisted=await navigator
 async function pmDel(name,quiet){const r=PM.get(name);if(r){if(r.key){if(baseCur()===r.key)baseSet("sat");const i=BASES.findIndex(b=>b[0]===r.key);if(i>=0)BASES.splice(i,1);try{layerCtl.removeLayer(r.layer)}catch(e){}}if(r.terrain){pmTerr=null;try{terrCache.clear()}catch(e){}}PM.delete(name)}
   try{await (await pmDir()).removeEntry(name)}catch(e){}const ok=pmDone();delete ok[name];pmDoneSet(ok);if(!quiet){toast(`ลบ ${r?r.label:name} แล้ว`);pmUiRefresh()}}
 function pmMan(){if(!pmOK()){alert("เบราว์เซอร์นี้เก็บแผนที่ในเครื่องไม่ได้ (ต้องใช้ Chrome/Edge หรือ Safari 17 ขึ้นไป)");return}let d=document.getElementById("pmDlg");if(d){d.remove();return}
-  d=document.createElement("div");d.id="pmDlg";d.className="pm-ov";d.innerHTML=`<div class="pm-box" role="dialog" aria-label="แผนที่ในเครื่อง"><h3>🗂 แผนที่ในเครื่อง</h3><div class="pm-list">กำลังอ่าน…</div><div class="pm-use"></div><p class="pm-n">ไฟล์เก็บในเบราว์เซอร์นี้เท่านั้น ใช้ได้แม้ไม่มีเน็ต · ข้อมูล NGA/DoD ใช้ภายในหน่วย</p><div class="pm-b"><button type="button" data-pmi>📥 นำเข้าแผนที่</button><button type="button" data-pmc>ปิด</button></div></div>`;
+  d=document.createElement("div");d.id="pmDlg";d.className="pm-ov";d.innerHTML=`<div class="pm-box" role="dialog" aria-label="แผนที่ในเครื่อง"><h3>🗂 แผนที่</h3><div class="pm-sh">แผนที่ฐานในแถบเมนู <small>— กด ✕ เอาออกจากแถบ (ไม่ได้ลบไฟล์) · กด ＋ เอากลับ</small></div><div class="pm-vis"></div><div class="pm-sh">ไฟล์แผนที่ในเครื่อง</div><div class="pm-list">กำลังอ่าน…</div><div class="pm-use"></div><p class="pm-n">ไฟล์เก็บในเบราว์เซอร์นี้เท่านั้น ใช้ได้แม้ไม่มีเน็ต · ข้อมูล NGA/DoD ใช้ภายในหน่วย</p><div class="pm-b"><button type="button" data-pmi>📥 นำเข้าแผนที่</button><button type="button" data-pmc>ปิด</button></div></div>`;
   document.body.appendChild(d);d.addEventListener("click",async e=>{const t=e.target;if(t===d||t.closest("[data-pmc]")){d.remove();return}if(t.closest("[data-pmi]")){pmPick();return}
+    const hv=t.closest("[data-bh]");if(hv){const H=baseHid(),k=hv.dataset.bh;H.has(k)?H.delete(k):H.add(k);try{localStorage.setItem("vfr_base_hide",JSON.stringify([...H]))}catch(_){}pmUiRefresh();return}
     const u=t.closest("[data-pmu]");if(u){baseSet(u.dataset.pmu);try{ribSync()}catch(_){}pmManPaint();return}
     const x=t.closest("[data-pmd]");if(x&&confirm(`ลบแผนที่ "${x.dataset.lb}" ออกจากเครื่อง? (ต้องนำเข้าใหม่ถ้าจะใช้อีก)`)){x.disabled=true;await pmDel(x.dataset.pmd)}});pmManPaint()}
-async function pmManPaint(){const d=document.getElementById("pmDlg");if(!d)return;const ok=pmDone(),rows=[];try{const dir=await pmDir();
+async function pmManPaint(){const d=document.getElementById("pmDlg");if(!d)return;{const H=baseHid(),c=baseCur(),vb=d.querySelector(".pm-vis");if(vb)vb.innerHTML=BASES.map(b=>{const hid=H.has(b[0]);return`<div class="pm-v${hid?" off":""}"><span>${esc(b[1])}${b[0]===c?' <em>ใช้อยู่</em>':""}</span><button type="button" data-bh="${esc(b[0])}" title="${hid?"เอากลับมาแสดงในแถบเมนู":"เอาออกจากแถบเมนู"}">${hid?"＋":"✕"}</button></div>`}).join("")}const ok=pmDone(),rows=[];try{const dir=await pmDir();
     for await(const [name,h] of dir.entries()){if(h.kind!=="file")continue;const f=await h.getFile(),r=PM.get(name),bad=ok[name]!==f.size;
       rows.push(`<div class="pm-r${bad?" bad":""}"><div><b>${esc(r?r.label:name)}</b><small>${esc(name)} · ${pmGB(f.size)}${r&&r.h?` · ซูม ${r.h.minZoom}–${r.h.maxZoom}`:""}${r&&r.terrain?" · ข้อมูลความสูง (เตือนภูเขา)":""}${bad?" · ⚠ คัดลอกไม่ครบ ลบแล้วนำเข้าใหม่":""}</small></div>
         ${r&&r.key?(baseCur()===r.key?`<span class="pm-on">✓ ใช้อยู่</span>`:`<button type="button" data-pmu="${esc(r.key)}">ใช้แผนที่นี้</button>`):""}<button type="button" class="pm-del" data-pmd="${esc(name)}" data-lb="${esc(r?r.label:name)}" title="ลบ">🗑</button></div>`)}}catch(e){rows.push(`<p>อ่านไม่ได้: ${esc(e.message||e)}</p>`)}
