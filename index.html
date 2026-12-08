@@ -1915,6 +1915,11 @@ body.mapfull.rib-dock:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!import
 .lmk[data-t=junc]{--lk:var(--lc,#a16207)}.lmk[data-t=mtn]{--lk:var(--lc,#15803d)}.lmk[data-t=water]{--lk:var(--lc,#06b6d4)}.lmk[data-t=tower]{--lk:var(--lc,#eab308)}
 .lmk[data-t=nav]{--lk:var(--lc,#22c55e)}.lmk[data-t=town]{--lk:var(--lc,#94a3b8)}.lmk[data-t=mil]{--lk:var(--lc,#65a30d)}
 .lmk span{left:17px!important;top:-1px!important;font:700 10.5px var(--f-body)!important;padding:0 4px!important;border-radius:4px;background:rgba(15,23,42,.72)!important}
+
+#plPanel[data-scope=eaip] .pl-foot{display:none}
+.pl-scm{display:none;gap:4px;margin-left:auto;margin-right:6px}.pl-scm button{min-height:0;padding:4px 10px;border-radius:999px;border:1px solid #334155;background:transparent;color:#cbd5e1;font:700 12px var(--f-body)}
+#plPanel[data-scope=mine] .pl-scm [data-plsc=mine],#plPanel[data-scope=eaip] .pl-scm [data-plsc=eaip],#plPanel:not([data-scope]) .pl-scm [data-plsc=mine]{background:#2563eb;border-color:#2563eb;color:#fff}
+@media (max-width:999px){.pl-scm{display:flex}.pl-head .pl-title{display:none}}
 </style>
 </head>
 <body>
@@ -2753,7 +2758,12 @@ function plTree(){const T=[],apName=a=>String(a.name||"").replace(/\s*(Internati
   const all=Object.entries(AP).filter(([,a])=>a&&a.lat!=null).sort((x,y)=>x[0].localeCompare(y[0]));
   const navK=((EAIP&&EAIP.navaids)||[]).filter(n=>n.lat!=null).map(n=>({k:"nav:"+n.id+":"+n.type,t:`${n.id} ${n.name||""}`,sub:`${n.type||""} ${n.freq||""}`,ll:[n.lat,n.lon],wp:{name:n.id,lat:n.lat,lon:n.lon,vor:`${n.id} ${(n.freq||"").replace(/\s*\(.*$/,"")}`}}));
   /* VOR / NDB / TACAN รวมอยู่ในข้อมูล eAIP (โฟลเดอร์ย่อยบนสุด) */
-  T.push({k:"#aip",root:["ap","vfr","vfrA","nav"],t:"✈ ข้อมูล eAIP",kids:(navK.length?[{k:"navf",t:`📡 VOR / NDB / TACAN · ${navK.length}`,kids:navK}]:[]).concat(all.filter(([,a])=>a.eaip&&!a.eaip.custom).map(([ic,a])=>apFolder(ic,a)))});
+  /* eAIP: สนามบินเป็นรายการเดียว · จุดรายงาน VFR ทุกสนามรวมอยู่กล่องเดียว (แสดงในแผง "eAIP › เลือกรายการ") */
+  const aipA=all.filter(([,a])=>a.eaip&&!a.eaip.custom),vpAll=[];aipA.forEach(([ic,a])=>((apVfr(a)||{}).pts||[]).forEach(p=>vpAll.push({k:"vp:"+ic+":"+p.n,t:p.n,sub:ic+(p.lm?" · "+p.lm:""),ll:[p.lat,p.lon],wp:{name:p.n,lat:p.lat,lon:p.lon}})));
+  vpAll.sort((x,y)=>x.t.localeCompare(y.t));
+  T.push({k:"#aip",root:["ap","vfr","vfrA","nav"],t:"✈ ข้อมูล eAIP",kids:(navK.length?[{k:"navf",t:`📡 VOR / NDB / TACAN · ${navK.length}`,kids:navK}]:[])
+    .concat([{k:"aipap",t:`✈ สนามบิน · ${aipA.length}`,kids:aipA.map(([ic,a])=>({k:"apm:"+ic,t:`${ic} ${apName(a)}`,ll:[a.lat,a.lon],wp:{name:ic,lat:a.lat,lon:a.lon}}))},
+      {k:"aipvp",t:`◆ จุดรายงาน VFR · ทุกสนาม · ${vpAll.length}`,kids:vpAll}])});
   T.push({k:"mil",t:"🎖 สนามที่เพิ่มเอง (ไม่มีใน AIP)",kids:all.filter(([,a])=>a.eaip&&a.eaip.custom).map(([ic,a])=>apFolder(ic,a)),empty:"ยังไม่มี — ใช้ 📍 ปักหมุด บนแผนที่ หรือนำเข้า Excel / KML"});
   T.push({k:"oth",t:"🛬 สนามอื่น / ลานจอด ฮ.",kids:all.filter(([,a])=>!a.eaip).map(([ic,a])=>((apVfr(a)||{}).pts||[]).length?apFolder(ic,a):({k:"ap:"+ic,t:`${ic} ${apName(a)}`,ll:[a.lat,a.lon],wp:{name:ic,lat:a.lat,lon:a.lon}}))});
   const D=dbAll().filter(x=>x.lat!=null),wpI=x=>({k:"db:"+x.no,t:`No.${x.no} ${x.dtd||x.name||""}`,sub:x.desc||x.mgrs||"",ll:[x.lat,x.lon],wp:{name:x.name||("No."+x.no),lat:x.lat,lon:x.lon}});
@@ -2787,7 +2797,7 @@ function plRedraw(){try{drawVfr()}catch(e){}try{plApplyAp();custApDraw()}catch(e
 function plLayerSet(ly,on){if(!PL_LY[ly]||(ly==="vfr"&&FLMODE==="I")){visSet(ly,on);return}const T=plTree(),C=ovlCfg(),L=[];T.forEach(r=>L.push(...plLeaves(r).filter(n=>PL_LY[ly].test(n.k))));
   if(plSetLeaves(L,on,C)){store.set("vfr_ovl",C);try{ovlRender()}catch(e){}}plSave();visSet(ly,on);plRedraw()}
 /* สีแถบตามชนิด: สนาม · โฟลเดอร์ย่อย · จุด · จุดของฉัน · เส้นทาง · BASE */
-function plTone(k){return/^(#|mil$|oth$)/.test(k)?"root":/^ap:/.test(k)?"ap":/^apm:/.test(k)?"apm":/^vfr:[^:]+:pts$/.test(k)?"fd":/^vfr:[^:]+:dep$/.test(k)?"dep":/^vfr:[^:]+:arr$/.test(k)?"arr":/^vp:/.test(k)?"pt":/^my:/.test(k)?"my":/^rt:/.test(k)?"rt":/^db:(a|b)$/.test(k)?"fd":/^db:/.test(k)?"db":/^nav:/.test(k)?"nav":""}
+function plTone(k){return/^(#|mil$|oth$|aipap$|aipvp$|navf$)/.test(k)?"root":/^ap:/.test(k)?"ap":/^apm:/.test(k)?"apm":/^vfr:[^:]+:pts$/.test(k)?"fd":/^vfr:[^:]+:dep$/.test(k)?"dep":/^vfr:[^:]+:arr$/.test(k)?"arr":/^vp:/.test(k)?"pt":/^my:/.test(k)?"my":/^rt:/.test(k)?"rt":/^db:(a|b)$/.test(k)?"fd":/^db:/.test(k)?"db":/^nav:/.test(k)?"nav":""}
 function plRow(n,depth,path){const kids=n.kids||[],hasK=kids.length||n.empty,st=plState(n),on=st>0,part=st===1;const cb=n.noTog?'<span class="pl-sp"></span>':`<input type="checkbox" data-pk="${esc(n.k)}" ${on&&!part?"checked":""}${part?' data-ind="1" title="แสดงบางรายการ — แตะเพื่อแสดงทั้งหมด"':""} aria-label="แสดง ${esc(n.t)}">`;
   const dragA=n.wp&&/^(vp|my|db):/.test(n.k)?` draggable="true" data-pdrag="${esc(JSON.stringify({k:n.k,wp:n.wp,lm:n.sub||""}))}"`:"";
   const dropA=n.drop?` data-pdrop="${esc(n.drop)}"`:"";
@@ -2803,7 +2813,9 @@ function plDelSel(){const K=[...PL_SEL],ok=K.filter(plCanDel);if(!ok.length){toa
   if(!confirm(`ลบ ${ok.length} รายการ?\n\n${ok.slice(0,12).map(k=>"• "+nm(k)).join("\n")}${ok.length>12?`\n… อีก ${ok.length-12}`:""}${ok.length<K.length?`\n\n(ข้ามที่ลบไม่ได้ ${K.length-ok.length} รายการ)`:""}`))return;plDelKeys(ok);plSelPaint()}
 document.addEventListener("keydown",e=>{if(!(e.key==="Delete"||(e.key==="Backspace"&&e.metaKey))||!document.body.classList.contains("pl-open")||!PL_SEL.size)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();plDelSel()});
 document.addEventListener("click",e=>{if(e.target.closest("#plSelDel"))plDelSel();if(e.target.closest("#plSelX")){PL_SEL.clear();PL_ANC=null;plSelPaint()}});
-function plRender(){const box=document.getElementById("plTree");if(!box)return;const q=(document.getElementById("plQ")||{}).value||"";const T=plSync(plTree());
+let PL_SCOPE="mine";
+function plScoped(T){if(PL_SCOPE==="eaip"){const a=T.find(n=>n.k==="#aip");return a?a.kids:[]}return T.filter(n=>n.k!=="#aip")}
+function plRender(){const box=document.getElementById("plTree");if(!box)return;const q=(document.getElementById("plQ")||{}).value||"";const T=plScoped(plSync(plTree()));
   if(q.trim()){const Q=q.trim().toUpperCase(),out=[];const walk=(n,trail)=>{(n.kids||[]).forEach(c=>{if(c.ll&&(c.t.toUpperCase().includes(Q)||String(c.sub||"").toUpperCase().includes(Q)))out.push({...c,_src:c,kids:null,empty:null,sub:trail});walk(c,c.k&&/^ap:/.test(c.k)?c.t:trail)})};T.forEach(n=>walk(n,n.t.replace(/^\S+\s/,"")));
     box.innerHTML=out.length?out.slice(0,200).map(c=>plRow(c,0,"q")).join(""):'<p class="hint pl-empty">ไม่พบ</p>';return}
   const st=box.scrollTop;box.innerHTML=T.map((n,i)=>plRow(n,0,String(i))).join("");box.querySelectorAll("[data-ind]").forEach(e=>e.indeterminate=true);box.scrollTop=st;plSelPaint()}
@@ -2826,12 +2838,16 @@ function plDests(){const out=[["my","🟡 จุดของฉัน"]],E=Objec
   E.filter(([,a])=>a.eaip&&a.eaip.custom).forEach(([ic,a])=>out.push(["ap:"+ic,`🎖 ${ic} ${a.name||""} — จุดรายงาน`]));E.filter(([,a])=>!(a.eaip&&a.eaip.custom)).forEach(([ic,a])=>out.push(["ap:"+ic,`✈ ${ic} ${a.name||""} — จุดรายงาน`]));return out}
 async function plMoveDlg(src){const D=plDests();const r=await bkDlg(`<h3>ย้าย / คัดลอก "${esc(src.wp.name)}" ไปที่…</h3><label>ปลายทาง<select name="d">${D.map(d=>`<option value="${esc(d[0])}">${esc(d[1])}</option>`).join("")}</select></label>
   <p class="hint">จุดรายงานที่เพิ่มให้สนาม AIP เก็บแยก ไม่ทับข้อมูล AIP · สนามที่ไม่มีใน AIP ให้ 📍 ปักหมุดเพิ่มก่อน</p><menu><button value="cancel" formnovalidate>ยกเลิก</button><button value="ok" class="primary">ตกลง</button></menu>`);if(r&&r.d)plMove(src,r.d)}
-function plOpen(on){document.body.classList.toggle("pl-open",on);if(on)plRender()}
-{const d=document.createElement("div");d.id="plPanel";d.innerHTML=`<div class="pl-head"><b class="pl-title">📂 จุดของฉัน</b><button type="button" class="pl-x" aria-label="ปิด">✕</button></div>
+function plOpen(on,scope){if(on){const sc=scope||(document.body.classList.contains("pl-open")?PL_SCOPE:"mine");if(sc!==PL_SCOPE){PL_SCOPE=sc;const q=document.getElementById("plQ");if(q)q.value=""}
+    const P=document.getElementById("plPanel");if(P){P.dataset.scope=PL_SCOPE;const tt=P.querySelector(".pl-title");if(tt)tt.textContent=PL_SCOPE==="eaip"?"✈ eAIP — เลือกรายการ":"📂 จุดของฉัน (ข้อมูลนำเข้า)"}}
+  document.body.classList.toggle("pl-open",on);if(on)plRender();try{ribSync()}catch(e){}}
+function plIsOpen(sc){return document.body.classList.contains("pl-open")&&PL_SCOPE===sc}
+{const d=document.createElement("div");d.id="plPanel";d.innerHTML=`<div class="pl-head"><b class="pl-title">📂 จุดของฉัน</b><span class="pl-scm"><button type="button" data-plsc="mine">📂 ของฉัน</button><button type="button" data-plsc="eaip">✈ eAIP</button></span><button type="button" class="pl-x" aria-label="ปิด">✕</button></div>
   <div class="pl-selbar" id="plSelBar" hidden><span class="psb-n"></span><button type="button" class="psb-del" id="plSelDel">🗑 ลบที่เลือก</button><button type="button" class="psb-x" id="plSelX" title="ยกเลิกการเลือก">✕</button><small>Ctrl+คลิก = เลือกเพิ่ม · Shift+คลิก = เป็นช่วง</small></div><div class="pl-q"><input id="plQ" type="search" placeholder="🔍 ค้นหาชื่อในรายการ · คลิกขวา / กดค้าง = เมนู" aria-label="ค้นหาชื่อในรายการ"></div><div id="plTree" class="pl-tree"></div><div class="pl-foot"><div class="pl-kml"><button type="button" data-kml="out" title="ส่งออกจุด/เส้นทางของเราเป็น KML เปิดใน Google Earth Pro">🌍 ส่งออก KML</button><button type="button" data-kml="in" title="นำเข้า KML / KMZ จาก Google Earth Pro">🌍 นำเข้า KML/KMZ</button></div></div>`;
   (document.querySelector(".top")||document.body).appendChild(d);
   d.addEventListener("toggle",e=>{const f=e.target;if(!f.matches||!f.matches("details.pl-f"))return;const id=f.dataset.pid;if(f.open){if(!PL_OPEN.has(id)){PL_OPEN.add(id);plRender()}}else PL_OPEN.delete(id)},true);
   d.addEventListener("click",e=>{const t=e.target;if(window._plLp&&Date.now()-window._plLp<700){e.preventDefault();return}if(t.closest(".pl-x")||t.closest('[data-pltab="plan"]')){plOpen(false);return}
+    const sc=t.closest("[data-plsc]");if(sc){plOpen(true,sc.dataset.plsc);return}
     if(t.matches("input[data-pk]"))return;
     const kb=t.closest("[data-kml]");if(kb){kb.dataset.kml==="out"?kmlExport("all"):document.getElementById("kmlImport").click();return}
     const a=t.closest("[data-pwp]");if(a){e.preventDefault();plAddWp(JSON.parse(a.dataset.pwp));return}
@@ -7938,10 +7954,11 @@ const RIB_T=[
    ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
-   ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!document.body.classList.contains("pl-open")),()=>document.body.classList.contains("pl-open")]]],
+   ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!plIsOpen("mine"),"mine"),()=>plIsOpen("mine")]]],
    ["ตั้งค่า",[["visp","◧","ตั้งค่าเพิ่ม",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
  ["eaip","eAIP",[
-   ["ข้อมูลจาก eAIP Thailand (AIP)",null,"eaip"]]],
+   ["ข้อมูลจาก eAIP Thailand (AIP)",null,"eaip"],
+   ["รายการ",[["aiplist","☰","เลือกรายการ…",()=>plOpen(!plIsOpen("eaip"),"eaip"),()=>plIsOpen("eaip")]]]]],
  ["ed","Editors",[
    ["สร้าง / แก้ไข",[["pin","📌","ปักหมุด",()=>ribClick(".pin-ctl a"),()=>!!ribA(".pin-ctl a.on")],["draw","📏","วาด / วัด",()=>ribClick(".draw-ctl a"),()=>!!ribA(".draw-ctl a.on")||document.body.classList.contains("dr-mode")],["bx","⬚","เลือกพื้นที่",()=>ribClick(".bx-ctl a"),()=>!!ribA(".bx-ctl a.on")],["ink","✏️","ปากกา",()=>ribClick(".ink-ctl a"),()=>!!ribA(".ink-ctl a.on")]]],
    ["ประวัติ",[["undo","↶","ย้อนกลับ",()=>ribClick("#btnUndo"),null,()=>!(document.getElementById("btnUndo")||{classList:{contains:()=>1}}).classList.contains("off")],["redo","↷","ทำซ้ำ",()=>ribClick("#btnRedo"),null,()=>!(document.getElementById("btnRedo")||{classList:{contains:()=>1}}).classList.contains("off")]]],
@@ -7960,7 +7977,7 @@ const RIB_IC={zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v
  "3d":'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',full:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
  fly:'<path d="M2 16l20-6-20-6 3 6zM5 10h7"/>',visp:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
  allon:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',route:'<path d="M3 17c3 0 3-10 6-10s3 10 6 10 3-10 6-10"/>',
- mypts:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/>',
+ aiplist:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="3"/>',mypts:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/>',
  pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
  draw:'<path d="M21.3 15.3L8.7 2.7a1 1 0 0 0-1.4 0L2.7 7.3a1 1 0 0 0 0 1.4l12.6 12.6a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4z"/><path d="M7.5 10.5l2-2M10.5 13.5l2-2M13.5 16.5l2-2"/>',
  bx:'<path d="M5 3h2M11 3h2M17 3h2M21 5v2M21 11v2M21 17v2M19 21h-2M13 21h-2M7 21H5M3 19v-2M3 13v-2M3 7V5"/><path d="M9 9h6v6H9z" opacity=".55"/>',
