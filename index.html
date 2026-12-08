@@ -1892,6 +1892,13 @@ body.rib-dock #tab-plan :is(#wpCard,#freqCard,#procCard,#areaCard,#ctRouteCard){
 .leaflet-marker-icon .wpicon:not(.rpt){width:32px;height:32px;margin:-4px 0 0 -4px;box-sizing:border-box;background:transparent!important;border:3.5px solid var(--wpc,#d6198f)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.95)!important;color:transparent!important;font-size:0!important;position:relative;overflow:visible}
 .leaflet-marker-icon .wpicon:not(.rpt)::after{content:attr(data-n);position:absolute;left:100%;bottom:62%;margin-left:2px;font:800 18px/1 var(--f-body);color:var(--wpc,#d6198f);white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
 body.printing #pvMap .leaflet-marker-icon .wpicon.wpicon:not(.rpt):not(.zz){--wpc:var(--pvwpc,#d6198f);background:transparent!important}
+
+/* เลือกพื้นที่: แยกสีแต่ละหมวด (แถบซ้าย + พื้นอมสี + หัวสี) ให้ไม่กลืนกัน */
+.bx-cat,.bx-db{--bc:#64748b;border-left:5px solid var(--bc)!important;background:color-mix(in srgb,var(--bc) 16%,#0f172a)!important}
+.bx-cat summary b{color:color-mix(in srgb,var(--bc) 35%,#fff)!important}
+.bx-cat[data-c=ap]{--bc:#ef4444}.bx-cat[data-c=vfr]{--bc:#eab308}.bx-cat[data-c=nav]{--bc:#22c55e}.bx-cat[data-c=my]{--bc:#f97316}.bx-db{--bc:#0ea5e9}
+.bx-cat .bx-its{border-top:1px solid color-mix(in srgb,var(--bc) 35%,transparent);margin-top:2px;padding-top:4px}
+.bx-cat input[type=checkbox],.bx-db input[type=checkbox]{accent-color:var(--bc)!important}
 </style>
 </head>
 <body>
@@ -6902,7 +6909,7 @@ function bxItems(b){const T=plTree(),L=[];T.forEach(r=>L.push(...plLeaves(r)));c
 function bxHud(){if(!BX.hud)return;const box=BX.hud.querySelector(".bx-list");if(!BX.b){box.innerHTML='<p class="pf-msg" style="color:#cbd5e1">แตะมุมแรกของกรอบ แล้วแตะมุมตรงข้าม</p>';BX.hud.querySelector(".bx-act").hidden=true;return}
   const {o,db}=bxItems(BX.b);if(!BX.sel){BX.sel=new Set();Object.values(o).forEach(a=>a.forEach(x=>BX.sel.add(x.k)));BX.db=db>0}
   box.innerHTML=BX_CAT.map(([c,t])=>{const a=o[c];if(!a.length)return"";const n=a.filter(x=>BX.sel.has(x.k)).length;
-    return`<details class="bx-cat"${a.length<=6?" open":""}><summary><input type="checkbox" data-bxc="${c}" ${n===a.length?"checked":""}${n&&n<a.length?' data-ind="1"':""}> <b>${t}</b> <span class="hint">${n}/${a.length}</span></summary><div class="bx-its">${a.map(x=>`<label><input type="checkbox" data-bxk="${esc(x.k)}" ${BX.sel.has(x.k)?"checked":""}>${esc(x.t)}${x.sub?` <small>${esc(x.sub)}</small>`:""}</label>`).join("")}</div></details>`}).join("")
+    return`<details class="bx-cat" data-c="${c}"${a.length<=6?" open":""}><summary><input type="checkbox" data-bxc="${c}" ${n===a.length?"checked":""}${n&&n<a.length?' data-ind="1"':""}> <b>${t}</b> <span class="hint">${n}/${a.length}</span></summary><div class="bx-its">${a.map(x=>`<label><input type="checkbox" data-bxk="${esc(x.k)}" ${BX.sel.has(x.k)?"checked":""}>${esc(x.t)}${x.sub?` <small>${esc(x.sub)}</small>`:""}</label>`).join("")}</div></details>`}).join("")
     +(db?`<label class="bx-db"><input type="checkbox" data-bxdb ${BX.db?"checked":""}> <b>📍 Waypoint หน่วย (BASE)</b> <span class="hint">${db} จุดในกรอบ · เปิด/ปิดทั้งชั้น</span></label>`:"")
     ||'<p class="pf-msg" style="color:#cbd5e1">ไม่มีสนาม/จุดในกรอบ — ลองลากกรอบใหม่</p>';
   box.querySelectorAll("[data-ind]").forEach(e=>e.indeterminate=true);BX.hud.querySelector(".bx-act").hidden=false;
