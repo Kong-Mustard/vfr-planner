@@ -1929,6 +1929,23 @@ body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 .rib-near label{display:flex!important;flex-direction:row!important;align-items:center!important;white-space:nowrap;gap:5px!important;font:600 12px var(--f-body);color:var(--muted);margin:0}
 .rib-near select{min-height:0;height:26px;padding:0 6px;border-radius:7px;font:700 12px var(--f-body);width:auto}
 .rib-nc{font-size:11px;color:var(--muted)}
+
+/* v223: สัญลักษณ์ AIP แบบเล็ก (เดิมวงขาวขอบแดง 20px + ป้ายใต้สัญลักษณ์ ดูรก) — โทนน้ำเงิน = ข้อมูล AIP · ชื่ออยู่ขวา */
+.apmk{display:block!important;position:relative;width:14px;height:14px}
+.apmk .ap-e{position:absolute;inset:0;width:14px!important;height:14px!important;border:1.5px solid #fff!important;background:#1d4ed8!important;color:#fff!important;font:900 8.5px/1 Arial,sans-serif!important;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)!important}
+.apmk .ap-e svg{display:none}.apmk .ap-e.af::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:#fff;transform:rotate(-45deg);border-radius:1px}
+.apmk .ap-e.hp{background:#0369a1!important}.apmk.ap-cu .ap-e{background:#16a34a!important}
+.apmk.ap-minor{width:11px;height:11px}.apmk.ap-minor .ap-e{width:11px!important;height:11px!important;border-width:1.2px!important;font-size:7px!important;background:#475569!important}
+.apmk .ap-n{position:absolute;left:17px;top:50%;transform:translateY(-50%);margin:0!important;font:700 10px/1.2 var(--f-body)!important;padding:0 4px!important;background:rgba(15,23,42,.66)!important}
+.apmk.ap-minor .ap-n{left:14px;font-size:9.5px!important;opacity:.9}
+.ap-lo .apmk .ap-e{width:11px!important;height:11px!important}
+.navmk{width:14px;height:14px}
+.navmk i{font-size:0!important;inset:0}
+.navmk.vor i::before{content:"";position:absolute;inset:0;background:#0ea5e9;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.navmk.vor i::after{content:"";position:absolute;left:5px;top:5px;width:4px;height:4px;border-radius:50%;background:#fff}
+.navmk.ndb i::before{content:"";position:absolute;inset:1px;border-radius:50%;border:2.5px dotted #7c3aed;background:rgba(255,255,255,.85)}
+.navmk.ndb i::after{content:"";position:absolute;left:5px;top:5px;width:4px;height:4px;border-radius:50%;background:#7c3aed}
+.navmk span{left:17px!important;top:0!important;font:700 10px var(--f-body)!important;background:rgba(15,23,42,.66)!important}
 </style>
 </head>
 <body>
@@ -2738,7 +2755,7 @@ const apLayer=L.layerGroup();
 /* สัญลักษณ์สนาม: วงกลมขาวขอบแดง + เครื่องบินแดง · ฮ. = ขอบน้ำเงินตัว H · ชื่ออยู่ในป้ายพื้นเข้ม — เห็นชัดทั้งบนภาพดาวเทียมและแผนที่ถนน */
 const AP_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 0 1.6.7 1.6 1.6V9l8.4 4.6v2.3l-8.4-2.6v4.9l2.6 2v1.8L12 21l-4.2 1v-1.8l2.6-2v-4.9L2 15.9v-2.3L10.4 9V3.1c0-.9.7-1.6 1.6-1.6z"/></svg>';
 AIRPORTS.forEach(a=>{const hp=a[4]==="heliport",nm=String(a[1]).replace(/\s*(International\s+)?(Airport|Airfield|Heliport|Air Base|Airstrip)\b/gi,"").trim()||a[0];
-  const mk=L.marker([a[2],a[3]],{icon:L.divIcon({className:"apmk"+(/^VT[A-Z]{2}$/.test(a[0])?"":" ap-minor"),html:`<span class="ap-e ${hp?"hp":"af"}">${hp?"H":AP_SVG}</span><span class="ap-n">${esc(nm)}</span>`,iconSize:[22,22],iconAnchor:[11,11]})})
+  const mk=L.marker([a[2],a[3]],{icon:L.divIcon({className:"apmk"+(/^VT[A-Z]{2}$/.test(a[0])?"":" ap-minor"),html:`<span class="ap-e ${hp?"hp":"af"}">${hp?"H":AP_SVG}</span><span class="ap-n">${esc(nm)}</span>`,iconSize:[14,14],iconAnchor:[7,7]})})
   .bindTooltip(`<b>${a[0]}</b> ${esc(a[1])}`).addTo(apLayer);mk.options.apId=a[0];mk.options.apNm=nm;
   mk.on("click",e=>{L.DomEvent.stopPropagation(e);state.wps.push({name:a[0],lat:a[2],lon:a[3],vor:""});markEdited();render();toast("เพิ่ม "+a[0])})});
 apLayer.addTo(map);
@@ -2751,7 +2768,7 @@ function plSave(){store.set("vfr_pl_hide",[...PL_HIDE])}
 function plApplyAp(){apLayer.eachLayer(m=>{const el=m.getElement&&m.getElement();if(el)el.classList.toggle("pl-off",plOffAp(m.options.apId))})}
 apLayer.on("add",()=>setTimeout(plApplyAp,0));map.on("zoomend moveend",()=>{if(map.hasLayer(apLayer))plApplyAp()});
 function navDraw(){navLayer.clearLayers();((EAIP&&EAIP.navaids)||[]).forEach(n=>{if(n.lat==null||plOff("nav:"+n.id+":"+n.type))return;const vor=/VOR|TAC/.test(n.type);
-  L.marker([n.lat,n.lon],{icon:L.divIcon({className:"",html:`<div class="navmk ${vor?"vor":"ndb"}"><i>${vor?"⬡":"◎"}</i><span>${esc(n.id)}</span></div>`,iconSize:[18,18],iconAnchor:[9,9]})})
+  L.marker([n.lat,n.lon],{icon:L.divIcon({className:"",html:`<div class="navmk ${vor?"vor":"ndb"}"><i>${vor?"⬡":"◎"}</i><span>${esc(n.id)}</span></div>`,iconSize:[14,14],iconAnchor:[7,7]})})
    .bindTooltip(`<b>${esc(n.id)}</b> ${esc(n.name||"")}<br>${esc(n.type||"")} ${esc(n.freq||"")}`).on("click",e=>{L.DomEvent.stopPropagation(e);plAddWp({name:n.id,lat:n.lat,lon:n.lon,vor:`${n.id} ${(n.freq||"").replace(/\s*\(.*$/,"")}`})}).addTo(navLayer)})}
 navLayer.on("add",navDraw);
 function plAddWp(w){state.wps.push({name:String(w.name).slice(0,24),lat:+w.lat,lon:+w.lon,vor:w.vor||""});markEdited();render();toast("เพิ่ม "+w.name+" เป็นจุดที่ "+state.wps.length)}
@@ -6827,7 +6844,7 @@ async function pinDlg(o){const C=custAll(),ed=o.edit?C[o.edit]||{}:null,near=o.r
 /* หลังแก้ข้อมูล: คำนวณ AP ใหม่ วาดหมุดสนามที่ไม่มีในรายการเดิม + จุดรายงาน + แผง */
 const custApMk=L.layerGroup().addTo(map);
 function custApDraw(){custApMk.clearLayers();const known=new Set(AIRPORTS.map(a=>a[0]));Object.entries(custAll()).forEach(([ic,c])=>{const a=AP[ic];if(!a||a.lat==null||known.has(ic)||plOffAp(ic)||!map.hasLayer(apLayer))return;
-  const hp=!!c.heli,nm=String(c.name||ic);const mk=L.marker([a.lat,a.lon],{icon:L.divIcon({className:"apmk",html:`<span class="ap-e ${hp?"hp":"af"}">${hp?"H":AP_SVG}</span><span class="ap-n">${esc(ic)} ${esc(nm)}</span>`,iconSize:[22,22],iconAnchor:[11,11]})})
+  const hp=!!c.heli,nm=String(c.name||ic);const mk=L.marker([a.lat,a.lon],{icon:L.divIcon({className:"apmk ap-cu",html:`<span class="ap-e ${hp?"hp":"af"}">${hp?"H":AP_SVG}</span><span class="ap-n">${esc(ic)} ${esc(nm)}</span>`,iconSize:[14,14],iconAnchor:[7,7]})})
    .bindTooltip(`<b>${esc(ic)}</b> ${esc(nm)} · สนามที่เพิ่มเอง`).addTo(custApMk);mk.options.apId=ic;
   mk.on("click",e=>{L.DomEvent.stopPropagation(e);plAddWp({name:ic,lat:a.lat,lon:a.lon})});mk.on("contextmenu",e=>{L.DomEvent.stop(e);pinDlg({lat:a.lat,lon:a.lon,edit:ic})})})}
 map.on("layeradd layerremove",e=>{if(e.layer===apLayer)custApDraw()});
