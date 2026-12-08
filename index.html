@@ -3520,11 +3520,11 @@ function wxInit(){if(wxMap)return;wxMap=L.map("wxMap",{zoomControl:true}).setVie
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:12}).addTo(wxMap);
   wxMap.on("moveend",()=>{});wxLoadGrid();wxLoadRadar();wxDrawRoute()}
 /* เส้นทางแบบแท็บ 1 (เส้นชมพู + หมุดตัวเลข + ชื่อจุด) ไม่มีกล่อง heading — ใช้ในแท็บอากาศ/NOTAM */
-function wpLabel(i){const w=state.wps[i];const cp=typeof cpNoFor==="function"?cpNoFor(w):null;return cp!=null?String(cp):String(i+1)}
+function wpSeqLabel(i){const w=state.wps[i];const cp=typeof cpNoFor==="function"?cpNoFor(w):null;return cp!=null?String(cp):String(i+1)}
 function routeOverlay(){const W=state.wps,pts=W.map(w=>[w.lat,w.lon]),g=L.layerGroup();if(pts.length<1)return g;
   L.polyline(pts,{color:"#ffffff",weight:6,opacity:.55,interactive:false}).addTo(g);L.polyline(pts,{color:"#d6198f",weight:3.5,interactive:false}).addTo(g);
-  W.forEach((w,i)=>L.marker([w.lat,w.lon],{interactive:true,keyboard:false,icon:L.divIcon({className:"",html:`<div class="wpicon${w.rp?" rpt":""}${cpNoFor(w)?" cp":" seq"}">${esc(wpLabel(i))}</div><span class="ro-n">${esc(w.name||"")}</span>`,iconSize:[24,24],iconAnchor:[12,12]})})
-    .bindTooltip(`${esc(wpLabel(i))}. ${esc(w.name||"WP")}`).addTo(g));return g}
+  W.forEach((w,i)=>L.marker([w.lat,w.lon],{interactive:true,keyboard:false,icon:L.divIcon({className:"",html:`<div class="wpicon${w.rp?" rpt":""}${cpNoFor(w)?" cp":" seq"}">${esc(wpSeqLabel(i))}</div><span class="ro-n">${esc(w.name||"")}</span>`,iconSize:[24,24],iconAnchor:[12,12]})})
+    .bindTooltip(`${esc(wpSeqLabel(i))}. ${esc(w.name||"WP")}`).addTo(g));return g}
 function wxDrawRoute(){if(!wxMap)return;if(wxRoute)wxMap.removeLayer(wxRoute);wxRoute=routeOverlay().addTo(wxMap)}
 /* เรดาร์ฝน RainViewer: ภาพย้อนหลัง ~2 ชม. + พยากรณ์ระยะสั้น (nowcast) เลื่อน/เล่นได้ */
 let wxRF=null,wxRIdx=0,wxRTimer=null;
@@ -5154,7 +5154,8 @@ document.addEventListener("input",e=>{if(e.target.id==="kbRotR"||e.target.id==="
 document.addEventListener("click",e=>{const t=e.target.closest("#kbRotAuto,#kbRot0");if(!t)return;if(t.id==="kbRot0"){kbRotSet(0);try{fit()}catch(x){}}else kbRotRoute()});
 
 /* ---------- Excel (.xlsx) แบบมีรูปแบบ ---------- */
-function loadScript(src){return new Promise((ok,no)=>{if(window.ExcelJS)return ok();const s=document.createElement("script");s.src=src;sriSet(s,src);s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const LS_P=new Map();
+function loadScript(src){if(LS_P.has(src))return LS_P.get(src);const p=new Promise((ok,no)=>{if(/exceljs/.test(src)&&window.ExcelJS)return ok();if(/jszip/.test(src)&&window.JSZip)return ok();const s=document.createElement("script");s.src=src;sriSet(s,src);s.onload=ok;s.onerror=e=>{LS_P.delete(src);no(e)};document.head.appendChild(s)});LS_P.set(src,p);return p}
 $("#exportXlsx").onclick=async()=>{
   const res=compute();if(!res.rows.length){toast("ต้องมีอย่างน้อย 2 จุด");return}
   try{await loadScript("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js")}catch(e){toast("โหลดตัวสร้าง Excel ไม่ได้ (ต้องต่อเน็ต)");return}
@@ -7296,13 +7297,13 @@ function xpP2Tables(){const KL=kbLay(),pv=document.getElementById("printView");l
    VOICE = ความถี่จากการ์ด Kneeboard (แยก VHF 118–137 · UHF 225–400 · FM 30–88) + ค่าประจำหน่วยที่ผู้ใช้กรอกเอง (เก็บในเครื่อง) */
 function ddmTxt(v,lat){v=+v;const h=lat?(v<0?"S":"N"):(v<0?"W":"E");v=Math.abs(v);let d=Math.floor(v),m=Math.round((v-d)*60*1000)/1000;if(m>=60){m=0;d++}
   return`${h}${String(d).padStart(lat?2:3,"0")} ${m.toFixed(3).padStart(6,"0")}`}
-function dtdId(n,i){let t=String(n||"").toUpperCase().replace(/[^A-Z0-9 ]+/g," ").replace(/\s+/g," ").trim();if(t.replace(/[^A-Z]/g,"").length<2)t=/^E/.test(String(i))?"EMG"+String(i).slice(1):"CP"+i;return t.slice(0,8).trim()}
+function xpDtdId(n,i){let t=String(n||"").toUpperCase().replace(/[^A-Z0-9 ]+/g," ").replace(/\s+/g," ").trim();if(t.replace(/[^A-Z]/g,"").length<2)t=/^E/.test(String(i))?"EMG"+String(i).slice(1):"CP"+i;return t.slice(0,8).trim()}
 function dtdKey(w){return`${(+w.lat).toFixed(5)},${(+w.lon).toFixed(5)}`}
 function dtdFix(){try{return{vhf:[],uhf:[],fm:[],...JSON.parse(localStorage.getItem("vfr_dtd_fix")||"{}")}}catch(e){return{vhf:[],uhf:[],fm:[]}}}
 function dtdBand(f){f=+f;return f>=118&&f<137?"vhf":f>=225&&f<=400?"uhf":f>=30&&f<88?"fm":null}
 /* จุดใหม่ (ยังไม่มี Preset) ตามลำดับเส้นทาง แล้วตามด้วยสนาม ฮ ฉุกเฉิน · เลขต่อจาก Preset สูงสุด */
 function dtdNew(){const D=dbAll().filter(x=>x.lat!=null),mx=D.reduce((a,x)=>Math.max(a,+x.no||0),0),ids=(state.dtd&&state.dtd.ids)||{},out=[],seen=new Set();
-  const add=(w,i,src)=>{if(!w||!isFinite(+w.lat))return;const k=dtdKey(w);if(seen.has(k)||dbMatch(w))return;seen.add(k);out.push({k,w,src,id:ids[k]||dtdId(w.name,i),no:mx+out.length+1})};
+  const add=(w,i,src)=>{if(!w||!isFinite(+w.lat))return;const k=dtdKey(w);if(seen.has(k)||dbMatch(w))return;seen.add(k);out.push({k,w,src,id:ids[k]||xpDtdId(w.name,i),no:mx+out.length+1})};
   state.wps.forEach((w,i)=>add(w,i,"route"));emgAll().forEach((f,j)=>add({name:f.n,lat:+f.lat,lon:+f.lon},"E"+(j+1),"emg"));return out}
 function dtdNoOf(w){const m=dbMatch(w);if(m)return m.no;const n=dtdNew().find(x=>x.k===dtdKey(w));return n?n.no:""}
 function dtdVoiceCand(){const out=[],fix=dtdFix(),seen=new Set(),push=(band,cs,f,on,src)=>{f=+f;if(!isFinite(f)||!band)return;const k=band+"|"+f.toFixed(3);if(seen.has(k))return;seen.add(k);out.push({band,cs,f,on,src})};
@@ -8320,7 +8321,7 @@ function pvCardReflow(){const pg=document.querySelector("#printView.pv-free .pv-
     if(mv)try{pg.dispatchEvent(new CustomEvent("pvcardsmoved",{bubbles:true}))}catch(e){}}
   finally{pvCardReflow._busy=0}}
 {const RO=new ResizeObserver(()=>{clearTimeout(pvCardReflow._t);pvCardReflow._t=setTimeout(pvCardReflow,60)});const seen=new WeakSet();
-  new MutationObserver(()=>{document.querySelectorAll('#printView .pv-blk[data-blk^="card-"]').forEach(b=>{if(!seen.has(b)){seen.add(b);RO.observe(b)}})}).observe(document.body,{childList:true,subtree:true})}
+  new MutationObserver(()=>{document.querySelectorAll('#printView .pv-blk[data-blk^="card-"]').forEach(b=>{if(!seen.has(b)){seen.add(b);RO.observe(b)}})}).observe(document.getElementById("printView"),{childList:true,subtree:true})}
 
 /* ความสูงแถบเมนู → ใช้วางแผนที่ใต้แถบตอนเต็มจอ */
 {let done=null;const att=()=>{const r=document.getElementById("rib");if(!r||done===r)return;done=r;let last=-1;new ResizeObserver(()=>{const h=r.offsetHeight;document.body.style.setProperty("--ribh",h+"px");if(document.body.classList.contains("mapfull")&&h!==last)setTimeout(()=>map.invalidateSize(),30);last=h}).observe(r)};att();const iv=setInterval(()=>{att();if(done)clearInterval(iv)},500)}
