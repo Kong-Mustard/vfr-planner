@@ -1903,6 +1903,18 @@ body.printing #pvMap .leaflet-marker-icon .wpicon.wpicon:not(.rpt):not(.zz){--wp
 /* เต็มจอบนจอคอม: แถบเมนู (ribbon) ลอยอยู่ด้านบน แผนที่เต็มพื้นที่ที่เหลือ */
 body.mapfull.rib-dock:not(.flymode) #rib{position:fixed!important;top:8px;left:8px;right:8px;z-index:2600;margin:0!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 body.mapfull.rib-dock:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!important;height:auto!important;bottom:0!important}
+
+/* v219: จุดของฉันแบบหมุดเล็ก (เดิมหมุดอีโมจิในวงขาว 26px ดูรก) */
+.lmk{width:14px;height:14px;--lk:var(--lc,#f97316)}
+.lmk i{inset:2px!important;font-size:0!important;background:var(--lk)!important;border:1.5px solid #fff!important;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.4)!important}
+.lmk-h i{inset:0!important;font:900 9px/1 var(--f-body)!important;color:#fff;background:#16a34a!important;display:grid;place-items:center}
+.lmk-a i{inset:0!important;background:#2563eb!important}.lmk-a i::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:#fff;transform:rotate(-45deg)}
+.lmk-t i{inset:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+.lmk-t i::before{content:"";position:absolute;left:0;top:0;width:14px;height:13px;background:var(--lk);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 0 1px #000)}
+.lmk[data-t=temple]{--lk:var(--lc,#a855f7)}.lmk[data-t=school]{--lk:var(--lc,#0ea5e9)}.lmk[data-t=gov]{--lk:var(--lc,#64748b)}.lmk[data-t=hosp]{--lk:var(--lc,#ef4444)}
+.lmk[data-t=junc]{--lk:var(--lc,#a16207)}.lmk[data-t=mtn]{--lk:var(--lc,#15803d)}.lmk[data-t=water]{--lk:var(--lc,#06b6d4)}.lmk[data-t=tower]{--lk:var(--lc,#eab308)}
+.lmk[data-t=nav]{--lk:var(--lc,#22c55e)}.lmk[data-t=town]{--lk:var(--lc,#94a3b8)}.lmk[data-t=mil]{--lk:var(--lc,#65a30d)}
+.lmk span{left:17px!important;top:-1px!important;font:700 10.5px var(--f-body)!important;padding:0 4px!important;border-radius:4px;background:rgba(15,23,42,.72)!important}
 </style>
 </head>
 <body>
@@ -2697,7 +2709,9 @@ async function lmkDlg(o){const r=await bkDlg(`<h3>${o.edit?"✎ แก้จุ�
   if(!r||!String(r.n||"").trim())return null;return{n:String(r.n).trim(),t:r.t||"gen"}}
 function lmkSave(old,o){const L2=schFavAll().filter(x=>x.n!==old&&x.n.toUpperCase()!==o.n.toUpperCase());L2.push(o);store.set("vfr_altpts",L2);lmkDraw();if(typeof schFavList==="function"){const pv=document.querySelector(".pv-ctl");if(pv)schFavList(pv.closest("body"))}}
 function lmkDraw(){lmkLayer.clearLayers();const lc=(plColAll()||{}).my;schFavAll().forEach(f=>{if(plOff("my:"+f.n))return;const t=lmkT(f.t);
-  const mk=L.marker([+f.lat,+f.lon],{icon:L.divIcon({className:"",html:`<div class="lmk"${lc?` style="--lc:${esc(lc)}"`:""}><i>${t[1]}</i><span>${esc(f.n)}</span></div>`,iconSize:[26,26],iconAnchor:[13,13]})});
+  /* หมุดเล็ก: รูป/สีตามประเภท (ฮ = วงกลม H · สนามบิน = วงกลมขีด · CP = สามเหลี่ยม · อื่นๆ = จุดสีตามประเภท) */
+  const sh=f.t==="heli"?"h":f.t==="lz"?"a":/^\s*cp\b|^\s*cp\d/i.test(f.n)?"t":"d";
+  const mk=L.marker([+f.lat,+f.lon],{icon:L.divIcon({className:"",html:`<div class="lmk lmk-${sh}" data-t="${esc(f.t||"gen")}" title="${esc(t[2])}"${lc?` style="--lc:${esc(lc)}"`:""}><i>${sh==="h"?"H":""}</i><span>${esc(f.n)}</span></div>`,iconSize:[14,14],iconAnchor:[7,7]})});
   mk.bindPopup(()=>{const d=document.createElement("div");d.className="ps-pop";d.innerHTML=`<b>${t[1]} ${esc(f.n)}</b><small>${esc(t[2])} · จุดในเครื่อง</small><div class="mono">${fmtMgrs(toMgrs(+f.lat,+f.lon))}</div><div class="mono">${posFmt(+f.lat,true,"dms",2)}  ${posFmt(+f.lon,false,"dms",2)}</div><div class="gnd hint"></div>
     <div class="ps-b"><button type="button" data-lm="wp">➕ เพิ่มเป็นจุดเส้นทาง</button><button type="button" data-lm="ed">✎ แก้</button><button type="button" data-lm="hide" title="ซ่อนจุดนี้บนแผนที่ (ไม่ลบ) · เปิดกลับได้ที่ จุดของฉัน">🙈 ซ่อน</button><button type="button" data-lm="del">🗑 ลบ</button></div>`;
     gndFill(d.querySelector(".gnd"),+f.lat,+f.lon);
