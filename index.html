@@ -8006,8 +8006,8 @@ const RIB_T=[
  ["map","Map",[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
-   ["แผนที่ฐาน",()=>baseShown().map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
    ["แผนที่ออฟไลน์",[["pmimp","📥","นำเข้าแผนที่",()=>pmPick()],["pmman","🗂","จัดการแผนที่",()=>pmMan()]]],
+   ["แผนที่ฐาน",()=>baseShown().map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
    ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
