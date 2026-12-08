@@ -31,3 +31,9 @@ contacts*.json
 !ppc_tpl.json
 !vfr_manual.json
 !BASE_template.xlsx
+
+# แผนที่ทหาร (NGA/DoD) — ใช้ภายในเท่านั้น ห้ามขึ้น GitHub เด็ดขาด
+*.pmtiles
+*.mbtiles
+*.tif
+*.tiff
