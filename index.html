@@ -1960,6 +1960,10 @@ body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 .pm-r .pm-del{padding:6px 10px;border-color:#7f1d1d}.pm-on{font:700 12px var(--f-body);color:#22c55e;white-space:nowrap}
 .pm-use{margin-top:10px;font-size:12.5px;color:#cbd5e1}
 .vis-pm{display:flex;gap:6px;margin-top:6px}.vis-pm button{flex:1;min-height:0;padding:6px 8px;font-size:12px}
+
+/* ชื่อปุ่มบนแถบเมนูยาว (เช่น ชื่อแผนที่ออฟไลน์) → ตัดเป็น 2 บรรทัด ไม่ล้นทับปุ่มข้างๆ · ชี้เมาส์เห็นชื่อเต็ม */
+.rib-body>.rib-g,.rib-gb>.rib-b{flex-shrink:0!important}
+.rib-b:not(.sm)>span{max-width:100%;white-space:normal!important;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
