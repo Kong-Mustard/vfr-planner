@@ -1921,6 +1921,14 @@ body.mapfull.rib-dock:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!import
 #plPanel[data-scope=mine] .pl-scm [data-plsc=mine],#plPanel[data-scope=eaip] .pl-scm [data-plsc=eaip],#plPanel:not([data-scope]) .pl-scm [data-plsc=mine]{background:#2563eb;border-color:#2563eb;color:#fff}
 @media (max-width:999px){.pl-scm{display:flex}.pl-head .pl-title{display:none}}
 body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
+
+.near-far{display:none!important}
+.rib-near{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:0 4px;min-width:150px}
+.rib-nt{display:flex;align-items:center;gap:6px;min-height:0;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 12px var(--f-body);cursor:pointer;box-shadow:none;white-space:nowrap}
+.rib-nt i{font-style:normal;font-size:14px}.rib-nt.on{background:#0d9488;border-color:#0d9488;color:#fff}
+.rib-near label{display:flex!important;flex-direction:row!important;align-items:center!important;white-space:nowrap;gap:5px!important;font:600 12px var(--f-body);color:var(--muted);margin:0}
+.rib-near select{min-height:0;height:26px;padding:0 6px;border-radius:7px;font:700 12px var(--f-body);width:auto}
+.rib-nc{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -7946,6 +7954,7 @@ const RIB_EAIP=[
 const RIB_OV=[["db","Waypoint หน่วย","#0ea5e9"],["my","จุดของฉัน","#f97316"],
   ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#64748b"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["lbl","ชื่อสถานที่","#94a3b8"]];
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
+let NEAR=(()=>{try{const o=JSON.parse(localStorage.getItem("vfr_near")||"null");if(o&&typeof o.on==="boolean")return{on:o.on,d:+o.d||20}}catch(e){}return{on:true,d:20}})();
 const JUMPS=[["#wpCard","📍","จุดเส้นทาง"],["#freqCard","📡","ความถี่"],["#procCard","🛬","Charts เข้า-ออก"],["#areaCard","⚠️","P/R/D · NOTAM"]];
 const RIB_T=[
  ["route","Route",[
@@ -7957,6 +7966,7 @@ const RIB_T=[
    ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
+   ["ใกล้เส้นทาง",null,"near"],
    ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!plIsOpen("mine"),"mine"),()=>plIsOpen("mine")]]],
    ["ตั้งค่า",[["visp","◧","อื่นๆ",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
  ["eaip","eAIP",[
@@ -8001,6 +8011,7 @@ function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2]
     if(kind==="route")body=`<div class="rib-route"></div>`;
     else if(kind==="sun")body=`<div class="rib-sun"></div>`;
     else if(kind==="eaip")body=`<div class="rib-eaip">${RIB_EAIP.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,ic])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-e${on?" on":""}" data-ov="${k}" aria-pressed="${on}" title="${esc(t)} — กดเพื่อแสดง/ซ่อน"><i>${ic}</i><span>${t}</span></button>`}).join("")}</div>`;
+    else if(kind==="near")body=`<div class="rib-near"><button type="button" class="rib-nt${NEAR.on?" on":""}" data-near="tog" aria-pressed="${NEAR.on}" title="แสดงเฉพาะจุด (สนาม/จุดรายงาน/VOR/จุดของฉัน/BASE) ที่อยู่ใกล้เส้นทาง"><i>◎</i><span>เฉพาะจุดใกล้เส้นทาง</span></button><label>ภายใน <select data-near="d" aria-label="ระยะจากเส้นทาง">${[5,10,15,20,30,50].map(n=>`<option value="${n}"${NEAR.d===n?" selected":""}>${n}</option>`).join("")}</select> NM</label><small class="rib-nc"></small></div>`;
     else if(kind==="go")body=`<div class="rib-go">${JUMPS.map(([sel,ic,t])=>`<button type="button" data-go="${sel}" title="${esc(t)}"><i>${ic}</i><span>${esc(t)}</span></button>`).join("")}</div>`;
     else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
@@ -8241,6 +8252,22 @@ function pvCardReflow(){const pg=document.querySelector("#printView.pv-free .pv-
 
 /* เอาชั้น "สิ่งกีดขวาง/พื้นที่ฝึก (จุดที่บันทึก)" ออกตามที่ก้องขอ (ปิดครั้งเดียว) */
 try{if(!store.get("vfr_sav_off")){store.set("vfr_sav_off",1);if(visOn("sav")){visSet("sav",false,true);visSave()}}}catch(e){}
+
+/* ===== แสดงเฉพาะจุดใกล้เส้นทาง (ภายใน N NM จากแนวเส้นทาง) =====
+   ใช้กับ สนามบิน · สนามที่เพิ่มเอง · จุดรายงาน VFR · VOR/NDB · จุดของฉัน · Waypoint หน่วย · เส้นทาง < 2 จุด = แสดงทั้งหมด */
+function nearSave(){try{localStorage.setItem("vfr_near",JSON.stringify(NEAR))}catch(e){}}
+function nearSegs(){const W=state.wps.filter(w=>w&&isFinite(+w.lat)&&isFinite(+w.lon));if(W.length<2)return null;const lat0=W.reduce((a,w)=>a+ +w.lat,0)/W.length,kx=Math.cos(lat0*Math.PI/180)*60;
+  return{kx,P:W.map(w=>[+w.lon*kx,+w.lat*60])}}
+function nearDist(S,lat,lon){const x=lon*S.kx,y=lat*60;let best=1e9;for(let i=0;i<S.P.length-1;i++){const[a,b]=S.P[i],[c,d]=S.P[i+1],dx=c-a,dy=d-b,L2=dx*dx+dy*dy;let t=L2?((x-a)*dx+(y-b)*dy)/L2:0;t=Math.max(0,Math.min(1,t));const px=a+t*dx-x,py=b+t*dy-y,dd=Math.hypot(px,py);if(dd<best)best=dd}return best}
+const NEAR_L=()=>[apLayer,custApMk,vfrLayer,navLayer,lmkLayer,dbLayer];
+function nearMark(m,S){const el=m.getElement&&m.getElement();if(!el||!m.getLatLng)return 0;const ll=m.getLatLng(),far=!!(S&&NEAR.on&&nearDist(S,ll.lat,ll.lng)>NEAR.d);el.classList.toggle("near-far",far);
+  const tt=m.getTooltip&&m.getTooltip();if(tt&&tt._container)tt._container.classList.toggle("near-far",far);return far?0:1}
+function nearApply(){const S=nearSegs();let shown=0,tot=0;const walk=l=>{if(l.getLatLng){tot++;shown+=nearMark(l,S)}else if(l.eachLayer)l.eachLayer(walk)};NEAR_L().forEach(g=>{try{if(map.hasLayer(g))g.eachLayer(walk)}catch(e){}});
+  const c=document.querySelector(".rib-nc");if(c)c.textContent=NEAR.on&&S?`แสดง ${shown} จาก ${tot}`:S?"":"(ยังไม่มีเส้นทาง)";}
+{let t=0;const q=()=>{clearTimeout(t);t=setTimeout(nearApply,60)};map.on("layeradd zoomend",q);document.addEventListener("vfr:route",q);
+  const _r=render;render=function(){const o=_r.apply(this,arguments);q();return o}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-near="tog"]');if(!b)return;NEAR.on=!NEAR.on;nearSave();b.classList.toggle("on",NEAR.on);b.setAttribute("aria-pressed",NEAR.on);nearApply();toast(NEAR.on?`แสดงเฉพาะจุดภายใน ${NEAR.d} NM จากเส้นทาง`:"แสดงจุดทั้งหมด")});
+document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest('select[data-near="d"]');if(!s)return;NEAR.d=+s.value;nearSave();nearApply()});
 </script>
 </body>
 </html>
