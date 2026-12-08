@@ -1889,8 +1889,8 @@ body.rib-dock #tab-plan :is(#wpCard,#freqCard,#procCard,#areaCard,#ctRouteCard){
 .rib-e:not(.on) i{opacity:.45;filter:grayscale(.6)}.rib-e:not(.on) span{color:var(--muted)}
 .rib-e.on{background:linear-gradient(#fde68a,#fbbf24);border-color:#d97706;color:#111}.rib-e.on span{color:#111}
 @media (max-width:1359px){.rib-e{min-width:62px;font-size:10px}.rib-e i{width:28px;height:28px}}
-.leaflet-marker-icon .wpicon:not(.rpt){width:32px;height:32px;margin:-4px 0 0 -4px;box-sizing:border-box;background:transparent!important;border:3.5px solid var(--wpc,#d6198f)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.95)!important;color:transparent!important;font-size:0!important;position:relative;overflow:visible}
-.leaflet-marker-icon .wpicon:not(.rpt)::after{content:attr(data-n);position:absolute;left:100%;bottom:62%;margin-left:2px;font:800 18px/1 var(--f-body);color:var(--wpc,#d6198f);white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
+.leaflet-marker-icon .wpicon:not(.rpt){width:22px;height:22px;margin:1px 0 0 1px;box-sizing:border-box;background:transparent!important;border:3px solid var(--wpc,#d6198f)!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.95)!important;color:transparent!important;font-size:0!important;position:relative;overflow:visible}
+.leaflet-marker-icon .wpicon:not(.rpt)::after{content:attr(data-n);position:absolute;left:100%;bottom:62%;margin-left:1px;font:800 15px/1 var(--f-body);color:var(--wpc,#d6198f);white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
 body.printing #pvMap .leaflet-marker-icon .wpicon.wpicon:not(.rpt):not(.zz){--wpc:var(--pvwpc,#d6198f);background:transparent!important}
 
 /* เลือกพื้นที่: แยกสีแต่ละหมวด (แถบซ้าย + พื้นอมสี + หัวสี) ให้ไม่กลืนกัน */
@@ -1992,6 +1992,10 @@ body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 .kv-base #kbMapSeg button.on{background:#0d9488!important;color:#fff!important}
 .kv-add{width:100%;min-height:0;padding:9px 10px;border-radius:10px;border:1px dashed #94a3b8;background:#f8fafc;color:#0f172a;font:700 13.5px var(--f-body);cursor:pointer}
 .kv-card .pp-tip2{margin:8px 0 0!important}
+
+.kv-pm{margin-top:8px}.kv-pmh{font:800 12px var(--f-body);color:#64748b;margin:0 2px 5px}
+.kv-pmb{display:flex;flex-wrap:wrap;gap:5px}.kv-pmb button{min-height:0;padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:700 12px var(--f-body);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv-pmb button.on{background:#4d7c0f;border-color:#4d7c0f;color:#fff}
 </style>
 </head>
 <body>
@@ -4465,7 +4469,7 @@ let kbMapMode="sat";
 $("#kbMapSeg").onclick=e=>{const b=e.target.closest("[data-km]");if(!b)return;kbMapMode=b.dataset.km;$("#kbMapSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
   const ro=kbMapMode==="route";["#kbLayers","#kbNames"].forEach(id=>{$(id).disabled=ro;$(id).closest("label").classList.toggle("dis",ro)});if(window._pvRemap)window._pvRemap();kbVisRender()};
 /* ชั้นข้อมูลบน Kneeboard — รายการเดียวกับปุ่ม "ชั้นข้อมูล" บนแผนที่ */
-function kbVisRender(){const box=$("#kbVis");if(!box)return;const ro=kbMapMode==="route",keep=new Set(["route","hbox","rem"]);box.classList.toggle("ro",ro);
+function kbVisRender(){const box=$("#kbVis");if(!box)return;kbPmSegRender();const ro=kbMapMode==="route",keep=new Set(["route","hbox","rem"]);box.classList.toggle("ro",ro);
   /* แผนผังเส้นทางไม่มีแผนที่ข้างหลัง → ชั้นข้อมูลใช้ไม่ได้ ซ่อนไว้ · แสดงตัวเลือกของแผนผังแทน */
   const sch=kbMapMode==="sch";box.hidden=sch;let so=$("#kbSchOpt");if(!so){box.insertAdjacentHTML("beforebegin",'<div id="kbSchOpt" class="kb-schopt" hidden><label><input type="checkbox" id="kbSchCards"> วางกล่องความถี่ในแผนผัง</label><p class="hint">แตะป้าย/ชื่อ/กล่องบนแผนผังเพื่อ ย้าย · หมุน · ย่อ-ขยาย · แก้ข้อความ · จุดแยก (สนาม/พื้นที่อื่น) เพิ่มที่แท็บ 1</p></div>');so=$("#kbSchOpt");
     $("#kbSchCards").onchange=e=>{const K=kbLay();K.schCards=e.target.checked;kbLaySave(K);if(window._pvRemap)window._pvRemap()}}
@@ -4487,7 +4491,7 @@ $("#kbDog").addEventListener("change",e=>{visSet("hbox",e.target.checked);visSav
 /* ปรับแผนที่ชั่วคราวสำหรับ kneeboard แล้วคืนค่าเดิมหลังพิมพ์/ปิดตัวอย่าง */
 function kbMapApply(){const all=layerCtl._layers.map(o=>({l:o.layer,ov:o.overlay,name:o.name})).concat([{l:ctrLayer,ov:true},{l:gpsLayer,ov:true}]),
     was=all.filter(o=>map.hasLayer(o.l)).map(o=>o.l),cls=[...document.body.classList];
-  const BASE={sat,topo,osm,chart:chartBase},ro=kbMapMode==="route"||kbMapMode==="sch";
+  const BASE={sat,topo,osm,chart:chartBase},ro=kbMapMode==="route"||kbMapMode==="sch";if(/^pm:/.test(kbMapMode)){const pb=BASES.find(b=>b[0]===kbMapMode);if(pb)BASE[kbMapMode]=pb[2];else kbMapMode="sat"}
   if(kbMapMode!=="cur"){all.filter(o=>!o.ov).forEach(o=>map.removeLayer(o.l));if(BASE[kbMapMode])BASE[kbMapMode].addTo(map)}
   /* ชั้นข้อมูลบน Kneeboard ใช้ค่าเดียวกับแท็บ 1 (เปิด/ปิดจากรายการชั้นข้อมูลด้านข้าง) — โหมดพื้นขาวไม่ตัดชั้นทิ้งแล้ว */
   if(!$("#kbLayers").checked)all.filter(o=>o.ov&&o.l!==labels).forEach(o=>map.removeLayer(o.l));
@@ -8420,6 +8424,14 @@ async function pmManPaint(){const d=document.getElementById("pmDlg");if(!d)retur
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#visPanel [data-pm]");if(!b)return;b.dataset.pm==="imp"?pmPick():pmMan()});
 /* เปลี่ยนไปแผนที่อื่น → แผนที่ ออฟไลน์ถูกเอาออกจาก map เอง (baseSet) */
 setTimeout(()=>pmLoadAll().catch(e=>console.warn(e)),300);
+
+/* Kneeboard: แผนที่ทหาร (ไฟล์ .pmtiles ที่นำเข้า) เป็นพื้นหลังได้โดยตรง */
+function kbPmSegRender(){const sg=$("#kbMapSeg");if(!sg)return;const L=BASES.filter(b=>/^pm:/.test(b[0]));let w=document.getElementById("kbPmSeg");
+  if(!L.length){if(w)w.remove();return}if(!w){w=document.createElement("div");w.id="kbPmSeg";w.className="kv-pm";sg.after(w);
+    w.addEventListener("click",e=>{const b=e.target.closest("[data-kmp]");if(!b)return;kbMapMode=b.dataset.kmp;sg.querySelectorAll("button").forEach(x=>x.classList.remove("on"));kbPmSegRender();if(window._pvRemap)window._pvRemap();kbVisRender()})}
+  w.innerHTML=`<div class="kv-pmh">🎖 แผนที่ทหาร (ในเครื่อง)</div><div class="kv-pmb">${L.map(b=>`<button type="button" data-kmp="${esc(b[0])}" class="${kbMapMode===b[0]?"on":""}" title="${esc(b[1])}">${esc(b[1])}</button>`).join("")}</div>`;
+  if(/^pm:/.test(kbMapMode))sg.querySelectorAll("button").forEach(x=>x.classList.remove("on"))}
+$("#kbMapSeg").addEventListener("click",e=>{if(e.target.closest("[data-km]"))setTimeout(kbPmSegRender,0)});
 </script>
 </body>
 </html>
