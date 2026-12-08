@@ -1969,6 +1969,29 @@ body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 .pm-vis{display:flex;flex-wrap:wrap;gap:6px}.pm-v{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 11px;border-radius:999px;background:#0f172a;border:1px solid #334155;font:600 12.5px var(--f-body)}
 .pm-v em{font-style:normal;color:#22c55e;font-size:11px}.pm-v button{min-height:0;width:24px;height:24px;padding:0;border-radius:50%;border:0;background:#334155;color:#e2e8f0;font:700 12px var(--f-body);cursor:pointer}
 .pm-v.off{opacity:.55;border-style:dashed}.pm-v.off span{text-decoration:line-through}.pm-v.off button{background:#0d9488;color:#fff}
+
+/* v230: แท็บ "แผนที่" ใน Kneeboard แบ่งเป็นการ์ด */
+.pv-tmap{display:flex;flex-direction:column;gap:10px}
+.pv-tmap>b,.pv-tmap .kb-map>b{display:none}
+.kv-card{border:1px solid #e2e8f0;border-radius:14px;background:#fff;padding:10px 12px;box-shadow:0 1px 2px rgba(15,23,42,.05);margin:0!important}
+.kv-card h4,.kv-card>summary{margin:0 0 8px;font:800 13.5px var(--f-body);color:#0f172a;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.kv-card h4 small,.kv-card>summary small{font-weight:600;color:#64748b;font-size:11.5px}
+.kv-card.kv-quick>b{display:none}.kv-card.kv-quick .kv-sw:last-child{border-bottom:0}
+.kv-ic{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:7px;font-style:normal;font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);vertical-align:middle}
+.kv-sw>span{display:flex;align-items:center}
+.kv-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}
+.kv-seg button{min-height:0;padding:8px 4px;border:0;border-left:1px solid #e2e8f0;background:#fff;color:#334155;font:700 13px var(--f-body);cursor:pointer;border-radius:0}
+.kv-seg button:first-child{border-left:0}.kv-seg button.on{background:#0d9488;color:#fff}
+.kv-card.kv-more>summary{margin:0;color:#2563eb;cursor:pointer;list-style:none}.kv-card.kv-more[open]>summary{margin-bottom:8px}
+.kv-card.kv-more>summary::before{content:"▸";margin-right:4px;transition:transform .15s;display:inline-block}.kv-card.kv-more[open]>summary::before{transform:rotate(90deg)}
+.kv-base #kbMapSeg{margin:0!important;border:1px solid #cbd5e1!important;border-radius:10px!important;overflow:hidden;gap:0!important}
+.pv-panel .kv-base #kbMapSeg{grid-template-columns:repeat(6,1fr)!important}
+.kv-base #kbMapSeg button{grid-column:span 2;min-height:0!important;padding:9px 4px!important;border:0!important;border-left:1px solid #e2e8f0!important;border-top:1px solid #e2e8f0!important;background:#fff!important;color:#334155!important;font:700 13px var(--f-body)!important;border-radius:0!important;box-shadow:none!important}
+.kv-base #kbMapSeg button[data-km=sch],.kv-base #kbMapSeg button[data-km=cur]{grid-column:span 3}
+.kv-base #kbMapSeg button:nth-child(-n+3){border-top:0!important}.kv-base #kbMapSeg button:nth-child(1),.kv-base #kbMapSeg button:nth-child(4){border-left:0!important}
+.kv-base #kbMapSeg button.on{background:#0d9488!important;color:#fff!important}
+.kv-add{width:100%;min-height:0;padding:9px 10px;border-radius:10px;border:1px dashed #94a3b8;background:#f8fafc;color:#0f172a;font:700 13.5px var(--f-body);cursor:pointer}
+.kv-card .pp-tip2{margin:8px 0 0!important}
 </style>
 </head>
 <body>
@@ -2503,7 +2526,7 @@ body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
     <div class="btns"><button id="kbDA" class="mini">เฉพาะต้นทาง/ปลายทาง</button><button id="kbAll" class="mini">เลือกทั้งหมด</button><button id="kbNone" class="mini">ล้าง</button></div></div>
   <div class="kb-map"><b>🗺️ แผนที่ใน Kneeboard</b>
     <div class="seg kb-seg" id="kbMapSeg" role="group" aria-label="ชนิดแผนที่">
-      <button data-km="sat" class="on">ดาวเทียม</button><button data-km="topo">ภูมิประเทศ</button><button data-km="chart">พื้นขาว</button><button data-km="sch" title="ไม่มีแผนที่ข้างหลัง — เส้นต่อจุด + ทิศ/ระยะทุกขา + จุดแยกเป็นเส้นประ">📐 แผนผังเส้นทาง</button></div>
+      <button data-km="sat" class="on">ดาวเทียม</button><button data-km="topo">ภูมิประเทศ</button><button data-km="chart">พื้นขาว</button><button data-km="sch" title="ไม่มีแผนที่ข้างหลัง — เส้นต่อจุด + ทิศ/ระยะทุกขา + จุดแยกเป็นเส้นประ">📐 แผนผังเส้นทาง</button><button data-km="cur" title="ใช้แผนที่ฐานเดียวกับหน้าหลัก รวมแผนที่ออฟไลน์ที่นำเข้า (เช่น TLM 1:50K)">🗺 แผนที่หลัก</button></div>
     <div class="kb-opts" hidden><label><input type="checkbox" id="kbLayers" checked> พื้นที่ P/R/D · CTR · NOTAM · สนามบิน</label><label><input type="checkbox" id="kbDog" checked> กล่อง doghouse</label><label><input type="checkbox" id="kbNames" checked> ชื่อสถานที่</label></div><div id="kbVis" class="kb-vis"></div></div>
   <div id="kbBody" class="kb-body"></div>
   <div class="kb-foot"><span id="kbCount" class="hint"></span>
@@ -4448,11 +4471,14 @@ function kbVisRender(){const box=$("#kbVis");if(!box)return;const ro=kbMapMode==
     $("#kbSchCards").onchange=e=>{const K=kbLay();K.schCards=e.target.checked;kbLaySave(K);if(window._pvRemap)window._pvRemap()}}
   so.hidden=!sch;$("#kbSchCards").checked=!!kbLay().schCards;if(sch)return;
   const QK=["route","hbox","vfr","ap"],PRD=["P","R","D"],vOk=k=>VIS.some(v=>v.k===k&&visMode(v)),sw=(attr,on,t)=>`<label class="kv-sw"><span>${t}</span><input type="checkbox" ${attr} ${on?"checked":""}></label>`;
-  const quick=QK.filter(vOk).map(k=>sw(`data-kbvis="${k}"`,visOn(k),{route:"เส้นทาง + จุด",hbox:"กล่อง heading (doghouse)",vfr:"จุดรายงาน VFR",ap:"สนามบิน / ฮ."}[k])).join("")+(PRD.some(vOk)?sw(`data-kbvisg="P,R,D"`,PRD.some(k=>vOk(k)&&visOn(k)),"พื้นที่ P / R / D"):"");
+  const QI={route:["〰","#d6198f","เส้นทาง + จุด"],hbox:["⬡","#0f172a","กล่อง heading (doghouse)"],vfr:["◆","#eab308","จุดรายงาน VFR"],ap:["✈","#1d4ed8","สนามบิน / ฮ."]};
+  const swI=(attr,on,ic,col,t)=>`<label class="kv-sw"><span><i class="kv-ic" style="--c:${col}">${ic}</i>${t}</span><input type="checkbox" ${attr} ${on?"checked":""}></label>`;
+  const quick=QK.filter(vOk).map(k=>swI(`data-kbvis="${k}"`,visOn(k),...QI[k])).join("")+(PRD.some(vOk)?swI(`data-kbvisg="P,R,D"`,PRD.some(k=>vOk(k)&&visOn(k)),"▨","#d1242f","พื้นที่ P / R / D"):"");
   const rest=VIS.filter(v=>visMode(v)&&!QK.includes(v.k)&&!PRD.includes(v.k));
-  const nn=kbNearNm(),near=`<label class="kv-sw kv-near"><span>แสดงสนาม/จุดที่ห่างเส้นทาง</span><select data-kbnear>${[[5,"≤ 5 NM"],[10,"≤ 10 NM"],[20,"≤ 20 NM"],[0,"ทั้งหมด"]].map(([v,t])=>`<option value="${v}" ${v===nn?"selected":""}>${t}</option>`).join("")}</select></label>`;
-  box.innerHTML=`<div class="kv-quick"><b>แสดงบนแผนที่ (ที่ใช้บ่อย)</b>${quick}${near}</div><details class="kv-more"${window._kvMore?" open":""}><summary>ชั้นข้อมูลอื่น (${rest.length}) — VOR, Waypoint, CTR, NOTAM, สายไฟ…</summary><p class="hint">เปิด/ปิดตรงนี้ = เปิด/ปิดที่แท็บ 1 ด้วย</p>`+[...new Set(VIS.map(v=>v.g))].map(g=>{const its=rest.filter(v=>v.g===g);if(!its.length)return"";
+  const nn=kbNearNm(),near=`<div class="kv-card"><h4>📏 สนาม/จุดที่แสดง <small>ห่างเส้นทางไม่เกิน</small></h4><div class="kv-seg" role="group" aria-label="ระยะจากเส้นทาง">${[[5,"5 NM"],[10,"10 NM"],[20,"20 NM"],[0,"ทั้งหมด"]].map(([v,t])=>`<button type="button" data-kbnearb="${v}" class="${v===nn?"on":""}">${t}</button>`).join("")}</div></div>`;
+  box.innerHTML=`<div class="kv-card kv-quick"><h4>👁 แสดงบนแผนที่</h4>${quick}</div>${near}<details class="kv-card kv-more"${window._kvMore?" open":""}><summary>➕ ชั้นข้อมูลอื่น <small>(${rest.length}) VOR · Waypoint · CTR · NOTAM · สายไฟ…</small></summary><p class="hint">เปิด/ปิดตรงนี้ = เปิด/ปิดที่แท็บ 1 ด้วย</p>`+[...new Set(VIS.map(v=>v.g))].map(g=>{const its=rest.filter(v=>v.g===g);if(!its.length)return"";
     return`<div class="kv-g"><b>${g}</b><div>${its.map(v=>`<label><input type="checkbox" data-kbvis="${v.k}" ${visOn(v.k)?"checked":""}>${v.c?`<i style="background:${v.c}"></i>`:""}${esc(v.t)}</label>`).join("")}</div></div>`}).join("")+"</details>";box.querySelector(".kv-more").addEventListener("toggle",e=>{window._kvMore=e.target.open})}
+$("#kbVis").addEventListener("click",e=>{const b=e.target.closest("[data-kbnearb]");if(!b)return;store.set("vfr_kbnear",+b.dataset.kbnearb);kbNearApply();b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
 $("#kbVis").addEventListener("change",e=>{const nr=e.target.closest("[data-kbnear]");if(nr){store.set("vfr_kbnear",+nr.value);kbNearApply();return}const g=e.target.closest("[data-kbvisg]");if(g){g.dataset.kbvisg.split(",").forEach(k=>{if(window._pvVis)window._pvVis(k,g.checked);else{visSet(k,g.checked);visSave()}});kbVisRender();return}
   const c=e.target.closest("[data-kbvis]");if(!c)return;const k=c.dataset.kbvis,on=c.checked;
   if(window._pvVis)window._pvVis(k,on);else{visSet(k,on);visSave()}if(on&&k==="enr")drawEnr();if(k==="ifr")drawIfr();if(k==="pwr"&&on){pwrWarn();pwrDraw()}kbVisRender()});
@@ -4823,8 +4849,8 @@ function kbPanelOpen(pv){const dlg=$("#kbDlg"),nodes=[dlg.querySelector(".kb-map
 /* Kneeboard แผงซ้าย 3 แท็บ: 🗺 แผนที่ · 📻 ความถี่ · 🎨 รูปแบบ — เห็นเฉพาะที่ใช้บ่อย ที่เหลือพับไว้ */
 function pvTabs(pv,pp,cw){const secs=[...pp.querySelectorAll(":scope>details.pp-sec")];const T={map:document.createElement("div"),frq:document.createElement("div"),sty:document.createElement("div")};
   secs.forEach((d,i)=>{const t=i?T.frq:T.map;[...d.children].filter(c=>c.tagName!=="SUMMARY").forEach(c=>t.appendChild(c));d.remove()});
-  T.map.insertAdjacentHTML("beforeend",'<button type="button" class="mini" id="mnAddBtn" style="margin:8px 0 0">🏷 เพิ่มป้าย / ลูกศรบนแผนที่</button>');{const x=T.map.querySelector("#mnAddBtn");if(x)x.onclick=()=>mnAdd()}
-  T.map.insertAdjacentHTML("beforeend",'<p class="hint pp-tip2">💡 แตะตัวหนังสือบนกระดาษเพื่อพิมพ์แก้ · ลาก/ซูมแผนที่ · ลากกล่อง doghouse</p>');
+  T.map.classList.add("pv-tmap");{const sg=T.map.querySelector("#kbMapSeg");if(sg&&!sg.closest(".kv-card")){const c=document.createElement("div");c.className="kv-card kv-base";c.innerHTML="<h4>🗺 พื้นหลังแผนที่</h4>";sg.before(c);c.appendChild(sg)}}
+  T.map.insertAdjacentHTML("beforeend",'<div class="kv-card"><h4>✏️ ป้ายบนแผนที่</h4><button type="button" class="kv-add" id="mnAddBtn">🏷 เพิ่มป้าย / ลูกศร</button><p class="hint pp-tip2">แตะตัวหนังสือบนกระดาษเพื่อพิมพ์แก้ · ลาก/ซูมแผนที่ · ลากกล่อง doghouse</p></div>');{const x=T.map.querySelector("#mnAddBtn");if(x)x.onclick=()=>mnAdd()}
   cw.open=true;cw.classList.add("pv-ctl-tab");T.sty.appendChild(cw);const ctl=cw.querySelector(".pv-ctl");
   const q=document.createElement("div");q.className="kc-quick";q.innerHTML='<h4>ที่ใช้บ่อย</h4>';const take=sel=>{const el=ctl.querySelector(sel);const r=el&&el.closest(".kc-r");if(r)q.appendChild(r);return r};
   take('[data-kl="paper"]');take('[data-kl="fccol"]');take('[data-kl="nav2"]');{const g=ctl.querySelector(".kc-p2");if(g)q.appendChild(g)}{const sw=ctl.querySelector("[data-lc]");const r=sw&&sw.closest(".kc-r");if(r)q.appendChild(r)}{const vs=((EAIP&&EAIP.navaids)||[]).filter(n=>/VOR/i.test(n.type||"")&&n.lat!=null).sort((a,b)=>a.id.localeCompare(b.id)),cur=(kbLay().refVor||"BKK").toUpperCase();if(vs.length){const l=document.createElement("label");l.className="kc-r";l.innerHTML=`<span>Radial/DME จาก</span><select data-refvor>${vs.map(n=>`<option value="${esc(n.id)}" ${n.id.toUpperCase()===cur?"selected":""}>${esc(n.id)} ${esc(String(n.name||"").replace(/\s*D?VOR.*$/i,""))}</option>`).join("")}</select>`;q.appendChild(l);
