@@ -1798,14 +1798,14 @@ border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10
  @media (max-width:1139px){.rib-tabs button[data-rt]{padding:12px 10px 11px}.rib-sumslot .summary>div:not(.key){display:none}.rib .routebox .rlab{min-width:0}.rib .routebox .res{padding-left:4px}}
  body.rib-dock .top>.side,body.rib-dock .jumpbar .jb-side{display:none!important}
  /* ซ่อนปุ่มลอยบนแผนที่เมื่อใช้แถบเมนู (ยกเว้นตอนเต็มจอ / โหมดบิน / Kneeboard ที่ไม่มีแถบเมนูให้กด) */
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .etools,
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .map-tools>.mt-toggle,
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .map-tools .mt-body>:not(.vis-ctl),
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .map-tools #visBtn,
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .pf-ctl,
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .ink-ctl{display:none!important}
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .map-tools.collapsed .mt-body{display:flex}
- body.rib-on:not(.mapfull):not(.flymode):not(.printing) #map .vis-ctl{border:0;box-shadow:none;background:none}
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .etools,
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools>.mt-toggle,
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools .mt-body>:not(.vis-ctl),
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools #visBtn,
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .pf-ctl,
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .ink-ctl{display:none!important}
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools.collapsed .mt-body{display:flex}
+ body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .vis-ctl{border:0;box-shadow:none;background:none}
 }
 
 /* ---------- พยากรณ์ความกดอากาศ (แท็บ 3) ---------- */
@@ -1899,6 +1899,10 @@ body.printing #pvMap .leaflet-marker-icon .wpicon.wpicon:not(.rpt):not(.zz){--wp
 .bx-cat[data-c=ap]{--bc:#ef4444}.bx-cat[data-c=vfr]{--bc:#eab308}.bx-cat[data-c=nav]{--bc:#22c55e}.bx-cat[data-c=my]{--bc:#f97316}.bx-db{--bc:#0ea5e9}
 .bx-cat .bx-its{border-top:1px solid color-mix(in srgb,var(--bc) 35%,transparent);margin-top:2px;padding-top:4px}
 .bx-cat input[type=checkbox],.bx-db input[type=checkbox]{accent-color:var(--bc)!important}
+
+/* เต็มจอบนจอคอม: แถบเมนู (ribbon) ลอยอยู่ด้านบน แผนที่เต็มพื้นที่ที่เหลือ */
+body.mapfull.rib-dock:not(.flymode) #rib{position:fixed!important;top:8px;left:8px;right:8px;z-index:2600;margin:0!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+body.mapfull.rib-dock:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!important;height:auto!important;bottom:0!important}
 </style>
 </head>
 <body>
@@ -3798,9 +3802,9 @@ function saChip(t){if(!saCtl){const d=L.DomUtil.create("div","sa-chip sa-float",
   if(!el._tap){el._tap=1;el.style.cursor="pointer";el.addEventListener("click",()=>{if(el._moved&&Date.now()-el._moved<400)return;if(saHidden&&SA_RES){saHidden="";saMark(SA_RES);toast("แสดงป้ายจุดสูงสุดแล้ว")}})}}
 /* เต็มจอ: ปุ่มอยู่มุมขวาล่างใกล้ GPS · ในโหมดเต็มจอย้ายกรอบ "จุดเส้นทาง" มาลอยบนแผนที่เพื่อจัดการ waypoint ได้ */
 let mfHome=null;
-function mapFull(on){document.body.classList.toggle("mapfull",on);const a=document.getElementById("btnFull");if(a)a.textContent=on?"✕ ออกจากเต็มจอ":"⛶ เต็มจอ";
+function mapFull(on){document.body.classList.toggle("mapfull",on);try{ribSync()}catch(e){}const a=document.getElementById("btnFull");if(a)a.textContent=on?"✕ ออกจากเต็มจอ":"⛶ เต็มจอ";
   const card=document.getElementById("wpTable")&&document.getElementById("wpTable").closest(".card");
-  if(on&&card&&!mfHome){mfHome={p:card.parentNode,n:card.nextSibling};let w=document.getElementById("mfWp");if(!w){w=document.createElement("div");w.id="mfWp";w.innerHTML='<button type="button" class="mf-tg" aria-expanded="true">📍 จุดเส้นทาง <span>▾</span></button><div class="mf-body"></div>';document.body.appendChild(w);
+  if(on&&card&&!mfHome&&!document.body.classList.contains("rib-dock")){mfHome={p:card.parentNode,n:card.nextSibling};let w=document.getElementById("mfWp");if(!w){w=document.createElement("div");w.id="mfWp";w.innerHTML='<button type="button" class="mf-tg" aria-expanded="true">📍 จุดเส้นทาง <span>▾</span></button><div class="mf-body"></div>';document.body.appendChild(w);
       w.querySelector(".mf-tg").onclick=()=>{const c=w.classList.toggle("collapsed");w.querySelector(".mf-tg").setAttribute("aria-expanded",!c)}}
     w.querySelector(".mf-body").appendChild(card);w.hidden=false;if(innerWidth<700)w.classList.add("collapsed")}
   if(!on&&mfHome){mfHome.p.insertBefore(card,mfHome.n);mfHome=null;const w=document.getElementById("mfWp");if(w)w.hidden=true}
@@ -7917,7 +7921,7 @@ const RIB_T=[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
    ["แผนที่ฐาน",()=>BASES.map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
-   ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(true)],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
+   ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
    ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!document.body.classList.contains("pl-open")),()=>document.body.classList.contains("pl-open")]]],
@@ -8197,6 +8201,9 @@ function pvCardReflow(){const pg=document.querySelector("#printView.pv-free .pv-
   finally{pvCardReflow._busy=0}}
 {const RO=new ResizeObserver(()=>{clearTimeout(pvCardReflow._t);pvCardReflow._t=setTimeout(pvCardReflow,60)});const seen=new WeakSet();
   new MutationObserver(()=>{document.querySelectorAll('#printView .pv-blk[data-blk^="card-"]').forEach(b=>{if(!seen.has(b)){seen.add(b);RO.observe(b)}})}).observe(document.body,{childList:true,subtree:true})}
+
+/* ความสูงแถบเมนู → ใช้วางแผนที่ใต้แถบตอนเต็มจอ */
+{let done=null;const att=()=>{const r=document.getElementById("rib");if(!r||done===r)return;done=r;let last=-1;new ResizeObserver(()=>{const h=r.offsetHeight;document.body.style.setProperty("--ribh",h+"px");if(document.body.classList.contains("mapfull")&&h!==last)setTimeout(()=>map.invalidateSize(),30);last=h}).observe(r)};att();const iv=setInterval(()=>{att();if(done)clearInterval(iv)},500)}
 </script>
 </body>
 </html>
