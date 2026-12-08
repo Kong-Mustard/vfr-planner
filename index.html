@@ -1920,6 +1920,7 @@ body.mapfull.rib-dock:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!import
 .pl-scm{display:none;gap:4px;margin-left:auto;margin-right:6px}.pl-scm button{min-height:0;padding:4px 10px;border-radius:999px;border:1px solid #334155;background:transparent;color:#cbd5e1;font:700 12px var(--f-body)}
 #plPanel[data-scope=mine] .pl-scm [data-plsc=mine],#plPanel[data-scope=eaip] .pl-scm [data-plsc=eaip],#plPanel:not([data-scope]) .pl-scm [data-plsc=mine]{background:#2563eb;border-color:#2563eb;color:#fff}
 @media (max-width:999px){.pl-scm{display:flex}.pl-head .pl-title{display:none}}
+body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 </style>
 </head>
 <body>
@@ -6136,7 +6137,9 @@ function visSet(k,on,quiet){const v=VIS.find(x=>x.k===k);if(!v)return;
   if(k==="D"&&$("#areaShowD"))$("#areaShowD").checked=on;if(!quiet)visSave()}
 function visSave(){const o={};VIS.forEach(v=>o[v.k]=visOn(v.k));try{localStorage.setItem("vfr_vis",JSON.stringify(o))}catch(e){}visSync()}
 function dhQSync(){const on=visOn("hbox");const kd=$("#kbDog");if(kd&&kd.checked!==on){kd.checked=on;if(window._pvRemap&&!window._pvBusy)window._pvRemap()}document.querySelectorAll(".dhQ").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
-function visSync(){dhQSync();document.querySelectorAll("#visPanel input[data-vis]").forEach(c=>{c.checked=visOn(c.dataset.vis);const v=VIS.find(x=>x.k===c.dataset.vis),lb=c.closest("label");if(lb)lb.hidden=!visMode(v)});
+/* แถบเมนู (จอคอม) มีปุ่มชั้นข้อมูลอยู่แล้ว → แผง "อื่นๆ" แสดงเฉพาะที่แถบเมนูไม่มี (ไม่ซ้ำ) · "sav" เอาออกแล้ว */
+function visInRib(k){return document.body.classList.contains("rib-dock")&&((typeof RIB_OV!=="undefined"&&RIB_OV.some(x=>x[0]===k))||(typeof RIB_EAIP!=="undefined"&&RIB_EAIP.some(x=>x[0]===k)))}
+function visSync(){dhQSync();document.querySelectorAll("#visPanel input[data-vis]").forEach(c=>{c.checked=visOn(c.dataset.vis);const v=VIS.find(x=>x.k===c.dataset.vis),lb=c.closest("label");if(lb)lb.hidden=!visMode(v)||c.dataset.vis==="sav"||visInRib(c.dataset.vis)});
   document.querySelectorAll("#visPanel .vis-g[data-g]").forEach(g=>g.hidden=![...g.querySelectorAll("label")].some(l=>!l.hidden));
   const mh=document.querySelector("#visPanel .vis-mode");if(mh)mh.innerHTML=FLMODE==="I"?"โหมด <b>IFR</b> — แสดงเฉพาะชั้นสำหรับ IFR":"โหมด <b>VFR</b> — แสดงเฉพาะชั้นสำหรับ VFR";const a=document.querySelector('#visPanel [data-pre="ทั้งหมด"]');if(a){const o=visAllOn();a.classList.toggle("on",o);a.textContent=o?"ซ่อนทั้งหมด":"แสดงทั้งหมด"}}
 const visMode=v=>!v.m||v.m===(typeof FLMODE==="undefined"?"V":FLMODE);
@@ -7941,7 +7944,7 @@ const RIB_EAIP=[
  ["D","Danger<br>พื้นที่อันตราย",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#dbeafe" stroke="#2f6fd6" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#2f6fd6" font-family="sans-serif">D</text></svg>'],
  ["nt","NOTAM<br>ตามเส้นทาง",'<svg viewBox="0 0 32 32"><path d="M16 3l14 25H2z" fill="#fb923c" stroke="#9a3412" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 11v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="23.5" r="1.8" fill="#fff"/></svg>']];
 const RIB_OV=[["db","Waypoint หน่วย","#0ea5e9"],["my","จุดของฉัน","#f97316"],
-  ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#64748b"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["sav","สิ่งกีดขวาง/พื้นที่ฝึก","#8b5cf6"],["lbl","ชื่อสถานที่","#94a3b8"]];
+  ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#64748b"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["lbl","ชื่อสถานที่","#94a3b8"]];
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
 const JUMPS=[["#wpCard","📍","จุดเส้นทาง"],["#freqCard","📡","ความถี่"],["#procCard","🛬","Charts เข้า-ออก"],["#areaCard","⚠️","P/R/D · NOTAM"]];
 const RIB_T=[
@@ -7955,7 +7958,7 @@ const RIB_T=[
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
    ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!plIsOpen("mine"),"mine"),()=>plIsOpen("mine")]]],
-   ["ตั้งค่า",[["visp","◧","ตั้งค่าเพิ่ม",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
+   ["ตั้งค่า",[["visp","◧","อื่นๆ",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
  ["eaip","eAIP",[
    ["ข้อมูลจาก eAIP Thailand (AIP)",null,"eaip"],
    ["รายการ",[["aiplist","☰","เลือกรายการ…",()=>plOpen(!plIsOpen("eaip"),"eaip"),()=>plIsOpen("eaip")]]]]],
@@ -8235,6 +8238,9 @@ function pvCardReflow(){const pg=document.querySelector("#printView.pv-free .pv-
 
 /* ความสูงแถบเมนู → ใช้วางแผนที่ใต้แถบตอนเต็มจอ */
 {let done=null;const att=()=>{const r=document.getElementById("rib");if(!r||done===r)return;done=r;let last=-1;new ResizeObserver(()=>{const h=r.offsetHeight;document.body.style.setProperty("--ribh",h+"px");if(document.body.classList.contains("mapfull")&&h!==last)setTimeout(()=>map.invalidateSize(),30);last=h}).observe(r)};att();const iv=setInterval(()=>{att();if(done)clearInterval(iv)},500)}
+
+/* เอาชั้น "สิ่งกีดขวาง/พื้นที่ฝึก (จุดที่บันทึก)" ออกตามที่ก้องขอ (ปิดครั้งเดียว) */
+try{if(!store.get("vfr_sav_off")){store.set("vfr_sav_off",1);if(visOn("sav")){visSet("sav",false,true);visSave()}}}catch(e){}
 </script>
 </body>
 </html>
