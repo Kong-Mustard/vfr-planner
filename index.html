@@ -3734,14 +3734,18 @@ $("#wxFill2").onclick=()=>$("#wxFill").click();
 /* METAR/TAF: ไฟล์ metar.json (GitHub Actions ดึงให้ทุก 30 นาที — แต่ GitHub มักเลื่อนรอบ/ข้ามรอบ)
    ถ้าไฟล์เก่ากว่า 60 นาที → ลองดึงตรงจาก aviationweather.gov ในเบราว์เซอร์ แล้วใช้อันที่ใหม่กว่า */
 function metarAge(d){const t=new Date(String(d&&d.fetched||"").replace(/Z$/,":00Z"));return(Date.now()-t)/60000}
+/* ตัวกลาง Cloudflare Worker (worker/metar-proxy.js) — ใส่ URL หลัง deploy · เปลี่ยนเฉพาะเครื่องได้ที่ localStorage "vfr_metar_proxy" */
+const METAR_PROXY="";
+function metarProxy(){let u="";try{u=localStorage.getItem("vfr_metar_proxy")||""}catch(e){}u=(u||METAR_PROXY).trim().replace(/\/+$/,"");return /^https:\/\/[^\s?#]+$/.test(u)?u:""}
 async function metarDirect(){const ids=Object.keys(AP).filter(k=>/^VT[A-Z]{2}$/.test(k)&&AP[k].eaip&&!AP[k].eaip.custom).sort();if(!ids.length)return null;
-  const get=async kind=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);try{const r=await fetch(`https://aviationweather.gov/api/data/${kind}?ids=${ids.join(",")}&format=json${kind==="metar"?"&hours=3":""}`,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(tm)}};
-  const n=new Date(),p=x=>String(x).padStart(2,"0");const out={fetched:`${n.getUTCFullYear()}-${p(n.getUTCMonth()+1)}-${p(n.getUTCDate())}T${p(n.getUTCHours())}:${p(n.getUTCMinutes())}Z`,source:"aviationweather.gov (ดึงตรง)",metar:{},taf:{}};
+  const px=metarProxy();
+  const get=async kind=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);try{const url=px?`${px}/?kind=${kind}&ids=${ids.join(",")}`:`https://aviationweather.gov/api/data/${kind}?ids=${ids.join(",")}&format=json${kind==="metar"?"&hours=3":""}`;const r=await fetch(url,{signal:c.signal,cache:"no-store"});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(tm)}};
+  const n=new Date(),p=x=>String(x).padStart(2,"0");const out={fetched:`${n.getUTCFullYear()}-${p(n.getUTCMonth()+1)}-${p(n.getUTCDate())}T${p(n.getUTCHours())}:${p(n.getUTCMinutes())}Z`,source:px?"aviationweather.gov (สด ผ่าน Worker)":"aviationweather.gov (ดึงตรง)",metar:{},taf:{}};
   for(const m of await get("metar")){const i=m.icaoId;if(i&&!out.metar[i])out.metar[i]={raw:m.rawOb,time:m.reportTime,cat:m.fltCat,wdir:m.wdir,wspd:m.wspd,visib:m.visib,temp:m.temp}}
   try{for(const t of await get("taf")){const i=t.icaoId;if(i&&!out.taf[i])out.taf[i]={raw:t.rawTAF,issue:t.issueTime}}}catch(e){}
   return Object.keys(out.metar).length?out:null}
 async function metarGet(){let d=null;try{d=await(await fetch("metar.json",{cache:"no-cache"})).json()}catch(e){}
-  if(!d||!(metarAge(d)<60)){try{const x=await metarDirect();if(x){if(d&&d.taf)for(const k in d.taf)if(!x.taf[k])x.taf[k]=d.taf[k];d=x}}catch(e){window._metarDirectErr=String(e&&e.message||e)}}
+  if(!d||!(metarAge(d)<(metarProxy()?10:60))){try{const x=await metarDirect();if(x){if(d&&d.taf)for(const k in d.taf)if(!x.taf[k])x.taf[k]=d.taf[k];d=x}}catch(e){window._metarDirectErr=String(e&&e.message||e)}}
   if(!d)throw Error("no metar");return d}
 async function metarLoad(){const box=$("#metarList");
   try{const d=await metarGet();const W=state.wps.map(w=>w.name.toUpperCase());
