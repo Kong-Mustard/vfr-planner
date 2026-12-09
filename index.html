@@ -1722,8 +1722,8 @@ body.cl-on{overflow:hidden}
 
 /* ---------- แถบเมนูแบบ FalconView (Ribbon) — แท็บ 1 บนคอม (จอกว้าง ≥ 1000px) ---------- */
 .rib{display:none}
-/* v233: แถบเมนูแสดงตั้งแต่ 740px (iPad แนวตั้งด้วย) · การย้ายช่องต้นทาง/ปลายทางเข้าแถบยังเฉพาะจอ ≥ 1000px */
-@media (min-width:740px){
+/* แถบเมนูแสดงทุกขนาดจอ (คอม · iPad · มือถือ) · การย้ายช่องต้นทาง/ปลายทางเข้าแถบเฉพาะจอ ≥ 1000px */
+@media (min-width:0px){
  body.rib-on .rib{display:block}
  .rib{--rb-panel:var(--panel);--rb-ink:var(--ink);--rb-muted:var(--muted);--rb-line:var(--line);--rb-input:var(--input);--rb-acc:var(--accent,#2563eb);
 border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10px rgba(0,0,0,.08));overflow:hidden;user-select:none}
@@ -2001,7 +2001,21 @@ body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 /* iPad แนวตั้ง (740–999px): แถบเมนูไม่ dock ช่องเส้นทาง → ซ่อนกลุ่มว่าง · เลื่อนแถบด้วยนิ้วได้ */
 body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:has(.rib-route){display:none}
 @media (max-width:999px){.rib-body{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.rib-body::-webkit-scrollbar{display:none}
- .rib-tabs{overflow-x:auto;scrollbar-width:none}.rib-tabs::-webkit-scrollbar{display:none}.rib-b{min-width:56px}}
+ .rib-tabs{overflow-x:auto;scrollbar-width:none}.rib-tabs::-webkit-scrollbar{display:none}.rib-b:not(.sm){min-width:56px}}
+
+/* มือถือ (< 740px): แถบเมนูกะทัดรัด — แท็บเป็นไอคอน+ชื่อสั้น เลื่อนด้วยนิ้ว · ปุ่มเล็กลง */
+@media (max-width:739px){
+ .rib{border-radius:12px!important;margin:0 0 8px!important}
+ .rib-tabs{gap:2px!important;padding:5px 6px!important}
+ .rib-tabs [data-rt]{flex:none;flex-direction:column!important;gap:1px!important;padding:5px 9px!important;font-size:10.5px!important;min-height:0!important;border-radius:10px!important}
+ .rib-tabs [data-rt] svg{width:17px;height:17px}
+ .rib-tabs .rib-min{font-size:11px!important;padding:4px 8px!important}
+ .rib-body{padding:8px 6px 0!important;min-height:0!important}
+ .rib-b:not(.sm){min-width:52px!important;max-width:74px!important;font-size:10.5px!important}.rib-b .ri{width:32px!important;height:32px!important}
+ .rib-gt{font-size:9.5px!important}
+ .rib-e{min-width:58px!important;font-size:9.5px!important}.rib-e i{width:26px!important;height:26px!important}
+ .rib-go{grid-template-columns:repeat(2,auto)!important}
+}
 </style>
 </head>
 <body>
