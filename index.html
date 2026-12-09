@@ -2052,6 +2052,25 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
 .rib-b[data-rb^="base:"]{cursor:grab;-webkit-touch-callout:none}.rib-b.rib-dragging{opacity:.3}body.rib-drag,body.rib-drag *{cursor:grabbing!important}
 .rib-ghost{background:var(--panel)!important;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.35)!important;transform:scale(1.06);opacity:.95}
 .leaflet-container .dc-hid{visibility:hidden!important}.leaflet-marker-icon:hover .dc-hid{visibility:visible!important}
+
+/* แท็บ 3 อากาศ: แถบหัวข้อย่อย (แสดงทีละหัวข้อ) */
+.wx-subnav{position:sticky;top:0;z-index:30;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;margin:0 0 4px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(6px)}
+.wx-subnav::-webkit-scrollbar{display:none}
+.wx-subnav button{flex:0 0 auto;min-height:38px;padding:7px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);font:700 14px var(--f-body);box-shadow:none;white-space:nowrap}
+.wx-subnav button:hover{background:var(--input);color:var(--ink)}.wx-subnav button.on{background:#0a6cff;color:#fff;border-color:#0a6cff}
+.wx-subnav .wxs-all{margin-left:auto;font-weight:600;font-size:13px}
+#tab-wx .wx-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}#tab-wx .wx-foot .wx-links{display:contents}
+#tab-wx .wx-foot .linkbtn{min-height:34px;padding:6px 12px;font-size:13px}#tab-wx .wx-foot>button{min-height:34px;padding:6px 12px;font-size:13px}
+#tab-wx .wx-srcline{margin-top:10px}
+@media (max-width:739px){.wx-subnav button{min-height:34px;padding:6px 11px;font-size:13px}.wx-subnav .wxs-all{margin-left:0}}
+
+/* แท็บ 4 NOTAM: สถานะแหล่งข้อมูล + รายการกระชับขึ้น */
+.nt-srcs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}.nt-sc{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline;padding:7px 12px;border-radius:12px;border:1px solid var(--line);background:var(--input);min-width:250px;flex:1 1 260px}
+.nt-sc b{font-size:14px}.nt-sc small{color:var(--muted);font-size:11.5px}.nt-sc i{grid-column:1/-1;font-style:normal;font-size:13px;font-weight:600}
+.nt-sc.s-ok{border-color:#22c55e;box-shadow:inset 4px 0 #22c55e}.nt-sc.s-warn{border-color:#f59e0b;box-shadow:inset 4px 0 #f59e0b}.nt-sc.s-bad{border-color:#ef4444;box-shadow:inset 4px 0 #ef4444}
+.nt-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0 6px}.nt-ctl .nt-bar{margin:0}.nt-ctl .nt-dash{margin:0;flex:1 1 auto}
+#tab-notam .nti{padding:8px 12px 8px 16px;margin-bottom:6px;border-radius:12px}#tab-notam .nti-h b{font-size:15px}#tab-notam .nti-t{font-size:12.5px;margin-top:2px}#tab-notam .nti-id{font-size:12px}#tab-notam .nti .tag{margin-top:4px}
+#tab-notam .nt-mh{font-size:16px;margin:2px 0}
 </style>
 </head>
 <body>
@@ -2275,57 +2294,57 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
  </div>
 </section>
 <section id="tab-wx" class="tabpanel" hidden>
- <p class="wx-srcline">แหล่งข้อมูล: METAR/TAF — aviationweather.gov (NOAA) · พยากรณ์ลม/อุณหภูมิ — Open-Meteo (ECMWF · GFS · ICON) · เรดาร์ฝน — RainViewer · ค่าโดยประมาณ ใช้ประกอบการตัดสินใจเท่านั้น</p>
+ <div class="wx-subnav" role="tablist" aria-label="หัวข้ออากาศ">
+  <button type="button" role="tab" data-wxs="sum">☁ สรุป</button><button type="button" role="tab" data-wxs="metar">📄 METAR / TAF</button><button type="button" role="tab" data-wxs="route">🧭 พยากรณ์ตามเส้นทาง</button><button type="button" role="tab" data-wxs="px">📈 ความกดอากาศ</button><button type="button" role="tab" data-wxs="moon">🌙 ดวงจันทร์ / แสง</button><button type="button" role="tab" data-wxs="all" class="wxs-all">ทั้งหมด</button>
+ </div>
  <div style="display:flex;flex-direction:column;gap:12px">
-  <div class="card section lt wxs-card">
+  <div class="card section lt wxs-card" data-wxsec="sum">
     <div class="sechead"><h2 class="hd hd-teal">สรุปอากาศตามเส้นทาง</h2>
       <div class="btns"><button id="wxSumRefresh">🔄 ดึงข้อมูลใหม่</button><button id="wxFill2" class="primary">ใส่ลม/อุณหภูมิลง NAV LOG</button></div></div>
     <div id="wxSum" class="wx-sum"></div>
-  </div>
-  <div class="card section">
-    <div class="sechead"><h2 class="hd hd-sky">แผนที่ลม / ฝน</h2></div>
     <div class="qnhbox" id="wxQnhBox" style="max-width:420px;margin-bottom:10px"><div class="ttl"><span>QNH</span><span class="hint" style="font-weight:500">กรอกช่องใดก็ได้ อีกช่องแปลงให้</span></div>
         <label>inHg<input class="qnh-i" type="number" step="0.01" inputmode="decimal" placeholder="29.92"></label>
         <label>hPa<input class="qnh-h" type="number" step="1" inputmode="decimal" placeholder="1013"></label></div>
-    <p class="hint wx-moved">💨 ลมพยากรณ์ และ 🌧️ เรดาร์ฝน แสดงบนแผนที่หลักแล้ว — แท็บ 1 › <b>Overlays</b> › กลุ่ม <b>อากาศ / NOTAM</b></p>
-    <div class="btns"><button type="button" id="wxGoMap" class="primary">🗺 เปิดลม + ฝนบนแผนที่</button></div>
-    <div class="wx-links"><span class="hint">ดูเพิ่ม:</span><a class="linkbtn" href="https://www.rainviewer.com/map.html?loc=14.0,100.6,6" target="_blank" rel="noopener">RainViewer ↗</a><a class="linkbtn" href="https://www.windy.com/?14.0,100.6,6" target="_blank" rel="noopener">Windy ↗</a><a class="linkbtn" href="https://weather.tmd.go.th/" target="_blank" rel="noopener">กรมอุตุฯ เรดาร์ ↗</a><a class="linkbtn" href="https://aviationweather.gov/" target="_blank" rel="noopener">AviationWeather ↗</a></div>
+    <div class="wx-foot"><button type="button" id="wxGoMap">🗺 ลม + ฝนบนแผนที่</button><div class="wx-links"><span class="hint">ดูเพิ่ม:</span><a class="linkbtn" href="https://www.rainviewer.com/map.html?loc=14.0,100.6,6" target="_blank" rel="noopener">RainViewer ↗</a><a class="linkbtn" href="https://www.windy.com/?14.0,100.6,6" target="_blank" rel="noopener">Windy ↗</a><a class="linkbtn" href="https://weather.tmd.go.th/" target="_blank" rel="noopener">กรมอุตุฯ เรดาร์ ↗</a><a class="linkbtn" href="https://aviationweather.gov/" target="_blank" rel="noopener">AviationWeather ↗</a></div></div>
   </div>
-  <div class="card section">
-    <div class="sechead"><h2 class="hd hd-teal">อากาศตามเส้นทาง</h2>
+  <div class="card section" data-wxsec="metar">
+    <div class="sechead"><h2 class="hd hd-green">METAR / TAF</h2><span class="hint" id="metarSrc"></span></div>
+    <div id="metarList"></div>
+  </div>
+  <div class="card section" data-wxsec="route">
+    <div class="sechead"><h2 class="hd hd-teal">พยากรณ์ตามเส้นทาง</h2>
       <div class="btns"><button id="wxRoute">🔄 ดึงพยากรณ์ใหม่</button><button id="wxFill" hidden>ใส่ลม/อุณหภูมิลง NAV LOG</button></div></div>
     <p class="hint">เทียบ 3 โมเดล ณ เวลา ETA ของแต่ละจุดและระดับ ALT ของ leg · ปุ่ม "ใส่ลง NAV LOG" ใช้ค่าเฉลี่ยของโมเดลเป็นค่าตั้งต้นคร่าวๆ — แก้ได้ในแท็บ NAVLOG หลังเช็คอากาศจริง</p>
     <div class="tablewrap"><table id="wxRouteTbl"><tbody><tr><td class="hint" style="padding:14px">กด "ดึงพยากรณ์ตามเส้นทาง"</td></tr></tbody></table></div>
   </div>
-  <div class="card section" id="pxCard">
+  <div class="card section" id="pxCard" data-wxsec="px">
     <div class="sechead"><h2 class="hd hd-sky">📈 พยากรณ์ความกดอากาศ</h2>
       <div class="btns"><div class="px-days" role="group" aria-label="ช่วงเวลา"><button type="button" data-pxh="24">24 ชม.</button><button type="button" data-pxh="48" class="on">48 ชม.</button><button type="button" data-pxh="72">72 ชม.</button></div><button id="pxRefresh" type="button">🔄 ดึงใหม่</button></div></div>
     <p class="hint">ความกดอากาศระดับน้ำทะเล (MSL) จากโมเดลพยากรณ์ ใช้ดูแนวโน้มล่วงหน้า · ค่าตั้งเครื่องจริงใช้ QNH จาก ATIS / METAR</p>
     <div id="pxBox" class="px-box"><p class="hint">ยังไม่มีเส้นทาง</p></div>
   </div>
-  <div class="card section mn-card" id="moonCard">
+  <div class="card section mn-card" id="moonCard" data-wxsec="moon">
     <div class="sechead"><h2 class="hd hd-indigo">🌙 ดวงจันทร์ &amp; แสงสว่าง</h2><label class="mn-date">วันที่<input id="mnDate" type="date"></label></div>
     <div id="moonBox"></div>
   </div>
-  <div class="card section">
-    <div class="sechead"><h2 class="hd hd-green">METAR / TAF</h2><span class="hint" id="metarSrc"></span></div>
-    <div id="metarList"></div>
-  </div>
  </div>
+ <p class="wx-srcline">แหล่งข้อมูล: METAR/TAF — aviationweather.gov (NOAA) · พยากรณ์ลม/อุณหภูมิ — Open-Meteo (ECMWF · GFS · ICON) · เรดาร์ฝน — RainViewer · ค่าโดยประมาณ ใช้ประกอบการตัดสินใจเท่านั้น</p>
 </section>
 <section id="tab-notam" class="tabpanel" hidden>
  <div style="display:flex;flex-direction:column;gap:12px">
  <div class="card section">
   <div class="sechead"><h2 class="hd hd-orange">NOTAM Briefing</h2>
-   <div class="btns"><button id="ntRefresh" class="primary">ดึง NOTAM ล่าสุด</button><button id="ntPasteAero">📋 วางจาก AEROTHAI</button>
+   <div class="btns"><button id="ntRefresh">🔄 ดึง FAA ล่าสุด</button><button id="ntPasteAero" class="primary">📋 วางจาก AEROTHAI</button>
     <a class="linkbtn" href="https://www.aerothai.aero/CASServices/Login.aspx?application=AIM&amp;returnurl=https://notamthai.aerothai.aero/Login.aspx&amp;originalReturnUrl=/NotamLeaflet.aspx" target="_blank" rel="noopener">AEROTHAI NOTAM Leaflet ↗</a></div></div>
   <div class="nt-route" id="ntRoute"></div>
   <p class="hint" id="ntInfo"></p>
+  <div class="nt-ctl">
   <div class="nt-bar">
    <div class="nt-buf" role="group" aria-label="ระยะแนวเส้นทาง"><span>แนวเส้นทาง ±</span><button type="button" data-nb="-1" aria-label="ลด 1 NM">−</button><input id="ntBuf" type="number" value="1" min="1" max="50" inputmode="numeric" aria-label="ระยะ NM"><button type="button" data-nb="1" aria-label="เพิ่ม 1 NM">＋</button><span>NM</span></div>
    <input type="checkbox" id="ntShowHidden" checked hidden><button id="ntRedraw" hidden></button>
   </div>
   <div id="ntDash" class="nt-dash"></div>
+  </div>
   <div id="ntMust" class="nt-must"></div>
   <details id="ntAll" class="nt-all"><summary>📂 NOTAM ทั้งหมด แยกตามสนาม / พื้นที่ <small id="ntAllN"></small></summary>
 <div class="nt-fmt nt-fmt-b"><span class="nt-fmt-l">📝 แสดงข้อความ NOTAM ในรายการด้านล่างเป็น:</span><div class="seg" role="group" aria-label="รูปแบบข้อความ NOTAM" title="ต้นฉบับ = ข้อความ ICAO ตามที่ออก · อ่านง่าย = ขยายคำย่อเป็นคำเต็ม"><button id="ntOrig" class="on">ต้นฉบับ (Original)</button><button id="ntPlain">อ่านง่าย (Plain)</button></div></div>
@@ -3717,7 +3736,14 @@ $("#wxRPlay").onclick=()=>{if(wxRTimer){clearInterval(wxRTimer);wxRTimer=null;$(
   wxRTimer=setInterval(()=>wxRadarShow(wxRIdx>=wxRF.frames.length-1?0:wxRIdx+1),700)};
 $("#wxNow").onclick=()=>{if(!wxGrid)return;const now=new Date().toLocaleString("sv-SE",{timeZone:"Asia/Bangkok"}).slice(0,13).replace(" ","T")+":00";const i=wxGrid.times.indexOf(now);if(i>=0){$("#wxTime").value=i;wxDrawWind()}};
 let wxWTimer=null;$("#wxPlay").onclick=()=>{if(wxWTimer){clearInterval(wxWTimer);wxWTimer=null;$("#wxPlay").textContent="▶";return}$("#wxPlay").textContent="⏸";
-  wxWTimer=setInterval(()=>{const r=$("#wxTime");r.value=(+r.value>=+r.max)?0:+r.value+1;wxDrawWind()},800)};$("#wxWind").addEventListener("change",wxDrawWind);$("#wxRadar").addEventListener("change",wxLoadRadar);
+  wxWTimer=setInterval(()=>{const r=$("#wxTime");r.value=(+r.value>=+r.max)?0:+r.value+1;wxDrawWind()},800)};/* แท็บ 3: แสดงทีละหัวข้อ (ลดความรก) · จำหัวข้อล่าสุด */
+function wxSecSet(k){if(!/^(sum|metar|route|px|moon|all)$/.test(k))k="sum";try{localStorage.setItem("vfr_wxsec",k)}catch(e){}
+  document.querySelectorAll("#tab-wx [data-wxsec]").forEach(c=>c.hidden=k!=="all"&&c.dataset.wxsec!==k);
+  document.querySelectorAll("#tab-wx [data-wxs]").forEach(b=>{const on=b.dataset.wxs===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+  setTimeout(()=>{try{if(k==="px"||k==="all")pxSafeRender()}catch(e){}window.dispatchEvent(new Event("resize"))},30)}
+document.querySelector("#tab-wx .wx-subnav").addEventListener("click",e=>{const b=e.target.closest("[data-wxs]");if(b)wxSecSet(b.dataset.wxs)});
+wxSecSet((()=>{try{return localStorage.getItem("vfr_wxsec")||"sum"}catch(e){return"sum"}})());
+$("#wxWind").addEventListener("change",wxDrawWind);$("#wxRadar").addEventListener("change",wxLoadRadar);
 /* ---------- แผงอากาศบนแผนที่หลัก + เปิด/ปิด ลม / ฝน (จำค่าไว้ vfr_wxov) ---------- */
 const WXO=(()=>{try{const o=JSON.parse(localStorage.getItem("vfr_wxov")||"null");if(o)return{w:!!o.w,r:!!o.r,hide:!!o.hide,min:!!o.min,force:false}}catch(e){}return{w:false,r:false,hide:false,min:false,force:false}})();
 function wxoSave(){try{localStorage.setItem("vfr_wxov",JSON.stringify({w:WXO.w,r:WXO.r,hide:WXO.hide,min:WXO.min}))}catch(e){}}
@@ -4291,7 +4317,11 @@ function ntRender(){if(!$("#ntList"))return;setTimeout(()=>{try{renderAreaNt()}c
     ${g.extra.length?`<button class="nt-more mini" data-more="${esc(g.title)}">${op?"▲ ซ่อน":"▼ ดูเพิ่ม"} ${g.extra.length} รายการ${/^อื่นๆ/.test(g.title)?"":" (ไม่อยู่ในช่วงเวลาบิน)"}</button>${op?g.extra.map(item).join(""):""}`:""}</div>`}).join("");
   const [t0,t1]=ntFlightWindow();const fe=E.filter(n=>n.active&&(n.hit||n.inBuf||n.ap)).length;
   $("#ntRoute").innerHTML=W.length>1?`<span class="nt-pin">●</span> <b>${esc(W[0].name)}</b> <span class="hint">→</span> <span class="nt-pin">●</span> <b>${esc(W.at(-1).name)}</b> <span class="hint">· ช่วงบิน ${ntLocal(t0)} – ${ntLocal(t1)} · เกี่ยวข้อง ${fe} รายการ</span>`:'<span class="hint">ยังไม่มีเส้นทาง — สร้างเส้นทางในแท็บ 1 ก่อน</span>';
-  const a=NT_AUTO_META;$("#ntInfo").innerHTML=(a?`<span class="nt-src">🌐 ดึงอัตโนมัติจาก <b>${esc(a.source)}</b> · อัปเดต ${a.age} · ${a.n} NOTAM</span><span class="nt-src-w">⚠ มีเฉพาะ NOTAM ระหว่างประเทศ — ในประเทศต้องวางจาก AEROTHAI เอง</span>`:'<span class="warnc">ยังไม่มีชุด NOTAM อัตโนมัติ — ใช้การวางเองด้านล่างได้</span>')+(a&&a.err?` · <span class="bad">ดึงรอบล่าสุดไม่สำเร็จ (${esc(a.err)})</span>`:"")+(NT.length?` · วางเอง ${NT.length}`:"");
+  /* แหล่งข้อมูล 2 ทาง: FAA (ต่างประเทศ อัตโนมัติ) + AEROTHAI (ในประเทศ วางเอง) — บอกสถานะแต่ละทางชัดๆ */
+  const a=NT_AUTO_META,ma=window._ntManualAt,mAge=ma?(Date.now()-ma)/60000:null,hm=t=>new Date(t).toLocaleTimeString("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"}),
+    ageTxt=m=>m<90?Math.max(0,Math.round(m))+" นาทีที่แล้ว":Math.round(m/60)+" ชม.ที่แล้ว",aOld=!a||a.err||/ชม/.test(a.age)&&parseInt(a.age)>=2,mOk=NT.length&&mAge!=null&&mAge<120;
+  $("#ntInfo").innerHTML=`<div class="nt-srcs"><span class="nt-sc ${a?(aOld?"s-warn":"s-ok"):"s-bad"}"><b>🌐 FAA</b><small>ต่างประเทศ · อัตโนมัติ</small><i>${a?`${a.n} NOTAM · ${esc(a.age)}`:"ยังไม่มีข้อมูล"}${a&&a.err?` · ดึงรอบล่าสุดไม่สำเร็จ`:""}</i></span>
+    <span class="nt-sc ${mOk?"s-ok":NT.length?"s-warn":"s-bad"}"><b>🇹🇭 AEROTHAI</b><small>ในประเทศ · วางเอง</small><i>${NT.length?`${NT.length} NOTAM · ${mAge!=null?`ดึงเมื่อ ${hm(ma)} น. (${ageTxt(mAge)})`:"ไม่ทราบเวลา"}`:"ยังไม่ได้วาง — กด 📋 วางจาก AEROTHAI"}</i></span></div>`;
   if(ntView==="map")ntDrawMap(E)}
 let NT_AUTO_META=null;
 async function ntLoadAuto(force){window._ntTried=1;try{const d=await(await fetch("notam.json",{cache:force?"reload":"no-cache"})).json();window._ntFetched=d.fetched;setTimeout(()=>typeof staleCheck==="function"&&staleCheck(),0);
