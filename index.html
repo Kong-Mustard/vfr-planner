@@ -2027,6 +2027,22 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
  .rib-e{min-width:58px!important;font-size:9.5px!important}.rib-e i{width:26px!important;height:26px!important}
  .rib-go{grid-template-columns:repeat(2,auto)!important}
 }
+
+/* ---------- แผงอากาศ / NOTAM บนแผนที่หลัก (ลม · เรดาร์ฝน · หมวด NOTAM) ---------- */
+.wx-dock{background:color-mix(in srgb,var(--panel) 94%,transparent);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);width:min(400px,calc(100vw - 40px));max-height:min(58vh,520px);overflow:auto;font-size:13px;backdrop-filter:blur(6px)}
+.wx-dock .wxd-h{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;background:inherit;border-bottom:1px solid var(--line)}.wx-dock .wxd-h b{flex:1;font-size:13px}
+.wx-dock .wxd-btn{min-height:0;padding:3px 9px;border-radius:8px;font-size:13px;background:var(--input);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.wx-dock.min .wxd-b{display:none}.wx-dock.min{width:auto}
+.wx-dock .wxd-b{padding:8px 10px 6px}.wx-dock .wx-tl2{padding:8px 10px 10px;margin:0 0 8px;border-radius:12px}.wx-dock .wx-tl2 .wx-play{width:36px;height:36px;font-size:14px}
+.wx-dock .wx-tlt b{font-size:14px}.wx-dock .wx-tlt small{font-size:10.5px}.wx-dock .wx-now{padding:3px 9px!important;font-size:11.5px!important;min-height:0!important}.wx-dock .wx-trk{margin-top:4px}
+.wx-dock .wx-bar{margin-bottom:6px}.wx-dock .wx-sel select{min-height:30px;padding:3px 6px;font-size:12.5px}.wx-dock .wx-help{font-size:12px;margin:0 0 8px}
+.wx-dock .wxd-nt .nt-chips{flex-wrap:wrap;gap:5px}.wx-dock .wxd-nt .ntc{padding:3px 9px!important;font-size:12px;min-height:0}.wx-dock .nt-maph{margin:2px 0 4px;font-weight:700}
+.wx-dock #wxStatus{margin:2px 0 0;font-size:11.5px}.wx-dock #wxStatus:empty{display:none}
+#pvMap .wx-dock,#pvMap .wx-vel,#pvMap .wx-radar,#pvMap .leaflet-control-velocity,body.printing .wx-dock{display:none!important}
+@media (max-width:739px){.wx-dock{width:calc(100vw - 36px);max-height:46vh;font-size:12.5px}.wx-dock .wx-tl2 .wx-tlh{gap:8px}}
+/* ลากจัดลำดับแผนที่ฐานในแถบ Map */
+.rib-b[data-rb^="base:"]{cursor:grab;-webkit-touch-callout:none}.rib-b.rib-dragging{opacity:.3}body.rib-drag,body.rib-drag *{cursor:grabbing!important}
+.rib-ghost{background:var(--panel)!important;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.35)!important;transform:scale(1.06);opacity:.95}
 </style>
 </head>
 <body>
@@ -2167,6 +2183,27 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
     <div id="areaNt" class="area-nt"></div>
   </div>
  </div>
+<!-- แผงอากาศบนแผนที่หลัก (ย้ายเข้า Leaflet control ตอนเริ่ม) -->
+<div id="wxDock" class="wx-dock" hidden>
+ <div class="wxd-h"><b>🌦 อากาศ / NOTAM บนแผนที่</b><button type="button" data-wxd="min" class="wxd-btn" aria-label="ย่อ/ขยาย">▾</button><button type="button" data-wxd="x" class="wxd-btn" aria-label="ซ่อนแผง">✕</button></div>
+ <div class="wxd-b">
+    <div class="wx-bar">
+      <div class="wx-tg" role="group" aria-label="ชั้นข้อมูล" hidden><label class="wx-chip"><input type="checkbox" id="wxWind"><span>💨 ลม</span></label><label class="wx-chip"><input type="checkbox" id="wxRadar"><span>🌧️ เรดาร์ฝน (RainViewer)</span></label></div>
+      <label class="wx-sel">ระดับ<select id="wxLevel"><option value="10m">ใกล้พื้น (10 m)</option><option value="1000hPa">~400 ft · 1000 hPa</option><option value="925hPa" selected>~2,500 ft · 925 hPa</option><option value="850hPa">~5,000 ft · 850 hPa</option><option value="700hPa">~10,000 ft · 700 hPa</option></select></label>
+      <label class="wx-sel">โมเดล<select id="wxModel"><option value="ecmwf_ifs025" selected>ECMWF (ยุโรป) · แนะนำ</option><option value="gfs_seamless">GFS (สหรัฐฯ NOAA)</option><option value="icon_seamless">ICON (เยอรมนี DWD)</option></select></label>
+    </div>
+    <details class="wx-help"><summary>❓ "ระดับ" กับ "โมเดล" คืออะไร</summary>
+      <p><b>ระดับ</b> — โมเดลพยากรณ์ลมตาม "ระดับความกดอากาศ" (hPa) ไม่ได้เป็นฟุตตรงๆ ยิ่งสูงความกดยิ่งน้อย: 1000 hPa ≈ 400 ft · 925 ≈ 2,500 ft · 850 ≈ 5,000 ft · 700 ≈ 10,000 ft (ค่าประมาณ เปลี่ยนตามวัน) → <b>เลือกระดับที่ใกล้ความสูงที่จะบินที่สุด</b></p>
+      <p><b>โมเดล</b> — โปรแกรมพยากรณ์อากาศของแต่ละประเทศ ผลไม่เท่ากัน: <b>ECMWF</b> (ศูนย์พยากรณ์ยุโรป · โดยรวมแม่นที่สุด) · <b>GFS</b> (NOAA สหรัฐฯ) · <b>ICON</b> (DWD เยอรมนี) → สลับดู ถ้า 3 โมเดลไปทางเดียวกัน = มั่นใจได้มากขึ้น · ถ้าต่างกันมาก = อากาศช่วงนั้นยังไม่แน่นอน</p></details>
+    <div class="wx-tl2" id="wxWindRow"><div class="wx-tlh"><button type="button" id="wxPlay" class="wx-play" aria-label="เล่นพยากรณ์ลม">▶</button><div class="wx-tlt"><small>💨 ลมพยากรณ์ · เวลาไทย</small><b id="wxTimeLbl">–</b></div><button type="button" id="wxNow" class="wx-now">⏱ ตอนนี้</button></div>
+      <div class="wx-trk" id="wxTrk"><div id="wxTicks" class="wx-days"></div><div class="wx-fill"></div><i class="wx-nowln" title="ตอนนี้"></i><span class="wx-bub" id="wxBub">–</span><input id="wxTime" type="range" min="0" max="47" value="0" aria-label="เวลาพยากรณ์"></div></div>
+    <div class="wx-tl2 wx-rad" id="wxRadarRow"><div class="wx-tlh"><button type="button" id="wxRPlay" class="wx-play" aria-label="เล่นเรดาร์ย้อนหลัง">▶</button><div class="wx-tlt"><small>🌧️ เรดาร์ฝน RainViewer · ย้อนหลัง ~2 ชม. + พยากรณ์สั้น</small><b id="wxRadarLbl">–</b></div><button type="button" id="wxRNow" class="wx-now">⏱ ล่าสุด</button></div>
+      <div class="wx-trk" id="wxRTrk"><div id="wxRTicks" class="wx-days"></div><div class="wx-fill"></div><i class="wx-nowln" title="ภาพล่าสุด"></i><span class="wx-bub" id="wxRBub">–</span><input id="wxRTime" type="range" min="0" max="0" value="0" aria-label="เวลาเรดาร์"></div></div>
+  <div id="wxdNt" class="wxd-nt" hidden><p class="nt-maph">⚠ หมวด NOTAM บนแผนที่ (แตะเพื่อเปิด/ปิด)</p><div id="ntChips" class="nt-chips" role="group" aria-label="เลือกหมวดที่แสดงบนแผนที่"></div></div>
+  <p class="hint wxd-empty" id="wxdEmpty">เปิด ลม / ฝน / NOTAM ได้จากแถบ Overlays</p>
+  <p class="hint" id="wxStatus"></p>
+ </div>
+</div>
  <aside id="printView" aria-hidden="true"></aside>
 </section>
 
@@ -2241,20 +2278,8 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
     <div class="qnhbox" id="wxQnhBox" style="max-width:420px;margin-bottom:10px"><div class="ttl"><span>QNH</span><span class="hint" style="font-weight:500">กรอกช่องใดก็ได้ อีกช่องแปลงให้</span></div>
         <label>inHg<input class="qnh-i" type="number" step="0.01" inputmode="decimal" placeholder="29.92"></label>
         <label>hPa<input class="qnh-h" type="number" step="1" inputmode="decimal" placeholder="1013"></label></div>
-    <div class="wx-bar">
-      <div class="wx-tg" role="group" aria-label="ชั้นข้อมูล"><label class="wx-chip"><input type="checkbox" id="wxWind" checked><span>💨 ลม</span></label><label class="wx-chip"><input type="checkbox" id="wxRadar" checked><span>🌧️ เรดาร์ฝน (RainViewer)</span></label></div>
-      <label class="wx-sel">ระดับ<select id="wxLevel"><option value="10m">ใกล้พื้น (10 m)</option><option value="1000hPa">~400 ft · 1000 hPa</option><option value="925hPa" selected>~2,500 ft · 925 hPa</option><option value="850hPa">~5,000 ft · 850 hPa</option><option value="700hPa">~10,000 ft · 700 hPa</option></select></label>
-      <label class="wx-sel">โมเดล<select id="wxModel"><option value="ecmwf_ifs025" selected>ECMWF (ยุโรป) · แนะนำ</option><option value="gfs_seamless">GFS (สหรัฐฯ NOAA)</option><option value="icon_seamless">ICON (เยอรมนี DWD)</option></select></label>
-    </div>
-    <details class="wx-help"><summary>❓ "ระดับ" กับ "โมเดล" คืออะไร</summary>
-      <p><b>ระดับ</b> — โมเดลพยากรณ์ลมตาม "ระดับความกดอากาศ" (hPa) ไม่ได้เป็นฟุตตรงๆ ยิ่งสูงความกดยิ่งน้อย: 1000 hPa ≈ 400 ft · 925 ≈ 2,500 ft · 850 ≈ 5,000 ft · 700 ≈ 10,000 ft (ค่าประมาณ เปลี่ยนตามวัน) → <b>เลือกระดับที่ใกล้ความสูงที่จะบินที่สุด</b></p>
-      <p><b>โมเดล</b> — โปรแกรมพยากรณ์อากาศของแต่ละประเทศ ผลไม่เท่ากัน: <b>ECMWF</b> (ศูนย์พยากรณ์ยุโรป · โดยรวมแม่นที่สุด) · <b>GFS</b> (NOAA สหรัฐฯ) · <b>ICON</b> (DWD เยอรมนี) → สลับดู ถ้า 3 โมเดลไปทางเดียวกัน = มั่นใจได้มากขึ้น · ถ้าต่างกันมาก = อากาศช่วงนั้นยังไม่แน่นอน</p></details>
-    <div class="wx-tl2"><div class="wx-tlh"><button type="button" id="wxPlay" class="wx-play" aria-label="เล่นพยากรณ์ลม">▶</button><div class="wx-tlt"><small>💨 ลมพยากรณ์ · เวลาไทย</small><b id="wxTimeLbl">–</b></div><button type="button" id="wxNow" class="wx-now">⏱ ตอนนี้</button></div>
-      <div class="wx-trk" id="wxTrk"><div id="wxTicks" class="wx-days"></div><div class="wx-fill"></div><i class="wx-nowln" title="ตอนนี้"></i><span class="wx-bub" id="wxBub">–</span><input id="wxTime" type="range" min="0" max="47" value="0" aria-label="เวลาพยากรณ์"></div></div>
-    <div class="wx-tl2 wx-rad" id="wxRadarRow"><div class="wx-tlh"><button type="button" id="wxRPlay" class="wx-play" aria-label="เล่นเรดาร์ย้อนหลัง">▶</button><div class="wx-tlt"><small>🌧️ เรดาร์ฝน RainViewer · ย้อนหลัง ~2 ชม. + พยากรณ์สั้น</small><b id="wxRadarLbl">–</b></div><button type="button" id="wxRNow" class="wx-now">⏱ ล่าสุด</button></div>
-      <div class="wx-trk" id="wxRTrk"><div id="wxRTicks" class="wx-days"></div><div class="wx-fill"></div><i class="wx-nowln" title="ภาพล่าสุด"></i><span class="wx-bub" id="wxRBub">–</span><input id="wxRTime" type="range" min="0" max="0" value="0" aria-label="เวลาเรดาร์"></div></div>
-    <div id="wxMap"></div>
-    <p class="hint" id="wxStatus"></p>
+    <p class="hint wx-moved">💨 ลมพยากรณ์ และ 🌧️ เรดาร์ฝน แสดงบนแผนที่หลักแล้ว — แท็บ 1 › <b>Overlays</b> › กลุ่ม <b>อากาศ / NOTAM</b></p>
+    <div class="btns"><button type="button" id="wxGoMap" class="primary">🗺 เปิดลม + ฝนบนแผนที่</button></div>
     <div class="wx-links"><span class="hint">ดูเพิ่ม:</span><a class="linkbtn" href="https://www.rainviewer.com/map.html?loc=14.0,100.6,6" target="_blank" rel="noopener">RainViewer ↗</a><a class="linkbtn" href="https://www.windy.com/?14.0,100.6,6" target="_blank" rel="noopener">Windy ↗</a><a class="linkbtn" href="https://weather.tmd.go.th/" target="_blank" rel="noopener">กรมอุตุฯ เรดาร์ ↗</a><a class="linkbtn" href="https://aviationweather.gov/" target="_blank" rel="noopener">AviationWeather ↗</a></div>
   </div>
   <div class="card section">
@@ -2288,7 +2313,6 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
   <div class="nt-route" id="ntRoute"></div>
   <p class="hint" id="ntInfo"></p>
   <div class="nt-bar">
-   <div class="seg" role="group" aria-label="มุมมอง"><button id="ntViewList" class="on">📄 รายการ</button><button id="ntViewMap">🗺 แผนที่</button></div>
    <div class="nt-buf" role="group" aria-label="ระยะแนวเส้นทาง"><span>แนวเส้นทาง ±</span><button type="button" data-nb="-1" aria-label="ลด 1 NM">−</button><input id="ntBuf" type="number" value="1" min="1" max="50" inputmode="numeric" aria-label="ระยะ NM"><button type="button" data-nb="1" aria-label="เพิ่ม 1 NM">＋</button><span>NM</span></div>
    <input type="checkbox" id="ntShowHidden" checked hidden><button id="ntRedraw" hidden></button>
   </div>
@@ -2297,7 +2321,6 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
   <details id="ntAll" class="nt-all"><summary>📂 NOTAM ทั้งหมด แยกตามสนาม / พื้นที่ <small id="ntAllN"></small></summary>
 <div class="nt-fmt nt-fmt-b"><span class="nt-fmt-l">📝 แสดงข้อความ NOTAM ในรายการด้านล่างเป็น:</span><div class="seg" role="group" aria-label="รูปแบบข้อความ NOTAM" title="ต้นฉบับ = ข้อความ ICAO ตามที่ออก · อ่านง่าย = ขยายคำย่อเป็นคำเต็ม"><button id="ntOrig" class="on">ต้นฉบับ (Original)</button><button id="ntPlain">อ่านง่าย (Plain)</button></div></div>
   <div id="ntList"></div></details>
-  <div id="ntMapWrap" hidden><p class="nt-maph">เลือกหมวดที่จะแสดงบนแผนที่ (แตะเพื่อเปิด/ปิด · ปัดซ้าย-ขวาดูเพิ่ม)</p><div id="ntChips" class="nt-chips" role="group" aria-label="เลือกหมวดที่แสดงบนแผนที่"></div><div id="ntMap"></div><p class="hint">แถบสีน้ำเงิน = แนวเส้นทาง ± ระยะที่ตั้ง · สีของพื้นที่ = หมวด NOTAM (เลือกหมวดจากปุ่มด้านบนแผนที่) · เส้นหนา สีเข้ม = อยู่ตามแนวเส้นทาง · เส้นประถี่ = ไม่อยู่ในช่วงเวลาบิน (เปิด show hidden) · แตะเพื่อดูรายละเอียด</p></div>
  </div>
  <details class="card section custbox" id="ntPasteBox">
   <summary class="nt-paste-h"><span>⚙ เครื่องมือ: วาง NOTAM เอง / ดึงจาก AEROTHAI</span><small>NOTAM ในประเทศ — แตะเพื่อเปิด</small></summary>
@@ -2791,7 +2814,10 @@ function baseSet(k){const b=BASES.find(x=>x[0]===k)||BASES[0];BASES.forEach(x=>{
 function baseCur(){const b=BASES.find(x=>map.hasLayer(x[2]));return b?b[0]:"sat"}
 /* แผนที่ฐานที่ซ่อนจากแถบเมนู (ไม่ได้ใช้) — ตั้งในหน้า 🗂 แผนที่ในเครื่อง · แผนที่ที่ใช้อยู่แสดงเสมอ */
 function baseHid(){try{return new Set(JSON.parse(localStorage.getItem("vfr_base_hide")||"[]"))}catch(e){return new Set()}}
-function baseShown(){const H=baseHid(),c=baseCur(),L=BASES.filter(b=>!H.has(b[0])||b[0]===c);return L.length?L:BASES.slice(0,1)}
+/* ลำดับแผนที่ฐานที่ผู้ใช้ลากจัดเอง (localStorage vfr_base_order) · ตัวที่ไม่อยู่ในรายการ (เช่น ไฟล์ใหม่) ต่อท้ายตามลำดับเดิม */
+function baseOrd(){try{const a=JSON.parse(localStorage.getItem("vfr_base_order")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function baseSort(L){const o=baseOrd();if(!o.length)return L;const ix=k=>{const i=o.indexOf(k);return i<0?1e6:i};return L.map((b,i)=>[b,i]).sort((x,y)=>ix(x[0][0])-ix(y[0][0])||x[1]-y[1]).map(x=>x[0])}
+function baseShown(){const H=baseHid(),c=baseCur(),L=BASES.filter(b=>!H.has(b[0])||b[0]===c);return baseSort(L.length?L:BASES.slice(0,1))}
 L.control.scale({imperial:true,metric:true,position:"bottomright"}).addTo(map);
 const routeLayer=L.layerGroup().addTo(map),ovlLayer=L.layerGroup(),lmkLayer=L.layerGroup();
 /* ---------- เส้นทางซ้อน: แผนที่บันทึกไว้ แสดงทับคนละสี (เทียบเส้นหลัก/สำรอง) ---------- */
@@ -3545,22 +3571,20 @@ $("#areaShowD").onchange=e=>visSet("D",e.target.checked);
 /* ---------- สภาพอากาศ: Open-Meteo (ECMWF/GFS/ICON), RainViewer, METAR/TAF ---------- */
 const WX_MODELS={ecmwf_ifs025:"ECMWF",gfs_seamless:"GFS",icon_seamless:"ICON"};
 const WX_LV=[["10m",33],["1000hPa",360],["925hPa",2500],["850hPa",4800],["700hPa",9900]]; // ระดับ → ความสูงโดยประมาณ (ft, ISA)
-let wxMap=null,wxVel=null,wxRadarL=null,wxGrid=null,wxRoute=null;
-function wxInit(){if(wxMap)return;wxMap=L.map("wxMap",{zoomControl:true}).setView([13.5,101],6);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:12,attribution:"Imagery © Esri"}).addTo(wxMap);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:12}).addTo(wxMap);
-  wxMap.on("moveend",()=>{});wxLoadGrid();wxLoadRadar();wxDrawRoute()}
+/* ลม (leaflet-velocity) + เรดาร์ฝน วาดบนแผนที่หลัก (เดิมมีแผนที่แยกในแท็บอากาศ) — เปิด/ปิดจากแถบ Overlays */
+let wxMap=map,wxVel=null,wxRadarL=null,wxGrid=null,wxRoute=null;
+function wxInit(){}
 /* เส้นทางแบบแท็บ 1 (เส้นชมพู + หมุดตัวเลข + ชื่อจุด) ไม่มีกล่อง heading — ใช้ในแท็บอากาศ/NOTAM */
 function wpSeqLabel(i){const w=state.wps[i];const cp=typeof cpNoFor==="function"?cpNoFor(w):null;return cp!=null?String(cp):String(i+1)}
 function routeOverlay(){const W=state.wps,pts=W.map(w=>[w.lat,w.lon]),g=L.layerGroup();if(pts.length<1)return g;
   L.polyline(pts,{color:"#ffffff",weight:6,opacity:.55,interactive:false}).addTo(g);L.polyline(pts,{color:"#d6198f",weight:3.5,interactive:false}).addTo(g);
   W.forEach((w,i)=>L.marker([w.lat,w.lon],{interactive:true,keyboard:false,icon:L.divIcon({className:"",html:`<div class="wpicon${w.rp?" rpt":""}${cpNoFor(w)?" cp":" seq"}">${esc(wpSeqLabel(i))}</div><span class="ro-n">${esc(w.name||"")}</span>`,iconSize:[24,24],iconAnchor:[12,12]})})
     .bindTooltip(`${esc(wpSeqLabel(i))}. ${esc(w.name||"WP")}`).addTo(g));return g}
-function wxDrawRoute(){if(!wxMap)return;if(wxRoute)wxMap.removeLayer(wxRoute);wxRoute=routeOverlay().addTo(wxMap)}
+function wxDrawRoute(){if(!wxMap||wxMap===map)return;if(wxRoute)wxMap.removeLayer(wxRoute);wxRoute=routeOverlay().addTo(wxMap)}
 /* เรดาร์ฝน RainViewer: ภาพย้อนหลัง ~2 ชม. + พยากรณ์ระยะสั้น (nowcast) เลื่อน/เล่นได้ */
 let wxRF=null,wxRIdx=0,wxRTimer=null;
 function wxRadarShow(i){if(!wxRF||!wxMap)return;wxRIdx=Math.max(0,Math.min(wxRF.frames.length-1,i));const f=wxRF.frames[wxRIdx];
-  if(wxRadarL)wxMap.removeLayer(wxRadarL);wxRadarL=L.tileLayer(`${wxRF.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:.72,maxNativeZoom:7,maxZoom:12,attribution:"Radar © RainViewer"}).addTo(wxMap);
+  if(wxRadarL)wxMap.removeLayer(wxRadarL);wxRadarL=L.tileLayer(`${wxRF.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:.72,maxNativeZoom:7,maxZoom:22,className:"wx-radar",zIndex:5,attribution:"Radar © RainViewer"}).addTo(wxMap);
   const t=new Date(f.time*1000).toLocaleTimeString("th-TH",{timeZone:"Asia/Bangkok",hour:"2-digit",minute:"2-digit"});$("#wxRTime").value=wxRIdx;$("#wxRTrk").style.setProperty("--p",(wxRIdx/Math.max(1,wxRF.frames.length-1)*100)+"%");$("#wxRBub").textContent=t;
   $("#wxRadarLbl").textContent=`${t} น.${f.nc?" (พยากรณ์)":wxRIdx===wxRF.past-1?" (ล่าสุด)":""}`;$("#wxStatus").dataset.radar=`เรดาร์ RainViewer ${t} น.`;wxStatus()}
 async function wxLoadRadar(){if(wxRadarL){wxMap.removeLayer(wxRadarL);wxRadarL=null}clearInterval(wxRTimer);wxRTimer=null;$("#wxRPlay").textContent="▶";
@@ -3573,7 +3597,8 @@ function wxRTicks(){const el=$("#wxRTicks");if(!el||!wxRF)return;const n=Math.ma
   el.innerHTML=`<div class="wx-day" style="left:0;width:${p/n*100}%"><span>ย้อนหลัง</span></div>`+(wxRF.frames.length>wxRF.past?`<div class="wx-day nc" style="left:${p/n*100}%;width:${(n-p)/n*100}%"><span>พยากรณ์</span></div>`:"")
     +wxRF.frames.map((f,i)=>i?`<i class="wx-tk${new Date(f.time*1000).getUTCMinutes()===0?" b":""}" style="left:${i/n*100}%"></i>`:"").join("");$("#wxRTrk").style.setProperty("--now",(p/n*100)+"%")}
 $("#wxRNow").onclick=()=>{if(wxRF){clearInterval(wxRTimer);wxRTimer=null;$("#wxRPlay").textContent="▶";wxRadarShow(wxRF.past-1)}};
-function wxStatus(){const s=$("#wxStatus");s.textContent=[s.dataset.grid,s.dataset.radar].filter(Boolean).join(" · ")}
+function wxStatus(){const s=$("#wxStatus");s.textContent=[s.dataset.rot,s.dataset.grid,s.dataset.radar].filter(Boolean).join(" · ")}
+{let tm=0,last=0;map.on("rotate",()=>{clearTimeout(tm);tm=setTimeout(()=>{const b=map.getBearing?Math.round(map.getBearing())%360:0;if(WXO.w&&(!b)!==(!last))wxDrawWind();last=b},150)})}
 const uv=(dir,spd)=>{const r=dir*D2R;return[-spd*Math.sin(r),-spd*Math.cos(r)]};
 const dirspd=(u,v)=>[norm(Math.atan2(-u,-v)*R2D),Math.hypot(u,v)];
 async function wxLoadGrid(){const model=$("#wxModel").value,lv=$("#wxLevel").value;$("#wxStatus").dataset.grid="กำลังโหลดลม…";wxStatus();
@@ -3594,10 +3619,12 @@ function wxTicks(){const el=$("#wxTicks");if(!el||!wxGrid)return;const T=wxGrid.
 function wxDrawWind(){if(!wxGrid)return;const t=+$("#wxTime").value;{const s=wxGrid.times[t],d=new Date(s.slice(0,10)+"T12:00:00"),D=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสฯ","ศุกร์","เสาร์"];
   $("#wxTimeLbl").textContent=`${D[d.getDay()]} ${+s.slice(8,10)} · ${s.slice(11,16)} น.`;const r=$("#wxTime"),tr=$("#wxTrk");if(tr)tr.style.setProperty("--p",(t/Math.max(1,+r.max)*100)+"%");const bb=$("#wxBub");if(bb)bb.textContent=s.slice(11,16)}if(!wxTicks._d){wxTicks();wxTicks._d=wxGrid}else if(wxTicks._d!==wxGrid){wxTicks();wxTicks._d=wxGrid}
   if(wxVel){wxMap.removeLayer(wxVel);wxVel=null}if(!$("#wxWind").checked||typeof L.velocityLayer!=="function")return;
+  /* leaflet-velocity คำนวณตำแหน่งแบบแผนที่ไม่หมุน → ตอนหมุนแผนที่ ภาพลมจะเพี้ยน · ไม่วาด แล้วบอกในแผง */
+  {const br=map.getBearing?((Math.round(map.getBearing())%360)+360)%360:0;const st=$("#wxStatus");if(br){st.dataset.rot="⚠ ลมเคลื่อนไหวแสดงเฉพาะตอน \"เหนือขึ้น\" (แถบ Map › เหนือขึ้น)";wxStatus();return}if(st.dataset.rot){st.dataset.rot="";wxStatus()}}
   const U=[],V=[];wxGrid.pts.forEach(p=>{const s=p.s[t],d=p.d[t];if(s==null||d==null){U.push(0);V.push(0);return}const [u,v]=uv(d,s);U.push(u);V.push(v)});
   const hdr=n=>({parameterCategory:2,parameterNumber:n,lo1:wxGrid.lo1,la1:wxGrid.la1,lo2:wxGrid.lo1+(wxGrid.nx-1)*wxGrid.st,la2:wxGrid.la1-(wxGrid.ny-1)*wxGrid.st,dx:wxGrid.st,dy:wxGrid.st,nx:wxGrid.nx,ny:wxGrid.ny,refTime:wxGrid.times[t]});
   wxVel=L.velocityLayer({displayValues:true,displayOptions:{velocityType:"ลม",position:"bottomleft",emptyString:"ไม่มีข้อมูล",speedUnit:"kt",directionString:"ทิศ",speedString:"ความเร็ว"},
-    data:[{header:hdr(2),data:U},{header:hdr(3),data:V}],maxVelocity:40,velocityScale:0.012,lineWidth:2,particleMultiplier:1/220}).addTo(wxMap)}
+    data:[{header:hdr(2),data:U},{header:hdr(3),data:V}],maxVelocity:40,velocityScale:0.012,lineWidth:2,particleMultiplier:1/220}).addTo(wxMap);try{wxVel._canvas&&wxVel._canvas.classList.add("wx-vel")}catch(e){}}
 /* อากาศตามเส้นทาง: จุด = waypoint และกลาง leg, เวลา = ETA, ระดับ = ALT ของ leg */
 function routeSamples(){const res=compute(),W=state.wps,dep=res.dep,out=[];
   const date=state.date||new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Bangkok"});
@@ -3651,6 +3678,23 @@ $("#wxRPlay").onclick=()=>{if(wxRTimer){clearInterval(wxRTimer);wxRTimer=null;$(
 $("#wxNow").onclick=()=>{if(!wxGrid)return;const now=new Date().toLocaleString("sv-SE",{timeZone:"Asia/Bangkok"}).slice(0,13).replace(" ","T")+":00";const i=wxGrid.times.indexOf(now);if(i>=0){$("#wxTime").value=i;wxDrawWind()}};
 let wxWTimer=null;$("#wxPlay").onclick=()=>{if(wxWTimer){clearInterval(wxWTimer);wxWTimer=null;$("#wxPlay").textContent="▶";return}$("#wxPlay").textContent="⏸";
   wxWTimer=setInterval(()=>{const r=$("#wxTime");r.value=(+r.value>=+r.max)?0:+r.value+1;wxDrawWind()},800)};$("#wxWind").addEventListener("change",wxDrawWind);$("#wxRadar").addEventListener("change",wxLoadRadar);
+/* ---------- แผงอากาศบนแผนที่หลัก + เปิด/ปิด ลม / ฝน (จำค่าไว้ vfr_wxov) ---------- */
+const WXO=(()=>{try{const o=JSON.parse(localStorage.getItem("vfr_wxov")||"null");if(o)return{w:!!o.w,r:!!o.r,hide:!!o.hide,min:!!o.min,force:false}}catch(e){}return{w:false,r:false,hide:false,min:false,force:false}})();
+function wxoSave(){try{localStorage.setItem("vfr_wxov",JSON.stringify({w:WXO.w,r:WXO.r,hide:WXO.hide,min:WXO.min}))}catch(e){}}
+function wxOvOn(k){return k==="w"?WXO.w:k==="r"?WXO.r:false}
+function wxOvSet(k,on){on=!!on;if(k==="w"){WXO.w=on;$("#wxWind").checked=on;if(!on){clearInterval(wxWTimer);wxWTimer=null;$("#wxPlay").textContent="▶";if(wxVel){map.removeLayer(wxVel);wxVel=null}}else if(!wxGrid)wxLoadGrid();else wxDrawWind()}
+  if(k==="r"){WXO.r=on;$("#wxRadar").checked=on;wxLoadRadar()}
+  if(on)WXO.hide=false;wxoSave();wxDockSync();try{ribSync()}catch(e){}}
+function wxDockSync(){const d=$("#wxDock");if(!d)return;let nt=false;try{nt=visOn("nt")}catch(e){}
+  const show=WXO.force||((WXO.w||WXO.r)&&!WXO.hide);d.hidden=!show;d.classList.toggle("min",!!WXO.min);
+  $("#wxWindRow").hidden=!WXO.w;d.querySelector(".wx-bar").hidden=!WXO.w;d.querySelector(".wx-help").hidden=!WXO.w;$("#wxRadarRow").hidden=!WXO.r;$("#wxdNt").hidden=!nt;$("#wxdEmpty").hidden=WXO.w||WXO.r||nt;
+  const mb=d.querySelector('[data-wxd="min"]');if(mb)mb.textContent=WXO.min?"▴":"▾"}
+function wxDockToggle(){const d=$("#wxDock");if(d&&!d.hidden){WXO.force=false;WXO.hide=true}else{WXO.force=true;WXO.hide=false;WXO.min=false}wxoSave();wxDockSync();try{ribSync()}catch(e){}}
+{const d=$("#wxDock");const C=L.Control.extend({options:{position:"bottomleft"},onAdd(){L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);return d}});new C().addTo(map);
+ d.addEventListener("click",e=>{const b=e.target.closest("[data-wxd]");if(!b)return;if(b.dataset.wxd==="min"){WXO.min=!WXO.min}else{WXO.force=false;WXO.hide=true}wxoSave();wxDockSync();try{ribSync()}catch(_){}});
+ setTimeout(()=>{try{ntLayer.on("add remove",()=>setTimeout(wxDockSync,0))}catch(e){}},0);
+ $("#wxGoMap").onclick=()=>{const t=document.querySelector('.tabs [data-tab="plan"],nav [data-tab="plan"],[data-tab="plan"]');if(t)t.click();WXO.force=false;if(!WXO.w)wxOvSet("w",true);if(!WXO.r)wxOvSet("r",true);setTimeout(()=>{try{map.invalidateSize();RIB.tab="ov";RIB.min=false;ribSave();ribPaint()}catch(e){}},120)};
+ wxDockSync();setTimeout(()=>{if(WXO.w)wxOvSet("w",true);if(WXO.r)wxOvSet("r",true)},1200)}
 /* ---------- 🌙 ดวงจันทร์ / ดวงอาทิตย์ — คำนวณในเครื่อง (สูตรดาราศาสตร์แบบเดียวกับ SunCalc / Meeus) ไม่ต้องต่อเน็ต · ความคลาดเคลื่อน ~1–2 นาที ---------- */
 const ASTRO=(()=>{const rad=Math.PI/180,dms=864e5,J1970=2440588,J2000=2451545,e=rad*23.4397;
   const toD=d=>d.valueOf()/dms-0.5+J1970-J2000,fromJ=j=>new Date((j+0.5-J1970)*dms);
@@ -4231,8 +4275,6 @@ function ntDrawMap(E,keepView){if(!ntMap){ntMap=L.map("ntMap",{zoomControl:true}
     .bindPopup(`<b style="color:${col}">■</b> <b>${esc(n.loc)}: ${esc(ntTitle(n))}</b> ${esc(n.id)}<br>${ntLocal(n.from)} → ${ntLocal(n.to)}<br>${esc((ntPlainMode?ntPlainText(n):n.text).slice(0,300))}`).addTo(ntMapLayer))});
   if(!keepView)setTimeout(()=>{ntMap.invalidateSize();if(pts.length>1)ntMap.fitBounds(pts,{padding:[30,30]});else ntMap.setView([14.5,100.8],6)},50)}
 const ntSeg=(on,off)=>{$(on).classList.add("on");$(off).classList.remove("on")};
-$("#ntViewList").onclick=()=>{ntView="list";ntSeg("#ntViewList","#ntViewMap");$("#ntList").hidden=false;$("#ntMust").hidden=false;$("#ntAll").hidden=false;$("#ntMapWrap").hidden=true};
-$("#ntViewMap").onclick=()=>{ntView="map";ntSeg("#ntViewMap","#ntViewList");$("#ntList").hidden=true;$("#ntMust").hidden=true;$("#ntAll").hidden=true;$("#ntMapWrap").hidden=false;ntDrawMap()};
 $("#ntOrig").onclick=()=>{ntPlainMode=false;ntSeg("#ntOrig","#ntPlain");ntRender()};
 $("#ntPlain").onclick=()=>{ntPlainMode=true;ntSeg("#ntPlain","#ntOrig");ntRender()};
 $("#ntShowHidden").onchange=ntRender;
@@ -5806,7 +5848,7 @@ map.on("moveend zoomend",()=>{if(map.hasLayer(pwrLayer))pwrDraw()});
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
   document.querySelectorAll(".tabpanel").forEach(p=>p.hidden=p.id!=="tab-"+t.dataset.tab);if(t.dataset.tab==="plan")setTimeout(()=>map.invalidateSize(),50);
-  if(t.dataset.tab==="wx")setTimeout(()=>{wxInit();wxMap.invalidateSize();wxDrawRoute();metarLoad();wxAuto()},50)});
+  if(t.dataset.tab==="wx")setTimeout(()=>{metarLoad();wxAuto()},50)});
 
 /* ---------- offline (PWA) ---------- */
 function netChip(){const c=$("#netChip");const on=navigator.onLine;c.className="netchip "+(on?"on":"off");c.textContent=on?"ออนไลน์":"ออฟไลน์ — ใช้ข้อมูลที่เก็บไว้"}
@@ -6259,7 +6301,7 @@ function visSet(k,on,quiet){const v=VIS.find(x=>x.k===k);if(!v)return;
 function visSave(){const o={};VIS.forEach(v=>o[v.k]=visOn(v.k));try{localStorage.setItem("vfr_vis",JSON.stringify(o))}catch(e){}visSync()}
 function dhQSync(){const on=visOn("hbox");const kd=$("#kbDog");if(kd&&kd.checked!==on){kd.checked=on;if(window._pvRemap&&!window._pvBusy)window._pvRemap()}document.querySelectorAll(".dhQ").forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
 /* แถบเมนู (จอคอม) มีปุ่มชั้นข้อมูลอยู่แล้ว → แผง "อื่นๆ" แสดงเฉพาะที่แถบเมนูไม่มี (ไม่ซ้ำ) · "sav" เอาออกแล้ว */
-function visInRib(k){return document.body.classList.contains("rib-dock")&&((typeof RIB_OV!=="undefined"&&RIB_OV.some(x=>x[0]===k))||(typeof RIB_EAIP!=="undefined"&&RIB_EAIP.some(x=>x[0]===k)))}
+function visInRib(k){return document.body.classList.contains("rib-dock")&&(k==="nt"||(typeof RIB_OV!=="undefined"&&RIB_OV.some(x=>x[0]===k))||(typeof RIB_EAIP!=="undefined"&&RIB_EAIP.some(x=>x[0]===k)))}
 function visSync(){dhQSync();document.querySelectorAll("#visPanel input[data-vis]").forEach(c=>{c.checked=visOn(c.dataset.vis);const v=VIS.find(x=>x.k===c.dataset.vis),lb=c.closest("label");if(lb)lb.hidden=!visMode(v)||c.dataset.vis==="sav"||visInRib(c.dataset.vis)});
   document.querySelectorAll("#visPanel .vis-g[data-g]").forEach(g=>g.hidden=![...g.querySelectorAll("label")].some(l=>!l.hidden));
   const mh=document.querySelector("#visPanel .vis-mode");if(mh)mh.innerHTML=FLMODE==="I"?"โหมด <b>IFR</b> — แสดงเฉพาะชั้นสำหรับ IFR":"โหมด <b>VFR</b> — แสดงเฉพาะชั้นสำหรับ VFR";const a=document.querySelector('#visPanel [data-pre="ทั้งหมด"]');if(a){const o=visAllOn();a.classList.toggle("on",o);a.textContent=o?"ซ่อนทั้งหมด":"แสดงทั้งหมด"}}
@@ -8064,8 +8106,7 @@ const RIB_EAIP=[
  ["ifr","Waypoints<br>จุดรายงาน IFR",'<svg viewBox="0 0 32 32"><path d="M16 4l13 23H3z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/></svg>'],
  ["P","Prohibited<br>พื้นที่ห้าม",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#fee2e2" stroke="#d1242f" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#d1242f" font-family="sans-serif">P</text></svg>'],
  ["R","Restricted<br>พื้นที่จำกัด",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#ffedd5" stroke="#e07a00" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#e07a00" font-family="sans-serif">R</text></svg>'],
- ["D","Danger<br>พื้นที่อันตราย",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#dbeafe" stroke="#2f6fd6" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#2f6fd6" font-family="sans-serif">D</text></svg>'],
- ["nt","NOTAM<br>ตามเส้นทาง",'<svg viewBox="0 0 32 32"><path d="M16 3l14 25H2z" fill="#fb923c" stroke="#9a3412" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 11v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="23.5" r="1.8" fill="#fff"/></svg>']];
+ ["D","Danger<br>พื้นที่อันตราย",'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" fill="#dbeafe" stroke="#2f6fd6" stroke-width="2.5" stroke-dasharray="4 2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#2f6fd6" font-family="sans-serif">D</text></svg>']];
 const RIB_OV=[["db","Waypoint หน่วย","#0ea5e9"],["my","จุดของฉัน","#f97316"],
   ["ovl","เส้นทางที่บันทึก","#d6198f"],["hbox","กล่อง dog","#64748b"],["rem","ป้ายบอกระยะ","#475569"],["pwr","สายไฟแรงสูง","#facc15"],["lbl","ชื่อสถานที่","#94a3b8"]];
 function ribOvSet(k,on){const v=VIS.find(x=>x.k===k);if(!v)return;if(v.pl&&typeof plLayerSet==="function"&&typeof PL_LY!=="undefined"&&PL_LY[k])plLayerSet(k,on);else visSet(k,on,true);visSave();try{if(typeof plRender==="function")plRender()}catch(e){}}
@@ -8078,10 +8119,11 @@ const RIB_T=[
    ["ซูม / มุมมอง",[["zin","➕","ซูมเข้า",()=>map.zoomIn()],["zout","➖","ซูมออก",()=>map.zoomOut()],["fit","🎯","พอดีเส้นทาง",()=>fit()]]],
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
    ["แผนที่ออฟไลน์",[["pmimp","📥","นำเข้าแผนที่",()=>pmPick()],["pmman","🗂","จัดการแผนที่",()=>pmMan()]]],
-   ["แผนที่ฐาน",()=>baseShown().map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
+   ["แผนที่ฐาน · ลากเพื่อจัดลำดับ",()=>baseShown().map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
    ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
+   ["อากาศ / NOTAM",null,"wx"],
    ["ใกล้เส้นทาง",null,"near"],
    ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!plIsOpen("mine"),"mine"),()=>plIsOpen("mine")]]],
    ["ตั้งค่า",[["visp","◧","อื่นๆ",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
@@ -8128,6 +8170,7 @@ function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2]
     else if(kind==="sun")body=`<div class="rib-sun"></div>`;
     else if(kind==="eaip")body=`<div class="rib-eaip">${RIB_EAIP.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,ic])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-e${on?" on":""}" data-ov="${k}" aria-pressed="${on}" title="${esc(t)} — กดเพื่อแสดง/ซ่อน"><i>${ic}</i><span>${t}</span></button>`}).join("")}</div>`;
     else if(kind==="near")body=`<div class="rib-near"><button type="button" class="rib-nt${NEAR.on?" on":""}" data-near="tog" aria-pressed="${NEAR.on}" title="แสดงเฉพาะจุด (สนาม/จุดรายงาน/VOR/จุดของฉัน/BASE) ที่อยู่ใกล้เส้นทาง"><i>◎</i><span>เฉพาะจุดใกล้เส้นทาง</span></button><label>ภายใน <select data-near="d" aria-label="ระยะจากเส้นทาง">${[5,10,15,20,30,50].map(n=>`<option value="${n}"${NEAR.d===n?" selected":""}>${n}</option>`).join("")}</select> NM</label><small class="rib-nc"></small></div>`;
+    else if(kind==="wx"){let nt=false;try{nt=visOn("nt")}catch(e){}const dk=!$("#wxDock").hidden;body=`<div class="rib-ov rib-wx">${[["w","💨 ลม (พยากรณ์)","#0ea5e9",WXO.w],["r","🌧️ เรดาร์ฝน","#22c55e",WXO.r]].map(([k,t,c,on])=>`<button type="button" class="rib-b sm${on?" on":""}" data-wx="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${t}</span></button>`).join("")}<button type="button" class="rib-b sm${nt?" on":""}" data-ov="nt" aria-pressed="${nt}" style="--c:#fb923c"><span class="dot"></span><span>⚠ NOTAM</span></button></div>${ribBtn("wxdock","🌦","แผงอากาศ",dk)}`}
     else if(kind==="go")body=`<div class="rib-go">${JUMPS.map(([sel,ic,t])=>`<button type="button" data-go="${sel}" title="${esc(t)}"><i>${ic}</i><span>${esc(t)}</span></button>`).join("")}</div>`;
     else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
@@ -8152,12 +8195,34 @@ RIB_MQ.addEventListener("change",()=>{ribDock();setTimeout(()=>{try{map.invalida
 /* อัปเดตสถานะปุ่มในที่ (ไม่สร้างปุ่มใหม่ — กันคลิกหลุดระหว่างกด) */
 function ribSync(){const r=document.getElementById("rib");if(!r||!RIB.on||RIB.min)return;
   r.querySelectorAll("[data-rb]").forEach(b=>{const x=ribFind(b.dataset.rb);if(!x)return;let on=false,en=true;try{on=x[4]?!!x[4]():false;en=x[5]?!!x[5]():true}catch(e){}b.classList.toggle("on",on);b.disabled=!en});
-  r.querySelectorAll("[data-ov]").forEach(b=>{let on=false;try{on=visOn(b.dataset.ov)}catch(e){}b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+  r.querySelectorAll("[data-ov]").forEach(b=>{let on=false;try{on=visOn(b.dataset.ov)}catch(e){}b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  r.querySelectorAll("[data-wx]").forEach(b=>{const on=wxOvOn(b.dataset.wx);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  try{wxDockSync();const db=r.querySelector('[data-rb="wxdock"]');if(db)db.classList.toggle("on",!$("#wxDock").hidden)}catch(e){}}
+/* ลากจัดลำดับแผนที่ฐาน (แถบ Map › แผนที่ฐาน): เมาส์ = กดค้างแล้วลาก · นิ้ว = แตะค้าง ~0.35 วิ แล้วลาก · บันทึก vfr_base_order */
+{let D=null,supp=0;const btnOf=t=>t&&t.closest?t.closest('#rib .rib-b[data-rb^="base:"]'):null;
+ const start=(x,y,b)=>{const r=b.getBoundingClientRect(),gh=b.cloneNode(true);gh.classList.add("rib-ghost");gh.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;z-index:4000;margin:0`;
+   document.getElementById("rib").appendChild(gh);b.classList.add("rib-dragging");Object.assign(D,{on:true,g:b.parentNode,gh,dx:x-r.left,dy:y-r.top});document.body.classList.add("rib-drag")};
+ const move=(x,y)=>{D.gh.style.left=(x-D.dx)+"px";D.gh.style.top=(y-D.dy)+"px";const sib=[...D.g.querySelectorAll('.rib-b[data-rb^="base:"]')].filter(e=>e!==D.b);let ref=null;
+   for(const e of sib){const r=e.getBoundingClientRect();if(x<r.left+r.width/2){ref=e;break}}if(ref?ref.previousElementSibling!==D.b:D.g.lastElementChild!==D.b)D.g.insertBefore(D.b,ref);
+   const bd=D.g.closest(".rib-body");if(bd){const r=bd.getBoundingClientRect();if(x<r.left+30)bd.scrollLeft-=12;else if(x>r.right-30)bd.scrollLeft+=12}};
+ document.addEventListener("pointerdown",e=>{const b=btnOf(e.target);if(!b||e.button>0)return;D={b,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,touch:e.pointerType!=="mouse"};
+   if(D.touch)D.tm=setTimeout(()=>{if(D&&!D.on&&D.b===b){start(D.x,D.y,b);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}},350)},true);
+ document.addEventListener("pointermove",e=>{if(!D||e.pointerId!==D.id)return;if(!D.on){const m=Math.hypot(e.clientX-D.x,e.clientY-D.y);if(D.touch){if(m>10){clearTimeout(D.tm);D=null}return}if(m<6)return;start(e.clientX,e.clientY,D.b)}
+   e.preventDefault();move(e.clientX,e.clientY)},{capture:true,passive:false});
+ document.addEventListener("touchmove",e=>{if(D&&D.on)e.preventDefault()},{capture:true,passive:false});
+ const end=e=>{if(!D||e.pointerId!==D.id)return;clearTimeout(D.tm);const d=D;D=null;if(!d.on)return;supp=Date.now();d.gh.remove();d.b.classList.remove("rib-dragging");document.body.classList.remove("rib-drag");
+   const ord=[...d.g.querySelectorAll('.rib-b[data-rb^="base:"]')].map(x=>x.dataset.rb.slice(5)),rest=baseOrd().filter(k=>!ord.includes(k)),all=BASES.map(b=>b[0]).filter(k=>!ord.includes(k)&&!rest.includes(k));
+   try{localStorage.setItem("vfr_base_order",JSON.stringify([...ord,...rest,...all]))}catch(_){}try{pmUiRefresh()}catch(_){try{ribPaint()}catch(__){}}try{kbPmSegRender()}catch(_){}};
+ document.addEventListener("pointerup",end,true);document.addEventListener("pointercancel",end,true);
+ document.addEventListener("click",e=>{if(Date.now()-supp<450&&btnOf(e.target)){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener("contextmenu",e=>{if(btnOf(e.target)&&e.pointerType!=="mouse")e.preventDefault()},true)}
 function ribApply(){let r=document.getElementById("rib");const top=document.querySelector("#tab-plan .top");if(!top)return;
   if(!r){r=document.createElement("div");r.id="rib";r.className="rib";r.setAttribute("role","toolbar");r.setAttribute("aria-label","แถบเมนูแผนที่");top.parentNode.insertBefore(r,top);
     r.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
       if(t.dataset.rt){if(RIB.tab===t.dataset.rt&&!RIB.min)RIB.min=true;else{RIB.tab=t.dataset.rt;RIB.min=false}ribSave();ribPaint();return}
       if(t.dataset.rmin!=null){RIB.min=!RIB.min;ribSave();ribPaint();return}
+      if(t.dataset.rb==="wxdock"){wxDockToggle();return}
+      if(t.dataset.wx){wxOvSet(t.dataset.wx,!wxOvOn(t.dataset.wx));return}
       if(t.dataset.ov){const k=t.dataset.ov;let on=false;try{on=visOn(k)}catch(_){}ribOvSet(k,!on);ribSync();return}
       if(t.dataset.rb){const x=ribFind(t.dataset.rb);if(x){try{x[3]()}catch(err){console.error(err);toast("ทำคำสั่งไม่ได้: "+err.message)}setTimeout(ribSync,60)}}})}
   document.body.classList.toggle("rib-on",!!RIB.on);
@@ -8467,7 +8532,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 setTimeout(()=>pmLoadAll().catch(e=>console.warn(e)),300);
 
 /* Kneeboard: แผนที่ทหาร (ไฟล์ .pmtiles ที่นำเข้า) เป็นพื้นหลังได้โดยตรง */
-function kbPmSegRender(){const sg=$("#kbMapSeg");if(!sg)return;const L=BASES.filter(b=>/^pm:/.test(b[0]));let w=document.getElementById("kbPmSeg");
+function kbPmSegRender(){const sg=$("#kbMapSeg");if(!sg)return;const L=baseSort(BASES.filter(b=>/^pm:/.test(b[0])));let w=document.getElementById("kbPmSeg");
   if(!L.length){if(w)w.remove();return}if(!w){w=document.createElement("div");w.id="kbPmSeg";w.className="kv-pm";sg.after(w);
     w.addEventListener("click",e=>{const b=e.target.closest("[data-kmp]");if(!b)return;kbMapMode=b.dataset.kmp;sg.querySelectorAll("button").forEach(x=>x.classList.remove("on"));kbPmSegRender();if(window._pvRemap)window._pvRemap();kbVisRender()})}
   w.innerHTML=`<div class="kv-pmh">🎖 แผนที่ทหาร (ในเครื่อง)</div><div class="kv-pmb">${L.map(b=>`<button type="button" data-kmp="${esc(b[0])}" class="${kbMapMode===b[0]?"on":""}" title="${esc(b[1])}">${esc(b[1])}</button>`).join("")}</div>`;
