@@ -347,7 +347,7 @@ body.hide-rem .remtag{display:none}.rem-q,.remtag{display:none!important}
 .br-mk{position:relative;width:16px;height:16px}.br-mk i{position:absolute;inset:0;background:#facc15;border:2px solid #444;border-radius:50%;box-shadow:0 1px 3px #0006}.br-mk span{position:absolute;left:19px;top:-1px;white-space:nowrap;font:800 11px var(--f-body);color:#111;background:#fffde7e6;border:1px solid #eab308;padding:0 5px;border-radius:5px}
 .kcall-ic{overflow:visible}.kcall-w{position:absolute;left:0;top:0}.kcall-ln{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.kcall-ln line{stroke:#1d4ed8;stroke-width:1.6}
 .kcall{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fde047;border:2px solid #1d4ed8;border-radius:7px;padding:2px 8px;font-weight:800;color:#0f172a;font-family:var(--f-body),Arial,sans-serif;cursor:move;pointer-events:auto;box-shadow:0 1px 3px #0005;touch-action:none}
-.pl-off{display:none!important}
+.pl-off,.leaflet-marker-icon.pl-off{display:none!important}
 .pl-selbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;background:#7f1d1d;color:#fff;border-bottom:1px solid #991b1b}.pl-selbar[hidden]{display:none}.pl-selbar .psb-n{font-weight:800;font-size:13px}.pl-selbar small{flex-basis:100%;font-size:11px;opacity:.75}
 .pl-selbar .psb-del{margin-left:auto;background:#ef4444;color:#fff;border:0;border-radius:999px;padding:5px 14px;font-weight:800;min-height:32px;cursor:pointer}.pl-selbar .psb-del:hover{background:#dc2626}.pl-selbar .psb-x{background:transparent;color:#fff;border:1px solid #fca5a5;border-radius:999px;width:32px;height:32px;padding:0;min-height:0;cursor:pointer}
 #plTree .pl-r.pl-sel{outline:2px solid #3b82f6;outline-offset:-2px;background:color-mix(in srgb,#3b82f6 22%,transparent)!important}
@@ -1694,7 +1694,7 @@ body.cl-on{overflow:hidden}
 .pw-key{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.pw-key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:3px;vertical-align:middle}
 .v3d-ly{display:inline-flex;gap:4px;flex-wrap:wrap}.v3d-ly button{min-height:34px;padding:2px 10px;border-radius:999px;font-size:13px;opacity:.7}
 .v3d-ly button.on{opacity:1;background:#2563eb;color:#fff;border-color:#2563eb}
-.snapask.wpcard{width:310px;padding:0;overflow:hidden;border-radius:16px}
+.snapask.wpcard{z-index:1200;width:310px;padding:0;overflow:hidden auto;border-radius:16px;max-height:calc(100% - 16px);overscroll-behavior:contain}.snapask.wpcard .sa-b{position:sticky;bottom:0;background:#fff;z-index:1}
 .wpcard .wc-top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#123b7a,#1d4ed8);color:#fff}
 .wpcard .wc-no{flex:none;min-width:40px;height:40px;padding:0 8px;border-radius:20px;background:#fff;color:#c2185b;display:grid;place-items:center;font:900 18px var(--f-mono);box-shadow:0 0 0 3px #ff3db8}
 .wpcard .wc-nm{min-width:0;display:flex;flex-direction:column;gap:3px}.wpcard .wc-nm b{font:800 20px/1.1 var(--f-body);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1705,6 +1705,14 @@ body.cl-on{overflow:hidden}
 .wpcard .wc-leg span{font-size:11px;color:#6b7684;font-weight:700}.wpcard .wc-leg b{font:800 17px var(--f-mono);color:#0a6cff}.wpcard .wc-leg i{font-style:normal;font-size:12px;color:#3b4654}
 .wpcard .wc-tip{margin:10px 16px 0;font-size:12px;color:#6b7684}
 .wpcard .sa-b{padding:10px 16px 14px;margin:0}.wpcard .sa-del{background:#dc2626!important}
+/* Point Properties (แบบ FalconView) ในกล่องจุดเส้นทาง */
+.wpcard .wc-prop{margin:10px 16px 0;border:1px solid #d7e0ec;border-radius:12px;background:#f7f9fc}.wpcard .wc-prop>summary{cursor:pointer;padding:8px 12px;font:800 13px var(--f-body);color:#123b7a;list-style:none}
+.wpcard .wc-prop>summary::-webkit-details-marker{display:none}.wpcard .wc-prop>summary::after{content:"▾";float:right;color:#6b7684}.wpcard .wc-prop[open]>summary::after{content:"▴"}
+.wpcard .wc-pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 10px}.wpcard .wc-pg label{display:flex;flex-direction:column;gap:3px;min-width:0}.wpcard .wc-pg .wc-wide{grid-column:1/-1}
+.wpcard .wc-pg span{font-size:11px;font-weight:700;color:#6b7684}.wpcard .wc-pg input,.wpcard .wc-pg select{min-height:34px;padding:5px 8px;border:1px solid #c9d4e3;border-radius:8px;background:#fff;color:#1b2430;font:600 14px var(--f-body);width:100%;box-sizing:border-box}
+.wpcard .wc-pg .wc-lh{grid-column:1/-1;font:800 12px var(--f-body);color:#0a6cff;margin-top:2px}.wpcard .wc-pg .wc-warn{grid-column:1/-1;font-size:11.5px;color:#b45309}
+.wpcard .wc-dtd{padding:0 12px 10px;font:700 12.5px var(--f-body);color:#3b4654}.wpcard .wc-dtd button{min-height:0;padding:5px 10px;font-size:12.5px}
+.wpcard .sa-b .sa-save{background:#0a6cff!important;color:#fff!important}
 .v3w{display:flex;flex-direction:column;align-items:center;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
 .v3w b{margin-top:-6px;background:#0c4a6e;color:#fff;font:800 14px var(--f-mono);padding:2px 8px;border-radius:8px;border:2px solid #38bdf8}
 /* iPad/มือถือ: เว้นขอบบนจากแถบสถานะให้มากขึ้น */
@@ -1934,7 +1942,7 @@ body.mapfull.rib-dock:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!import
 @media (max-width:999px){.pl-scm{display:flex}.pl-head .pl-title{display:none}}
 body.rib-dock #visPanel .vis-g:has(> .vis-base){display:none}
 
-.near-far{display:none!important}
+.near-far,.leaflet-marker-icon.near-far{display:none!important} /* ต้องชนะ .apmk{display:block!important} */
 .rib-near{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:0 4px;min-width:150px}
 .rib-nt{display:flex;align-items:center;gap:6px;min-height:0;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 12px var(--f-body);cursor:pointer;box-shadow:none;white-space:nowrap}
 .rib-nt i{font-style:normal;font-size:14px}.rib-nt.on{background:#0d9488;border-color:#0d9488;color:#fff}
@@ -2043,6 +2051,7 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
 /* ลากจัดลำดับแผนที่ฐานในแถบ Map */
 .rib-b[data-rb^="base:"]{cursor:grab;-webkit-touch-callout:none}.rib-b.rib-dragging{opacity:.3}body.rib-drag,body.rib-drag *{cursor:grabbing!important}
 .rib-ghost{background:var(--panel)!important;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.35)!important;transform:scale(1.06);opacity:.95}
+.leaflet-container .dc-hid{visibility:hidden!important}.leaflet-marker-icon:hover .dc-hid{visibility:visible!important}
 </style>
 </head>
 <body>
@@ -2866,8 +2875,10 @@ const apLayer=L.layerGroup();
 const AP_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 0 1.6.7 1.6 1.6V9l8.4 4.6v2.3l-8.4-2.6v4.9l2.6 2v1.8L12 21l-4.2 1v-1.8l2.6-2v-4.9L2 15.9v-2.3L10.4 9V3.1c0-.9.7-1.6 1.6-1.6z"/></svg>';
 AIRPORTS.forEach(a=>{const hp=a[4]==="heliport",nm=String(a[1]).replace(/\s*(International\s+)?(Airport|Airfield|Heliport|Air Base|Airstrip)\b/gi,"").trim()||a[0];
   const mk=L.marker([a[2],a[3]],{icon:L.divIcon({className:"apmk"+(/^VT[A-Z]{2}$/.test(a[0])?"":" ap-minor"),html:`<span class="ap-e ${hp?"hp":"af"}">${hp?"H":AP_SVG}</span><span class="ap-n">${esc(nm)}</span>`,iconSize:[14,14],iconAnchor:[7,7]})})
-  .bindTooltip(`<b>${a[0]}</b> ${esc(a[1])}`).addTo(apLayer);mk.options.apId=a[0];mk.options.apNm=nm;
-  mk.on("click",e=>{L.DomEvent.stopPropagation(e);state.wps.push({name:a[0],lat:a[2],lon:a[3],vor:""});markEdited();render();toast("เพิ่ม "+a[0])})});
+  .bindTooltip(`<b>${a[0]}</b> ${esc(a[1])}<br><small>คลิก = เพิ่มเข้าเส้นทาง · คลิกขวา/กดค้าง = ซ่อน</small>`).addTo(apLayer);mk.options.apId=a[0];mk.options.apNm=nm;
+  const add=()=>{state.wps.push({name:a[0],lat:a[2],lon:a[3],vor:""});markEdited();render();toast("เพิ่ม "+a[0])};
+  mk.on("click",e=>{L.DomEvent.stopPropagation(e);add()});
+  mk.on("contextmenu",e=>{L.DomEvent.stop(e);window._suppressClick=Date.now();ptMenu([a[2],a[3]],`${a[0]} ${nm}`,"สนามบิน (AIP)",add,()=>ptHide(["apm:"+a[0]],a[0],plApplyAp))})});
 apLayer.addTo(map);
 /* ---------- 📂 จุดของฉัน (แบบ Places ของ Google Earth Pro): โฟลเดอร์ + ติ๊กแสดง/ซ่อน · แตะชื่อ = บินไปหา · ➕ = เพิ่มเข้าเส้นทาง ---------- */
 const navLayer=L.layerGroup();
@@ -2875,11 +2886,19 @@ let PL_HIDE=new Set(store.get("vfr_pl_hide")||[]);const PL_OPEN=new Set(["0"]);
 function plOff(k){return PL_HIDE.has(k)}
 function plOffAp(ic){return plOff("apm:"+ic)||plOff("ap:"+ic)}
 function plSave(){store.set("vfr_pl_hide",[...PL_HIDE])}
+/* ซ่อนจุด AIP (สนาม / VFR / NAVAID) จากหน้าต่างของจุด + เลิกทำได้ · เปิดกลับได้ที่แผง 📂 (Overlays › เลือกรายการ) */
+function plRefreshSafe(){if(document.body.classList.contains("pl-open")&&!document.body.classList.contains("pvprev"))try{plRender()}catch(_){}}
+function ptHide(keys,label,redraw){keys.forEach(k=>PL_HIDE.add(k));plSave();try{redraw()}catch(e){}plRefreshSafe();map.closePopup();
+  undoBar(`ซ่อน "${label}" แล้ว`,()=>{keys.forEach(k=>PL_HIDE.delete(k));plSave();try{redraw()}catch(e){}plRefreshSafe();toast(`แสดง "${label}" กลับแล้ว`)})}
+function ptMenu(ll,title,sub,onAdd,onHide){L.popup({maxWidth:260,className:"pt-pop"}).setLatLng(ll).setContent((()=>{const d=document.createElement("div");d.className="ps-pop";
+  d.innerHTML=`<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}<div class="ps-b"><button type="button" data-pm="add">➕ เพิ่มเป็นจุดเส้นทาง</button><button type="button" data-pm="hide" title="ซ่อนบนแผนที่ (ไม่ลบ) · เปิดกลับได้ที่แผง 📂">🙈 ซ่อนจุดนี้</button></div>`;
+  d.onclick=e=>{const b=e.target.closest("[data-pm]");if(!b)return;map.closePopup();b.dataset.pm==="add"?onAdd():onHide()};return d})()).openOn(map)}
 function plApplyAp(){apLayer.eachLayer(m=>{const el=m.getElement&&m.getElement();if(el)el.classList.toggle("pl-off",plOffAp(m.options.apId))})}
 apLayer.on("add",()=>setTimeout(plApplyAp,0));map.on("zoomend moveend",()=>{if(map.hasLayer(apLayer))plApplyAp()});
 function navDraw(){navLayer.clearLayers();((EAIP&&EAIP.navaids)||[]).forEach(n=>{if(n.lat==null||plOff("nav:"+n.id+":"+n.type))return;const vor=/VOR|TAC/.test(n.type);
   L.marker([n.lat,n.lon],{icon:L.divIcon({className:"",html:`<div class="navmk ${vor?"vor":"ndb"}"><i>${vor?"⬡":"◎"}</i><span>${esc(n.id)}</span></div>`,iconSize:[14,14],iconAnchor:[7,7]})})
-   .bindTooltip(`<b>${esc(n.id)}</b> ${esc(n.name||"")}<br>${esc(n.type||"")} ${esc(n.freq||"")}`).on("click",e=>{L.DomEvent.stopPropagation(e);plAddWp({name:n.id,lat:n.lat,lon:n.lon,vor:`${n.id} ${(n.freq||"").replace(/\s*\(.*$/,"")}`})}).addTo(navLayer)})}
+   .bindTooltip(`<b>${esc(n.id)}</b> ${esc(n.name||"")}<br>${esc(n.type||"")} ${esc(n.freq||"")}<br><small>คลิก = เพิ่มเข้าเส้นทาง · คลิกขวา/กดค้าง = ซ่อน</small>`).on("click",e=>{L.DomEvent.stopPropagation(e);plAddWp({name:n.id,lat:n.lat,lon:n.lon,vor:`${n.id} ${(n.freq||"").replace(/\s*\(.*$/,"")}`})})
+   .on("contextmenu",e=>{L.DomEvent.stop(e);window._suppressClick=Date.now();ptMenu([n.lat,n.lon],`${n.id} ${n.type||""}`,n.name||"",()=>plAddWp({name:n.id,lat:n.lat,lon:n.lon,vor:`${n.id} ${(n.freq||"").replace(/\s*\(.*$/,"")}`}),()=>ptHide(["nav:"+n.id+":"+n.type],n.id,navDraw))}).addTo(navLayer)})}
 navLayer.on("add",navDraw);
 function plAddWp(w){state.wps.push({name:String(w.name).slice(0,24),lat:+w.lat,lon:+w.lon,vor:w.vor||""});markEdited();render();toast("เพิ่ม "+w.name+" เป็นจุดที่ "+state.wps.length)}
 /* โครงสร้างโฟลเดอร์ (สร้างใหม่ทุกครั้ง — ข้อมูลชุดเดียวกับที่วาดบนแผนที่) */
@@ -3123,14 +3142,35 @@ function wpAsk(i){tapClose();document.querySelectorAll(".snapask").forEach(x=>x.
   b.innerHTML=`<div class="wc-top"><span class="wc-no">${cp?"No."+esc(cp.no):i+1}</span><div class="wc-nm"><b>${esc(w.name||"WP")}</b><span class="wc-role ${role[1]}">${role[0]}</span></div></div>
    <div class="wc-pos"><div><small>MGRS</small><b>${fmtMgrs(toMgrs(w.lat,w.lon))}</b></div><div><small>Lat, Lon</small><b>${w.lat.toFixed(5)}, ${w.lon.toFixed(5)}</b></div></div>
    ${rin||rout?`<div class="wc-legs">${leg(rin,"เข้า ←")}${leg(rout,"ออก →")}</div>`:""}
+   ${(()=>{const T=[["","จุดเส้นทาง"],["rp","จุดรายงาน"],["cp","Checkpoint"],["af","สนามบิน"],["lz","LZ / สนาม ฮ."],["nav","NAVAID"],["lmk","Landmark"]],pt=w.pt||(w.rp?"rp":""),lg=i<n-1?state.legs[i]:null;
+     let op=false;try{op=localStorage.getItem("vfr_wcprop")==="1"}catch(e){}
+     return`<details class="wc-prop"${op?" open":""}><summary>⚙ Properties</summary><div class="wc-pg">
+       <label><span>ชื่อ / DTD ID</span><input data-wp="name" maxlength="24" value="${esc(w.name||"")}" autocomplete="off" spellcheck="false"></label>
+       <label><span>ประเภท</span><select data-wp="pt">${T.map(([v,t])=>`<option value="${v}"${v===pt?" selected":""}>${t}</option>`).join("")}</select></label>
+       <label class="wc-wide"><span>Landmark / คำอธิบาย</span><input data-wp="lm" value="${esc(w.lm||"")}" placeholder="${esc((typeof wpLandmark==="function"&&wpLandmark(w))||"เช่น สะพาน / แยก / วัด")}" autocomplete="off"></label>
+       ${lg?`<div class="wc-lh">ขาออก → ${esc(state.wps[i+1].name||"WP")}</div><label><span>ALT (ft)</span><input data-lg="alt" type="number" inputmode="numeric" step="100" value="${esc(lg.alt??"")}"></label><label><span>IAS (kt)</span><input data-lg="cas" type="number" inputmode="numeric" step="5" value="${esc(lg.cas??"")}"></label>`:""}
+       <div class="wc-warn" hidden></div></div>
+       <div class="wc-dtd">${cp?`DTD: No.${esc(cp.no)} · ${esc(cp.dtd||cp.name||"")}`:`<button type="button" class="mini" data-wpa="db">➕ บันทึกเป็น Waypoint Preset</button>`}</div></details>`})()}
    <div class="wc-tip">✋ ลากหมุดเพื่อย้ายจุด · ↶ Ctrl+Z ย้อนกลับ</div>
-   <div class="sa-b"><button class="sa-no">ปิด</button><button class="sa-yes sa-del">🗑 ลบจุดนี้</button></div>`;
+   <div class="sa-b"><button class="sa-no">ปิด</button><button class="sa-yes sa-save" hidden>✓ บันทึก</button><button class="sa-yes sa-del">🗑 ลบจุดนี้</button></div>`;
   map.getContainer().appendChild(b);L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);
-  const ll=L.latLng(w.lat,w.lon),place=()=>{const pt=map.latLngToContainerPoint(ll),C=map.getSize(),bw=b.offsetWidth,bh=b.offsetHeight;
-    let x=pt.x-bw/2,y=pt.y-bh-22;if(y<8)y=pt.y+22;x=Math.max(8,Math.min(C.x-bw-8,x));y=Math.max(8,Math.min(C.y-bh-8,y));b.style.left=x+"px";b.style.top=y+"px"};
+  const ll=L.latLng(w.lat,w.lon),place=()=>{const pt=map.latLngToContainerPoint(ll),C=map.getSize(),R=map.getContainer().getBoundingClientRect(),
+      vt=Math.max(0,-R.top),vb=Math.min(C.y,innerHeight-R.top);b.style.maxHeight=Math.max(220,vb-vt-16)+"px";const bw=b.offsetWidth,bh=b.offsetHeight;
+    let x=pt.x-bw/2,y=pt.y-bh-22;if(y<vt+8)y=pt.y+22;x=Math.max(8,Math.min(C.x-bw-8,x));y=Math.max(vt+8,Math.min(vb-bh-8,y));b.style.left=x+"px";b.style.top=y+"px"};
   place();map.on("move zoom",place);const close=()=>{map.off("move zoom",place);map.off("click",close);b.remove();document.removeEventListener("keydown",k)};
   const k=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",k);setTimeout(()=>map.once("click",close),0);
   b.querySelector(".sa-no").onclick=close;
+  /* Properties: แก้แล้วกด ✓ บันทึก (ปุ่มโผล่เมื่อมีการแก้) */
+  const pr=b.querySelector(".wc-prop"),sv=b.querySelector(".sa-save"),warn=b.querySelector(".wc-warn");
+  pr.addEventListener("toggle",()=>{try{localStorage.setItem("vfr_wcprop",pr.open?"1":"0")}catch(e){}place()});
+  const chk=()=>{sv.hidden=false;const nm=b.querySelector('[data-wp="name"]').value.trim();warn.hidden=nm.length<=8;warn.textContent=nm.length>8?`⚠ ชื่อยาว ${nm.length} ตัว — DTD / จอ ฮ. รับได้ไม่เกิน 8 ตัว`:"";place()};
+  pr.addEventListener("input",chk);pr.addEventListener("change",chk);
+  pr.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();sv.click()}});
+  const db=b.querySelector('[data-wpa="db"]');if(db)db.onclick=()=>{const no=wpAddCur({name:w.name,dtd:String(w.name||"").slice(0,8),lat:w.lat,lon:w.lon,note:w.lm||""});if(no==null){toast("มีจุดนี้ใน Preset แล้ว (ตำแหน่งเดียวกัน)");return}try{dbRender()}catch(e){}render();toast(`บันทึกเป็น Waypoint Preset No.${no}`);close();wpAsk(i)};
+  sv.onclick=()=>{const g=k=>b.querySelector(`[data-wp="${k}"]`).value,nm=g("name").trim(),pt=g("pt"),lm=g("lm").trim();
+    if(nm)w.name=nm;if(pt)w.pt=pt;else delete w.pt;if(pt==="rp")w.rp=true;else delete w.rp;if(lm)w.lm=lm;else delete w.lm;
+    const lg=i<n-1?state.legs[i]:null;if(lg){b.querySelectorAll("[data-lg]").forEach(inp=>{const k=inp.dataset.lg,v=inp.value.trim();lg[k]=v===""?state.g[k]:+v})}
+    markEdited();render();close();toast(`บันทึก ${w.name} แล้ว`)};
   b.querySelector(".sa-del").onclick=()=>{close();const nm=w.name||"WP";state.wps.splice(i,1);if(state.wps.length<2)state.legs=[];else state.legs.splice(Math.min(i,state.legs.length-1),1);markEdited();render();toast(`ลบ ${nm} แล้ว · Ctrl+Z เพื่อย้อนกลับ`)};
   requestAnimationFrame(()=>b.classList.add("in"))}
 /* แตะกล่อง heading (doghouse) → ปรับขนาดกล่องทุกกล่อง */
@@ -4416,7 +4456,7 @@ function drawVfr(){vfrLayer.clearLayers();vfrALayer.clearLayers();savLayer.clear
   const PCOL=plColAll();pts.forEach(({p,ics})=>{const nm=vfrShort(p),vc=[...(ics||[])].map(i=>PCOL["ap:"+i]).find(Boolean);
     const m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",html:`<div class="vfrpt" data-k="${esc(norm8(nm))}"${vc?` style="--vc:${esc(vc)}"`:""}><i></i><span>${esc(nm)}</span></div>`,iconSize:[14,14],iconAnchor:[7,7]})});
     m.bindPopup(`<b>◆ ${esc(p.n)}</b> <span class="hint">VFR reporting point · ${[...ics].map(esc).join(", ")}</span>${p.lm?`<br>${esc(p.lm)}`:""}${p.rd?`<br>${esc(p.rd)}`:""}${p.ocr?'<br><span class="hint">⚠ อ่านจาก chart สแกนด้วย OCR · ตรวจไขว้กับ radial/DME แล้ว — ยืนยันกับ chart ก่อนใช้</span>':""}
-      <br><span class="mono">${vfrDms(p.lat,"NS")}  ${vfrDms(p.lon,"EW")}</span><div class="btns" style="margin-top:6px"><button type="button" class="vfr-add" data-n="${esc(nm)}" data-lat="${p.lat}" data-lon="${p.lon}">＋ เพิ่มเป็นจุดเส้นทาง</button></div>`);
+      <br><span class="mono">${vfrDms(p.lat,"NS")}  ${vfrDms(p.lon,"EW")}</span><div class="btns" style="margin-top:6px"><button type="button" class="vfr-add" data-n="${esc(nm)}" data-lat="${p.lat}" data-lon="${p.lon}">＋ เพิ่มเป็นจุดเส้นทาง</button><button type="button" class="vfr-hide" data-hk="${esc(JSON.stringify([...ics].map(i=>"vp:"+i+":"+p.n)))}" data-n="${esc(nm)}" title="ซ่อนบนแผนที่ (ไม่ลบ) · เปิดกลับได้ที่แผง 📂">🙈 ซ่อน</button></div>`);
     vfrLayer.addLayer(m)});
   /* ข้อมูลสนามจากไฟล์ในเครื่อง (สนามทหาร): สิ่งกีดขวาง + พื้นที่ฝึก */
   Object.entries(custAll()).forEach(([ic,c])=>{(c.area||[]).forEach(a=>{const P=(a.poly||[]).filter(q=>q&&isFinite(+q[0])&&isFinite(+q[1]));if(P.length<3)return;
@@ -4444,6 +4484,7 @@ map.on("zoomend",()=>setTimeout(vfrDeclutter,60));
 /* จุดเส้นทางเล็กลงเมื่อซูมออก — ขาสั้น ๆ (เช่น 9 → 10 → 4) จะไม่ถูกวงกลมเลขบังจนมองไม่เห็นเส้น */
 function wpZoomScale(){const z=map.getZoom();map.getContainer().style.setProperty("--wpz",z>=11?1:z>=10?.85:z>=9?.7:.58)}map.on("zoomend",wpZoomScale);wpZoomScale();map.on("click",()=>{if(VFR_HI)vfrHi(null)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vfrhi]");if(b)vfrHi(+b.dataset.vfrhi)});
+map.on("popupopen",e=>{const h=e.popup.getElement().querySelector(".vfr-hide");if(h)h.onclick=()=>{let K=[];try{K=JSON.parse(h.dataset.hk)}catch(_){}if(K.length)ptHide(K,h.dataset.n,drawVfr)}});
 map.on("popupopen",e=>{const b=e.popup.getElement().querySelector(".vfr-add");if(!b)return;b.onclick=()=>{const w={name:b.dataset.n.slice(0,20),lat:+b.dataset.lat,lon:+b.dataset.lon,vor:""};
   const at=Math.max(1,state.wps.length-1);if(state.wps.length<2){state.wps.push(w);if(state.wps.length>1)state.legs.push(blankLeg())}else{state.wps.splice(at,0,w);state.legs.splice(at-1,0,blankLeg())}markEdited();render();map.closePopup();toast("เพิ่ม "+w.name)}});
 map.on("zoomend",()=>map.getContainer().classList.toggle("vfr-nolbl",map.getZoom()<9));map.getContainer().classList.toggle("vfr-nolbl",map.getZoom()<9);
@@ -8093,7 +8134,9 @@ function kbApList(KL,pv){const box=pv.querySelector("#kcAps");if(!box)return;con
 /* ---------- แถบเมนูแบบ FalconView (Ribbon) — แท็บ 1 บนคอม ----------
    ปุ่มทุกปุ่มเรียกปุ่ม/ฟังก์ชันเดิมของแอป (ไม่มีระบบใหม่ซ้อน) · ปุ่มลอยบนแผนที่ถูกซ่อนเมื่อเปิดแถบเมนู แต่กลับมาตอนเต็มจอ/โหมดบิน
    ค่าที่จำ: vfr_rib = {on, tab, min} */
-const RIB=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("vfr_rib")||"{}")}catch(e){}return{tab:"route",min:false,...o,on:true}})();
+const RIB=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("vfr_rib")||"{}")}catch(e){}const r={tab:"route",min:false,...o,on:true};
+  /* มือถือ (จอแคบกว่า 740px): เปิดแอปมาแบบแถบเมนูยุบไว้ทุกครั้ง ให้แผนที่ได้พื้นที่เต็ม — แตะแท็บเพื่อกางเมนู */
+  if(matchMedia("(max-width:739px)").matches)r.min=true;return r})();
 function ribSave(){try{localStorage.setItem("vfr_rib",JSON.stringify(RIB))}catch(e){}}
 function ribA(q){return map.getContainer().querySelector(q)}
 function ribClick(q){const a=typeof q==="string"?(ribA(q)||document.querySelector(q)):q;if(a){a.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}else toast("ไม่พบคำสั่งนี้")}
@@ -8126,6 +8169,7 @@ const RIB_T=[
    ["อากาศ / NOTAM",null,"wx"],
    ["ใกล้เส้นทาง",null,"near"],
    ["จุดของฉัน",[["mypts","📂","จุดของฉัน",()=>plOpen(!plIsOpen("mine"),"mine"),()=>plIsOpen("mine")]]],
+   ["ป้ายชื่อ",[["dclut","🏷","ลดป้ายทับกัน",()=>dcSet(!DC.on),()=>DC.on]]],
    ["ตั้งค่า",[["visp","◧","อื่นๆ",()=>{const pnl=document.getElementById("visPanel");if(pnl){pnl.hidden=!pnl.hidden;visSync();try{ovlRender()}catch(e){}}}],["allon","☑","แสดงทั้งหมด",()=>{VIS_PRESET["ทั้งหมด"].split(" ").forEach(k=>visSet(k,true,true));visSave();ribSync()}],["route","〰","เฉพาะเส้นทาง",()=>{VIS.forEach(v=>visSet(v.k,VIS_PRESET["เฉพาะเส้นทาง"].split(" ").includes(v.k),true));visSave();ribSync()}]]]]],
  ["eaip","eAIP",[
    ["ข้อมูลจาก eAIP Thailand (AIP)",null,"eaip"],
@@ -8402,6 +8446,26 @@ map.on("popupopen",()=>requestAnimationFrame(kbPopFix));
 
 /* แถบ "เลิกทำ" ชั่วคราว (เช่น หลังกดซ่อนจุด) · กดปุ่ม หรือ Ctrl/⌘+Z ขณะแถบยังแสดง · ซ่อนหลายจุดติดกัน = เลิกทำย้อนทีละจุด */
 const UNDO_Q=[];
+/* ---------- ลดความรกของป้ายชื่อ ----------
+   (1) ตามซูม: ป้ายแต่ละชนิดโผล่เมื่อซูมถึงระดับที่กำหนด  (2) ป้ายทับกัน: เก็บป้ายที่สำคัญกว่า ซ่อนป้ายที่ทับ (จุดยังอยู่ ชี้/แตะดูชื่อได้)
+   ลำดับความสำคัญ: เส้นทาง > สนามหลัก > สนามที่เพิ่มเอง > NAVAID > จุด VFR > จุดของฉัน > สนามย่อย · ปิดได้ที่ Overlays › ป้ายชื่อ */
+const DC={on:(()=>{try{return localStorage.getItem("vfr_declutter")!=="0"}catch(e){return true}})()};
+const DC_RULES=[[".apmk:not(.ap-minor):not(.ap-cu) .ap-n",80,6],[".apmk.ap-cu .ap-n",78,7],[".navmk>span",60,8],[".vfrpt>span",50,9],[".lmk>span",40,9],[".apmk.ap-minor .ap-n",30,10]];
+function dcSet(on){DC.on=!!on;try{localStorage.setItem("vfr_declutter",DC.on?"1":"0")}catch(e){}dcRun();try{ribSync()}catch(e){}toast(DC.on?"ลดป้ายทับกัน: เปิด":"ลดป้ายทับกัน: ปิด — แสดงป้ายทุกอัน")}
+function dcRun(){const box=map.getContainer();box.querySelectorAll(".dc-hid").forEach(e=>e.classList.remove("dc-hid"));
+  if(!DC.on)return;const z=map.getZoom(),R=box.getBoundingClientRect(),placed=[];
+  /* สิ่งกีดขวาง: หมุด/ชื่อจุดเส้นทาง */
+  box.querySelectorAll(".wpicon,.ro-n,.rplabel").forEach(e=>{const r=e.getBoundingClientRect();if(r.width)placed.push(r)});
+  /* ตัวจุด (ไอคอน) ของทุกจุดที่มองเห็น ก็นับเป็นสิ่งกีดขวาง — ป้ายจะไม่ทับจุดอื่น (หด 2px กันชนจุดของตัวเอง) */
+  box.querySelectorAll(".apmk>.ap-e,.navmk>i,.vfrpt>i,.lmk>i").forEach(e=>{const mk=e.closest(".leaflet-marker-icon");if(!mk||mk.offsetParent===null)return;const r=e.getBoundingClientRect();if(r.width)placed.push({left:r.left+2,right:r.right-2,top:r.top+2,bottom:r.bottom-2})});
+  const hit=r=>placed.some(q=>r.left<q.right-1&&r.right>q.left+1&&r.top<q.bottom-1&&r.bottom>q.top+1);
+  const items=[];DC_RULES.forEach(([sel,pri,mz])=>box.querySelectorAll(sel).forEach(e=>{const mk=e.closest(".leaflet-marker-icon");if(!mk||mk.offsetParent===null||mk.classList.contains("pl-off")||mk.classList.contains("near-far"))return;
+    if(getComputedStyle(e).display==="none")return;items.push({e,pri,mz})}));
+  const hide=[],rs=items.map(it=>it.e.getBoundingClientRect());
+  items.forEach((it,i)=>{const r=rs[i];if(!r.width)return;if(z<it.mz||r.right<R.left||r.left>R.right||r.bottom<R.top||r.top>R.bottom){if(z<it.mz)hide.push(it.e);return}
+    if(hit(r))hide.push(it.e);else placed.push(r)});
+  hide.forEach(e=>e.classList.add("dc-hid"))}
+{let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=requestAnimationFrame(dcRun)})};map.on("moveend zoomend layeradd layerremove viewreset resize rotate",q);setTimeout(q,800);window.dcQueue=q}
 function undoBar(msg,fn){UNDO_Q.push({msg,fn});let b=document.getElementById("undoBar");if(!b){b=document.createElement("div");b.id="undoBar";b.setAttribute("role","status");document.body.appendChild(b);
     b.addEventListener("click",e=>{if(e.target.closest("[data-undo]"))undoRun();else if(e.target.closest("[data-undox]"))undoHide()})}
   undoPaint();b.classList.add("show");clearTimeout(undoBar._t);undoBar._t=setTimeout(undoHide,8000)}
@@ -8443,7 +8507,7 @@ function nearDist(S,lat,lon){const x=lon*S.kx,y=lat*60;let best=1e9;for(let i=0;
 const NEAR_L=()=>[apLayer,custApMk,vfrLayer,navLayer,lmkLayer,dbLayer];
 function nearMark(m,S){const el=m.getElement&&m.getElement();if(!el||!m.getLatLng)return 0;const ll=m.getLatLng(),far=!!(S&&NEAR.on&&nearDist(S,ll.lat,ll.lng)>NEAR.d);el.classList.toggle("near-far",far);
   const tt=m.getTooltip&&m.getTooltip();if(tt&&tt._container)tt._container.classList.toggle("near-far",far);return far?0:1}
-function nearApply(){const S=nearSegs();let shown=0,tot=0;const walk=l=>{if(l.getLatLng){tot++;shown+=nearMark(l,S)}else if(l.eachLayer)l.eachLayer(walk)};NEAR_L().forEach(g=>{try{if(map.hasLayer(g))g.eachLayer(walk)}catch(e){}});
+function nearApply(){setTimeout(()=>window.dcQueue&&dcQueue(),0);const S=nearSegs();let shown=0,tot=0;const walk=l=>{if(l.getLatLng){tot++;shown+=nearMark(l,S)}else if(l.eachLayer)l.eachLayer(walk)};NEAR_L().forEach(g=>{try{if(map.hasLayer(g))g.eachLayer(walk)}catch(e){}});
   const c=document.querySelector(".rib-nc");if(c)c.textContent=NEAR.on&&S?`แสดง ${shown} จาก ${tot}`:S?"":"(ยังไม่มีเส้นทาง)";}
 {let t=0;const q=()=>{clearTimeout(t);t=setTimeout(nearApply,60)};map.on("layeradd zoomend",q);document.addEventListener("vfr:route",q);
   const _r=render;render=function(){const o=_r.apply(this,arguments);q();return o}}
