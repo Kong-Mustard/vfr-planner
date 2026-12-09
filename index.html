@@ -4245,11 +4245,14 @@ $("#ntPasteAero").onclick=async()=>{try{const t=await navigator.clipboard.readTe
 $("#ntRefresh").onclick=()=>{ntLoadAuto(true).then(()=>toast(NT_AUTO_META?`NOTAM ${NT_AUTO_META.n} รายการ (อัปเดต ${NT_AUTO_META.age})`:"ยังโหลด NOTAM อัตโนมัติไม่ได้"))};
 $("#ntList").addEventListener("click",e=>{const mb=e.target.closest("[data-more]");if(mb){const t=mb.dataset.more;ntMore.has(t)?ntMore.delete(t):ntMore.add(t);ntRender();return}const it=e.target.closest(".nti");if(!it)return;const k=it.dataset.k;ntOpen.has(k)?ntOpen.delete(k):ntOpen.add(k);ntRender()});
 $("#ntList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("nti")){e.preventDefault();e.target.click()}});
+/* เวลาของ NOTAM ที่วางเอง: บุ๊กมาร์ก AEROTHAI มี "at" (เวลาดึงจริง) · ข้อความ ICAO ธรรมดาใช้เวลาที่กดอ่าน → ใช้ในแถบเตือนข้อมูลเก่า */
+function ntPasteAt(txt,fallback){const t=String(txt||"").trim();if(t.startsWith("{")){try{const o=JSON.parse(t);const a=Date.parse(o&&o.at);if(isFinite(a))return a}catch(e){}}return fallback}
 $("#ntParse").onclick=()=>{NT=ntReadPaste($("#ntText").value);try{localStorage.setItem("vfr_notam",$("#ntText").value)}catch(e){}
+  window._ntManualAt=NT.length?ntPasteAt($("#ntText").value,Date.now()):null;try{window._ntManualAt?localStorage.setItem("vfr_notam_at",String(window._ntManualAt)):localStorage.removeItem("vfr_notam_at")}catch(e){}setTimeout(()=>typeof staleCheck==="function"&&staleCheck(),0);
   ntRender();if(ntView==="map"){ntDrawMap();setTimeout(()=>ntMap&&ntMap.invalidateSize(),80)}const E=ntEval().filter(n=>n.manual),a=E.filter(n=>n.active).length,r=E.filter(n=>n.active&&(n.inBuf||n.ap)).length;
   toast(NT.length?`อ่านได้ ${NT.length} NOTAM · มีผลช่วงเวลาบิน ${a} · ตามแนวเส้นทาง ${r}`:"ไม่พบรูปแบบ NOTAM (ต้องมี เช่น B1234/26 NOTAMN)")};
-$("#ntClear").onclick=()=>{$("#ntText").value="";NT=[];try{localStorage.removeItem("vfr_notam")}catch(e){}ntRender()};
-try{const t=localStorage.getItem("vfr_notam");if(t){$("#ntText").value=t;NT=ntReadPaste(t)}}catch(e){}
+$("#ntClear").onclick=()=>{$("#ntText").value="";NT=[];window._ntManualAt=null;try{localStorage.removeItem("vfr_notam");localStorage.removeItem("vfr_notam_at")}catch(e){}ntRender();setTimeout(()=>typeof staleCheck==="function"&&staleCheck(),0)};
+try{const t=localStorage.getItem("vfr_notam");if(t){$("#ntText").value=t;NT=ntReadPaste(t);if(NT.length)window._ntManualAt=ntPasteAt(t,+localStorage.getItem("vfr_notam_at")||null)}}catch(e){}
 ntLoadAuto();
 
 /* ---------- NORMAL PROCEDURES (บทที่ 8) — checklist ติ๊กได้ ---------- */
@@ -7884,7 +7887,7 @@ let staleDismiss="";
 function staleCheck(){const bar=$("#staleBar");if(!bar)return;const age=f=>{const t=new Date(String(f||"").replace(/Z$/,":00Z").replace(/:00:00Z$/,":00Z"));const m=(Date.now()-t)/60000;return isFinite(m)?m:null};
   const fmt=m=>m<120?Math.round(m)+" นาที":m<2880?(m/60).toFixed(1).replace(/\.0$/,"")+" ชม.":Math.round(m/1440)+" วัน";const L=[];
   const ma=metarCache?age(metarCache.fetched):null;if(ma==null)L.push("<b>METAR</b> ยังโหลดไม่ได้");else if(ma>120)L.push(`<b>METAR</b> อายุ ${fmt(ma)}`);
-  const na=window._ntFetched?age(window._ntFetched):null;if(na==null&&window._ntTried)L.push("<b>NOTAM</b> ยังโหลดไม่ได้");else if(na!=null&&na>120)L.push(`<b>NOTAM</b> อายุ ${fmt(na)}`);
+  let na=window._ntFetched?age(window._ntFetched):null;{const m=window._ntManualAt?(Date.now()-window._ntManualAt)/60000:null;if(m!=null&&isFinite(m)&&(na==null||m<na))na=Math.max(0,m)}if(na==null&&window._ntTried)L.push("<b>NOTAM</b> ยังโหลดไม่ได้");else if(na!=null&&na>120)L.push(`<b>NOTAM</b> อายุ ${fmt(na)}`);
   const key=L.join("|");if(!L.length||key===staleDismiss){bar.hidden=true;return}
   bar.innerHTML=`<span>⚠ ข้อมูลไม่อัปเดต: ${L.join(" · ")}${navigator.onLine?"":" — <b>ตอนนี้ออฟไลน์</b>"} · ใช้ประกอบการตัดสินใจด้วยความระวัง</span><button type="button" data-st="r">↻ ดึงใหม่</button><button type="button" data-st="x" aria-label="ซ่อน">✕</button>`;bar.hidden=false;
   bar.onclick=async e=>{const b=e.target.closest("[data-st]");if(!b)return;if(b.dataset.st==="x"){staleDismiss=key;bar.hidden=true;return}b.textContent="⏳";try{await metarLoad()}catch(x){}try{await ntLoadAuto(true)}catch(x){}staleCheck();
