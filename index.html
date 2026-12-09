@@ -1797,6 +1797,17 @@ border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10
   @media (max-width:1499px){.rib-sumslot .sum-f>span:first-child{display:none}}
  @media (max-width:1359px){.rib-sumslot .summary>div span,.rib-sumslot .sum-f>span:first-child,.rib-sumslot .example{display:none}}
  @media (max-width:1139px){.rib-tabs button[data-rt]{padding:12px 10px 11px}.rib-sumslot .summary>div:not(.key){display:none}.rib .routebox .rlab{min-width:0}.rib .routebox .res{padding-left:4px}}
+ /* iPad แนวตั้ง (740–999px): เมนูเหมือนคอม — สรุประยะ/เวลา ลงแถวที่ 2 ของแถบแท็บ · ปุ่มสร้างเส้นทางอยู่ใต้ช่องต้นทาง/ปลายทาง */
+ @media (min-width:740px) and (max-width:999px){
+  body.rib-dock .rib-tabs{flex-wrap:wrap;row-gap:6px}
+  body.rib-dock .rib-tabs button[data-rt]{padding:7px 10px 7px 9px;gap:5px}
+  body.rib-dock .rib-sumslot{order:9;flex:1 1 100%;justify-content:flex-end;flex-wrap:wrap;row-gap:4px;padding-top:6px;border-top:1px dashed var(--line)}
+  body.rib-dock .rib-sumslot .summary>div:not(.key){display:flex}
+  body.rib-dock .rib .routebox,body.rib-dock .rib-route .routebox{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(560px,calc(100vw - 330px))}
+  body.rib-dock .rib .routebox>.btns{grid-area:3/1/4/3;margin-top:4px}
+  body.rib-dock .rib .routebox .btns button{min-height:34px;padding:5px 12px}
+  body.rib-dock:not(.mapfull):not(.gps-touch) #map{height:calc(100dvh - var(--ribh,220px) - 40px);min-height:460px}
+ }
  body.rib-dock .top>.side,body.rib-dock .jumpbar .jb-side{display:none!important}
  /* ซ่อนปุ่มลอยบนแผนที่เมื่อใช้แถบเมนู (ยกเว้นตอนเต็มจอ / โหมดบิน / Kneeboard ที่ไม่มีแถบเมนูให้กด) */
  body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .etools,
@@ -8118,7 +8129,7 @@ function ribPaint(){const r=document.getElementById("rib");if(!r||!RIB.on)return
   r.querySelector(".rib-body").innerHTML=ribGroups();ribDock();try{sunRender()}catch(e){}}
 /* ย้ายช่องต้นทาง/ปลายทาง + สรุประยะ/เวลา จากแผงลอยซ้ายมาไว้ในแถบเมนู (คอม) · มือถือ/จอแคบ ย้ายกลับที่เดิม
    ย้าย element เดิม (id/ตัวจัดการเหตุการณ์เดิมตามไปด้วย) — ไม่สร้างช่องซ้ำ */
-const RIB_MQ=matchMedia("(min-width:1000px)");let RIB_HOME=null;
+const RIB_MQ=matchMedia("(min-width:740px)");let RIB_HOME=null;
 function ribDock(){const side=document.querySelector(".top>.side"),r=document.getElementById("rib");if(!side||!r)return;
   if(!RIB_HOME){RIB_HOME={};[["rb",".routebox"],["sm",".summary.sum3"],["si",".sum-in"],["ex","#exampleTag"]].forEach(([k,q])=>{const el=side.querySelector(q);if(el){const ph=document.createComment("rib:"+k);el.parentNode.insertBefore(ph,el);RIB_HOME[k]={el,ph}}})}
   const dock=RIB_MQ.matches;document.body.classList.toggle("rib-dock",dock);
