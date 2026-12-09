@@ -3735,7 +3735,7 @@ $("#wxFill2").onclick=()=>$("#wxFill").click();
    ถ้าไฟล์เก่ากว่า 60 นาที → ลองดึงตรงจาก aviationweather.gov ในเบราว์เซอร์ แล้วใช้อันที่ใหม่กว่า */
 function metarAge(d){const t=new Date(String(d&&d.fetched||"").replace(/Z$/,":00Z"));return(Date.now()-t)/60000}
 /* ตัวกลาง Cloudflare Worker (worker/metar-proxy.js) — ใส่ URL หลัง deploy · เปลี่ยนเฉพาะเครื่องได้ที่ localStorage "vfr_metar_proxy" */
-const METAR_PROXY="";
+const METAR_PROXY="https://vfr-metar.i-am-gong.workers.dev";
 function metarProxy(){let u="";try{u=localStorage.getItem("vfr_metar_proxy")||""}catch(e){}u=(u||METAR_PROXY).trim().replace(/\/+$/,"");return /^https:\/\/[^\s?#]+$/.test(u)?u:""}
 async function metarDirect(){const ids=Object.keys(AP).filter(k=>/^VT[A-Z]{2}$/.test(k)&&AP[k].eaip&&!AP[k].eaip.custom).sort();if(!ids.length)return null;
   const px=metarProxy();
