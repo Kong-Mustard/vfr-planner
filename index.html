@@ -7888,8 +7888,10 @@ function staleCheck(){const bar=$("#staleBar");if(!bar)return;const age=f=>{cons
   const key=L.join("|");if(!L.length||key===staleDismiss){bar.hidden=true;return}
   bar.innerHTML=`<span>⚠ ข้อมูลไม่อัปเดต: ${L.join(" · ")}${navigator.onLine?"":" — <b>ตอนนี้ออฟไลน์</b>"} · ใช้ประกอบการตัดสินใจด้วยความระวัง</span><button type="button" data-st="r">↻ ดึงใหม่</button><button type="button" data-st="x" aria-label="ซ่อน">✕</button>`;bar.hidden=false;
   bar.onclick=async e=>{const b=e.target.closest("[data-st]");if(!b)return;if(b.dataset.st==="x"){staleDismiss=key;bar.hidden=true;return}b.textContent="⏳";try{await metarLoad()}catch(x){}try{await ntLoadAuto(true)}catch(x){}staleCheck();
-    toast(bar.hidden?"อัปเดตข้อมูลแล้ว":!navigator.onLine?"ยังดึงข้อมูลใหม่ไม่ได้ — เครื่องออฟไลน์อยู่":"เครื่องต่อเน็ตได้ปกติ แต่แหล่งข้อมูลยังไม่มีรอบใหม่ (ระบบดึงอัตโนมัติล่าช้า/เซิร์ฟเวอร์ METAR ไม่ตอบ) — ลองอีกครั้งภายหลัง",5000)}}
-setInterval(staleCheck,5*60000);addEventListener("online",()=>{metarLoad&&metarLoad().catch(()=>{});staleCheck()});addEventListener("offline",staleCheck);setTimeout(staleCheck,6000);
+    toast(bar.hidden?"อัปเดตข้อมูลแล้ว":!navigator.onLine?"ยังดึงข้อมูลใหม่ไม่ได้ — เครื่องออฟไลน์อยู่":(()=>{const t=bar.textContent,m=/METAR/.test(t),n=/NOTAM/.test(t);return"เครื่องต่อเน็ตได้ปกติ แต่"+[m?"METAR ยังดึงใหม่ไม่ได้ (เซิร์ฟเวอร์ METAR ไม่ตอบ)":"",n?"NOTAM ยังไม่มีรอบใหม่ (GitHub ดึงอัตโนมัติล่าช้า)":""].filter(Boolean).join(" · ")+" — ลองอีกครั้งภายหลัง"})(),5000)}}
+setInterval(staleCheck,5*60000);addEventListener("online",()=>{metarLoad&&metarLoad().catch(()=>{});staleCheck()});addEventListener("offline",staleCheck);
+/* METAR โหลดตั้งแต่เปิดแอป (เดิมโหลดเฉพาะตอนเปิดแท็บอากาศ → แถบเตือนขึ้น "ยังโหลดไม่ได้" ทั้งที่ยังไม่ได้ลอง) · ดึงใหม่ทุก 10 นาที */
+setTimeout(async()=>{try{await metarLoad()}catch(e){}staleCheck()},2500);setInterval(()=>{if(navigator.onLine&&!document.hidden)metarLoad().catch(()=>{})},10*60000);
 /* ---------- ✈ โหมดบิน — หน้าจอเดียวสำหรับใช้ขณะบิน (ครอบ GPS ไว้ ไม่ได้แทน) ----------
    แผนที่เต็มจอ + ตัวเลขใหญ่ด้านบน + ปุ่มใหญ่ด้านข้าง · ออกด้วยการกดค้าง กันกดพลาด · จอไม่ดับ */
 let FM=null;
