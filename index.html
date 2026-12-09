@@ -2109,7 +2109,7 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
         <div class="key"><span>ถึง (ETA)</span><b id="sEta">–</b></div>
       </div>
       <div class="sum-in" title="ใช้คำนวณเวลารวม / เวลาถึง ในแท็บนี้เท่านั้น — ไม่เกี่ยวกับ NAVLOG แท็บ 2">
-        <label class="sum-f"><span>ความเร็ว CAS</span><span class="sum-fi"><input id="sTas" type="number" inputmode="numeric" min="30" max="250" step="5"><small>kt</small></span></label>
+        <label class="sum-f"><span>ความเร็ว IAS</span><span class="sum-fi"><input id="sTas" type="number" inputmode="numeric" min="30" max="250" step="5"><small>kt</small></span></label>
         <label class="sum-f"><span>เวลาเริ่ม</span><span class="sum-fi"><input id="sDep" type="time"><button type="button" id="sDepClr" class="sum-x" title="ล้าง = ใช้เวลาปัจจุบัน" hidden>✕</button></span><small id="sDepHint">ว่าง = ใช้เวลาตอนนี้</small></label>
       </div>
       </div>
@@ -2230,7 +2230,7 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
         <div class="legdef-h"><h2>ค่าเริ่มต้นทุก leg</h2><button id="applyAll" type="button" class="mini">ใช้กับทุก leg</button></div>
         <div class="legdef">
           <label><span>ALT <small>ft</small></span><input id="gAlt" type="number" inputmode="numeric"></label>
-          <label><span>CAS <small>kt</small></span><input id="gCas" type="number" inputmode="decimal"></label>
+          <label><span>IAS <small>kt</small></span><input id="gCas" type="number" inputmode="decimal"></label>
           <label class="ld-wind"><span>ลม <small>°T / kt</small></span><span class="ld-w2"><input id="gWd" type="number" inputmode="numeric" aria-label="ทิศลม"><i>/</i><input id="gWv" type="number" inputmode="numeric" aria-label="ความเร็วลม"></span></label>
           <label><span>Temp <small>°C</small></span><input id="gTemp" type="number" inputmode="decimal"></label>
           <input id="gVar" type="number" hidden>
@@ -2245,7 +2245,7 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
     <div class="seg nl-grp lt" role="group" aria-label="กลุ่มคอลัมน์"><button data-g="basic" class="on">พื้นฐาน</button><button data-g="wind">ลม / ความเร็ว</button><button data-g="fuel">น้ำมัน</button><button data-g="all">ทั้งหมด</button></div>
     <div class="tablewrap"><table id="navTable">
       <thead><tr>
-        <th>Leg</th><th>From → To</th><th title="ความสูงที่จะบิน (ft)">ALT</th><th title="ทิศลม — ลมพัดมาจากทิศ (°True)">W/D</th><th title="ความเร็วลม (kt)">W/V</th><th title="อุณหภูมิที่ความสูงนั้น (°C) ใช้คำนวณ TAS">Temp</th><th title="ความเร็วอ่านจากเครื่องวัด (kt) ที่ตั้งใจบิน">CAS</th><th title="ความเร็วจริงในอากาศ (kt) = CAS ปรับตามความสูง/อุณหภูมิ">TAS</th>
+        <th>Leg</th><th>From → To</th><th title="ความสูงที่จะบิน (ft)">ALT</th><th title="ทิศลม — ลมพัดมาจากทิศ (°True)">W/D</th><th title="ความเร็วลม (kt)">W/V</th><th title="อุณหภูมิที่ความสูงนั้น (°C) ใช้คำนวณ TAS">Temp</th><th title="ความเร็วอ่านจากเครื่องวัด (kt) ที่ตั้งใจบิน">IAS</th><th title="ความเร็วจริงในอากาศ (kt) = IAS ปรับตามความสูง/อุณหภูมิ">TAS</th>
         <th title="ทิศของเส้นทางบนแผนที่ (°True)">TC</th><th title="มุมแก้ลม (°) + = หันขวา − = หันซ้าย">WCA</th><th title="heading จริงที่ต้องถือ = TC + WCA (°True)">TH</th><th title="ค่าแปรปรวนแม่เหล็ก (W+, E−)">Var</th><th title="heading ที่ต้องถือบนเข็มทิศแม่เหล็ก = TH + Var">MH</th><th title="ค่าคลาดเข็มทิศของเครื่อง (จากบัตร deviation)">Dev</th><th title="heading บนเข็มทิศเครื่อง = MH + Dev">CH</th><th>MH กลับ</th>
         <th title="ระยะของขานี้ (NM)">Dist</th><th title="ระยะที่เหลือถึงปลายทาง (NM)">Rem</th><th title="ความเร็วเทียบพื้น (kt) หลังคิดลม">GS</th><th title="เวลาที่ใช้บินขานี้ (นาที:วินาที)">ETE</th><th title="เวลาที่คาดว่าจะถึงจุดนี้ (เวลาท้องถิ่น)">ETA</th><th title="เวลาที่บินจริง — กรอกระหว่าง/หลังบิน">ATE</th><th title="น้ำมันที่ใช้ในขานี้ (lb)">Fuel leg</th><th title="น้ำมันคงเหลือเมื่อถึงจุดนี้ (lb)">Fuel rem</th><th title="น้ำมันที่เหลือจริง — กรอกระหว่างบิน">Fuel act</th>
       </tr></thead>
@@ -2254,7 +2254,7 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
   </div>
   <details class="card section" id="nlGloss">
     <summary class="sechead gl-sum"><h2 class="hd hd-indigo">📖 คำอธิบายหัวตาราง NAVLOG</h2><span class="hint"><span class="gl-key in">ช่องเทา</span> = กรอกได้ · <span class="gl-key calc">ช่องฟ้า</span> = คำนวณอัตโนมัติ</span></summary>
-    <div class="gl-grid"><div class="gl-i gl-in gg-alt"><b>ALT</b><span>ความสูงบิน (ft)</span></div><div class="gl-i gl-in gg-wind"><b>W/D</b><span>ลมพัดมาจาก (°T)</span></div><div class="gl-i gl-in gg-wind"><b>W/V</b><span>ความเร็วลม (kt)</span></div><div class="gl-i gl-in gg-wind"><b>Temp</b><span>อุณหภูมิ (°C) ใช้หา TAS</span></div><div class="gl-i gl-in gg-spd"><b>CAS</b><span>ความเร็วหน้าปัด (kt)</span></div><div class="gl-i gl-calc gg-spd"><b>TAS</b><span>ความเร็วจริง = CAS ปรับความสูง/อุณหภูมิ</span></div><div class="gl-i gl-calc gg-hdg"><b>TC</b><span>ทิศเส้นทาง (°T)</span></div><div class="gl-i gl-calc gg-hdg"><b>WCA</b><span>มุมแก้ลม (+ขวา −ซ้าย)</span></div><div class="gl-i gl-calc gg-hdg"><b>TH</b><span>TC + WCA</span></div><div class="gl-i gl-calc gg-hdg"><b>Var</b><span>ค่าแม่เหล็ก (W+ E−)</span></div><div class="gl-i gl-mh gg-mh"><b>MH</b><span>TH + Var ← heading ที่ถือ</span></div><div class="gl-i gl-in gg-hdg"><b>Dev</b><span>ค่าคลาดเข็มทิศเครื่อง</span></div><div class="gl-i gl-calc gg-hdg"><b>CH</b><span>MH + Dev</span></div><div class="gl-i gl-calc gg-dist"><b>Dist</b><span>ระยะขานี้ (NM)</span></div><div class="gl-i gl-calc gg-dist"><b>Rem</b><span>ระยะเหลือถึงปลายทาง</span></div><div class="gl-i gl-calc gg-spd"><b>GS</b><span>ความเร็วเทียบพื้น (kt)</span></div><div class="gl-i gl-calc gg-time"><b>ETE</b><span>เวลาบินขานี้</span></div><div class="gl-i gl-eta gg-time"><b>ETA</b><span>เวลาถึงจุดนี้</span></div><div class="gl-i gl-in gg-time"><b>ATE</b><span>เวลาจริง (กรอกเอง)</span></div><div class="gl-i gl-calc gg-fuel"><b>Fuel leg</b><span>น้ำมันที่ใช้ขานี้ (lb)</span></div><div class="gl-i gl-calc gg-fuel"><b>Fuel rem</b><span>น้ำมันเหลือที่จุดนี้</span></div><div class="gl-i gl-in gg-fuel"><b>Fuel act</b><span>น้ำมันเหลือจริง (กรอกเอง)</span></div></div>
+    <div class="gl-grid"><div class="gl-i gl-in gg-alt"><b>ALT</b><span>ความสูงบิน (ft)</span></div><div class="gl-i gl-in gg-wind"><b>W/D</b><span>ลมพัดมาจาก (°T)</span></div><div class="gl-i gl-in gg-wind"><b>W/V</b><span>ความเร็วลม (kt)</span></div><div class="gl-i gl-in gg-wind"><b>Temp</b><span>อุณหภูมิ (°C) ใช้หา TAS</span></div><div class="gl-i gl-in gg-spd"><b>IAS</b><span>ความเร็วหน้าปัด (kt)</span></div><div class="gl-i gl-calc gg-spd"><b>TAS</b><span>ความเร็วจริง = IAS ปรับความสูง/อุณหภูมิ</span></div><div class="gl-i gl-calc gg-hdg"><b>TC</b><span>ทิศเส้นทาง (°T)</span></div><div class="gl-i gl-calc gg-hdg"><b>WCA</b><span>มุมแก้ลม (+ขวา −ซ้าย)</span></div><div class="gl-i gl-calc gg-hdg"><b>TH</b><span>TC + WCA</span></div><div class="gl-i gl-calc gg-hdg"><b>Var</b><span>ค่าแม่เหล็ก (W+ E−)</span></div><div class="gl-i gl-mh gg-mh"><b>MH</b><span>TH + Var ← heading ที่ถือ</span></div><div class="gl-i gl-in gg-hdg"><b>Dev</b><span>ค่าคลาดเข็มทิศเครื่อง</span></div><div class="gl-i gl-calc gg-hdg"><b>CH</b><span>MH + Dev</span></div><div class="gl-i gl-calc gg-dist"><b>Dist</b><span>ระยะขานี้ (NM)</span></div><div class="gl-i gl-calc gg-dist"><b>Rem</b><span>ระยะเหลือถึงปลายทาง</span></div><div class="gl-i gl-calc gg-spd"><b>GS</b><span>ความเร็วเทียบพื้น (kt)</span></div><div class="gl-i gl-calc gg-time"><b>ETE</b><span>เวลาบินขานี้</span></div><div class="gl-i gl-eta gg-time"><b>ETA</b><span>เวลาถึงจุดนี้</span></div><div class="gl-i gl-in gg-time"><b>ATE</b><span>เวลาจริง (กรอกเอง)</span></div><div class="gl-i gl-calc gg-fuel"><b>Fuel leg</b><span>น้ำมันที่ใช้ขานี้ (lb)</span></div><div class="gl-i gl-calc gg-fuel"><b>Fuel rem</b><span>น้ำมันเหลือที่จุดนี้</span></div><div class="gl-i gl-in gg-fuel"><b>Fuel act</b><span>น้ำมันเหลือจริง (กรอกเอง)</span></div></div>
   </details>
   <div class="card section">
     <div class="sechead"><h2 class="hd hd-teal">WEATHER LOG &amp; NOTES</h2></div>
@@ -2495,7 +2495,7 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
   <div class="card section dbox dwide" id="userGuide"><div class="sechead"><h2 class="hd hd-teal">6. คู่มือการใช้งานฉบับย่อ</h2></div>
    <div class="ug-grid">
     <div class="ug"><b>1 วางแผน</b><p>พิมพ์ต้นทาง/ปลายทาง (ICAO · ชื่อจุด · MGRS · lat,lon) → <b>สร้างเส้นทาง</b> · แตะแผนที่เพื่อเพิ่ม/แทรกจุด · ลากหมุดเพื่อย้าย · แตะหมุดเพื่อลบ · ปุ่ม V/I สลับ VFR/IFR · สร้าง Flight Plan PDF และ Kneeboard ได้จากแผงแผนการบิน</p></div>
-    <div class="ug"><b>2 NAVLOG</b><p>กรอกช่องเทา (ALT, ลม, CAS, Temp) ช่องฟ้าคำนวณเอง · <b>MH</b> = heading ที่ต้องถือ · คำอธิบายทุกคอลัมน์อยู่ใต้ตาราง</p></div>
+    <div class="ug"><b>2 NAVLOG</b><p>กรอกช่องเทา (ALT, ลม, IAS, Temp) ช่องฟ้าคำนวณเอง · <b>MH</b> = heading ที่ต้องถือ · คำอธิบายทุกคอลัมน์อยู่ใต้ตาราง</p></div>
     <div class="ug"><b>3 อากาศ</b><p>สรุป METAR/QNH ต้นทาง-ปลายทาง · แผนที่ลมพยากรณ์ + เรดาร์ฝน RainViewer (กด ▶ ดูย้อนหลัง) · ใส่ลมลง NAVLOG ได้ในปุ่มเดียว</p></div>
     <div class="ug"><b>4 NOTAM</b><p>ดึงอัตโนมัติจาก FAA (ระหว่างประเทศ) · <b>บินในประเทศต้องวางจาก AEROTHAI เอง</b> · แดชบอร์ดบอกจำนวนที่เกี่ยวข้อง · แผนที่เลือกหมวดได้</p></div>
     <div class="ug"><b>5–6 NORMAL / EMER</b><p>ข้อมูลจาก TM ที่ Import (ข้อ 2) · ติ๊กทีละข้อ ข้อถัดไปจะเด่นขึ้น · WARNING/CAUTION/NOTE แตะเพื่อยุบ · ▶ โหมดทีละขั้น · ใช้ CL จริงเสมอ</p></div>
@@ -2766,7 +2766,7 @@ function gcDistNm(a,b){const R=3440.065,f1=a[0]*D2R,f2=b[0]*D2R,df=f2-f1,dl=(b[1
   const h=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function trueCourse(a,b){const f1=a[0]*D2R,f2=b[0]*D2R,dl=(b[1]-a[1])*D2R;
   return norm(Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl))*R2D)}
-/* TAS จาก CAS ด้วย density ratio (ISA pressure alt + OAT จริง) */
+/* TAS จาก IAS ด้วย density ratio (ISA pressure alt + OAT จริง) */
 function tasFrom(cas,altFt,tempC){const p=Math.pow(1-6.8756e-6*altFt,5.2559),sig=p/((tempC+273.15)/288.15);return cas/Math.sqrt(sig)}
 /* wind triangle: คืน WCA (R+ L−) และ GS */
 function windTri(tc,tas,wd,wv){const ang=(wd-tc)*D2R,x=wv*Math.sin(ang)/tas;
@@ -5251,7 +5251,7 @@ $("#exportXlsx").onclick=async()=>{
     ["น้ำมันเริ่มต้น (lb)",num(state.fuel0,"")],["Burn (lb/นาที)",num(state.burn,"")],["สำรองขั้นต่ำ (lb)",num(state.reserve,"")],["Var",num(state.g.var,0)],["ระยะรวม (NM)",+res.total.toFixed(1)],["เวลารวม",mmss(res.cumMin)],["QNH",qnhText()==="–"?"":qnhText()]];
   info.forEach((p,i)=>{const r=3+Math.floor(i/3),c=1+(i%3)*4;ws.mergeCells(r,c,r,c+1);ws.mergeCells(r,c+2,r,c+3);const a=ws.getCell(r,c),b=ws.getCell(r,c+2);
     a.value=p[0];b.value=p[1];a.font={...F,bold:true};b.font=F;a.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFE9EEF5"}};[a,b].forEach(x=>{x.border=B;x.alignment={horizontal:"center"}})});
-  const H=["Leg","From → To","ALT","W/D","W/V","Temp","CAS","TAS","TC","WCA","TH","MH","Dev","CH","MH กลับ","Dist (NM)","Rem (NM)","GS","ETE","ETA","ATE","Fuel leg","Fuel rem"];
+  const H=["Leg","From → To","ALT","W/D","W/V","Temp","IAS","TAS","TC","WCA","TH","MH","Dev","CH","MH กลับ","Dist (NM)","Rem (NM)","GS","ETE","ETA","ATE","Fuel leg","Fuel rem"];
   const hr=ws.getRow(8);hr.values=H;head(hr);hr.height=30;
   res.rows.forEach((r,i)=>{const l=state.legs[i];const row=ws.getRow(9+i);
     row.values=[i+1,`${W[i].name} → ${W[i+1].name}`,num(l.alt),num(l.wd),num(l.wv),num(l.temp),num(l.cas),+r.tas.toFixed(1),hdg(r.tc),+r.wca.toFixed(1),hdg(r.th),hdg(r.mh),num(l.dev,0),hdg(r.ch),hdg(r.mhBack),
@@ -6648,7 +6648,7 @@ $("#cpTplDl").onclick=async()=>{try{const b=await(await fetch("BASE_template.xls
   const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
   catch(e){if(e&&e.name==="AbortError")return;toast("โหลดไฟล์ตัวอย่างไม่ได้ (ต้องต่อเน็ตครั้งแรก)")}};
 /* สรุปแท็บ 1: ระยะรวม · เวลารวม · เวลาถึง — ใช้ TAS ช่องเดียว (ไม่เกี่ยวกับ NAVLOG แท็บ 2 · ไม่คิดลม) */
-/* สรุปแท็บ 1: ความเร็ว (CAS) + เวลาเริ่ม ของแท็บนี้เอง — ไม่เชื่อม NAVLOG แท็บ 2 · ไม่คิดลม · เวลาเริ่มว่าง = เวลาปัจจุบันของเครื่อง (อัปเดตทุก 30 วินาที) */
+/* สรุปแท็บ 1: ความเร็ว (IAS) + เวลาเริ่ม ของแท็บนี้เอง — ไม่เชื่อม NAVLOG แท็บ 2 · ไม่คิดลม · เวลาเริ่มว่าง = เวลาปัจจุบันของเครื่อง (อัปเดตทุก 30 วินาที) */
 function sumTas(){const v=+state.sumTas;return v>=30&&v<=300?v:130}
 function sumDepMin(){const t=state.sumDep;if(/^\d{1,2}:\d{2}$/.test(t||"")){const[h,m]=t.split(":").map(Number);return h*60+m}const n=new Date();return n.getHours()*60+n.getMinutes()+n.getSeconds()/60}
 function sumRender(){setTimeout(()=>{try{sunRender()}catch(e){}},0);const ti=$("#sTas"),di=$("#sDep");if(ti&&document.activeElement!==ti)ti.value=sumTas();if(di&&document.activeElement!==di)di.value=state.sumDep||"";
@@ -6661,7 +6661,7 @@ $("#sDep").addEventListener("change",e=>{state.sumDep=e.target.value||"";store.s
 $("#sDepClr").onclick=()=>{state.sumDep="";store.set("vfr_current",state);sumRender()};
 setInterval(()=>{if(!state.sumDep&&!document.hidden)sumRender()},30000);
 function pmSumRender(){const el=$("#pmSum");if(!el||!state)return;const g=state.g||{};
-  el.innerHTML=[state.depTime&&`🕗 ${esc(state.depTime)}`,state.fuel0!=null&&state.fuel0!==""&&`⛽ ${esc(state.fuel0)} lb`,g.alt!=null&&`ALT ${esc(g.alt)}`,g.cas!=null&&`CAS ${esc(g.cas)}`,(g.wd!=null&&g.wv!=null)&&`💨 ${esc(g.wd)}°/${esc(g.wv)}`,state.sa&&`SA ${esc(state.sa)}`].filter(Boolean).map(x=>`<i>${x}</i>`).join("")}
+  el.innerHTML=[state.depTime&&`🕗 ${esc(state.depTime)}`,state.fuel0!=null&&state.fuel0!==""&&`⛽ ${esc(state.fuel0)} lb`,g.alt!=null&&`ALT ${esc(g.alt)}`,g.cas!=null&&`IAS ${esc(g.cas)}`,(g.wd!=null&&g.wv!=null)&&`💨 ${esc(g.wd)}°/${esc(g.wv)}`,state.sa&&`SA ${esc(state.sa)}`].filter(Boolean).map(x=>`<i>${x}</i>`).join("")}
 /* แถบลัดไปหัวข้อ + ปุ่มกลับขึ้นบน */
 /* ไปยังหัวข้อ: ความถี่ = เปิดเป็นหน้าต่างลอย (ตารางเดียวกัน) · หัวข้ออื่น = เลื่อนลงไป */
 function jumpTo(sel){if(document.body.classList.contains("rib-dock")||sel==="#freqCard"){fqPopOpen(sel);return}const t=document.querySelector(sel);if(!t)return;
@@ -8465,8 +8465,10 @@ const pmGB=b=>b>=1e9?(b/1073741824).toFixed(2)+" GB":(b/1048576).toFixed(b>=1e8?
 function pmLayer(p,h){const mime=({2:"image/png",3:"image/jpeg",4:"image/webp",5:"image/avif"})[h.tileType]||"image/webp";
   const Cls=L.GridLayer.extend({createTile(c,done){const img=document.createElement("img");img.alt="";img.setAttribute("role","presentation");
     p.getZxy(c.z,c.x,c.y).then(r=>{if(!r||!r.data){done(null,img);return}const u=URL.createObjectURL(new Blob([r.data],{type:mime}));
-      img.onload=img.onerror=()=>{URL.revokeObjectURL(u);done(null,img)};img.src=u}).catch(e=>done(e,img));return img}});
-  return new Cls({tileSize:256,minZoom:0,maxZoom:20,minNativeZoom:Math.max(0,h.minZoom|0),maxNativeZoom:h.maxZoom,bounds:L.latLngBounds([h.minLat,h.minLon],[h.maxLat,h.maxLon]),attribution:"แผนที่ NGA/DoD — ใช้ภายในเท่านั้น",keepBuffer:2})}
+      /* เก็บ blob URL ไว้จนกว่า tile จะถูกเอาออก — ถ้าลบทันทีหลังโหลด ตัวจับภาพ (Word/PDF/Kneeboard) โหลดรูปซ้ำไม่ได้ → แผนที่หายในไฟล์ส่งออก */
+      img._pmU=u;img.onload=img.onerror=()=>done(null,img);img.src=u}).catch(e=>done(e,img));return img}});
+  const l=new Cls({tileSize:256,minZoom:0,maxZoom:20,minNativeZoom:Math.max(0,h.minZoom|0),maxNativeZoom:h.maxZoom,bounds:L.latLngBounds([h.minLat,h.minLon],[h.maxLat,h.maxLon]),attribution:"แผนที่ NGA/DoD — ใช้ภายในเท่านั้น",keepBuffer:2});
+  l.on("tileunload",e=>{const u=e.tile&&e.tile._pmU;if(u){e.tile._pmU=null;setTimeout(()=>URL.revokeObjectURL(u),0)}});return l}
 async function pmOpen(name,fh){const f=await fh.getFile();const p=new pmtiles.PMTiles(new pmtiles.FileSource(f)),h=await p.getHeader();let meta={};try{meta=await p.getMetadata()||{}}catch(e){}
   const label=String(meta.name||name.replace(/\.pmtiles$/i,"")).slice(0,40),rec={name,size:f.size,label,h,p};
   if(h.tileType===2&&/terrarium/i.test(meta.name||name)){rec.terrain=1;pmTerr=rec;try{terrCache.clear()}catch(e){}PM.set(name,rec);return rec}
