@@ -2084,10 +2084,10 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
 
 /* มือถือ: ปุ่มเลือกหมวดแปลงหน่วยเล็กลง (4 ต่อแถว) + แถบแท็บล่างเตี้ยลง */
 @media (max-width:739px){
- .cv-cats{display:flex;flex-wrap:wrap;gap:6px}
- .cv-cat{flex-direction:row;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;font:700 12.5px/1.2 var(--f-body);white-space:nowrap;border-width:1.5px!important;box-shadow:none!important}
+ .cv-cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .cv-cat{gap:5px;padding:8px 9px;border-radius:12px;font:700 12px/1.25 var(--f-body);border-width:1.5px!important;box-shadow:none!important;min-height:0}
  .cv-cat.on{box-shadow:0 0 0 1px var(--cc),0 0 8px color-mix(in srgb,var(--cc) 60%,transparent)!important}
- .cv-cat span{font-size:15px;width:24px;height:24px;border-radius:999px}
+ .cv-cat span{font-size:16px;width:28px;height:28px;border-radius:8px}
  body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
  nav.rail{height:calc(58px + env(safe-area-inset-bottom,0px))!important;padding-top:3px!important}
  .rail .tab{width:60px!important;padding:4px 2px!important}.rail .tab i{font-size:18px}.rail .tab small{font-size:9px}
