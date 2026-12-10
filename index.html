@@ -1818,14 +1818,14 @@ border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow,0 2px 10
  }
  body.rib-dock .top>.side,body.rib-dock .jumpbar .jb-side{display:none!important}
  /* ซ่อนปุ่มลอยบนแผนที่เมื่อใช้แถบเมนู (ยกเว้นตอนเต็มจอ / โหมดบิน / Kneeboard ที่ไม่มีแถบเมนูให้กด) */
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .etools,
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools>.mt-toggle,
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools .mt-body>:not(.vis-ctl),
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools #visBtn,
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .pf-ctl,
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .ink-ctl{display:none!important}
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .map-tools.collapsed .mt-body{display:flex}
- body.rib-on:is(:not(.mapfull),.rib-dock):not(.flymode):not(.printing) #map .vis-ctl{border:0;box-shadow:none;background:none}
+ body.rib-on:not(.flymode):not(.printing) #map .etools,
+ body.rib-on:not(.flymode):not(.printing) #map .map-tools>.mt-toggle,
+ body.rib-on:not(.flymode):not(.printing) #map .map-tools .mt-body>:not(.vis-ctl),
+ body.rib-on:not(.flymode):not(.printing) #map .map-tools #visBtn,
+ body.rib-on:not(.flymode):not(.printing) #map .pf-ctl,
+ body.rib-on:not(.flymode):not(.printing) #map .ink-ctl{display:none!important}
+ body.rib-on:not(.flymode):not(.printing) #map .map-tools.collapsed .mt-body{display:flex}
+ body.rib-on:not(.flymode):not(.printing) #map .vis-ctl{border:0;box-shadow:none;background:none}
 }
 
 /* ---------- พยากรณ์ความกดอากาศ (แท็บ 3) ---------- */
@@ -1921,8 +1921,8 @@ body.printing #pvMap .leaflet-marker-icon .wpicon.wpicon:not(.rpt):not(.zz){--wp
 .bx-cat input[type=checkbox],.bx-db input[type=checkbox]{accent-color:var(--bc)!important}
 
 /* เต็มจอบนจอคอม: แถบเมนู (ribbon) ลอยอยู่ด้านบน แผนที่เต็มพื้นที่ที่เหลือ */
-body.mapfull.rib-dock:not(.flymode) #rib{position:fixed!important;top:8px;left:8px;right:8px;z-index:2600;margin:0!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-body.mapfull.rib-dock:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!important;height:auto!important;bottom:0!important}
+body.mapfull.rib-on:not(.flymode) #rib{position:fixed!important;top:8px;left:8px;right:8px;z-index:2600;margin:0!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+body.mapfull.rib-on:not(.flymode) #map{top:calc(var(--ribh,0px) + 16px)!important;height:auto!important;bottom:0!important}
 
 /* v219: จุดของฉันแบบหมุดเล็ก (เดิมหมุดอีโมจิในวงขาว 26px ดูรก) */
 .lmk{width:14px;height:14px;--lk:var(--lc,#f97316)}
@@ -2093,6 +2093,11 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
  .rail .tab{width:60px!important;padding:4px 2px!important}.rail .tab i{font-size:18px}.rail .tab small{font-size:9px}
  .rail .tab{font-size:11px!important;line-height:1.15}
 }
+
+/* เต็มจอ (ทุกขนาดจอ): แถบเมนูอยู่บน · ปุ่มจุดเส้นทางย่อเป็นปุ่มเล็กใต้ช่องค้นหา ไม่ทับกัน · ซ่อนแถบเตือนข้อมูลเก่า (ดูได้หลังออกจากเต็มจอ) */
+body.mapfull.rib-on:not(.flymode) #mfWp{top:calc(var(--ribh,0px) + 84px)!important;max-height:calc(100dvh - var(--ribh,0px) - 170px)!important}
+body.mapfull #mfWp.collapsed{width:auto!important}body.mapfull #mfWp.collapsed .mf-tg{padding:7px 12px;font-size:13px;gap:10px;border-radius:999px}
+body.mapfull #staleBar{display:none!important}
 </style>
 </head>
 <body>
