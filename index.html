@@ -2075,6 +2075,11 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
 .aero-back{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;display:flex;gap:6px;padding:6px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .aero-back .ab-go{min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:#0a6cff;color:#fff;font:800 16px var(--f-body)}.aero-back .ab-x{min-height:48px;padding:0 14px;border-radius:12px}
 .bm-ios{margin-top:8px}.bm-ios>summary{cursor:pointer;font-weight:700}.bm-ios ol{margin:6px 0 0}
+
+/* แท็บ 8: แถบ "ไปที่" หัวข้อในกลุ่ม + เรียงการ์ดด้วย order */
+#tab-wpdb .cp-wrap{display:flex;flex-direction:column}#tab-wpdb .cp-intro{order:0}
+.cp-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.cp-jump>span{font-size:12.5px;color:var(--muted);font-weight:700}
+.cp-jump button{min-height:30px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--input);border:1px solid var(--line);color:var(--ink);box-shadow:none}
 </style>
 </head>
 <body>
@@ -2405,9 +2410,8 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
   <div class="card section cp-intro"><div class="sechead"><h2 class="hd hd-blue">ข้อมูลของหน่วย</h2><button type="button" id="cpXlsOut" hidden>📤 ส่งออก Excel</button></div>
    <p class="hint">🔒 เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต · ส่งต่อกันด้วยไฟล์ Excel</p>
    <nav class="cp-subs" role="tablist" aria-label="หมวดในแท็บ Preset">
-    <button type="button" data-cpsub="af" style="--cc:#0369a1">✈ ข้อมูลสนาม</button><button type="button" data-cpsub="pd" style="--cc:#b45309">📋 ข้อมูลจุด (Excel)</button><button type="button" data-cpsub="radio" style="--cc:#2563eb">📻 วิทยุ</button><button type="button" data-cpsub="fpl" style="--cc:#0d9488">🗺 Flight plan</button>
-    <button type="button" data-cpsub="wp" style="--cc:#0d9488">📍 Waypoint</button><button type="button" data-cpsub="base" style="--cc:#0d9488">📚 คลัง BASE</button>
-    <button type="button" data-cpsub="ct" style="--cc:#6d5bd0">👥 ผู้ติดต่อ</button><button type="button" data-cpsub="flog" style="--cc:#6d5bd0">🛫 ประวัติการบิน</button></nav></div>
+    <button type="button" data-cpsub="base" style="--cc:#b45309">📚 คลัง BASE</button><button type="button" data-cpsub="fl" style="--cc:#0d9488">🎛 ชุดเที่ยวบินนี้</button><button type="button" data-cpsub="afct" style="--cc:#0369a1">✈ สนาม &amp; ผู้ติดต่อ</button><button type="button" data-cpsub="log" style="--cc:#6d5bd0">📝 Flight plan &amp; ประวัติการบิน</button></nav>
+   <nav class="cp-jump" aria-label="ไปที่หัวข้อในหน้านี้" hidden></nav></div>
   <div class="card section cp-sec" id="cpAf" data-sub="af" style="--cc:#0369a1"><div class="sechead"><h2 class="cp-h"><span>✈</span>ข้อมูลสนาม — ความถี่ / NAV ที่ไม่มีใน eAIP</h2>
     <div class="btns"><button type="button" class="primary" id="afImpBtn">📥 นำเข้าความถี่จาก Excel</button><button type="button" id="afGuessPs" title="ใช้ Preset วิทยุที่นำเข้าไว้แล้ว (แท็บย่อย 📻 วิทยุ)">🔎 เดาจาก Preset ที่มีอยู่</button><input type="file" id="afImpFile" accept=".xlsx" hidden></div></div>
    <p class="hint">สนามทหาร / สนามที่ไม่มีใน eAIP (เช่น VTBH, VTBK) — กรอกเองหรือนำเข้า Excel ของหน่วย · ใช้ใน ⬚ เลือกพื้นที่ (แท็บ 1) และการ์ดความถี่ Kneeboard · 🔒 เก็บในเครื่องนี้เท่านั้น</p>
@@ -6126,11 +6130,19 @@ $("#dbImport").onchange=async e=>{const f=e.target.files[0];e.target.value="";if
 dbRender();psRender();sopInfoRender();
 /* ---------- แท็บ 8 ใหม่: แท็บย่อย · คลัง BASE · เพิ่มจุดของเที่ยวบิน (61+) · Flight plan · เทียบกับ BASE ---------- */
 const CP_SUB_KEY="vfr_cp_sub";
-function cpSub(k){const W=$("#tab-wpdb");if(!W)return;k=k||"radio";W.dataset.sub=k;
-  W.querySelectorAll("[data-cpsub]").forEach(b=>{b.classList.toggle("on",b.dataset.cpsub===k);b.setAttribute("aria-selected",b.dataset.cpsub===k)});
-  W.querySelectorAll(".cp-sec[data-sub]").forEach(s=>s.hidden=s.dataset.sub!==k);try{localStorage.setItem(CP_SUB_KEY,k)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
-  if(k==="base"){baseRender();cmpRender()}if(k==="fpl")fpnRender();if(k==="af")afRender();if(k==="pd")try{pdRender()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
-$("#tab-wpdb").addEventListener("click",e=>{const b=e.target.closest("[data-cpsub]");if(b)cpSub(b.dataset.cpsub)});
+/* แท็บ 8: รวม 8 หมวดเดิมเป็น 4 กลุ่ม (หมวดเดิมยังเรียกได้ เช่น cpSub("wp") → เปิดกลุ่ม แล้วเลื่อนไปที่หมวดนั้น) */
+const CP_GRP={base:["base"],fl:["wp","radio","pd"],afct:["af","ct"],log:["fpl","flog"]};
+const CP_SUB_T={wp:"📍 Waypoint",radio:"📻 วิทยุ",pd:"📋 ข้อมูลจุด (Excel)",af:"✈ ข้อมูลสนาม",ct:"👥 ผู้ติดต่อ",fpl:"🗺 Flight plan",flog:"🛫 ประวัติการบิน"};
+function cpSub(k){const W=$("#tab-wpdb");if(!W)return;let g=k,target=null;if(!CP_GRP[g]){g=Object.keys(CP_GRP).find(x=>CP_GRP[x].includes(k))||"fl";target=k}
+  const subs=CP_GRP[g];W.dataset.sub=g;
+  W.querySelectorAll("[data-cpsub]").forEach(b=>{b.classList.toggle("on",b.dataset.cpsub===g);b.setAttribute("aria-selected",b.dataset.cpsub===g)});
+  /* เรียงการ์ดตามลำดับในกลุ่ม (ใช้ CSS order — ไม่ย้าย DOM) */
+  W.querySelectorAll(".cp-sec[data-sub]").forEach(s=>{const i=subs.indexOf(s.dataset.sub);s.hidden=i<0;s.style.order=i<0?"":String(10+i)});
+  const J=W.querySelector(".cp-jump");J.hidden=subs.length<2;J.innerHTML=subs.length<2?"":`<span>ไปที่:</span>${subs.map(x=>`<button type="button" data-cpjump="${x}">${CP_SUB_T[x]}</button>`).join("")}`;
+  try{localStorage.setItem(CP_SUB_KEY,g)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
+  if(subs.includes("base")){baseRender();cmpRender()}if(subs.includes("fpl"))fpnRender();if(subs.includes("af"))afRender();if(subs.includes("pd"))try{pdRender()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
+  if(target)setTimeout(()=>{const c=W.querySelector(`.cp-sec[data-sub="${target}"]`);if(c)c.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+$("#tab-wpdb").addEventListener("click",e=>{const b=e.target.closest("[data-cpsub]");if(b){cpSub(b.dataset.cpsub);return}const j=e.target.closest("[data-cpjump]");if(j){const c=$("#tab-wpdb").querySelector(`.cp-sec[data-sub="${j.dataset.cpjump}"]`);if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}});
 /* ---------- ✈ ข้อมูลสนาม (แท็บ 8): รายการสนามที่กรอกเอง + นำเข้าความถี่จาก Excel แล้วเดาว่าเป็นของสนามไหน ---------- */
 function afRender(){const box=$("#afList");if(!box)return;const C=custAll(),K=Object.keys(C).sort();
   box.innerHTML=K.length?`<div class="tablewrap"><table class="af-tbl"><thead><tr><th>ICAO</th><th>ชื่อ</th><th>ความถี่</th><th>NAV</th><th></th></tr></thead><tbody>${K.map(ic=>{const c=C[ic],cm=parseCustLines(c.comm,"comm"),nv=parseCustLines(c.nav,"nav");
@@ -6332,7 +6344,7 @@ $("#cpXlsOut").onclick=async()=>{try{await loadScript("https://cdn.jsdelivr.net/
   const r=wb.addWorksheet("ROUTE");r.columns=[{width:10},{width:12},{width:36},{width:50}];tbl(r,"Flight Plans (FLT PLANS)",["FPLN No.","FPLN NAME","DESCRIPTION","WPT SEQ (No. จาก WAYPOINT)"],fpnAll().map(F=>[+F.no||F.no,F.name,F.desc||"",F.seq.join("-")]));placesToWb(wb,tbl);
   const buf=await wb.xlsx.writeBuffer();download(`Preset_${(state.planName||"ชุดปัจจุบัน").replace(/[\\/:*?"<>|]/g,"_").slice(0,40)}_${new Date().toLocaleDateString("en-CA")}.xlsx`,buf,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");toast("ส่งออก Excel แล้ว")}
   catch(e){toast("ส่งออกไม่ได้: "+e.message)}};
-cpSub((()=>{try{const k=localStorage.getItem(CP_SUB_KEY);return /^(pd|radio|fpl|ct|flog)$/.test(k||"")?k:"pd"}catch(e){return null}})()||"pd");
+cpSub((()=>{try{const k=localStorage.getItem(CP_SUB_KEY)||"";if(/^(base|fl|afct|log)$/.test(k))return k;const g=Object.keys(CP_GRP).find(x=>CP_GRP[x].includes(k));return g||"fl"}catch(e){return"fl"}})());
 
 /* ---------- Enroute chart (แบบ SkyVector World Lo) จากข้อมูล eAIP: airways ENR 3, VOR/NDB ENR 4.1, fixes ENR 4.4 ---------- */
 const enrLayer=L.layerGroup();layerCtl.addOverlay(enrLayer,"Enroute chart (airway/VOR) eAIP");
