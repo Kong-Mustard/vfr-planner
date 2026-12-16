@@ -221,7 +221,7 @@ body.printing #pvMap .wpicon{transform:scale(var(--pvwp,1))}
 body.printing #pvMap .wpicon:not(.rpt):not(.seq){background:var(--pvwpc,#d6198f)!important}body.printing #pvMap .wpicon.seq{color:var(--pvwpc,#d6198f)!important;border-color:var(--pvwpc,#d6198f)!important}
 body.printing #pvMap .wpicon.rpt{background:var(--pvrpc,#ffd400)!important;color:var(--pvrptx,#111)!important}
 body.printing #pvMap .rplabel{background:var(--pvrpc,#ffd400);color:var(--pvrptx,#111);font-size:calc(12px*var(--pvrpfs,1))}
-body.printing #pvMap .leaflet-overlay-pane path[stroke="#d6198f"]:not(.leghit):not(.pvleg),body.printing #pvMap .leaflet-overlay-pane path[stroke="#ff3d8b"]:not(.leghit):not(.pvleg){stroke-width:calc(4px*var(--pvline,1));stroke:var(--pvlcol,#d6198f);stroke-dasharray:var(--pvldash,none);stroke-opacity:var(--pvlop,1)}
+body.printing #pvMap .leaflet-overlay-pane path.rt-main:not(.rt-own),body.printing #pvMap .leaflet-overlay-pane path[stroke="#d6198f"]:not(.leghit):not(.pvleg):not(.rt-own),body.printing #pvMap .leaflet-overlay-pane path[stroke="#ff3d8b"]:not(.leghit):not(.pvleg){stroke-width:calc(4px*var(--pvline,1));stroke:var(--pvlcol,#d6198f);stroke-dasharray:var(--pvldash,none);stroke-opacity:var(--pvlop,1)}
 #printView .pv-head h1{font-size:calc(15pt*var(--pvhd,1))}#printView .pv-head .tot{font-size:calc(10pt*var(--pvhd,1))}#printView .pv-head .sa{font-size:calc(12pt*var(--pvhd,1))}
 #printView .pv-tbl{font-size:var(--pvtfs,8pt)}#printView .pv-tbl th{font-size:var(--pvtfs,8pt)}
 #printView .pv-unit{font-size:calc(var(--pvfs,7.5pt)*1.45)}
@@ -2107,6 +2107,17 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
 
 .pv-snapimg{display:none}
 @media print{#pvMap.has-snap>.pv-snapimg{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5000}#pvMap.has-snap>.leaflet-pane,#pvMap.has-snap .leaflet-map-pane{visibility:hidden!important}}
+
+/* Line Properties popup */
+.rtl-popup .leaflet-popup-content{margin:0;width:auto!important}.rtl-pop{padding:10px 12px 12px;font:600 13px var(--f-body);color:#0f172a;min-width:280px}
+.rtl-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.rtl-h b{font-size:15px}.rtl-h button{min-height:0;padding:2px 8px;border-radius:8px;background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;box-shadow:none}
+.rtl-seg{display:flex;gap:4px;padding:3px;background:#f1f5f9;border-radius:10px;margin-bottom:8px}.rtl-seg button{flex:1;min-height:30px;padding:4px 6px;border-radius:8px;border:0;background:transparent;color:#475569;font:700 12px var(--f-body);box-shadow:none}.rtl-seg button.on{background:#fff;color:#0a6cff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.rtl-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:8px;margin:6px 0}.rtl-row>span{color:#64748b;font-size:12px}.rtl-row output{min-width:44px;text-align:right;font:700 12px var(--f-mono)}
+.rtl-sw,.rtl-ls{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.rtl-sw button{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8}.rtl-sw button.on{box-shadow:0 0 0 2px #0a6cff}
+.rtl-sw input[type=color]{width:30px;height:24px;padding:0;border:1px solid #cbd5e1;border-radius:6px;background:#fff}
+.rtl-ls button{min-height:28px;padding:2px 8px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:800 12px var(--f-mono);box-shadow:none}.rtl-ls button.on{border-color:#0a6cff;color:#0a6cff;background:#eff6ff}
+.rtl-pop label.rtl-chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;text-align:left}.rtl-pop label.rtl-chk input{width:auto!important;min-height:0;margin:0;flex:0 0 auto}.rtl-note{margin:6px 0;font-size:12px;color:#64748b}
+.rtl-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rtl-b button{min-height:30px;padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:700 12px var(--f-body);box-shadow:none}
 </style>
 </head>
 <body>
@@ -3117,6 +3128,39 @@ function remMarkers(rows){return[]; /* ยกเลิกป้ายบอก�
       out.push({rem,lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f})}
     done+=r.dist});
   return out}
+
+/* ---------- Line Properties ของเส้นทาง (แบบ FalconView): สี · ความหนา · ลายเส้น · ความทึบ · ขอบขาว — ทั้งเส้นทาง หรือเฉพาะขา ----------
+   ทั้งเส้น: เก็บในเครื่อง (vfr_rtline) · เฉพาะขา: เก็บในแผน (state.legs[i].ls) · ติ๊ก "ใช้กับ Kneeboard" = ตั้งเส้นใน Kneeboard ตามด้วย */
+const RTL0={c:"#d6198f",w:4,s:"solid",op:.95,halo:false,kb:true};
+function rtlGet(){let o={};try{o=JSON.parse(localStorage.getItem("vfr_rtline")||"{}")||{}}catch(e){o={}}const r={...RTL0,...(o&&typeof o==="object"?o:{})};r.w=Math.min(14,Math.max(1,+r.w||4));r.op=Math.min(1,Math.max(.2,+r.op||.95));if(!/^#[0-9a-f]{6}$/i.test(r.c))r.c=RTL0.c;if(!/^(solid|dash|dot|dashdot)$/.test(r.s))r.s="solid";return r}
+function rtlDash(s,w){const l=Math.max(2,w);return s==="dash"?`${3*l} ${2*l}`:s==="dot"?`1 ${1.8*l}`:s==="dashdot"?`${3*l} ${1.5*l} 1 ${1.5*l}`:null}
+const RTL_COLORS=["#d6198f","#e11d48","#f59e0b","#facc15","#16a34a","#0ea5e9","#2563eb","#7c3aed","#111827","#ffffff"];
+function rtlOpen(i,ll){const W=state.wps;if(!W[i]||!W[i+1])return;const G=rtlGet(),lg=state.legs[i]||(state.legs[i]=blankLeg());let scope=lg.ls?"leg":"all";
+  const cur=()=>scope==="leg"?{...G,...(lg.ls||{})}:G;
+  const box=document.createElement("div");box.className="rtl-pop";
+  const paint=()=>{const S=cur();box.innerHTML=`<div class="rtl-h"><b>〰 Line Properties</b><button type="button" data-rx="x" aria-label="ปิด">✕</button></div>
+    <div class="rtl-seg"><button type="button" data-sc="all" class="${scope==="all"?"on":""}">ทั้งเส้นทาง</button><button type="button" data-sc="leg" class="${scope==="leg"?"on":""}">เฉพาะขา ${esc(W[i].name||i+1)} → ${esc(W[i+1].name||i+2)}</button></div>
+    <div class="rtl-row"><span>สี</span><div class="rtl-sw">${RTL_COLORS.map(c=>`<button type="button" data-c="${c}" style="--c:${c}" class="${c.toLowerCase()===S.c.toLowerCase()?"on":""}" aria-label="สี ${c}"></button>`).join("")}<input type="color" data-k="c" value="${S.c}" aria-label="สีอื่น"></div></div>
+    <label class="rtl-row"><span>ความหนา</span><input type="range" data-k="w" min="1" max="14" step="0.5" value="${S.w}"><output>${S.w} px</output></label>
+    <div class="rtl-row"><span>ลายเส้น</span><div class="rtl-ls">${[["solid","━━━"],["dash","─ ─ ─"],["dot","· · · ·"],["dashdot","─ · ─ ·"]].map(([k,t])=>`<button type="button" data-s="${k}" class="${S.s===k?"on":""}">${t}</button>`).join("")}</div></div>
+    <label class="rtl-row"><span>ความทึบ</span><input type="range" data-k="op" min="0.2" max="1" step="0.05" value="${S.op}"><output>${Math.round(S.op*100)}%</output></label>
+    ${scope==="all"?`<label class="rtl-chk"><input type="checkbox" data-k="halo"${S.halo?" checked":""}> ขอบขาวรอบเส้น (เห็นชัดบนแผนที่สีเข้ม)</label>
+    <label class="rtl-chk"><input type="checkbox" data-k="kb"${S.kb?" checked":""}> ใช้กับ Kneeboard / พิมพ์ด้วย</label>`:`<p class="rtl-note">ขานี้จะใช้ค่าของตัวเอง ไม่ตามทั้งเส้นทาง</p>`}
+    <div class="rtl-b">${scope==="leg"&&lg.ls?`<button type="button" data-rx="legreset">↺ ใช้แบบทั้งเส้นทาง</button>`:""}${scope==="all"?`<button type="button" data-rx="reset">↺ ค่าเริ่มต้น</button>`:""}<button type="button" data-rx="pt">📍 เมนูตำแหน่งนี้</button></div>`};
+  const apply=(k,v)=>{if(scope==="all"){const o={...rtlGet(),[k]:v};try{localStorage.setItem("vfr_rtline",JSON.stringify(o))}catch(e){vfrErr(e)}Object.assign(G,o);if(o.kb)rtlToKb(o)}
+    else{lg.ls={...(lg.ls||{}),[k]:v};markEdited()}render()};
+  box.addEventListener("click",e=>{e.stopPropagation();const t=e.target.closest("button");if(!t)return;
+    if(t.dataset.rx==="x"){map.closePopup();return}if(t.dataset.rx==="pt"){map.closePopup();if(typeof tapMenu==="function")tapMenu(ll);return}
+    if(t.dataset.rx==="reset"){try{localStorage.removeItem("vfr_rtline")}catch(_){}Object.assign(G,rtlGet());if(G.kb)rtlToKb(G);render();paint();return}
+    if(t.dataset.rx==="legreset"){delete lg.ls;markEdited();render();scope="all";paint();return}
+    if(t.dataset.sc){scope=t.dataset.sc;if(scope==="leg"&&!lg.ls){lg.ls={};markEdited()}paint();return}
+    if(t.dataset.c){apply("c",t.dataset.c);paint();return}if(t.dataset.s){apply("s",t.dataset.s);paint();return}});
+  box.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const el=e.target;
+    if(el.type==="range"){const v=+el.value;el.nextElementSibling.textContent=k==="op"?Math.round(v*100)+"%":v+" px";apply(k,v)}else if(el.type==="color")apply("c",el.value)});
+  box.addEventListener("change",e=>{const k=e.target.dataset.k;if(e.target.type==="checkbox"&&k){apply(k,e.target.checked)}else if(e.target.type==="color"){paint()}});
+  paint();L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
+  L.popup({maxWidth:340,minWidth:290,className:"rtl-popup",closeButton:false,autoPanPadding:[20,20]}).setLatLng(ll).setContent(box).openOn(map)}
+function rtlToKb(o){try{const K=kbLay();Object.assign(K,{lcol:o.c,line:+(o.w/4).toFixed(2),ldash:o.s,lop:o.op,halo:o.halo?Math.max(1,+K.halo||1):0});kbLaySave(K)}catch(e){vfrErr(e)}}
 function legDragStart(ev,i){if(ev.button>0)return;ev.preventDefault();ev.stopPropagation();
   const W=state.wps,a=[W[i].lat,W[i].lon],b=[W[i+1].lat,W[i+1].lon],x0=ev.clientX,y0=ev.clientY;let moved=false,ll=null;
   map.dragging.disable();map.closeTooltip&&routeLayer.eachLayer(l=>l.closeTooltip&&l.closeTooltip());
@@ -3126,7 +3170,7 @@ function legDragStart(ev,i){if(ev.button>0)return;ev.preventDefault();ev.stopPro
     ghost.setLatLngs([a,ll,b]);dot.setLatLng(ll);if(!map.hasLayer(dot))dot.addTo(map);if(typeof ifrSnapHint==="function")ifrSnapHint(ll)};
   const up=()=>{document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
     map.removeLayer(ghost);if(map.hasLayer(dot))map.removeLayer(dot);setTimeout(()=>map.dragging.enable(),0);if(typeof ifrSnapHint==="function")ifrSnapHint(null);
-    if(!moved){window._suppressClick=Date.now();if(typeof tapMenu==="function")tapMenu(map.mouseEventToLatLng(ev));return}if(!ll)return;
+    if(!moved){window._suppressClick=Date.now();const at=map.mouseEventToLatLng(ev);setTimeout(()=>rtlOpen(i,at),60);return}if(!ll)return;
     W.splice(i+1,0,{name:"WP"+(i+2),lat:+ll.lat.toFixed(6),lon:+ll.lng.toFixed(6),vor:""});
     const base=state.legs[i]?{...state.legs[i],ate:"",fact:""}:blankLeg();state.legs.splice(i+1,0,base);
     window._suppressClick=Date.now();markEdited();render();const f=typeof snapNear==="function"?snapNear(ll):null;
@@ -3156,10 +3200,14 @@ function drawMap(rows){
     L.polyline([[w.lat,w.lon],[+b.lat,+b.lon]],{color:"#6b7280",weight:2.5,dashArray:"3 7",lineCap:"round",interactive:false}).addTo(routeLayer);
     L.marker([+b.lat,+b.lon],{interactive:true,icon:L.divIcon({className:"",html:`<div class="br-mk"><i></i><span>${esc(b.name)}</span></div>`,iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(esc(brInfo(b)),{direction:"top"}).addTo(routeLayer)});
   const pts=state.wps.map(w=>[w.lat,w.lon]);
-  if(pts.length>1){L.polyline(pts,{color:"#ffffff",weight:9,opacity:0,interactive:false,className:"rt-halo"}).addTo(routeLayer);L.polyline(pts,{color:"#d6198f",weight:4,opacity:.95,interactive:false,className:"rt-main"}).addTo(routeLayer);if(window.RT_ANIM&&Date.now()<window.RT_ANIM){try{rtAnim()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}}
+  if(pts.length>1){const R=rtlGet(),own=state.legs.some((l,i)=>i<pts.length-1&&l&&l.ls);
+    L.polyline(pts,{color:"#ffffff",weight:R.w+5,opacity:R.halo?.9:0,interactive:false,className:"rt-halo"}).addTo(routeLayer);
+    if(!own)L.polyline(pts,{color:R.c,weight:R.w,opacity:R.op,dashArray:rtlDash(R.s,R.w),interactive:false,className:"rt-main"}).addTo(routeLayer);
+    else for(let i=0;i<pts.length-1;i++){const S={...R,...((state.legs[i]||{}).ls||{})};L.polyline([pts[i],pts[i+1]],{color:S.c,weight:S.w,opacity:S.op,dashArray:rtlDash(S.s,S.w),interactive:false,className:"rt-main"+((state.legs[i]||{}).ls?" rt-own":"")}).addTo(routeLayer)}
+    if(window.RT_ANIM&&Date.now()<window.RT_ANIM){try{rtAnim()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}}
   /* ลากกลางเส้นเพื่อแทรกจุด (แบบ SkyVector): เส้นโปร่งใสกว้างๆ ไว้จับง่าย */
   for(let i=0;i<pts.length-1;i++){const hit=L.polyline([pts[i],pts[i+1]],{color:"#d6198f",weight:22,opacity:0,bubblingMouseEvents:false,className:"leghit"}).addTo(routeLayer);
-    hit.bindTooltip("ลากเพื่อแทรกจุด",{sticky:true,direction:"top",offset:[0,-8]});
+    hit.bindTooltip("ลาก = แทรกจุด · คลิก = ปรับเส้น",{sticky:true,direction:"top",offset:[0,-8]});
     if(hit._path)hit._path.addEventListener("pointerdown",ev=>legDragStart(ev,i))}
   state.wps.forEach((w,i)=>{
     const dm=typeof dbMatch==="function"?dbMatch(w):null;if(dm&&/^WP\d*$/i.test(String(w.name||"").trim())&&dm.name)w.name=dm.name;
@@ -8309,12 +8357,13 @@ const RIB_T=[
  ["ed","Editors",[
    ["สร้าง / แก้ไข",[["pin","📌","ปักหมุด",()=>ribClick(".pin-ctl a"),()=>!!ribA(".pin-ctl a.on")],["draw","📏","วาด / วัด",()=>ribClick(".draw-ctl a"),()=>!!ribA(".draw-ctl a.on")||document.body.classList.contains("dr-mode")],["bx","⬚","เลือกพื้นที่",()=>ribClick(".bx-ctl a"),()=>!!ribA(".bx-ctl a.on")],["ink","✏️","ปากกา",()=>ribClick(".ink-ctl a"),()=>!!ribA(".ink-ctl a.on")]]],
    ["ประวัติ",[["undo","↶","ย้อนกลับ",()=>ribClick("#btnUndo"),null,()=>!(document.getElementById("btnUndo")||{classList:{contains:()=>1}}).classList.contains("off")],["redo","↷","ทำซ้ำ",()=>ribClick("#btnRedo"),null,()=>!(document.getElementById("btnRedo")||{classList:{contains:()=>1}}).classList.contains("off")]]],
+   ["เส้นทาง",[["rtl","〰","สี/ ลายเส้น",()=>{const W=state.wps;if(W.length<2){toast("ต้องมีเส้นทางอย่างน้อย 2 จุด");return}const i=Math.floor((W.length-2)/2);rtlOpen(i,L.latLng((+W[i].lat+ +W[i+1].lat)/2,(+W[i].lon+ +W[i+1].lon)/2))}]]],
    ["วิเคราะห์",[["prof","⛰","ความสูงเส้นทาง",()=>ribClick(".pf-ctl a")]]]]],
  ["tools","Tools",[
    ["เอกสาร",[["fpl","📄","Flight Plan PDF",()=>ribClick("#fplOpen")],["kb","🗒","Kneeboard",()=>ribClick("#kneePdf")]]],
    ["ส่งออก / นำเข้า",[["dtd","💾","ไฟล์ DTD",()=>{if(typeof dtdOpen==="function")dtdOpen()}],["kmlo","🌍","ส่งออก KML",()=>kmlExport("all")],["kmli","📥","นำเข้า KML",()=>ribClick("#kmlImport")]]],
    ["แผนที่",[["off","⬇","ออฟไลน์",()=>ribClick(".off-ctl a")]]]]]];
-const RIB_IC={zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/>',
+const RIB_IC={rtl:'<path d="M3 17c3-6 5-6 7-3s4 3 7-3 3-4 4-4"/><circle cx="3" cy="17" r="1.5"/><circle cx="21" cy="7" r="1.5"/>',zin:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>',zout:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/>',
  fit:'<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="3"/>',
  north:'<circle cx="12" cy="12" r="9"/><path d="M12 5l2.6 7H9.4z" fill="currentColor"/><path d="M12 19l-2.6-7h5.2z"/>',
  rt:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
