@@ -2119,6 +2119,33 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
 .rtl-ls button{min-height:28px;padding:2px 8px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:800 12px var(--f-mono);box-shadow:none}.rtl-ls button.on{border-color:#0a6cff;color:#0a6cff;background:#eff6ff}
 .rtl-pop label.rtl-chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;text-align:left}.rtl-pop label.rtl-chk input{width:auto!important;min-height:0;margin:0;flex:0 0 auto}.rtl-note{margin:6px 0;font-size:12px;color:#64748b}
 .rtl-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rtl-b button{min-height:30px;padding:4px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:700 12px var(--f-body);box-shadow:none}
+
+/* ===== NAVLOG อ่านง่าย (v272): ช่องกรอก = กล่องมีกรอบชัด · ช่องคำนวณ = ตัวเลขธรรมดาบนพื้นเดียวกับตาราง · แถวสลับสี · เส้นแบ่งกลุ่มคอลัมน์ ===== */
+:root{--nv-in:#ffffff;--nv-in-b:#94a3b8;--nv-zebra:rgba(15,23,42,.035);--nv-head:#f1f5f9;--nv-grp:#cbd5e1;--nv-ink:#0f172a;--nv-sub:#475569}
+:root[data-theme="dark"]{--nv-in:#243044;--nv-in-b:#4f6180;--nv-zebra:rgba(255,255,255,.035);--nv-head:#1f2530;--nv-grp:#3a4456;--nv-ink:#eef2f7;--nv-sub:#a8b3c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv-in:#243044;--nv-in-b:#4f6180;--nv-zebra:rgba(255,255,255,.035);--nv-head:#1f2530;--nv-grp:#3a4456;--nv-ink:#eef2f7;--nv-sub:#a8b3c4}}
+#navTable{border-collapse:separate;border-spacing:0}
+#navTable th{background:var(--nv-head);color:var(--nv-sub);font-weight:800;letter-spacing:.02em;padding:9px 6px;border-bottom:2px solid var(--nv-grp)}
+#navTable td{color:var(--nv-ink);border-bottom:1px solid var(--line);padding:6px 5px}
+#navTable tbody tr:not(.tot):nth-child(even)>td{background-color:var(--nv-zebra)}
+#navTable tbody tr:not(.tot):nth-child(even)>td:nth-child(2){background-color:color-mix(in srgb,var(--panel) 94%,var(--nv-ink))}
+#navTable tbody tr:not(.tot):hover>td{background-color:color-mix(in srgb,var(--accent) 9%,transparent)}
+#navTable td.c{background:transparent;color:var(--nv-ink);font-weight:600;font-variant-numeric:tabular-nums}
+#navTable td.c.mh{background:var(--accent)!important;color:#fff;font-weight:800;font-size:1.06em}
+#navTable td.c.eta{background:var(--hl)!important;color:var(--hl-ink,#7a5d00);font-weight:800}
+#navTable td.c.bad{background:var(--bad)!important;color:#fff!important}
+#navTable td input{background:var(--nv-in);border:1.5px solid var(--nv-in-b);border-radius:8px;color:var(--nv-ink);font-weight:700;font-variant-numeric:tabular-nums}
+#navTable td input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent);outline:none}
+#navTable td input::placeholder{color:var(--nv-sub);opacity:.55;font-weight:400}
+#navTable td:nth-child(2){color:var(--nv-ink);font-weight:600}
+#navTable td:first-child{color:var(--nv-sub);font-weight:700}
+/* เส้นแบ่งกลุ่ม: กรอก (ALT–IAS) | ทิศ (TAS–CH) | ระยะ/เวลา (Dist–ATE) | น้ำมัน */
+#navTable tr>*:nth-child(3),#navTable tr>*:nth-child(8),#navTable tr>*:nth-child(17),#navTable tr>*:nth-child(23){border-left:2px solid var(--nv-grp)}
+#navTable tr.tot>*{border-left:0!important}
+#navTable tr.tot>td{background:var(--nv-head);color:var(--nv-ink);font-weight:800;border-top:2px solid var(--nv-grp)}
+.gl-key.nv-mh{background:var(--accent);color:#fff;border-radius:5px;padding:0 6px;font-weight:800}
+.gl-key.nv-eta{background:var(--hl);color:var(--hl-ink,#7a5d00);border-radius:5px;padding:0 6px;font-weight:800}
+.gl-key.in{background:var(--nv-in);border:1.5px solid var(--nv-in-b);color:var(--nv-ink)}
 </style>
 </head>
 <body>
@@ -2329,7 +2356,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     </table></div>
   </div>
   <details class="card section" id="nlGloss">
-    <summary class="sechead gl-sum"><h2 class="hd hd-indigo">📖 คำอธิบายหัวตาราง NAVLOG</h2><span class="hint"><span class="gl-key in">ช่องเทา</span> = กรอกได้ · <span class="gl-key calc">ช่องฟ้า</span> = คำนวณอัตโนมัติ</span></summary>
+    <summary class="sechead gl-sum"><h2 class="hd hd-indigo">📖 คำอธิบายหัวตาราง NAVLOG</h2><span class="hint"><span class="gl-key in">ช่องมีกรอบ</span> = กรอกได้ · ตัวเลขธรรมดา = คำนวณอัตโนมัติ · <span class="gl-key nv-mh">MH</span> = heading ที่ถือ · <span class="gl-key nv-eta">ETA</span> = เวลาถึง</span></summary>
     <div class="gl-grid"><div class="gl-i gl-in gg-alt"><b>ALT</b><span>ความสูงบิน (ft)</span></div><div class="gl-i gl-in gg-wind"><b>W/D</b><span>ลมพัดมาจาก (°T)</span></div><div class="gl-i gl-in gg-wind"><b>W/V</b><span>ความเร็วลม (kt)</span></div><div class="gl-i gl-in gg-wind"><b>Temp</b><span>อุณหภูมิ (°C) ใช้หา TAS</span></div><div class="gl-i gl-in gg-spd"><b>IAS</b><span>ความเร็วหน้าปัด (kt)</span></div><div class="gl-i gl-calc gg-spd"><b>TAS</b><span>ความเร็วจริง = IAS ปรับความสูง/อุณหภูมิ</span></div><div class="gl-i gl-calc gg-hdg"><b>TC</b><span>ทิศเส้นทาง (°T)</span></div><div class="gl-i gl-calc gg-hdg"><b>WCA</b><span>มุมแก้ลม (+ขวา −ซ้าย)</span></div><div class="gl-i gl-calc gg-hdg"><b>TH</b><span>TC + WCA</span></div><div class="gl-i gl-calc gg-hdg"><b>Var</b><span>ค่าแม่เหล็ก (W+ E−)</span></div><div class="gl-i gl-mh gg-mh"><b>MH</b><span>TH + Var ← heading ที่ถือ</span></div><div class="gl-i gl-in gg-hdg"><b>Dev</b><span>ค่าคลาดเข็มทิศเครื่อง</span></div><div class="gl-i gl-calc gg-hdg"><b>CH</b><span>MH + Dev</span></div><div class="gl-i gl-calc gg-dist"><b>Dist</b><span>ระยะขานี้ (NM)</span></div><div class="gl-i gl-calc gg-dist"><b>Rem</b><span>ระยะเหลือถึงปลายทาง</span></div><div class="gl-i gl-calc gg-spd"><b>GS</b><span>ความเร็วเทียบพื้น (kt)</span></div><div class="gl-i gl-calc gg-time"><b>ETE</b><span>เวลาบินขานี้</span></div><div class="gl-i gl-eta gg-time"><b>ETA</b><span>เวลาถึงจุดนี้</span></div><div class="gl-i gl-in gg-time"><b>ATE</b><span>เวลาจริง (กรอกเอง)</span></div><div class="gl-i gl-calc gg-fuel"><b>Fuel leg</b><span>น้ำมันที่ใช้ขานี้ (lb)</span></div><div class="gl-i gl-calc gg-fuel"><b>Fuel rem</b><span>น้ำมันเหลือที่จุดนี้</span></div><div class="gl-i gl-in gg-fuel"><b>Fuel act</b><span>น้ำมันเหลือจริง (กรอกเอง)</span></div></div>
   </details>
   <div class="card section">
