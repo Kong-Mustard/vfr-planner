@@ -9025,6 +9025,8 @@ body.ks-on{overflow:hidden}
 @media print{
   body.ks-printing>*:not(#ksPrint){display:none!important}
   body.ks-printing #ksPrint{display:block!important}
+  body.ks-on:not(.ks-printing)>*{display:none!important}
+  body.ks-on:not(.ks-printing)::before{content:"กรุณาปิดหน้านี้ แล้วกดปุ่ม 🖨 พิมพ์ ใน Kneeboard Studio (หรือ Ctrl+P) — จะได้หน้า Kneeboard ตามขนาดกระดาษจริง";display:block;font:16pt sans-serif;padding:20mm}
   #ksPrint img{display:block;width:var(--ksw);height:var(--ksh);page-break-after:always;break-after:page}
   #ksPrint img:last-child{page-break-after:auto;break-after:auto}
 }
@@ -9032,6 +9034,7 @@ body.ks-on{overflow:hidden}
 .ks-ted-ed{background:#fff;color:#111;border:1px solid #475569;border-radius:8px;padding:8px 10px;min-height:70px;font:15px/1.6 var(--f-body,system-ui);outline:none;white-space:pre-wrap;word-break:break-word}
 .ks-ted-ed:focus{border-color:#3b82f6;box-shadow:0 0 0 2px rgba(59,130,246,.35)}
 .kchip{display:inline-flex;align-items:center;gap:3px;background:#dbeafe;color:#1e3a8a;border:1px solid #93c5fd;border-radius:6px;padding:0 3px 0 6px;margin:0 1px;line-height:1.35;white-space:nowrap;cursor:default;user-select:none}
+.ks-tbl .kchip{display:inline;white-space:normal;padding:0 2px 0 3px;font-size:inherit;line-height:inherit}.ks-tbl .kchip i{font-size:.8em}
 .kchip i{font-style:normal;font-size:11px;color:#1d4ed8;cursor:pointer;padding:0 3px;border-radius:4px}.kchip i:hover{background:#bfdbfe}.kchip.demo{padding:0 6px}
 .ks-ted{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(460px,94vw);max-height:calc(100vh - 140px);overflow:auto;z-index:6150;background:#151c2a;border:1px solid #3a465c;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:10px 12px;-webkit-user-select:none;user-select:none}
 .ks-ted-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.ks-ted-h small{color:#94a3b8}
@@ -9525,12 +9528,16 @@ function tedKey(e){const k=e.key;if(k==="Escape"){e.preventDefault();tedClose();
 function startEdit(o,initial){if(tedNeed(o))return tedOpen(o,initial);finishEdit();SEL=[o.id];_editSnap=JSON.stringify(D);EDIT={id:o.id};const el=ELS.get(o.id);el.classList.add("editing");
   const tmp=Object.assign({},o,{sep:0});el.innerHTML=boxInner(tmp,true);const tx=el.querySelector(".ks-txt"),inn=tx.querySelector(".ks-in");inn.contentEditable="true";if(o.sep)tx.style.inset=(o.pad||0)+"mm";
   inn.focus();const rg=document.createRange();rg.selectNodeContents(inn);rg.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(rg);if(initial!=null){document.execCommand("insertText",false,initial)}renderSel();renderSide()}
-function startCell(o,r,c,initial){finishEdit();_editSnap=JSON.stringify(D);EDIT={id:o.id,r,c};const el=ELS.get(o.id);el._sig="";el.innerHTML=tableInner(o,true);el.classList.add("editing");
-  const td=el.querySelector(`td[data-r="${r}"][data-c="${c}"]`);if(!td){EDIT=null;return}const dv=td.firstChild;dv.style.maxHeight="none";td.contentEditable="true";td.focus();
-  const rg=document.createRange();rg.selectNodeContents(td);const s=getSelection();s.removeAllRanges();s.addRange(rg);if(initial!=null)document.execCommand("insertText",false,initial)}
+/* v272: แก้ช่องตาราง — ทั้งตารางยังแสดงค่าจริง ช่องที่แก้แสดงค่าจากเส้นทางเป็นชิปสีฟ้า (เหมือนกล่องข้อความ) ไม่โชว์ {wp1.name} */
+function chipWire(ed){ed.addEventListener("pointerdown",e=>{const x=e.target.closest(".kchip [data-x]");if(x){e.preventDefault();e.stopPropagation();x.closest(".kchip").remove()}},true);
+  ed._t0=Date.now();ed.addEventListener("dblclick",e=>{const c=e.target.closest(".kchip");if(!c||Date.now()-ed._t0<700)return; /* ดับเบิลคลิกที่ใช้เปิดช่องแก้ ไม่นับ */e.preventDefault();e.stopPropagation();const t=document.createTextNode(c.firstChild?c.firstChild.textContent:"");c.replaceWith(t);const rg=document.createRange();rg.selectNodeContents(t);const sl=getSelection();sl.removeAllRanges();sl.addRange(rg)})}
+function chipUnwrap(ed){ed.querySelectorAll(".kchip").forEach(x=>x.replaceWith(document.createTextNode(`{${x.dataset.t}}`)))}
+function startCell(o,r,c,initial){finishEdit();_editSnap=JSON.stringify(D);EDIT={id:o.id,r,c};const el=ELS.get(o.id);el._sig="";el.innerHTML=tableInner(o);el.classList.add("editing");
+  const td=el.querySelector(`td[data-r="${r}"][data-c="${c}"]`);if(!td){EDIT=null;return}const dv=td.firstChild;dv.style.maxHeight="none";dv.innerHTML=tedToEd(E(o.c[r][c].v||""),bindOf(o));td.contentEditable="true";chipWire(td);td.focus();
+  const rg=document.createRange();rg.selectNodeContents(dv);if(initial==null)rg.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(rg);if(initial!=null)document.execCommand("insertText",false,initial)}
 function finishEdit(cancel){if(!EDIT)return;const ed=EDIT;EDIT=null;const o=byId(ed.id),el=ELS.get(ed.id);if(el){el.classList.remove("editing");el._sig=""}
   if(o&&!cancel){if(o.t==="box"){const inn=el&&el.querySelector(".ks-in");if(inn)o.html=clean(inn.innerHTML.replace(/<div><br><\/div>/g,"<br>"))}
-    else if(o.t==="table"){const td=el&&el.querySelector(`td[data-r="${ed.r}"][data-c="${ed.c}"]`);if(td){const v=td.innerText.replace(/\n$/,"");o.c[ed.r][ed.c].v=v}}}
+    else if(o.t==="table"){const td=el&&el.querySelector(`td[data-r="${ed.r}"][data-c="${ed.c}"]`);if(td){chipUnwrap(td);const v=td.innerText.replace(/\n$/,"");o.c[ed.r][ed.c].v=v}}}
   if(_editSnap&&_editSnap!==JSON.stringify(D)){HIST.push(_editSnap);FUT=[]}_editSnap=null;try{getSelection().removeAllRanges()}catch(_){}
   if(R.page){renderPage();renderSide();renderTop();save()}}
 
@@ -9750,55 +9757,262 @@ function pathPts(sh,w,h){const p=shapePath(sh,w,h,0);if(!p||/[ACQSTacqst]/.test(
     if(cmd==="M"||cmd==="L"){x=+tk[i];y=+tk[i+1];i+=2;pts.push({x,y})}else if(cmd==="H"){x=+tk[i];i++;pts.push({x,y})}else if(cmd==="V"){y=+tk[i];i++;pts.push({x,y})}else i++}return pts.length>2?pts:null}
 async function ksPagesRendered(fn){const keep={PG,SEL:SEL.slice(),CSEL};try{for(let i=0;i<D.pages.length;i++){PG=i;SEL=[];CSEL=null;renderPage();await mapsWait();await new Promise(r=>setTimeout(r,150));await fn(D.pages[i],i)}}
   finally{PG=keep.PG;SEL=keep.SEL;CSEL=keep.CSEL;full()}}
-async function frameImg(o){const el=ELS.get(o.id);if(!el)return null;await libs();const W=Math.round(o.w*K),H=Math.round(o.h*K);const opt={pixelRatio:3,backgroundColor:"#fff",skipFonts:true,cacheBust:false,width:W,height:H,style:{transform:"none",outline:"none"},
-    imagePlaceholder:"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==",filter:n=>!(n.classList&&(n.classList.contains("ks-mapbar")||n.classList.contains("sch-tb")))};
+async function frameImg(o,baseOnly){const el=ELS.get(o.id);if(!el)return null;await libs();const W=Math.round(o.w*K),H=Math.round(o.h*K);const opt={pixelRatio:3,backgroundColor:"#fff",skipFonts:true,cacheBust:false,width:W,height:H,style:{transform:"none",outline:"none"},
+    imagePlaceholder:"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==",filter:n=>!(n.classList&&(n.classList.contains("ks-mapbar")||n.classList.contains("sch-tb")||(baseOnly&&["leaflet-overlay-pane","leaflet-marker-pane","leaflet-tooltip-pane","leaflet-shadow-pane","leaflet-popup-pane","pv-schl","pv-sch","ks-schbox"].some(c=>n.classList.contains(c)))))};
   try{await htmlToImage.toPng(el,opt);return await htmlToImage.toPng(el,opt)}catch(e){er(e,"frameImg");return null}}
 function imgData(o){const el=ELS.get(o.id),im=el&&el.querySelector("img");if(!im||!im.naturalWidth)return null;try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);return c.toDataURL("image/png")}catch(e){return null}}
-async function ksPptx(){finishEdit();mapEdEnd();busy("⏳ กำลังสร้าง PowerPoint…");try{await loadLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js","PptxGenJS");
-    const px=new PptxGenJS();px.defineLayout({name:"KS",width:IN(D.w),height:IN(D.h)});px.layout="KS";const FF=typeof XP_FONT!=="undefined"?XP_FONT:"Arial";
-    const lineO=(st,sw,sd)=>({color:HX(st),width:PTW(sw||.3),dashType:sd==="dash"?"dash":sd==="dot"?"sysDot":sd==="dashdot"?"dashDot":"solid"});
-    await ksPagesRendered(async(pg,pi)=>{busy(`⏳ กำลังสร้าง PowerPoint… หน้า ${pi+1}/${D.pages.length}`);const sl=px.addSlide();sl.background={color:HX(pg.bg||"#ffffff")};
-      for(const o of pg.objs){if(o.hide)continue;const g={x:IN(o.x),y:IN(o.y),w:IN(o.w),h:IN(o.h)};
-        if(o.pin&&o.pin.ld){const q=leadPts(o,pg);if(q){const x=Math.min(q.a.x,q.b.x),y=Math.min(q.a.y,q.b.y);sl.addShape(px.ShapeType.line,{x:IN(x),y:IN(y),w:Math.max(IN(Math.abs(q.b.x-q.a.x)),.001),h:Math.max(IN(Math.abs(q.b.y-q.a.y)),.001),flipH:(q.b.x-q.a.x)*(q.b.y-q.a.y)<0,line:lineO(o.pin.lc,o.pin.lw,o.pin.lsd)})}}
-        if(o.t==="map"){const im=await frameImg(o);if(im)sl.addImage({data:im,...g});continue}
-        if(o.t==="img"){const im=imgData(o);if(im)sl.addImage({data:im,...g,rotate:o.r||0});continue}
-        if(o.t==="line"){const x=Math.min(o.x1,o.x2),y=Math.min(o.y1,o.y2);const fl=(o.x2-o.x1)*(o.y2-o.y1)<0,rev=fl?o.x1>o.x2:o.x1>o.x2||o.y1>o.y2;const L0=lineO(o.st,o.sw,o.sd);const ar=v=>v&&v!=="none"?(v==="dot"?"oval":"triangle"):undefined;
-          if(ar(o.a1))L0[rev?"endArrowType":"beginArrowType"]=ar(o.a1);if(ar(o.a2))L0[rev?"beginArrowType":"endArrowType"]=ar(o.a2);
-          sl.addShape(px.ShapeType.line,{x:IN(x),y:IN(y),w:Math.max(IN(Math.abs(o.x2-o.x1)),.001),h:Math.max(IN(Math.abs(o.y2-o.y1)),.001),flipH:fl,line:L0});continue}
-        if(o.t==="table"){const cv=cover(o),rows=o.c.map((row,r)=>row.map((c,ci)=>cv[r][ci]?null:{text:cellTxt(o,c),options:{fill:c.bg||o.bg?{color:HX(c.bg||o.bg)}:undefined,color:HX(c.fc||o.fc||"#111111"),bold:!!c.b,italic:!!c.i,fontSize:c.fs||o.fs,align:c.al||o.al||"center",valign:"middle",colspan:Math.min(c.cs||1,o.cw.length-ci)>1?Math.min(c.cs||1,o.cw.length-ci):undefined,rowspan:(c.rs||1)>1?c.rs:undefined}}).filter(Boolean));
-          sl.addTable(rows,{x:g.x,y:g.y,colW:o.cw.map(f=>IN(f*o.w)),rowH:o.rh.map(f=>IN(f*o.h)),fontFace:FF,margin:.02,border:{type:o.sw?"solid":"none",pt:PTW(o.sw||.2),color:HX(o.st||"#111111")}});continue}
-        if(o.t==="box"&&["north","scale"].includes(o.shape)){const im=await frameImg(o);if(im)sl.addImage({data:im,...g,rotate:o.r||0});continue}
-        if(o.t==="box"){const T=oTxt(o),sh=o.shape||"rect",fill=o.fill&&o.shape!=="none"?{color:HX(o.fill),transparency:Math.round((1-(o.fo??1))*100)}:{type:"none"},ln=o.st&&o.sw&&o.shape!=="none"?lineO(o.st,o.sw,o.sd):{type:"none"};
-          const tO={...g,rotate:o.r||0,fontFace:o.ff||FF,fontSize:o.fs||FS0,color:HX(o.fc||"#111111"),bold:!!o.b,italic:!!o.i,underline:o.u?{style:"sng"}:undefined,align:o.al||"center",valign:o.va==="top"?"top":o.va==="bottom"?"bottom":"middle",margin:(o.pad||0)*2.835,fill,line:ln};
-          const basic={rect:px.ShapeType.rect,round:px.ShapeType.roundRect,ellipse:px.ShapeType.ellipse,circle:px.ShapeType.ellipse,none:px.ShapeType.rect}[sh];
-          if(basic){sl.addText(T,{...tO,shape:basic,rectRadius:sh==="round"?IN(o.rad||1.5):undefined});continue}
-          const pts=pathPts(sh,o.w,o.h);if(pts){sl.addShape(px.ShapeType.custGeom,{...g,rotate:o.r||0,fill,line:ln,points:pts.map(q=>q.close?{close:true}:{x:IN(q.x),y:IN(q.y)})});sl.addText(T,{...tO,fill:{type:"none"},line:{type:"none"}})}
-          else sl.addText(T,{...tO,shape:px.ShapeType.rect})}}});
-    const b=await px.write({outputType:"blob"});await share(b,fname("pptx"),"application/vnd.openxmlformats-officedocument.presentationml.presentation");toast("ส่งออก PowerPoint แล้ว — แผนที่เป็นภาพ ข้อความ/ตารางแก้ได้")}
+/* ===== v272 ส่งออก PowerPoint / Excel / Word — หน้าตาเหมือนหน้า Studio และแก้ได้ทุกชิ้น =====
+   1) แปลงหน้าเป็น "ฉาก" หน่วย mm: เส้น/วงกลม/กล่อง/ข้อความ/ตาราง/ภาพ (อ่านจากหน้าที่แสดงจริง รวมแทร็กย่อ/ป้ายบนแผนที่)
+   2) แต่ละโปรแกรมสร้างของจริงตามฉากเดียวกัน → 3 ไฟล์หน้าตาเหมือนกัน
+   พื้นแผนที่ดาวเทียม/แผนที่ทหาร เป็นภาพ (วาดเป็นเส้นไม่ได้) แต่ทุกอย่างที่วางทับแก้ได้ */
+const KX_FONT="Leelawadee UI";
+const kxX=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
+function kxFont(ff){const f=String(ff||"").split(",").map(s=>s.trim().replace(/^["']|["']$/g,"")).find(s=>s&&!/^(var\(|inherit|initial|system-ui|-apple-system|sans-serif|serif|monospace|ui-monospace|Menlo|Inter|Noto Sans Thai|BlinkMacSystemFont)/i.test(s));return f||KX_FONT}
+function kxCol(c){if(!c)return null;c=String(c).trim();if(!c||c==="transparent"||c==="none")return null;let m=/^#([0-9a-f]{3,8})$/i.exec(c);
+  if(m){let h=m[1];if(h.length<6)h=h.split("").map(x=>x+x).join("");const a=h.length===8?parseInt(h.slice(6),16)/255:1;return a<.03?null:{h:h.slice(0,6).toUpperCase(),a}}
+  m=/^rgba?\(([^)]+)\)/.exec(c);if(m){const p=m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);const a=p.length>3?p[3]:1;if(!(a>=.03))return null;return{h:p.slice(0,3).map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase(),a}}
+  if(/^[a-z]+$/i.test(c)){const d=document.createElement("i");d.style.color=c;document.body.appendChild(d);const r=getComputedStyle(d).color;d.remove();return /^rgb/.test(r)?kxCol(r):null}return null}
+function kxAcc(el){let m=new DOMMatrix();for(let n=el;n&&n.nodeType===1&&n!==document.documentElement;n=n.parentElement){const t=getComputedStyle(n).transform;if(t&&t!=="none")try{m=new DOMMatrix(t).multiply(m)}catch(_){}}return m}
+function kxGeo(el,S){const r=el.getBoundingClientRect(),m=kxAcc(el),sc=Math.hypot(m.a,m.b)||1,ang=Math.atan2(m.b,m.a)*180/Math.PI,c=S.mm((r.left+r.right)/2,(r.top+r.bottom)/2);
+  const w=(el.offsetWidth||r.width/sc)*sc*S.k,h=(el.offsetHeight||r.height/sc)*sc*S.k;let rr=Math.round(((ang%360)+360)%360*10)/10;if(rr>359.9)rr=0;return{x:c.x-w/2,y:c.y-h/2,w,h,r:rr,sc:sc*S.k}}
+function kxIn(g,cl){if(!cl)return true;const cx=g.x+g.w/2,cy=g.y+g.h/2;return cx>=cl.x-.5&&cx<=cl.x+cl.w+.5&&cy>=cl.y-.5&&cy<=cl.y+cl.h+.5}
+/* ตัดเส้นให้อยู่ในกรอบ (Liang–Barsky) */
+function kxClip(pts,cl){if(!cl)return[pts];const out=[];let cur=[];const seg=(a,b)=>{let t0=0,t1=1;const dx=b.x-a.x,dy=b.y-a.y,p=[-dx,dx,-dy,dy],q=[a.x-cl.x,cl.x+cl.w-a.x,a.y-cl.y,cl.y+cl.h-a.y];
+    for(let i=0;i<4;i++){if(Math.abs(p[i])<1e-9){if(q[i]<0)return null}else{const t=q[i]/p[i];if(p[i]<0){if(t>t1)return null;if(t>t0)t0=t}else{if(t<t0)return null;if(t<t1)t1=t}}}return[{x:a.x+t0*dx,y:a.y+t0*dy},{x:a.x+t1*dx,y:a.y+t1*dy},t0>0,t1<1]};
+  const flush=()=>{if(cur.length>1)out.push(cur);cur=[]};
+  for(let i=0;i+1<pts.length;i++){const s=seg(pts[i],pts[i+1]);if(!s){flush();continue}if(!cur.length||s[2]){flush();cur=[s[0]]}cur.push(s[1]);if(s[3])flush()}
+  if(cur.length>1)out.push(cur);return out}
+/* ตัดรูปหลายเหลี่ยมให้อยู่ในกรอบ (Sutherland–Hodgman) */
+function kxClipPoly(a,cl){let P=a.slice();const E=[[p=>p.x>=cl.x,(p,q)=>{const t=(cl.x-p.x)/(q.x-p.x);return{x:cl.x,y:p.y+t*(q.y-p.y)}}],[p=>p.x<=cl.x+cl.w,(p,q)=>{const X=cl.x+cl.w,t=(X-p.x)/(q.x-p.x);return{x:X,y:p.y+t*(q.y-p.y)}}],
+    [p=>p.y>=cl.y,(p,q)=>{const t=(cl.y-p.y)/(q.y-p.y);return{x:p.x+t*(q.x-p.x),y:cl.y}}],[p=>p.y<=cl.y+cl.h,(p,q)=>{const Y=cl.y+cl.h,t=(Y-p.y)/(q.y-p.y);return{x:p.x+t*(q.x-p.x),y:Y}}]];
+  for(const[ins,cut]of E){const o=[];for(let i=0;i<P.length;i++){const c=P[i],pv=P[(i+P.length-1)%P.length];if(ins(c)){if(!ins(pv))o.push(cut(pv,c));o.push(c)}else if(ins(pv))o.push(cut(pv,c))}P=o;if(!P.length)break}return P}
+const kxInside=(a,cl)=>!cl||a.every(p=>p.x>=cl.x-.05&&p.x<=cl.x+cl.w+.05&&p.y>=cl.y-.05&&p.y<=cl.y+cl.h+.05);
+/* ใส่เส้น/รูปหลายเหลี่ยมลงฉาก โดยตัดส่วนที่เกินกรอบแผนที่ทิ้ง */
+function kxPushPoly(S,a,close,fill,st,sw,sd,cl){if(a.length<2)return;if(kxInside(a,cl)){S.items.push({k:"poly",pts:a.map(p=>({x:p.x,y:p.y})),close:close?1:0,fill:close?fill:null,st,sw,sd});return}
+  if(close&&fill){const q=kxClipPoly(a,cl);if(q.length>2)S.items.push({k:"poly",pts:q,close:1,fill,st:null,sw:0})}
+  if(st)kxClip(close?a.concat([a[0]]):a,cl).forEach(q=>{if(q.length>1)S.items.push({k:"poly",pts:q,st,sw,sd})})}
+const kxEll=(c,rx,ry,N=72)=>Array.from({length:N},(_,i)=>({x:c.x+rx*Math.cos(i/N*2*Math.PI),y:c.y+ry*Math.sin(i/N*2*Math.PI)}));
+function kxSvgDash(cs,sc,sw){const d=cs.strokeDasharray;if(!d||d==="none")return"";const v=parseFloat(d)*sc;return v<sw*1.8?"dot":"dash"}
+function kxPathSubs(d,P){const tk=String(d).match(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g)||[];const subs=[];let cur=null,cmd="",x=0,y=0,sx=0,sy=0,i=0;
+  const num=()=>+tk[i++];while(i<tk.length){if(/[A-Za-z]/.test(tk[i]))cmd=tk[i++];const rel=cmd===cmd.toLowerCase(),C=cmd.toUpperCase();
+    if(C==="Z"){if(cur){cur.close=1;subs.push(cur);cur=null}x=sx;y=sy;continue}
+    if(C==="M"){const a=num(),b=num();x=rel?x+a:a;y=rel?y+b:b;sx=x;sy=y;if(cur&&cur.length>1)subs.push(cur);cur=[P(x,y)];cmd=rel?"l":"L";continue}
+    if(C==="L"){const a=num(),b=num();x=rel?x+a:a;y=rel?y+b:b}else if(C==="H"){const a=num();x=rel?x+a:a}else if(C==="V"){const b=num();y=rel?y+b:b}
+    else return null; /* เส้นโค้ง — ให้ผู้เรียกใช้วิธีสุ่มจุดแทน */
+    if(!cur)cur=[P(sx,sy)];cur.push(P(x,y))}
+  if(cur&&cur.length>1)subs.push(cur);return subs}
+function kxSvg(n,cs,S,cl){const tag=n.tagName.toLowerCase();if(n.classList.contains("hit"))return;const M=n.getScreenCTM&&n.getScreenCTM();if(!M)return;
+  const P=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(M);return S.mm(p.x,p.y)},sc=Math.hypot(M.a,M.b)*S.k;
+  let st=cs.stroke&&cs.stroke!=="none"?kxCol(cs.stroke):null,fill=cs.fill&&cs.fill!=="none"&&!/^url/.test(cs.fill)?kxCol(cs.fill):null;const op=parseFloat(cs.opacity);
+  const fo=parseFloat(cs.fillOpacity),so=parseFloat(cs.strokeOpacity);if(fill&&fo<1)fill.a*=fo;if(st&&so<1)st.a*=so;if(op<1){if(fill)fill.a*=op;if(st)st.a*=op}
+  if(fill&&fill.a<.03)fill=null;if(st&&st.a<.03)st=null;const sw=st?(parseFloat(cs.strokeWidth)||1)*sc:0,sd=st?kxSvgDash(cs,sc,sw):"";
+  if(tag==="text"){const t=n.textContent.trim();if(!t)return;const b=n.getBoundingClientRect(),c=S.mm((b.left+b.right)/2,(b.top+b.bottom)/2),w=b.width*S.k,h=b.height*S.k;
+    S.items.push({k:"box",x:c.x-w/2,y:c.y-h/2,w,h,r:0,shape:"rect",t,one:1,fs:+(parseFloat(cs.fontSize)*sc*2.8346).toFixed(1),fc:(fill||{h:"111111"}).h,b:(parseInt(cs.fontWeight)||400)>=600,al:"center",va:"middle",ff:kxFont(cs.fontFamily),pad:0});return}
+  if(!st&&!fill)return;
+  if(tag==="circle"||tag==="ellipse"){const g=k=>+(n.getAttribute(k)||0),rx=tag==="circle"?g("r"):g("rx"),ry=tag==="circle"?g("r"):g("ry"),c=P(g("cx"),g("cy")),w=2*rx*sc,h=2*ry*sc;
+    const it={k:"box",x:c.x-w/2,y:c.y-h/2,w,h,r:0,shape:"ellipse",fill,st,sw,sd};if(kxInside([{x:it.x,y:it.y},{x:it.x+w,y:it.y+h}],cl))S.items.push(it);else kxPushPoly(S,kxEll(c,w/2,h/2),1,fill,st,sw,sd,cl);return}
+  if(tag==="rect"){const g=k=>+(n.getAttribute(k)||0),a=P(g("x"),g("y")),b=P(g("x")+g("width"),g("y")+g("height")),ang=Math.atan2(M.b,M.a)*180/Math.PI;const w=g("width")*sc,h=g("height")*sc,cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
+    const it={k:"box",x:cx-w/2,y:cy-h/2,w,h,r:((ang%360)+360)%360,shape:g("rx")>0?"round":"rect",rad:g("rx")*sc,fill,st,sw,sd};if(kxIn(it,cl))S.items.push(it);return}
+  let subs=null;
+  if(tag==="line"){const g=k=>+(n.getAttribute(k)||0);subs=[[P(g("x1"),g("y1")),P(g("x2"),g("y2"))]]}
+  else if(tag==="polyline"||tag==="polygon"){const v=(n.getAttribute("points")||"").trim().split(/[\s,]+/).map(Number),a=[];for(let i=0;i+1<v.length;i+=2)a.push(P(v[i],v[i+1]));if(tag==="polygon")a.close=1;subs=[a]}
+  else if(tag==="path"){const d=n.getAttribute("d")||"";
+    if(/[aA]/.test(d)&&!/[lLhHvVcCqQsStT]/.test(d.replace(/^[^aA]*/,""))){try{const bb=n.getBBox(),c=P(bb.x+bb.width/2,bb.y+bb.height/2),w=bb.width*sc,h=bb.height*sc;const it={k:"box",x:c.x-w/2,y:c.y-h/2,w,h,r:0,shape:"ellipse",fill,st,sw,sd};if(kxInside([{x:it.x,y:it.y},{x:it.x+w,y:it.y+h}],cl))S.items.push(it);else kxPushPoly(S,kxEll(c,w/2,h/2),1,fill,st,sw,sd,cl)}catch(_){}return}
+    subs=kxPathSubs(d,P);if(!subs){try{const L0=n.getTotalLength(),N=Math.min(400,Math.max(8,Math.ceil(L0/3))),a=[];for(let i=0;i<=N;i++){const p=n.getPointAtLength(L0*i/N);a.push(P(p.x,p.y))}if(/[zZ]\s*$/.test(d))a.close=1;subs=[a]}catch(_){return}}}
+  else return;
+  subs.forEach(a=>{if(a&&a.length>1)kxPushPoly(S,a,!!a.close,fill,st,sw,sd,cl)})}
+function kxTextOnly(n){if(!n.textContent.trim())return false;for(const d of n.querySelectorAll("*")){if(d instanceof SVGElement||/^(IMG|CANVAS|TABLE)$/.test(d.tagName)||d.classList.contains("fcard"))return false;const c=getComputedStyle(d);if(c.display==="none")continue;
+    if(c.position==="absolute"||c.position==="fixed")return false;if(kxCol(c.backgroundColor)||(parseFloat(c.borderTopWidth)&&kxCol(c.borderTopColor)))return false;if(c.transform&&c.transform!=="none"&&!/^matrix\(1, 0, 0, 1, /.test(c.transform))return false}return true}
+function kxTxt(n,cs,g,t,S){let e=n;const tw=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let tn;while((tn=tw.nextNode()))if(tn.textContent.trim()){e=tn.parentElement;break}
+  const c=getComputedStyle(e),m=kxAcc(e),mmpc=(Math.hypot(m.a,m.b)||1)*S.k;let al=cs.textAlign;if(/flex/.test(cs.display)&&cs.flexDirection!=="column")al=cs.justifyContent==="center"?"center":/end/.test(cs.justifyContent)?"right":al;
+  al=/center/.test(al)?"center":/right|end/.test(al)?"right":"left";const va=/flex/.test(cs.display)?(cs.flexDirection==="column"?cs.justifyContent:cs.alignItems):"";
+  const one=!/\n/.test(t)&&(c.whiteSpace==="nowrap"||cs.whiteSpace==="nowrap"||e.getClientRects().length<=1);
+  const glow=/rgba?\(255, 255, 255|#fff/i.test(c.textShadow||""),nw=c.whiteSpace==="nowrap"||cs.whiteSpace==="nowrap"||/pre(?!-wrap)/.test(c.whiteSpace);let lh=parseFloat(c.lineHeight)/parseFloat(c.fontSize);lh=lh>0?Math.max(1,Math.min(2.6,lh)):1.2;
+  return{t,one:one?1:0,nw:nw?1:0,lh:+lh.toFixed(2),fs:+(parseFloat(c.fontSize)*mmpc*2.8346).toFixed(1),fc:(kxCol(c.color)||{h:"111111"}).h,b:(parseInt(c.fontWeight)||400)>=600,i:c.fontStyle==="italic",al:one&&!kxCol(cs.backgroundColor)&&!(parseFloat(cs.borderTopWidth)>0)?"center":al,
+    va:/end/.test(va)?"bottom":/start/.test(va)?"top":"middle",ff:kxFont(c.fontFamily),pad:(parseFloat(cs.paddingLeft)||0)*g.sc,padY:(parseFloat(cs.paddingTop)||0)*g.sc,glow:glow?1:0}}
+function kxFcard(n,cs,S,cl){const g=kxGeo(n,S);if(!kxIn(g,cl))return;const rows=[],rh=[],lws=[],bc=kxCol(cs.borderTopColor)||{h:"111111",a:1},bw=(parseFloat(cs.borderTopWidth)||1)*g.sc;let lw=0,ic=null,isd="";
+  const cell=(el,x)=>{const c=getComputedStyle(el),m=kxAcc(el),mmpc=(Math.hypot(m.a,m.b)||1)*S.k;return{t:el.innerText.replace(/\u00a0/g," ").replace(/\s*\n\s*/g," ").trim(),fc:(kxCol(c.color)||{h:"111111"}).h,b:(parseInt(c.fontWeight)||400)>=600,fs:+(parseFloat(c.fontSize)*mmpc*2.8346).toFixed(1),ff:kxFont(c.fontFamily),...x}};
+  const h3=n.querySelector("h3");if(h3){rows.push([cell(h3,{cs:2,al:"left"}),{skip:1}]);rh.push(h3.getBoundingClientRect().height*S.k)}
+  n.querySelectorAll(".r").forEach(r=>{const b=r.querySelector("b"),s=r.querySelector("span");const rc=getComputedStyle(r);if(!ic&&parseFloat(rc.borderTopWidth)>0){ic=kxCol(rc.borderTopColor);isd=/dash/.test(rc.borderTopStyle)?"dash":/dot/.test(rc.borderTopStyle)?"dot":""}
+    rows.push([b?cell(b,{al:"left"}):{t:""},s?cell(s,{al:"right"}):{t:""}]);rh.push(r.getBoundingClientRect().height*S.k);if(b){const bw2=b.getBoundingClientRect().width*S.k;lw=Math.max(lw,bw2);lws.push(bw2)}});
+  if(!rows.length)return;const sum=rh.reduce((a,b)=>a+b,0)||1,k=g.h/sum,L=lws.sort((a,b)=>a-b),p75=L.length?L[Math.min(L.length-1,Math.floor(L.length*.75))]:lw,c0=Math.min(Math.max(p75+1.5,g.w*.22),g.w*.45);
+  S.items.push({k:"tbl",x:g.x,y:g.y,w:g.w,h:g.h,cols:[c0,g.w-c0],rows:rh.map(v=>v*k),cells:rows,bc,bw,bmode:"h",ic:ic||{h:"BFBFBF",a:1},isd,bg:kxCol(cs.backgroundColor)})}
+function kxPseudo(n,g,S,cl){["::before","::after"].forEach(ps=>{const pc=getComputedStyle(n,ps);if(!pc||pc.content==="none"||pc.content==="normal"||pc.display==="none")return;const bg=kxCol(pc.backgroundColor);if(!bg)return;
+    let w=parseFloat(pc.width),h=parseFloat(pc.height);if(!(w>0&&h>0))return;w*=g.sc;h*=g.sc;const cx=g.x+g.w/2,cy=g.y+g.h/2;const it={k:"box",x:cx-w/2,y:cy-h/2,w,h,r:g.r,fill:bg,shape:"rect"};
+    const cp=/polygon\(([^)]+)\)/.exec(pc.clipPath||"");if(cp){it.shape="path";it.pts=cp[1].split(",").map(s=>{const v=s.trim().split(/\s+/).map(parseFloat);return{x:v[0]/100*w,y:v[1]/100*h}})}
+    else{const rd=pc.borderTopLeftRadius||"";if(/%$/.test(rd)?parseFloat(rd)>=40:parseFloat(rd)*g.sc>=Math.min(w,h)/2*.9)it.shape="ellipse"}if(kxIn(it,cl))S.items.push(it)})}
+function kxWalk(n,S,cl){if(!n||n.nodeType!==1)return;const cs=getComputedStyle(n);if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0)return;const tag=n.tagName.toLowerCase(),cls=n.classList;
+  if(n instanceof SVGElement){if(tag==="svg"||tag==="g"||tag==="a"){[...n.children].forEach(c=>kxWalk(c,S,cl));return}if(tag==="defs"||tag==="clippath"||tag==="marker")return;kxSvg(n,cs,S,cl);return}
+  if(cls.contains("leaflet-tile-pane")||cls.contains("leaflet-control-container")||cls.contains("ks-mapbar")||cls.contains("sch-tb")||cls.contains("sch-hd")||cls.contains("ks-h"))return;
+  if(tag==="img"){const g=kxGeo(n,S);if(!kxIn(g,cl)||!n.naturalWidth)return;try{const c=document.createElement("canvas");c.width=n.naturalWidth;c.height=n.naturalHeight;c.getContext("2d").drawImage(n,0,0);S.items.push({k:"img",...g,data:c.toDataURL("image/png")})}catch(_){}return}
+  if(tag==="canvas"){const g=kxGeo(n,S);try{if(n.width&&n.height){const d=n.toDataURL("image/png");if(d.length>300)S.items.push({k:"img",...g,data:d})}}catch(_){}return}
+  if(cls.contains("fcard")){kxFcard(n,cs,S,cl);return}
+  const g=kxGeo(n,S),bg=kxCol(cs.backgroundColor),bw=parseFloat(cs.borderTopWidth)||0,bc=bw&&cs.borderTopStyle!=="none"?kxCol(cs.borderTopColor):null;
+  const rd=cs.borderTopLeftRadius||"",rmm=/%$/.test(rd)?0:(parseFloat(rd)||0)*g.sc;let shape="rect";if(/%$/.test(rd)?parseFloat(rd)>=40:rmm>=Math.min(g.w,g.h)/2*.9)shape="ellipse";else if(rmm>.3)shape="round";
+  const shp=(bg||bc)&&g.w>.2&&g.h>.2;
+  if(shp&&kxIn(g,cl)){const sh=/(rgba?\([^)]*\)|#[0-9a-f]+)\s+0px\s+0px\s+0px\s+([\d.]+)px/i.exec(cs.boxShadow||"");if(sh){const s=parseFloat(sh[2])*g.sc,c=kxCol(sh[1]);if(c)S.items.push({k:"box",x:g.x-s,y:g.y-s,w:g.w+2*s,h:g.h+2*s,r:g.r,shape,rad:rmm+s,fill:c})}}
+  const only=kxTextOnly(n),txt=only?n.innerText.replace(/\u00a0/g," ").replace(/[ \t]+\n/g,"\n").replace(/\n{2,}/g,"\n").trim():"";
+  if((shp||txt)&&kxIn(g,cl))S.items.push({k:"box",x:g.x,y:g.y,w:g.w,h:g.h,r:g.r,shape,rad:rmm,fill:bg,st:bc,sw:bc?bw*g.sc:0,sd:bc&&/dash/.test(cs.borderTopStyle)?"dash":bc&&/dot/.test(cs.borderTopStyle)?"dot":"",...(txt?kxTxt(n,cs,g,txt,S):{})});
+  kxPseudo(n,g,S,cl);if(only)return;[...n.children].forEach(c=>kxWalk(c,S,cl))}
+function kxTblObj(o){const cv=cover(o),n=o.cw.length,m=o.c.length;return{k:"tbl",x:o.x,y:o.y,w:o.w,h:o.h,cols:o.cw.map(f=>f*o.w),rows:o.rh.map(f=>f*o.h),bc:o.sw&&o.st?kxCol(o.st):null,bw:o.sw||0,bmode:"all",
+  cells:o.c.map((row,r)=>row.map((c,ci)=>cv[r][ci]?{skip:1}:{t:cellTxt(o,c).replace(/\u00a0/g," "),bg:kxCol(c.bg||o.bg),fc:(kxCol(c.fc||o.fc||"#111111")||{h:"111111"}).h,b:!!c.b,i:!!c.i,al:c.al||o.al||"center",fs:c.fs||o.fs||10,ff:o.ff?kxFont(o.ff):KX_FONT,cs:Math.max(1,Math.min(c.cs||1,n-ci)),rs:Math.max(1,Math.min(c.rs||1,m-r))}))}}
+/* เส้นขอบของช่องตาราง: คืน {t,r,b,l} แต่ละด้าน {c,w,d} หรือ null */
+function kxCellB(T,r,c,cs,rs){const nr=T.rows.length,nc=T.cols.length,out={c:T.bc,w:T.bw,d:""};if(!T.bc||!T.bw)return{t:null,r:null,b:null,l:null};
+  if(T.bmode!=="h")return{t:out,r:out,b:out,l:out};const inn={c:T.ic,w:Math.max(.1,T.bw*.4),d:T.isd};return{t:r===0?out:inn,b:r+rs>=nr?out:inn,l:c===0?out:null,r:c+cs>=nc?out:null}}
+async function kxScene(pg){const S={items:[]},pe=R.page,pr=pe.getBoundingClientRect();S.k=D.w/pr.width;S.mm=(x,y)=>({x:(x-pr.left)*S.k,y:(y-pr.top)*S.k});
+  const pbg=kxCol(pg.bg||"#ffffff");if(pbg&&pbg.h!=="FFFFFF")S.items.push({k:"box",x:0,y:0,w:D.w,h:D.h,r:0,shape:"rect",fill:pbg});
+  for(const o of pg.objs){if(o.hide)continue;const el=ELS.get(o.id);
+    if(o.pin&&o.pin.ld){const q=leadPts(o,pg);if(q)S.items.push({k:"poly",pts:[q.a,q.b],st:kxCol(o.pin.lc||"#111111"),sw:o.pin.lw||.8,sd:o.pin.lsd||""})}
+    if(o.t==="map"){const cl={x:o.x,y:o.y,w:o.w,h:o.h};
+      if(el&&el.querySelector(".leaflet-tile-pane img,.leaflet-tile-pane canvas")){const im=await frameImg(o,true);if(im)S.items.push({k:"img",...cl,r:0,data:im})}else S.items.push({k:"box",...cl,r:0,shape:"rect",fill:{h:"FFFFFF",a:1}});
+      if(el){const roots=el.querySelectorAll(".leaflet-overlay-pane,.leaflet-shadow-pane,.leaflet-marker-pane,.leaflet-tooltip-pane");if(roots.length)roots.forEach(r=>kxWalk(r,S,cl));else[...el.children].forEach(c=>kxWalk(c,S,cl))}
+      if(o.sw&&o.st)S.items.push({k:"box",...cl,r:0,shape:"rect",st:kxCol(o.st),sw:o.sw});continue}
+    if(o.t==="img"){const d=imgData(o);if(d)S.items.push({k:"img",x:o.x,y:o.y,w:o.w,h:o.h,r:o.r||0,data:d});continue}
+    if(o.t==="table"){S.items.push(kxTblObj(o));continue}
+    if(o.t==="line"){S.items.push({k:"poly",pts:[{x:o.x1,y:o.y1},{x:o.x2,y:o.y2}],st:kxCol(o.st||"#111111"),sw:o.sw||.8,sd:o.sd||"",a1:o.a1,a2:o.a2});continue}
+    if(o.t==="box"&&["north","scale"].includes(o.shape)){const n0=S.items.length;if(el)[...el.children].forEach(c=>kxWalk(c,S,null));if(S.items.length===n0){const d=await frameImg(o);if(d)S.items.push({k:"img",x:o.x,y:o.y,w:o.w,h:o.h,r:o.r||0,data:d})}continue}
+    if(o.t!=="box")continue;
+    const sh=o.shape||"rect",none=sh==="none";const it={k:"box",x:o.x,y:o.y,w:o.w,h:o.h,r:o.r||0,shape:none?"rect":({rect:"rect",round:"round",ellipse:"ellipse",circle:"ellipse"}[sh]||"path"),rad:o.rad||1.5,
+      fill:!none&&o.fill?kxCol(o.fill):null,st:!none&&o.st&&o.sw?kxCol(o.st):null,sw:o.sw||0,sd:o.sd||""};if(it.fill&&o.fo!=null)it.fill.a*=o.fo;
+    if(it.shape==="path"){const p=pathPts(sh,o.w,o.h);if(p)it.pts=p.filter(q=>!q.close);else it.shape="rect"}
+    const TS={fs:o.fs||FS0,fc:(kxCol(o.fc||"#111111")||{h:"111111"}).h,b:!!o.b,i:!!o.i,u:!!o.u,ff:o.ff?kxFont(o.ff):KX_FONT};
+    if(o.sep&&el){S.items.push(it);const lns=[...el.querySelectorAll(".ks-ln")];lns.forEach((l,i)=>{const g=kxGeo(l,S),t=l.innerText.replace(/\u00a0/g," ").trim();
+        if(i<lns.length-1&&it.st){const a=g.r*Math.PI/180,cx=g.x+g.w/2,cy=g.y+g.h/2,P=(dx,dy)=>({x:cx+dx*Math.cos(a)-dy*Math.sin(a),y:cy+dx*Math.sin(a)+dy*Math.cos(a)});S.items.push({k:"poly",pts:[P(-g.w/2,g.h/2),P(g.w/2,g.h/2)],st:it.st,sw:it.sw,sd:""})}
+        if(t)S.items.push({k:"box",...g,shape:"rect",t,one:1,al:o.al||"center",va:"middle",pad:0,...TS})});continue}
+    const T=oTxt(o);if(T.trim())Object.assign(it,{t:T,al:o.al||"center",va:o.va==="top"?"top":o.va==="bottom"?"bottom":"middle",pad:o.pad||0,padY:sh==="dog"?o.h*.17:(o.pad||0),...TS});S.items.push(it)}
+  return S.items}
+async function kxScenes(){const out=[];await ksPagesRendered(async(pg,pi)=>{busy(`⏳ กำลังอ่านหน้า ${pi+1}/${D.pages.length}…`);out.push(await kxScene(pg))});return out}
+
+/* ---------- DrawingML กลาง (Word/Excel ใช้ร่วมกัน) ---------- */
+const kxE=mm=>Math.round(mm*36000);
+const kxFill=c=>c?`<a:solidFill><a:srgbClr val="${c.h}">${c.a<.999?`<a:alpha val="${Math.round(c.a*100000)}"/>`:""}</a:srgbClr></a:solidFill>`:"<a:noFill/>";
+function kxLn(c,sw,sd,a1,a2){if(!c||!sw)return"<a:ln><a:noFill/></a:ln>";const hd=v=>v&&v!=="none"?(v==="dot"?"oval":v==="bar"?"none":"triangle"):"";
+  return`<a:ln w="${Math.max(3175,Math.round(sw*36000))}" cap="rnd">${kxFill(c)}${/^(dash|dot|dashdot)$/.test(sd||"")?`<a:prstDash val="${sd==="dot"?"sysDot":sd==="dashdot"?"dashDot":"dash"}"/>`:""}<a:round/>${hd(a1)?`<a:headEnd type="${hd(a1)}"/>`:""}${hd(a2)?`<a:tailEnd type="${hd(a2)}"/>`:""}</a:ln>`}
+function kxCust(pts,W,H,close){return`<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst><a:path w="${W}" h="${H}"${close?"":' fill="none"'}>${pts.map((p,i)=>i?`<a:lnTo><a:pt x="${p[0]}" y="${p[1]}"/></a:lnTo>`:`<a:moveTo><a:pt x="${p[0]}" y="${p[1]}"/></a:moveTo>`).join("")}${close?"<a:close/>":""}</a:path></a:pathLst></a:custGeom>`}
+/* คืน {x,y,w,h (mm), sp: เนื้อ spPr} */
+function kxSpPr(it){if(it.k==="poly"){const xs=it.pts.map(p=>p.x),ys=it.pts.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,W=Math.max(1,kxE(w)),H=Math.max(1,kxE(h));
+    return{x,y,w,h,sp:`<a:xfrm><a:off x="${kxE(x)}" y="${kxE(y)}"/><a:ext cx="${W}" cy="${H}"/></a:xfrm>${kxCust(it.pts.map(p=>[kxE(p.x-x),kxE(p.y-y)]),W,H,!!it.close)}${it.close?kxFill(it.fill):"<a:noFill/>"}${kxLn(it.st,it.sw,it.sd,it.a1,it.a2)}`}}
+  const W=Math.max(1,kxE(it.w)),H=Math.max(1,kxE(it.h));let g;
+  if(it.shape==="path"&&it.pts)g=kxCust(it.pts.map(p=>[kxE(p.x),kxE(p.y)]),W,H,true);
+  else g=`<a:prstGeom prst="${{ellipse:"ellipse",round:"roundRect"}[it.shape]||"rect"}"><a:avLst>${it.shape==="round"?`<a:gd name="adj" fmla="val ${Math.round(Math.min(50000,(it.rad||1.5)/Math.max(.1,Math.min(it.w,it.h))*100000))}"/>`:""}</a:avLst></a:prstGeom>`;
+  return{x:it.x,y:it.y,w:it.w,h:it.h,sp:`<a:xfrm${it.r?` rot="${Math.round(it.r*60000)}"`:""}><a:off x="${kxE(it.x)}" y="${kxE(it.y)}"/><a:ext cx="${W}" cy="${H}"/></a:xfrm>${g}${kxFill(it.fill)}${kxLn(it.st,it.sw,it.sd)}`}}
+const kxAnch=it=>it.va==="top"?"t":it.va==="bottom"?"b":"ctr",kxAlg=a=>a==="left"?"l":a==="right"?"r":"ctr";
+function kxIns(it){const px=kxE(Math.max(0,(it.one||it.nw)&&it.al==="center"?Math.min(it.pad||0,1):it.pad||0)),py=kxE(Math.max(0,it.padY!=null?it.padY:it.pad||0));return`lIns="${px}" tIns="${py}" rIns="${px}" bIns="${py}"`}
+const kxGlowA=`<a:effectLst><a:glow rad="38100"><a:srgbClr val="FFFFFF"><a:alpha val="85000"/></a:srgbClr></a:glow></a:effectLst>`;
+/* ข้อความ Excel (DrawingML) */
+function kxTxXl(it){const F=kxX(it.ff||KX_FONT),sz=Math.round((it.fs||10)*100);return`<xdr:txBody><a:bodyPr vertOverflow="overflow" horzOverflow="overflow" wrap="${it.one||it.nw?"none":"square"}" ${kxIns(it)} anchor="${kxAnch(it)}" rtlCol="0"><a:noAutofit/></a:bodyPr><a:lstStyle/>`+
+  String(it.t).split("\n").map(l=>`<a:p><a:pPr algn="${kxAlg(it.al)}">${it.lh>1.25?`<a:lnSpc><a:spcPct val="${Math.round(it.lh/1.2*100000)}"/></a:lnSpc>`:""}</a:pPr>${l?`<a:r><a:rPr lang="th-TH" sz="${sz}" b="${it.b?1:0}" i="${it.i?1:0}"${it.u?' u="sng"':""}>${kxFill({h:it.fc||"111111",a:1})}${it.glow?kxGlowA:""}<a:latin typeface="${F}"/><a:cs typeface="${F}"/></a:rPr><a:t>${kxX(l)}</a:t></a:r>`:""}<a:endParaRPr lang="th-TH" sz="${sz}"/></a:p>`).join("")+`</xdr:txBody>`}
+/* ข้อความ Word */
+function kxRunW(t,it){const F=kxX(it.ff||KX_FONT),sz=Math.round((it.fs||10)*2);return`<w:r><w:rPr><w:rFonts w:ascii="${F}" w:hAnsi="${F}" w:cs="${F}" w:eastAsia="${F}"/>${it.b?"<w:b/><w:bCs/>":""}${it.i?"<w:i/><w:iCs/>":""}${it.u?'<w:u w:val="single"/>':""}<w:color w:val="${it.fc||"111111"}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${kxX(t)}</w:t></w:r>`}
+function kxTxW(it){return`<wps:txbx><w:txbxContent>${String(it.t).split("\n").map(l=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${Math.round(240*Math.max(1,(it.lh||1.2)/1.2))}" w:lineRule="auto"/><w:jc w:val="${it.al==="left"?"left":it.al==="right"?"right":"center"}"/></w:pPr>${l?kxRunW(l,it):""}</w:p>`).join("")}</w:txbxContent></wps:txbx>`+
+   `<wps:bodyPr rot="0" vert="horz" wrap="${it.one||it.nw?"none":"square"}" ${kxIns(it)} anchor="${kxAnch(it)}" anchorCtr="0"><a:noAutofit/></wps:bodyPr>`}
+function kxAnchorW(it,id,z,behind){const s=kxSpPr(it),tx=it.t&&it.k==="box";
+  return`<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="${z}" behindDoc="${behind?1:0}" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>${kxE(s.x)}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>${kxE(s.y)}</wp:posOffset></wp:positionV>`+
+    `<wp:extent cx="${Math.max(1,kxE(s.w))}" cy="${Math.max(1,kxE(s.h))}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="${id}" name="${tx?"ข้อความ":it.k==="poly"?"เส้น":"รูปทรง"} ${id}"/><wp:cNvGraphicFramePr/>`+
+    `<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp><wps:cNvSpPr${tx?' txBox="1"':""}/><wps:spPr>${s.sp.replace(/<a:off x="\d+" y="\d+"\/>/,'<a:off x="0" y="0"/>')}</wps:spPr>`+
+    `${tx?kxTxW(it):'<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr" anchorCtr="0"><a:noAutofit/></wps:bodyPr>'}</wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>`}
+function kxAnchorXl(it,id){const s=kxSpPr(it),tx=it.t&&it.k==="box";let ax=s.x,ay=s.y,aw=s.w,ah=s.h;const rr=((it.r||0)%180+180)%180;
+  if(it.k==="box"&&rr>=45&&rr<135){ax=s.x+s.w/2-s.h/2;ay=s.y+s.h/2-s.w/2;aw=s.h;ah=s.w} /* Excel เก็บกรอบของรูปที่หมุน 45–135° แบบสลับกว้าง/สูง */
+  return`<xdr:absoluteAnchor><xdr:pos x="${kxE(ax)}" y="${kxE(ay)}"/><xdr:ext cx="${Math.max(1,kxE(aw))}" cy="${Math.max(1,kxE(ah))}"/><xdr:sp macro="" textlink=""><xdr:nvSpPr><xdr:cNvPr id="${id}" name="${tx?"ข้อความ":it.k==="poly"?"เส้น":"รูปทรง"} ${id}"/><xdr:cNvSpPr${tx?' txBox="1"':""}/></xdr:nvSpPr><xdr:spPr>${s.sp}</xdr:spPr>`+
+    `${tx?kxTxXl(it):""}</xdr:sp><xdr:clientData/></xdr:absoluteAnchor>`}
+const kxRect=it=>it.k==="poly"?(()=>{const xs=it.pts.map(p=>p.x),ys=it.pts.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)}})():it;
+const kxOver=(a,b)=>a.x<b.x+b.w-.2&&a.x+a.w>b.x+.2&&a.y<b.y+b.h-.2&&a.y+a.h>b.y+.2;
+/* ตารางที่ทับกัน (ใส่เป็นช่องเซลล์พร้อมกันไม่ได้) → แตกเป็นกล่องข้อความ */
+function kxTblShapes(T){const out=[];let y=T.y;T.rows.forEach((rh,r)=>{let x=T.x;T.cols.forEach((cw,c)=>{const ce=T.cells[r][c];if(ce&&!ce.skip){const w=T.cols.slice(c,c+ce.cs||c+1).reduce((a,b)=>a+b,0),h=T.rows.slice(r,r+(ce.rs||1)).reduce((a,b)=>a+b,0);
+      out.push({k:"box",x,y,w,h,r:0,shape:"rect",fill:ce.bg||T.bg||null,st:T.bc,sw:T.bw,t:ce.t,fs:ce.fs,fc:ce.fc,b:ce.b,i:ce.i,al:ce.al,va:"middle",ff:ce.ff||KX_FONT,pad:.6,padY:.2})}x+=cw});y+=rh});return out}
+
+/* ---------- PowerPoint ---------- */
+async function ksPptx(){finishEdit();mapEdEnd();busy("⏳ กำลังสร้าง PowerPoint…");try{await loadLib("https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js","PptxGenJS");await libs();
+    const SC=await kxScenes(),px=new PptxGenJS();px.defineLayout({name:"KS",width:IN(D.w),height:IN(D.h)});px.layout="KS";
+    const col=c=>c?{color:c.h,transparency:Math.round((1-c.a)*100)}:{type:"none"};const dash=d=>d==="dot"?"sysDot":d==="dashdot"?"dashDot":d==="dash"?"dash":"solid";
+    const lin=(c,sw,sd,a1,a2)=>{if(!c||!sw)return{type:"none"};const L0={color:c.h,transparency:Math.round((1-c.a)*100),width:Math.max(.25,sw*2.835),dashType:dash(sd)};const ar=v=>v&&v!=="none"&&v!=="bar"?(v==="dot"?"oval":"triangle"):undefined;if(ar(a1))L0.beginArrowType=ar(a1);if(ar(a2))L0.endArrowType=ar(a2);return L0};
+    const runs=it=>{const L=String(it.t).split("\n");return L.map((l,i)=>({text:l,options:{breakLine:i<L.length-1}}))};
+    const tOpt=it=>({fontFace:it.ff||KX_FONT,fontSize:it.fs||10,color:it.fc||"111111",bold:!!it.b,italic:!!it.i,underline:it.u?{style:"sng"}:undefined,align:it.al||"center",valign:it.va||"middle",
+      margin:[Math.max(0,it.pad||0)*2.835,Math.max(0,it.pad||0)*2.835,Math.max(0,it.padY!=null?it.padY:it.pad||0)*2.835,Math.max(0,it.padY!=null?it.padY:it.pad||0)*2.835],wrap:!(it.one||it.nw),fit:"none",paraSpaceBefore:0,paraSpaceAfter:0,lineSpacingMultiple:Math.max(1,(it.lh||1.2)/1.2),
+      glow:it.glow?{size:3,opacity:.85,color:"FFFFFF"}:undefined});
+    SC.forEach(items=>{const sl=px.addSlide();sl.background={color:"FFFFFF"};
+      for(const it of items){
+        if(it.k==="img"){sl.addImage({data:it.data,x:IN(it.x),y:IN(it.y),w:IN(it.w),h:IN(it.h),rotate:it.r||0});continue}
+        if(it.k==="poly"){const r=kxRect(it),w=Math.max(r.w,.01),h=Math.max(r.h,.01);
+          sl.addShape(px.ShapeType.custGeom,{x:IN(r.x),y:IN(r.y),w:IN(w),h:IN(h),fill:it.close?col(it.fill):{type:"none"},line:lin(it.st,it.sw,it.sd,it.a1,it.a2),points:it.pts.map(p=>({x:IN(p.x-r.x),y:IN(p.y-r.y)})).concat(it.close?[{close:true}]:[])});continue}
+        if(it.k==="tbl"){const rows=it.cells.map((row,r)=>row.map((ce,c)=>{if(!ce||ce.skip)return null;const B=kxCellB(it,r,c,ce.cs||1,ce.rs||1),bd=s=>s?{type:s.d==="dash"||s.d==="dot"?"dash":"solid",pt:Math.max(.25,s.w*2.835),color:s.c.h}:{type:"none"};
+            return{text:ce.t||"",options:{fill:ce.bg||it.bg?{color:(ce.bg||it.bg).h}:undefined,color:ce.fc||"111111",bold:!!ce.b,italic:!!ce.i,fontSize:ce.fs||10,fontFace:ce.ff||KX_FONT,align:ce.al||"center",valign:"middle",
+              colspan:(ce.cs||1)>1?ce.cs:undefined,rowspan:(ce.rs||1)>1?ce.rs:undefined,border:[bd(B.t),bd(B.r),bd(B.b),bd(B.l)]}}}).filter(Boolean));
+          sl.addTable(rows,{x:IN(it.x),y:IN(it.y),colW:it.cols.map(IN),rowH:it.rows.map(IN),margin:[.6*2.835,.6*2.835,0,0],autoPage:false});continue}
+        const g={x:IN(it.x),y:IN(it.y),w:IN(Math.max(it.w,.05)),h:IN(Math.max(it.h,.05)),rotate:it.r||0},fill=col(it.fill),line=lin(it.st,it.sw,it.sd);
+        const basic={rect:px.ShapeType.rect,round:px.ShapeType.roundRect,ellipse:px.ShapeType.ellipse}[it.shape];
+        if(it.shape==="path"&&it.pts){sl.addShape(px.ShapeType.custGeom,{...g,fill,line,points:it.pts.map(p=>({x:IN(p.x),y:IN(p.y)})).concat([{close:true}])});if(it.t)sl.addText(runs(it),{...g,...tOpt(it)});continue}
+        const rr=it.shape==="round"?Math.min(.5,(it.rad||1.5)/Math.max(.1,Math.min(it.w,it.h))):undefined;
+        if(it.t)sl.addText(runs(it),{...g,...tOpt(it),shape:basic,fill,line,rectRadius:rr});else sl.addShape(basic,{...g,fill,line,rectRadius:rr})}});
+    const b=await px.write({outputType:"blob"});await share(b,fname("pptx"),"application/vnd.openxmlformats-officedocument.presentationml.presentation");toast("ส่งออก PowerPoint แล้ว — เส้น/จุด/ป้าย/ตาราง แก้ได้ทุกชิ้น")}
   catch(e){er(e,"pptx");toast("สร้าง PowerPoint ไม่ได้: "+(e.message||e)+" (ครั้งแรกต้องต่อเน็ต)")}finally{busy(null)}}
-async function ksXlsx(){finishEdit();busy("⏳ กำลังสร้าง Excel…");try{await loadScript("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");const wb=new ExcelJS.Workbook(),FF=typeof XP_FONT!=="undefined"?XP_FONT:"Arial",used=new Set();let n=0;
-    D.pages.forEach((pg,pi)=>pg.objs.forEach(o=>{if(o.t!=="table"||o.hide)return;let nm=(oName(o)||"ตาราง").replace(/[\\\/?*\[\]:]/g," ").slice(0,25).trim()||"ตาราง",k=nm,j=2;while(used.has(k))k=nm.slice(0,22)+" "+(j++);used.add(k);
-      const ws=wb.addWorksheet(k),cv=cover(o);o.cw.forEach((f,ci)=>{ws.getColumn(ci+1).width=Math.max(6,Math.round(f*o.w/2.1))});
-      o.c.forEach((row,r)=>{ws.getRow(r+1).height=Math.max(15,o.rh[r]*o.h*2.835);row.forEach((c,ci)=>{if(cv[r][ci])return;const cell=ws.getCell(r+1,ci+1);const t=cellTxt(o,c);cell.value=/^-?\d+(\.\d+)?$/.test(t.trim())&&!/^0\d/.test(t.trim())?+t:t;
-        cell.font={name:FF,size:Math.round((c.fs||o.fs)*1.25),bold:!!c.b,italic:!!c.i,color:{argb:"FF"+HX(c.fc||o.fc||"#111111")}};cell.alignment={horizontal:c.al||o.al||"center",vertical:"middle",wrapText:true};
-        if(c.bg||o.bg)cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+HX(c.bg||o.bg)}};if(o.sw)cell.border={top:{style:"thin"},left:{style:"thin"},bottom:{style:"thin"},right:{style:"thin"}};
-        const cs=Math.min(c.cs||1,o.cw.length-ci),rs=Math.min(c.rs||1,o.c.length-r);if(cs>1||rs>1)ws.mergeCells(r+1,ci+1,r+rs,ci+cs)})});n++}));
-    if(!n){toast("ยังไม่มีตารางในเอกสาร — ใส่จาก ⚡ ตารางเส้นทาง ก่อน");return}
-    const b=new Blob([await wb.xlsx.writeBuffer()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});await share(b,fname("xlsx"),b.type);toast(`ส่งออก Excel แล้ว (${n} ตาราง)`)}
+
+/* ---------- Excel: ตาราง = เซลล์จริง (จัดตำแหน่งตามหน้า) · เส้น/ป้าย/กล่อง = รูปทรง Excel ---------- */
+async function ksXlsx(){finishEdit();mapEdEnd();busy("⏳ กำลังสร้าง Excel…");try{await loadScript("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");await libs();
+    const SC=await kxScenes(),wb=new ExcelJS.Workbook(),PX=mm=>mm*96/25.4,plans=[],blank="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    SC.forEach((items,pi)=>{const ws=wb.addWorksheet("หน้า "+(pi+1),{views:[{showGridLines:false}]});const tbls=[],draw=[];
+      items.forEach(it=>{if(it.k==="box"&&!it.t&&!it.st&&(!it.fill||it.fill.h==="FFFFFF"))return;if(it.k==="tbl"&&!tbls.some(t=>kxOver(t,it))&&!draw.some(d=>kxOver(kxRect(d),it)))tbls.push(it); /* ตารางที่ทับของชิ้นอื่น → เป็นกล่องแทน (Excel วางรูปทรงบนเซลล์เสมอ) */else if(it.k==="tbl")kxTblShapes(it).forEach(s=>draw.push(s));else draw.push(it)});
+      /* เส้นกริดจากขอบคอลัมน์/แถวของทุกตาราง */
+      const snap=a=>{a.sort((p,q)=>p-q);const o=[];a.forEach(v=>{if(!o.length||v-o[o.length-1]>.35)o.push(v)});return o};let xs=[0,D.w],ys=[0,D.h];
+      tbls.forEach(t=>{let x=t.x;xs.push(x);t.cols.forEach(c=>{x+=c;xs.push(x)});let y=t.y;ys.push(y);t.rows.forEach(r=>{y+=r;ys.push(y)})});xs=snap(xs.map(v=>Math.max(0,Math.min(D.w,v))));ys=snap(ys.map(v=>Math.max(0,Math.min(D.h,v))));
+      const ix=v=>{let b=0,d=1e9;xs.forEach((x,i)=>{const e=Math.abs(x-v);if(e<d){d=e;b=i}});return b},iy=v=>{let b=0,d=1e9;ys.forEach((y,i)=>{const e=Math.abs(y-v);if(e<d){d=e;b=i}});return b};
+      for(let i=0;i+1<xs.length;i++){const px0=Math.round(PX(xs[i])),px1=Math.round(PX(xs[i+1]));ws.getColumn(i+1).width=Math.max(.1,(px1-px0)/7)}
+      for(let i=0;i+1<ys.length;i++){const px0=Math.round(PX(ys[i])),px1=Math.round(PX(ys[i+1]));ws.getRow(i+1).height=Math.max(.75,(px1-px0)*.75)}
+      const XB=s=>s?{style:s.d==="dot"?"dotted":s.d?"dashed":s.w>=.5?"medium":"thin",color:{argb:"FF"+s.c.h}}:undefined;
+      tbls.forEach(t=>{const cx=[t.x];t.cols.forEach(c=>cx.push(cx[cx.length-1]+c));const cy=[t.y];t.rows.forEach(r=>cy.push(cy[cy.length-1]+r));
+        t.cells.forEach((row,r)=>row.forEach((ce,c)=>{if(!ce||ce.skip)return;const cs=ce.cs||1,rs=ce.rs||1,c0=ix(cx[c])+1,c1=ix(cx[Math.min(c+cs,t.cols.length)]),r0=iy(cy[r])+1,r1=iy(cy[Math.min(r+rs,t.rows.length)]);if(c1<c0||r1<r0)return;
+          const cell=ws.getCell(r0,c0),v=String(ce.t||"");cell.value=/^-?\d+(\.\d+)?$/.test(v.trim())&&!/^0\d/.test(v.trim())&&v.trim().length<12?+v:v;
+          cell.font={name:ce.ff||KX_FONT,size:ce.fs||10,bold:!!ce.b,italic:!!ce.i,color:{argb:"FF"+(ce.fc||"111111")}};cell.alignment={horizontal:ce.al||"center",vertical:"middle",wrapText:true,indent:0};
+          const bg=ce.bg||t.bg;const B=kxCellB(t,r,c,cs,rs);
+          for(let rr=r0;rr<=r1;rr++)for(let cc=c0;cc<=c1;cc++){const k=ws.getCell(rr,cc);if(bg)k.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF"+bg.h}};
+            const bd={};if(rr===r0&&B.t)bd.top=XB(B.t);if(rr===r1&&B.b)bd.bottom=XB(B.b);if(cc===c0&&B.l)bd.left=XB(B.l);if(cc===c1&&B.r)bd.right=XB(B.r);if(Object.keys(bd).length)k.border=Object.assign({},k.border||{},bd)}
+          if(c1>c0||r1>r0)try{ws.mergeCells(r0,c0,r1,c1)}catch(_){}}))});
+      /* ภาพ: ให้ exceljs สร้างไฟล์ภาพ+ความสัมพันธ์ แล้วค่อยวางตำแหน่งจริงตอน patch */
+      const imgs=[];draw.forEach(it=>{if(it.k==="img"){const id=wb.addImage({base64:it.data,extension:"png"});ws.addImage(id,{tl:{col:0,row:0},ext:{width:1,height:1}});imgs.push(it)}});
+      if(!imgs.length){const id=wb.addImage({base64:blank,extension:"png"});ws.addImage(id,{tl:{col:0,row:0},ext:{width:1,height:1}})}
+      ws.pageSetup={paperSize:D.paper==="A5"?11:9,orientation:D.w>D.h?"landscape":"portrait",fitToPage:true,fitToWidth:1,fitToHeight:1,margins:{left:0,right:0,top:0,bottom:0,header:0,footer:0},printArea:`A1:${ws.getColumn(xs.length-1).letter}${ys.length-1}`};
+      plans.push({draw,hasImg:imgs.length>0})});
+    let buf=await wb.xlsx.writeBuffer();const z=await JSZip.loadAsync(buf);let sid=2000;
+    for(let i=0;i<plans.length;i++){const rel=await z.file(`xl/worksheets/_rels/sheet${i+1}.xml.rels`)?.async("string");const m=rel&&/Target="\.\.\/drawings\/(drawing\d+\.xml)"/.exec(rel);if(!m)continue;const fn="xl/drawings/"+m[1];let x=await z.file(fn).async("string");
+      const pics=[...x.matchAll(/<xdr:pic>[\s\S]*?<\/xdr:pic>/g)].map(a=>a[0]);let k=0,body="";
+      plans[i].draw.forEach(it=>{if(it.k==="img"){const p=pics[k++];if(!p)return;const rot=it.r?` rot="${Math.round(it.r*60000)}"`:"";
+          const rr=((it.r||0)%180+180)%180,sw2=rr>=45&&rr<135;body+=`<xdr:absoluteAnchor><xdr:pos x="${kxE(sw2?it.x+it.w/2-it.h/2:it.x)}" y="${kxE(sw2?it.y+it.h/2-it.w/2:it.y)}"/><xdr:ext cx="${kxE(sw2?it.h:it.w)}" cy="${kxE(sw2?it.w:it.h)}"/>${p.replace(/<a:xfrm[^>]*>[\s\S]*?<\/a:xfrm>/,`<a:xfrm${rot}><a:off x="${kxE(it.x)}" y="${kxE(it.y)}"/><a:ext cx="${kxE(it.w)}" cy="${kxE(it.h)}"/></a:xfrm>`)}<xdr:clientData/></xdr:absoluteAnchor>`}
+        else body+=kxAnchorXl(it,++sid)});
+      x=x.replace(/(<xdr:wsDr[^>]*>)[\s\S]*(<\/xdr:wsDr>)/,(a,b,c)=>b+body+c);if(!/xmlns:a=/.test(x.slice(0,600)))x=x.replace("<xdr:wsDr ",'<xdr:wsDr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ');z.file(fn,x)}
+    const b=await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",compression:"DEFLATE"});
+    await share(b,fname("xlsx"),b.type);toast("ส่งออก Excel แล้ว — ตารางเป็นเซลล์จริง เส้น/ป้าย/กล่อง แก้ได้")}
   catch(e){er(e,"xlsx");toast("สร้าง Excel ไม่ได้: "+(e.message||e)+" (ครั้งแรกต้องต่อเน็ต)")}finally{busy(null)}}
-async function ksDocx(){finishEdit();mapEdEnd();busy("⏳ กำลังสร้าง Word…");try{await loadLib("https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js","docx");const X=window.docx,FF=typeof XP_FONT!=="undefined"?XP_FONT:"Arial",TW=mm=>Math.round(mm*56.7);
-    const sections=[];const b64=d=>{const s=atob(d.split(",")[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
-    await ksPagesRendered(async(pg,pi)=>{busy(`⏳ กำลังสร้าง Word… หน้า ${pi+1}/${D.pages.length}`);const kids=[];const L=pg.objs.filter(o=>!o.hide&&o.t!=="line").slice().sort((a,b)=>a.y-b.y||a.x-b.x),maxW=D.w-20;
-      for(const o of L){if(o.t==="map"||o.t==="img"||(o.t==="box"&&["north","scale"].includes(o.shape))){const im=o.t==="img"?imgData(o):await frameImg(o);if(!im)continue;const sc=Math.min(1,maxW/o.w);kids.push(new X.Paragraph({alignment:X.AlignmentType.CENTER,children:[new X.ImageRun({data:b64(im),transformation:{width:Math.round(o.w*sc*3.78),height:Math.round(o.h*sc*3.78)}})]}));continue}
-        if(o.t==="box"){const T=oTxt(o).split("\n");kids.push(new X.Paragraph({alignment:{left:X.AlignmentType.LEFT,right:X.AlignmentType.RIGHT}[o.al]||X.AlignmentType.CENTER,shading:o.fill&&o.shape!=="none"?{type:X.ShadingType.CLEAR,fill:HX(o.fill),color:"auto"}:undefined,
-          children:T.map((t,i)=>new X.TextRun({text:t,break:i?1:0,font:o.ff||FF,size:Math.round((o.fs||FS0)*2),bold:!!o.b,italic:!!o.i,color:HX(o.fc||"#111111")}))}));continue}
-        if(o.t==="table"){const cv=cover(o),bd=o.sw?{style:X.BorderStyle.SINGLE,size:6,color:HX(o.st||"#111111")}:{style:X.BorderStyle.NONE,size:0,color:"FFFFFF"};
-          kids.push(new X.Table({width:{size:TW(Math.min(o.w,maxW)),type:X.WidthType.DXA},columnWidths:o.cw.map(f=>TW(f*Math.min(o.w,maxW))),rows:o.c.map((row,r)=>new X.TableRow({children:row.map((c,ci)=>{if(cv[r][ci])return null;
-            return new X.TableCell({columnSpan:Math.min(c.cs||1,o.cw.length-ci),rowSpan:c.rs||1,shading:c.bg||o.bg?{type:X.ShadingType.CLEAR,fill:HX(c.bg||o.bg),color:"auto"}:undefined,borders:{top:bd,bottom:bd,left:bd,right:bd},verticalAlign:X.VerticalAlign.CENTER,
-              children:[new X.Paragraph({alignment:{left:X.AlignmentType.LEFT,right:X.AlignmentType.RIGHT}[c.al||o.al]||X.AlignmentType.CENTER,children:cellTxt(o,c).split("\n").map((t,i)=>new X.TextRun({text:t,break:i?1:0,font:FF,size:Math.round((c.fs||o.fs)*2),bold:!!c.b,italic:!!c.i,color:HX(c.fc||o.fc||"#111111")}))})]})}).filter(Boolean)}))}));
-          kids.push(new X.Paragraph({children:[]}))}}
-      sections.push({properties:{page:{size:{width:TW(D.w),height:TW(D.h),orientation:D.w>D.h?X.PageOrientation.LANDSCAPE:X.PageOrientation.PORTRAIT},margin:{top:TW(8),bottom:TW(8),left:TW(10),right:TW(10)}}},children:kids.length?kids:[new X.Paragraph({children:[]})]})});
-    const doc=new X.Document({sections});const b=await X.Packer.toBlob(doc);await share(b,fname("docx"),"application/vnd.openxmlformats-officedocument.wordprocessingml.document");toast("ส่งออก Word แล้ว — ข้อความ/ตารางแก้ได้ แผนที่เป็นภาพ")}
+
+/* ---------- Word: ทุกชิ้นวางตำแหน่งตามหน้า (ตารางลอย + รูปทรง/กล่องข้อความ) ---------- */
+async function ksDocx(){finishEdit();mapEdEnd();busy("⏳ กำลังสร้าง Word…");try{await loadLib("https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js","docx");await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");await libs();
+    const X=window.docx,SC=await kxScenes(),TW=mm=>Math.round(mm*56.6929),PXm=mm=>mm*96/25.4,sections=[],shapes=[];let zid=200;
+    const b64=d=>{const s=atob(d.split(",")[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
+    const WB=s=>s?{style:s.d==="dot"?X.BorderStyle.DOTTED:s.d?X.BorderStyle.DASHED:X.BorderStyle.SINGLE,size:Math.max(2,Math.round(s.w*2.835*8)),color:s.c.h}:{style:X.BorderStyle.NONE,size:0,color:"FFFFFF"};
+    SC.forEach((items,pi)=>{const kids=[],runs=[new X.TextRun({text:`@@KXP${pi}@@`,size:2})],tb=items.filter(t=>t.k==="tbl"),mine=[];
+      items.forEach((it,ii)=>{const z=100+ii,behind=it.k!=="tbl"&&tb.some(t=>items.indexOf(t)>ii&&kxOver(kxRect(it),t));
+        if(it.k==="img"){runs.push(new X.ImageRun({data:b64(it.data),transformation:{width:Math.max(1,Math.round(PXm(it.w))),height:Math.max(1,Math.round(PXm(it.h))),rotation:it.r||undefined},
+            floating:{horizontalPosition:{relative:X.HorizontalPositionRelativeFrom.PAGE,offset:kxE(it.x)},verticalPosition:{relative:X.VerticalPositionRelativeFrom.PAGE,offset:kxE(it.y)},behindDocument:behind,zIndex:z,allowOverlap:true,wrap:{type:X.TextWrappingType.NONE}}}));return}
+        if(it.k==="tbl"){const nc=it.cols.length;
+          kids.push(new X.Table({layout:X.TableLayoutType.FIXED,width:{size:TW(it.w),type:X.WidthType.DXA},columnWidths:it.cols.map(TW),
+            float:{horizontalAnchor:X.TableAnchorType.PAGE,verticalAnchor:X.TableAnchorType.PAGE,absoluteHorizontalPosition:TW(it.x),absoluteVerticalPosition:TW(it.y),overlap:X.OverlapType.OVERLAP,leftFromText:0,rightFromText:0,topFromText:0,bottomFromText:0},
+            margins:{top:0,bottom:0,left:TW(.6),right:TW(.6),marginUnitType:X.WidthType.DXA},
+            rows:it.cells.map((row,r)=>new X.TableRow({height:{value:TW(it.rows[r]),rule:X.HeightRule.EXACT},children:row.map((ce,c)=>{if(!ce||ce.skip)return null;const B=kxCellB(it,r,c,ce.cs||1,ce.rs||1),bg=ce.bg||it.bg;
+              return new X.TableCell({columnSpan:Math.min(ce.cs||1,nc-c),rowSpan:ce.rs||1,width:{size:TW(it.cols.slice(c,c+(ce.cs||1)).reduce((a,b)=>a+b,0)),type:X.WidthType.DXA},verticalAlign:X.VerticalAlign.CENTER,
+                shading:bg?{type:X.ShadingType.CLEAR,fill:bg.h,color:"auto"}:undefined,borders:{top:WB(B.t),bottom:WB(B.b),left:WB(B.l),right:WB(B.r)},
+                children:[new X.Paragraph({spacing:{before:0,after:0,line:240},alignment:{left:X.AlignmentType.LEFT,right:X.AlignmentType.RIGHT}[ce.al]||X.AlignmentType.CENTER,
+                  children:String(ce.t||"").split("\n").map((t,i)=>new X.TextRun({text:t,break:i?1:0,font:ce.ff||KX_FONT,size:Math.round((ce.fs||10)*2),bold:!!ce.b,italics:!!ce.i,color:ce.fc||"111111"}))})]})}).filter(Boolean)}))}));
+          kids.push(new X.Paragraph({spacing:{before:0,after:0,line:20,lineRule:X.LineRuleType.EXACT},children:[new X.TextRun({text:"",size:2})]}));return}
+        mine.push({it,z,behind})});
+      shapes.push(mine);
+      sections.push({properties:{page:{size:{width:TW(Math.min(D.w,D.h)),height:TW(Math.max(D.w,D.h)),orientation:D.w>D.h?X.PageOrientation.LANDSCAPE:X.PageOrientation.PORTRAIT},margin:{top:0,bottom:0,left:0,right:0,header:0,footer:0}}}, /* docx สลับกว้าง/สูงเองเมื่อเป็นแนวนอน */
+        children:[new X.Paragraph({spacing:{before:0,after:0,line:20,lineRule:X.LineRuleType.EXACT},children:runs}),...kids]})});
+    const doc=new X.Document({creator:"VFR Planner",sections});let blob=await X.Packer.toBlob(doc);
+    const z=await JSZip.loadAsync(blob);let d=await z.file("word/document.xml").async("string");let id=9000;
+    shapes.forEach((L,pi)=>{const mk=`@@KXP${pi}@@`,k=d.indexOf(mk);if(k<0)return;const a=Math.max(d.lastIndexOf("<w:r>",k),d.lastIndexOf("<w:r ",k)),b=d.indexOf("</w:r>",k)+6;d=d.slice(0,a)+L.map(s=>kxAnchorW(s.it,++id,s.z,s.behind)).join("")+d.slice(b)});
+    const need={wps:"http://schemas.microsoft.com/office/word/2010/wordprocessingShape",wp:"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",a:"http://schemas.openxmlformats.org/drawingml/2006/main"};
+    Object.entries(need).forEach(([p,u])=>{if(!new RegExp(`xmlns:${p}=`).test(d.slice(0,4000)))d=d.replace("<w:document ",`<w:document xmlns:${p}="${u}" `)});
+    z.file("word/document.xml",d);blob=await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",compression:"DEFLATE"});
+    await share(blob,fname("docx"),"application/vnd.openxmlformats-officedocument.wordprocessingml.document");toast("ส่งออก Word แล้ว — เส้น/ป้าย/กล่อง/ตาราง แก้ได้ทุกชิ้น")}
   catch(e){er(e,"docx");toast("สร้าง Word ไม่ได้: "+(e.message||e)+" (ครั้งแรกต้องต่อเน็ต)")}finally{busy(null)}}
 async function exportPng(){finishEdit();mapEdEnd();busy("⏳ กำลังสร้างภาพ…");try{await libs();const png=await pagePng(PG,3);const b=await (await fetch(png)).blob();await share(b,fname("png").replace(".png",`_p${PG+1}.png`),"image/png")}catch(e){er(e,"png");toast("สร้างภาพไม่ได้: "+(e.message||e))}finally{busy(null)}}
 async function doPrint(){finishEdit();mapEdEnd();busy("⏳ กำลังเตรียมพิมพ์…");try{await libs();const imgs=[];for(let i=0;i<D.pages.length;i++)imgs.push(await pagePng(i,2.5));
@@ -9831,7 +10045,7 @@ function onTop(e){const b=e.target.closest("[data-a]");if(!b)return;const a=b.da
   if(a==="freq")return freqOpen();
   if(a==="add")return menu(b,`<button data-m="map">🗺 กรอบแผนที่</button><button data-m="text">𝐓 ข้อความ</button><button data-m="shape">◻ รูปทรง…</button><button data-m="line">╱ เส้น / ลูกศร…</button><button data-m="table">▦ ตาราง…</button><button data-m="img">🖼 รูปภาพ</button>`,
     k=>{/* เมนูย่อย (รูปทรง/เส้น/ตาราง) เปิดต่อจากปุ่มเดิม */b.dataset.a=k;try{onTop({target:b})}finally{b.dataset.a="add"}});
-  if(a==="text")return addObj(oText({fs:FS0}));if(a==="img")return pickImage();if(a==="pdf")return exportPdf();if(a==="xp")return menu(b,`<h4>ส่งไปแก้ต่อ</h4><button data-m="pptx">📊 PowerPoint (.pptx) — ข้อความ/ตารางแก้ได้ แผนที่เป็นภาพ</button><button data-m="xlsx">📗 Excel (.xlsx) — ตารางทั้งหมด</button><button data-m="docx">📘 Word (.docx) — แผนที่ + ข้อความ + ตาราง</button><hr><button data-m="png">🖼 ภาพ PNG (หน้านี้)</button>`,k=>{if(k==="pptx")ksPptx();if(k==="xlsx")ksXlsx();if(k==="docx")ksDocx();if(k==="png")exportPng()});if(a==="print")return doPrint();
+  if(a==="text")return addObj(oText({fs:FS0}));if(a==="img")return pickImage();if(a==="pdf")return exportPdf();if(a==="xp")return menu(b,`<h4>ส่งไปแก้ต่อ</h4><p class="ks-hint" style="margin:0 0 6px">หน้าตาเหมือนหน้านี้ทั้ง 3 แบบ — เส้น จุด ป้าย กล่อง ตาราง แก้ได้ทุกชิ้น (พื้นแผนที่ดาวเทียมเป็นภาพ)</p><button data-m="pptx">📊 PowerPoint (.pptx)</button><button data-m="xlsx">📗 Excel (.xlsx) — ตารางเป็นเซลล์จริง</button><button data-m="docx">📘 Word (.docx)</button><hr><button data-m="png">🖼 ภาพ PNG (หน้านี้)</button>`,k=>{if(k==="pptx")ksPptx();if(k==="xlsx")ksXlsx();if(k==="docx")ksDocx();if(k==="png")exportPng()});if(a==="print")return doPrint();
   if(a==="map"){if(rctx().n<1)toast("ยังไม่มีเส้นทาง — กรอบจะแสดงบริเวณเริ่มต้น");const f=oMap({x:6,y:6,w:r2(D.w-12),h:r2(Math.min(D.h-12,(D.w-12)*1.1))});return addObj(f,true)}
   if(a==="shape")return menu(b,`<div class="ks-shapes" style="grid-template-columns:repeat(4,1fr);gap:6px;padding:4px">${SHAPES.filter(s=>s[0]!=="none").map(([k,n])=>`<button data-m="${k}" title="${n}" style="flex-direction:column;align-items:center;font-size:10.5px">${shapeIcon(k)}<span>${n}</span></button>`).join("")}</div>`,k=>{const tall=/^tag[DU]$/.test(k);addObj(oBox({shape:k,w:tall?14:/^tag[RL]$|arrow|chev/.test(k)?34:30,h:tall?28:k==="arrow"||k==="chev"?14:18,html:""}))});
   if(a==="line")return menu(b,`<button data-m="l">╱ เส้นตรง</button><button data-m="a">➝ ลูกศร</button><button data-m="d">┄ เส้นประ</button><button data-m="aa">⟷ ลูกศรสองหัว</button>`,k=>{const cx=D.w/2;addObj(oLine({x1:cx-20,y1:D.h/2,x2:cx+20,y2:D.h/2,a2:k==="a"||k==="aa"?"arrow":"none",a1:k==="aa"?"arrow":"none",sd:k==="d"?"dash":"solid"}),true)});
@@ -9965,13 +10179,19 @@ function setP(k,v,live){const L=sel();if(!_liveSnap)snap();_liveSnap=!!live;
   if(live){renderPage();renderSideLive();R.side.querySelectorAll(`input[data-p="${k}"]+output`).forEach(out=>out.textContent=k==="z"?(+v).toFixed(2):k==="brg"?Math.round(v)+"°":k==="rtw"?v+"px":"");save();return}
   _liveSnap=false;upd()}
 /* A4 ครึ่งหน้า: จัดงานขนาด A5 ไว้ครึ่งซ้ายของ A4 แนวนอน (พิมพ์แล้วตัด/พับครึ่ง) */
-function scaleAll(k){D.pages.forEach(p=>p.objs.forEach(o=>{if(o.t==="line"){["x1","x2","y1","y2"].forEach(q=>o[q]=r2(o[q]*k));if(o.sw)o.sw=r2(o.sw*k);return}
-    o.x=r2(o.x*k);o.y=r2(o.y*k);o.w=r2(o.w*k);o.h=r2(o.h*k);if(o.pin){o.pin.dx=r2(o.pin.dx*k);o.pin.dy=r2(o.pin.dy*k)}if(o.fs)o.fs=Math.max(6,r2(o.fs*k));if(o.cfs)o.cfs=Math.max(4,r2(o.cfs*k));
-    if(o.t==="table")o.c.forEach(r=>r.forEach(c=>{if(c.fs)c.fs=Math.max(6,r2(c.fs*k))}))}))}
-/* A4 ครึ่งหน้า: ย่องานทั้งหมดด้วยอัตราเดียว (รวมตัวอักษร) ให้พอดีพื้นที่ A5 ครึ่งซ้ายของ A4 แนวนอน · กลับเต็มหน้า = ขยายกลับเป็น A4 แนวตั้ง */
-function setHalf(on){if(!!D.half===on)return;if(on){scaleAll(Math.min(148/D.w,210/D.h));D.w=297;D.h=210;D.paper="A4";D.half=1}
-  else{scaleAll(Math.min(210/148,297/210));D.half=0;D.w=210;D.h=297;D.paper="A4"}setTimeout(zoomFit,0)}
-function resizePaper(w,h,pk){const sx=w/D.w,sy=h/D.h;if(FITZ&&(Math.abs(sx-1)>.001||Math.abs(sy-1)>.001)){const s=Math.min(sx,sy);D.pages.forEach(p=>p.objs.forEach(o=>{if(o.t==="line"){o.x1*=sx;o.x2*=sx;o.y1*=sy;o.y2*=sy;return}o.x=r2(o.x*sx);o.y=r2(o.y*sy);o.w=r2(o.w*(o.t==="map"?sx:s));o.h=r2(o.h*(o.t==="map"?sy:s));if(o.pin){o.pin.dx*=s;o.pin.dy*=s}}))}
+/* เปลี่ยนขนาด/แนวกระดาษ หรือ เต็ม↔ครึ่งหน้า (v272): ขยับตำแหน่งตามสัดส่วน · กรอบแผนที่ยืดให้เต็มพื้นที่เท่าเดิม
+   แต่ "ขนาดตัวอักษร ป้าย กล่อง heading" คงขนาดจริงบนกระดาษไว้ (เดิมย่อซ้ำหลายรอบจนเล็กจิ๋ว) · ตาราง/กล่องเต็มความกว้างปรับกว้างตามหน้า */
+function reflow(W1,H1,W2,H2){const sx=W2/W1,sy=H2/H1;D.pages.forEach(p=>p.objs.forEach(o=>{
+    if(o.t==="line"){o.x1=r2(o.x1*sx);o.x2=r2(o.x2*sx);o.y1=r2(o.y1*sy);o.y2=r2(o.y2*sy);return}
+    if(o.pin)return; /* ป้ายผูกจุดบนแผนที่ ตามแผนที่ไปเอง */
+    if(o.t==="map"){o.x=r2(o.x*sx);o.y=r2(o.y*sy);o.w=r2(o.w*sx);o.h=r2(o.h*sy);return}
+    const full=o.w>=W1-16,mr=W1-o.x-o.w;o.x=r2(o.x*sx);o.y=r2(o.y*sy);
+    if(full){o.x=r2(Math.min(o.x,Math.max(3,W2-o.w-3)));o.w=r2(Math.max(10,W2-o.x-Math.max(3,mr)))}else if(o.x+o.w>W2-3){o.w=r2(Math.max(10,Math.min(o.w,W2-6)));o.x=r2(Math.max(3,W2-3-o.w))}
+    if(o.t==="table"&&o.gen&&full){o.fs=FS0;fitCols(o,true);fitRows(o)}else if(o.t==="table"&&o.gen)fitRows(o);
+    if(o.y+o.h>H2-3)o.y=r2(Math.max(3,H2-3-o.h))}))}
+function setHalf(on){if(!!D.half===on)return;if(on){reflow(D.w,D.h,148,210);D.w=297;D.h=210;D.paper="A4";D.half=1}
+  else{reflow(148,210,210,297);D.half=0;D.w=210;D.h=297;D.paper="A4"}setTimeout(zoomFit,0)}
+function resizePaper(w,h,pk){const sx=w/D.w,sy=h/D.h;if(FITZ&&(Math.abs(sx-1)>.001||Math.abs(sy-1)>.001))reflow(D.w,D.h,w,h);
   D.w=r2(w);D.h=r2(h);if(pk)D.paper=pk;else{const f=Object.entries(PAPERS).find(([k,v])=>Math.abs(v[1]-Math.min(w,h))<.5&&Math.abs(v[2]-Math.max(w,h))<.5);D.paper=f?f[0]:"custom"}setTimeout(zoomFit,0)}
 function colorMenu(b){const k=b.dataset.cc,none=b.dataset.none==="1";const m=menu(b,`<div class="ks-pal">${none?`<button data-m="" class="no" title="ไม่มีสี"></button>`:""}${COLS.map(c=>`<button data-m="${c}" style="background:${c}!important" title="${c}"></button>`).join("")}</div><hr><label class="ks-ccx">🎨 สีอื่น… <input type="color" value="${/^#[0-9a-f]{6}$/i.test(b.querySelector("span").textContent)?b.querySelector("span").textContent.toLowerCase():"#111111"}"></label>`,v=>setP(k,v));
   const ci=m.querySelector("input[type=color]");ci.addEventListener("input",()=>setP(k,ci.value,true));ci.addEventListener("change",()=>{_liveSnap=false;upd();closeMenus()})}
@@ -9996,7 +10216,7 @@ function onSide(e){const t=e.target;if(e.type==="click"){
   if(!t.dataset||!t.dataset.p)return;const k=t.dataset.p,v=t.type==="checkbox"?t.checked:t.value;
   if(e.type==="input"&&t.type==="range"){setP(k,v,true);return}if(e.type==="input"&&t.type==="color"){setP(k,v,true);return}
   if(e.type==="change"){if(t.type==="range"||t.type==="color"){_liveSnap=false;upd();return}setP(k,v)}}
-function insTok(k){const tk=`{${k}}`;if(EDIT){const o=byId(EDIT.id),el=ELS.get(EDIT.id);if(o&&o.t==="box"){const inn=el.querySelector(".ks-in");inn.focus();document.execCommand("insertText",false,tk)}else if(o&&o.t==="table"){const td=el.querySelector("td[contenteditable]");if(td){td.focus();document.execCommand("insertText",false,tk)}}return}
+function insTok(k){const tk=`{${k}}`;if(EDIT){const o=byId(EDIT.id),el=ELS.get(EDIT.id);if(o&&o.t==="box"){const inn=el.querySelector(".ks-in");inn.focus();document.execCommand("insertText",false,tk)}else if(o&&o.t==="table"){const td=el.querySelector("td[contenteditable]");if(td){td.focus();document.execCommand("insertHTML",false,tedChip(k,bindOf(o))+"&nbsp;")}}return}
   const o=sel()[0];if(!o)return;if(o.t==="table"){if(!CSEL)CSEL={id:o.id,r0:0,c0:0,r1:0,c1:0};const g=crng(o);snap();o.c[g.r0][g.c0].v=(o.c[g.r0][g.c0].v||"")+tk;upd();return}
   if(o.t==="box"&&tedNeed(o)){if(!TED||TED.id!==o.id)tedOpen(o);const ed=TED.box.querySelector(".ks-ted-ed");ed.focus();document.execCommand("insertHTML",false,tedChip(k,bindOf(o))+"&nbsp;");return}
   if(o.t==="box"){startEdit(o);const el=ELS.get(o.id),inn=el.querySelector(".ks-in");const s=getSelection();s.removeAllRanges();const rg=document.createRange();rg.selectNodeContents(inn);rg.collapse(false);s.addRange(rg);document.execCommand("insertText",false,tk)}}
@@ -10017,7 +10237,8 @@ function zoomFit(){if(!R.ws||!D)return;const r=R.ws.getBoundingClientRect();if(!
 function inField(t){return t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))}
 /* คีย์ลัดคู่ Ctrl/⌘: อ่านจากตำแหน่งปุ่ม (e.code) — แป้นภาษาไทย e.key จะเป็น "ผ" แทน "z" ทำให้ Ctrl+Z ไม่ติด */
 function modKey(e){const m=/^Key([A-Z])$/.exec(e.code||"");if(m)return e.shiftKey?m[1]:m[1].toLowerCase();if(e.code==="BracketRight")return"]";if(e.code==="BracketLeft")return"[";return e.key}
-function onKey(e){if(!document.body.classList.contains("ks-on"))return;if(TED){tedKey(e);return}const t=e.target,mod=e.ctrlKey||e.metaKey,k=mod&&!e.altKey?modKey(e):e.key;
+function onKey(e){if(!document.body.classList.contains("ks-on"))return;if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.code==="KeyP"||/^[pP]$/.test(e.key))){e.preventDefault();e.stopPropagation();if(TED)tedOk();doPrint();return} /* v272: Ctrl+P ใน Studio = พิมพ์หน้า Kneeboard (ไม่ใช่หน้าจอโปรแกรม) */
+  if(TED){tedKey(e);return}const t=e.target,mod=e.ctrlKey||e.metaKey,k=mod&&!e.altKey?modKey(e):e.key;
   if(EDIT){if(k==="Escape"){e.preventDefault();finishEdit(EDIT.r==null?false:true);return}
     if(EDIT.r!=null&&(k==="Enter"&&!e.shiftKey||k==="Tab")){e.preventDefault();const o=byId(EDIT.id),r=EDIT.r,c=EDIT.c;finishEdit();if(!o)return;let nr=r,nc=c;if(k==="Tab"){nc=e.shiftKey?c-1:c+1;if(nc>=o.cw.length){nc=0;nr=Math.min(r+1,o.c.length-1)}if(nc<0){nc=o.cw.length-1;nr=Math.max(0,r-1)}}else nr=Math.min(r+1,o.c.length-1);CSEL={id:o.id,r0:nr,c0:nc,r1:nr,c1:nc};paintObj(o);renderSide();return}
     return}
