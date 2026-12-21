@@ -8921,7 +8921,8 @@ body.ks-on{overflow:hidden}
 .ks-ws{flex:1 1 auto;position:relative;overflow:auto;background:#3b4454;touch-action:none}
 .ks-stage{position:relative;margin:24px auto}
 .ks-page{position:absolute;left:0;top:0;background:#fff;transform-origin:0 0;box-shadow:0 4px 24px rgba(0,0,0,.45);overflow:hidden;color:#111;font-family:var(--ks-ff,"Inter","Noto Sans Thai",sans-serif)}
-.ks-page.ks-cap{box-shadow:none}
+.ks-page.ks-cap{box-shadow:none}#ks .ks-page.ks-cap.half::after{display:none}
+.ks-capsys,.ks-capsys *:not([style*="font-family"]){font-family:"Segoe UI","Leelawadee UI",Tahoma,Arial,"Liberation Sans",sans-serif!important}
 .ks-safe{position:absolute;border:1px dashed rgba(37,99,235,.35);pointer-events:none;z-index:99990}
 .ks-cap .ks-safe,.ks-cap .ks-selL,.ks-cap .ks-guide{display:none!important}
 .ks-o{position:absolute;box-sizing:border-box;transform-origin:50% 50%}
@@ -9118,6 +9119,7 @@ body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-fqbody{overflow:auto;flex:1;background:#fff;color:#111;border-radius:10px;padding:6px 10px;-webkit-user-select:text;user-select:text}
 #ks .ks-fqbody .kb-body{max-height:none}#ks .ks-fqf{display:flex;align-items:center;gap:8px;margin-top:10px}#ks .ks-fqf .ks-pri{background:#2563eb;border-color:#3b82f6}
 #ks .ks-page.half::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed #94a3b8;pointer-events:none;z-index:99990}
+#ks .ks-page.half.hp::after{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:1.5px dashed #94a3b8}
 #ks .ks-lay li{border-left:4px solid var(--lc,#475569);padding-left:6px!important}#ks .ks-li{font-style:normal;display:inline-block;width:1.5em;text-align:center;margin-right:4px}
 #ks .ks-spv{height:170px;border-radius:10px;border:1px solid #3a465c;margin:8px 0 2px;overflow:hidden;background:#fff}
 #ks .ks-bases{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}#ks .ks-bases button{white-space:normal;font-size:12.5px;padding:6px 9px}#ks .ks-sbox .ks-bases button{font-size:13.5px;padding:8px 12px}#ks .ks-bases button.on{background:#0d9488;border-color:#14b8a6;color:#fff}
@@ -9392,7 +9394,7 @@ function paint(o,el,p){const ck=rctx().k;const sig=JSON.stringify(o)+"|"+(o.t===
 function paintLead(o,p){const k=o.id+"~L";let el=ELS.get(k);const pts=o.pin&&o.pin.ld&&!o.hide?leadPts(o,p):null;if(!pts){if(el){el.remove();ELS.delete(k)}return null}
   if(!el){el=document.createElementNS("http://www.w3.org/2000/svg","svg");el.setAttribute("class","ks-lead");el.setAttribute("width","1");el.setAttribute("height","1");ELS.set(k,el)}
   const w=Math.max(.3,(o.pin.lw||.4)*K),c=o.pin.lc||"#111";el.innerHTML=`<line x1="${pts.a.x*K}" y1="${pts.a.y*K}" x2="${pts.b.x*K}" y2="${pts.b.y*K}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash(o.pin.lsd||"solid",w)}" ${o.pin.lsd==="dot"?'stroke-linecap="round"':""}/>${o.pin.ldot?`<circle cx="${pts.a.x*K}" cy="${pts.a.y*K}" r="${w*1.6+1}" fill="${c}"/>`:""}`;return el}
-function renderPage(){if(!R.page)return;const p=page();R.page.classList.toggle("half",!!D.half);R.page.style.width=D.w*K+"px";R.page.style.height=D.h*K+"px";R.page.style.background=p.bg||"#fff";R.page.style.transform=`scale(${Z})`;
+function renderPage(){if(!R.page)return;const p=page();R.page.classList.toggle("half",!!D.half);R.page.classList.toggle("hp",!!D.half&&D.w<D.h);R.page.style.width=D.w*K+"px";R.page.style.height=D.h*K+"px";R.page.style.background=p.bg||"#fff";R.page.style.transform=`scale(${Z})`;
   R.stage.style.width=D.w*K*Z+"px";R.stage.style.height=D.h*K*Z+"px";
   R.safe.style.cssText=`left:${5*K}px;top:${5*K}px;right:${5*K}px;bottom:${5*K}px;display:${D.safe?"block":"none"}`;
   layoutPins(p);const keep=new Set(),seq=[];
@@ -9635,7 +9637,7 @@ const GEN={
       if(!pr){const T=[["","NM","MIN"],["TOTAL","{totd0}","{tott}"],["ACTUAL","{cumd0}","{cumt}"],["REMAIN","{remd0}","{remt}"]];o.c=T.map((row,r)=>row.map((v,c)=>({v,b:r===0||c===0?1:0})));o.cw=[.42,.29,.29]}
       const v=awayVec(f,i),pv={x:-v.y,y:v.x};return Object.assign(o,{id:uid(),gen:"cptbl",r:old?old.r:0,pin:Object.assign({f:f.id,k:"wp",i,dx:r2(pv.x*30+v.x*8),dy:r2(pv.y*30+v.y*8),ld:1,lc:"#f59e0b",lw:.8,lsd:"dash"},pr&&pr.pinS||{},old?{dx:old.pin.dx,dy:old.pin.dy}:{})})}},
   navlog:{n:"ตาราง Nav log",per:"one",mk(f,_,pr,old){const C=rctx(),H=["Go To","ALT","IAS","GS","MH","Dist","ETE","ETA","Fuel","ATE"],K0=["to","alt","ias","gs","mh","dist","ete","eta","fuel",""];
-      const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.res.rows.map((r,i)=>K0.map(k=>({v:k?`{leg${i+1}.${k}}`:""}))));const w=PW()-12,h=Math.min(rows.length*5.2,D.h*.5);
+      const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.res.rows.map((r,i)=>K0.map(k=>({v:k?`{leg${i+1}.${k}}`:""}))));const w=PW()-12,h=Math.min(rows.length*5.2,PH()*.5);
       const o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.2,.08,.08,.08,.08,.09,.1,.09,.09,.11];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw;if(pr.c&&pr.c[0])o.c[0]=cl(pr.c[0])}if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);
       return Object.assign(o,{gen:"navlog",x:old?old.x:6,y:old?old.y:r2(D.h-h-6)})}},
   coords:{n:"ตารางพิกัด CP",per:"one",mk(f,_,pr,old){const C=rctx(),H=["CP","ชื่อ","LAT","LONG","MGRS"],K0=["cp","name","lat","lon","mgrs"];const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.W.map((w,i)=>K0.map(k=>({v:`{wp${i+1}.${k}}`}))));
@@ -9667,15 +9669,16 @@ function runGen(kind,f,p,quiet,noProto){p=p||page();const G=GEN[kind],C=rctx();i
   p.objs=p.objs.filter(o=>!old.includes(o));if(pos>=0)p.objs.splice(Math.min(pos,p.objs.length),0,...made);else p.objs.push(...made);
   made.forEach(o=>delete o.pinS);if(made[0])D.proto[kind]=protoOf(made[0]);if(!quiet)SEL=made.map(o=>o.id);return made.length}
 function genMenuRun(kind){finishEdit();const p=page();let f=frames(p)[0];const G=GEN[kind];
-  if(!f&&(G.per!=="one"||G.frame)){if(rctx().n<2){toast("ต้องมีเส้นทางอย่างน้อย 2 จุด");return}snap();f=oMap({x:6,y:6,w:PW()-12,h:D.h-12});p.objs.unshift(f);toast("เพิ่มกรอบแผนที่ให้แล้ว")}else snap();
+  if(!f&&(G.per!=="one"||G.frame)){if(rctx().n<2){toast("ต้องมีเส้นทางอย่างน้อย 2 จุด");return}snap();f=oMap({x:6,y:6,w:PW()-12,h:PH()-12});p.objs.unshift(f);toast("เพิ่มกรอบแผนที่ให้แล้ว")}else snap();
   const n=runGen(kind,f,p);if(!n){HIST.pop();return}D.wpn=rctx().n;upd();renderTop();toast(`สร้าง ${G.n.split(" (")[0]} ${n} ชิ้น — ลาก/แก้ได้อิสระ`)}
 function regenAll(quiet){let n=0;D.pages.forEach(p=>{const kinds=[...new Set(p.objs.filter(o=>o.gen).map(o=>o.gen+"|"+((o.pin&&o.pin.f)||o.fr||"")))];kinds.forEach(k=>{const[g,fid]=k.split("|");const f=frames(p).find(x=>x.id===fid)||frames(p)[0];n+=runGen(g,f,p,true)})});D.wpn=rctx().n;if(!quiet)toast("อัปเดตตามเส้นทางแล้ว");return n}
 
 /* ---------------- เทมเพลต ---------------- */
-const PW=()=>D&&D.half?148:D.w; /* ความกว้างพื้นที่ใช้งาน (A4 ครึ่งหน้า = 148 mm) */
+/* พื้นที่ใช้งาน: A4 ครึ่งหน้า = A5 (แนวนอนของแผ่น → ครึ่งซ้าย 148×210 · แผ่นตั้ง → ครึ่งบน 210×148) */
+const HALFD=()=>D.w>D.h?[148,210]:[210,148],PW=()=>D&&D.half?HALFD()[0]:D.w,PH=()=>D&&D.half?HALFD()[1]:D.h;
 /* วางตาราง/กล่องเรียงลงหน้า ถ้าไม่พอขึ้นหน้าใหม่ให้เอง */
 function flowPut(d,pi,y,kinds){let p=d.pages[pi];kinds.forEach(g=>{const n0=p.objs.length;const tmp={id:uid(),objs:[]};if(!runGen(g,null,tmp,true))return;const o=tmp.objs[0];o.x=5;o.w=PW()-10;if(o.t==="table"){fitCols(o,o.gen!=="freq");fitRows(o)}
-    if(y+o.h>D.h-5&&y>10){p={id:uid(),objs:[]};d.pages.splice(++pi,0,p);y=5}o.y=r2(y);if(o.h>D.h-10)o.h=D.h-10;p.objs.push(o);y=r2(y+o.h+4)});return{pi,y}}
+    if(y+o.h>PH()-5&&y>10){p={id:uid(),objs:[]};d.pages.splice(++pi,0,p);y=5}o.y=r2(y);if(o.h>PH()-10)o.h=PH()-10;p.objs.push(o);y=r2(y+o.h+4)});return{pi,y}}
 const BUILTIN=[
   {id:"a5kb",n:"Kneeboard A5: แผนที่ + doghouse + ความถี่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=5;s0.y=5;s0.w=138;
     runGen("emer",null,p,true);const em=p.objs.find(o=>o.gen==="emer");const top=r2(s0.y+s0.h+3);if(em){em.x=5;em.w=138;em.y=r2(D.h-em.h-5)}
@@ -9737,10 +9740,21 @@ function dl(blob,name){const a=document.createElement("a");a.href=URL.createObje
 async function share(blob,name,type){const file=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPad|iPhone|iPod|Android/.test(navigator.userAgent+(navigator.maxTouchPoints>1?"iPad":""))){try{await navigator.share({files:[file],title:name});return true}catch(e){if(e.name==="AbortError")return true}}dl(blob,name);return false}
 function busy(t){let b=R.root.querySelector(".ks-busy");if(t==null){if(b)b.remove();return}if(!b){b=document.createElement("div");b.className="ks-busy";R.root.appendChild(b)}b.textContent=t}
 async function libs(){await loadLib("https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js","htmlToImage")}
+/* v274 ฟอนต์ในภาพ PDF/พิมพ์: ภาพที่จับจากหน้าจอมองไม่เห็นฟอนต์เว็บ (Inter/Noto Sans Thai) → เดิมตกไปใช้ฟอนต์อื่นที่กว้างกว่า ตัวหนังสือล้น/ซ้อน
+   ดึงไฟล์ฟอนต์ (เฉพาะชุดอักษรไทย+อังกฤษ) มาฝังในภาพครั้งเดียวต่อการเปิดแอป · ถ้าออฟไลน์ใช้ฟอนต์ในเครื่องที่ขนาดใกล้เคียงแทน */
+let KS_FCSS=null;
+async function ksFontCSS(){if(KS_FCSS!=null)return KS_FCSS;try{await(document.fonts&&document.fonts.ready);
+    const l=[...document.querySelectorAll('link[rel="stylesheet"]')].find(x=>/fonts\.googleapis/.test(x.href));if(!l)throw new Error("no font css");
+    const css=await(await fetch(l.href)).text(),blocks=css.split(/(?=\/\*\s*[\w-]+\s*\*\/)/).filter(b=>/^\/\*\s*(thai|latin)\s*\*\//.test(b));if(!blocks.length)throw new Error("no blocks");
+    const urls=[...new Set(blocks.join("").match(/url\([^)]+\)/g).map(u=>u.slice(4,-1).replace(/["']/g,"")))],map={};
+    await Promise.all(urls.map(async u=>{const b=await(await fetch(u)).blob();map[u]=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}));
+    KS_FCSS=blocks.join("\n").replace(/url\(([^)]+)\)/g,(a,u)=>{u=u.replace(/["']/g,"");return map[u]?`url(${map[u]})`:a})}
+  catch(e){er(e,"font");KS_FCSS=""}return KS_FCSS}
+async function capOpt(o){const f=await ksFontCSS();if(f){o.skipFonts=false;o.fontEmbedCSS=f}else{o.skipFonts=true;R.page&&R.page.classList.add("ks-capsys")}return o}
 async function pagePng(i,ratio){const keep={PG,SEL:SEL.slice(),CSEL};if(i!==PG){PG=i;SEL=[];CSEL=null;renderPage()}else{SEL=[];CSEL=null;renderPage()}await mapsWait();await new Promise(r=>setTimeout(r,200));
   R.page.classList.add("ks-cap");const W=Math.round(D.w*K),H=Math.round(D.h*K);const opt={pixelRatio:ratio||2.5,backgroundColor:page().bg||"#fff",skipFonts:true,cacheBust:false,width:W,height:H,style:{transform:"none",boxShadow:"none",left:"0",top:"0"},
     imagePlaceholder:"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==",filter:n=>!(n.classList&&(n.classList.contains("ks-mapbar")||n.classList.contains("ks-safe")))};
-  let png;try{png=await htmlToImage.toPng(R.page,opt);png=await htmlToImage.toPng(R.page,opt)}finally{R.page.classList.remove("ks-cap")}
+  await capOpt(opt);let png;try{png=await htmlToImage.toPng(R.page,opt);png=await htmlToImage.toPng(R.page,opt)}finally{R.page.classList.remove("ks-cap","ks-capsys")}
   PG=keep.PG;SEL=keep.SEL;CSEL=keep.CSEL;renderPage();return png}
 function fname(ext){const C=rctx(),s=v=>String(v||"").replace(/[^\w-]/g,"");return`Kneeboard_${s(C.W[0]&&C.W[0].name)}-${s(C.W[C.n-1]&&C.W[C.n-1].name)}_${D.paper}.${ext}`}
 async function exportPdf(){finishEdit();mapEdEnd();busy("⏳ กำลังสร้าง PDF…");try{await libs();if(!window.jspdf)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";try{sriSet(s,s.src)}catch(_){}s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -9759,7 +9773,7 @@ async function ksPagesRendered(fn){const keep={PG,SEL:SEL.slice(),CSEL};try{for(
   finally{PG=keep.PG;SEL=keep.SEL;CSEL=keep.CSEL;full()}}
 async function frameImg(o,baseOnly){const el=ELS.get(o.id);if(!el)return null;await libs();const W=Math.round(o.w*K),H=Math.round(o.h*K);const opt={pixelRatio:3,backgroundColor:"#fff",skipFonts:true,cacheBust:false,width:W,height:H,style:{transform:"none",outline:"none"},
     imagePlaceholder:"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==",filter:n=>!(n.classList&&(n.classList.contains("ks-mapbar")||n.classList.contains("sch-tb")||(baseOnly&&["leaflet-overlay-pane","leaflet-marker-pane","leaflet-tooltip-pane","leaflet-shadow-pane","leaflet-popup-pane","pv-schl","pv-sch","ks-schbox"].some(c=>n.classList.contains(c)))))};
-  try{await htmlToImage.toPng(el,opt);return await htmlToImage.toPng(el,opt)}catch(e){er(e,"frameImg");return null}}
+  try{await capOpt(opt);await htmlToImage.toPng(el,opt);return await htmlToImage.toPng(el,opt)}catch(e){er(e,"frameImg");return null}finally{R.page&&R.page.classList.remove("ks-capsys")}}
 function imgData(o){const el=ELS.get(o.id),im=el&&el.querySelector("img");if(!im||!im.naturalWidth)return null;try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);return c.toDataURL("image/png")}catch(e){return null}}
 /* ===== v272 ส่งออก PowerPoint / Excel / Word — หน้าตาเหมือนหน้า Studio และแก้ได้ทุกชิ้น =====
    1) แปลงหน้าเป็น "ฉาก" หน่วย mm: เส้น/วงกลม/กล่อง/ข้อความ/ตาราง/ภาพ (อ่านจากหน้าที่แสดงจริง รวมแทร็กย่อ/ป้ายบนแผนที่)
@@ -10097,7 +10111,7 @@ function sideHtml(){const L=sel();
   if(!L.length){const p=page(),pk=Object.entries(PAPERS).find(([k,v])=>Math.abs(v[1]-Math.min(D.w,D.h))<.5&&Math.abs(v[2]-Math.max(D.w,D.h))<.5);
     return`<div class="ks-sgd"><h3>ลำดับการใช้งาน</h3><button data-act="g1"><b>1</b>📐 เลือกแบบหน้า / พื้นหลังแผนที่</button><button data-act="g2"><b>2</b>🗺 ปรับแผนที่ · ชั้นข้อมูล · doghouse</button><button data-act="g3"><b>3</b>📻 เลือกความถี่</button><div class="ks-g4"><button data-act="g4" class="ks-pri"><b>4</b>📄 บันทึก PDF</button><button data-act="g5">🖨 พิมพ์</button></div><p class="ks-hint">👆 คลิกชิ้นงานบนหน้าเพื่อปรับแต่ง · ลากย้ายได้อิสระ · ดับเบิลคลิก = แก้ข้อความ / เลื่อนแผนที่ในกรอบ · คลิกขวา = เมนู · เส้นทางเปลี่ยน ป้าย/ตารางอัปเดตเอง</p></div>
     <h3>📄 หน้ากระดาษ <small class="ks-hint">(ยังไม่ได้เลือกชิ้นงาน)</small></h3>${F("ขนาด",`<select data-p="paper">${Object.entries(PAPERS).filter(([k])=>k==="A4"||k==="A5"||(pk&&pk[0]===k)).map(([k,v])=>`<option value="${k}"${pk&&pk[0]===k?" selected":""}>${v[0]} (${v[1]}×${v[2]})</option>`).join("")}${pk?"":`<option selected>กำหนดเอง</option>`}</select>`)}
-    ${D.paper==="A4"?F("ใช้พื้นที่",SEG("half",D.half?1:0,[[0,"เต็มหน้า"],[1,"ครึ่งหน้า (A5)"]])):""}${D.half?"":F("แนว",SEG("orient",D.w>D.h?"l":"p",[["p","▯ ตั้ง"],["l","▭ นอน"]]))}${F("สีพื้นหลัง",chip("pbg",p.bg||"#ffffff"))}
+    ${D.paper==="A4"?F("ใช้พื้นที่",SEG("half",D.half?1:0,[[0,"เต็มหน้า"],[1,"ครึ่งหน้า (A5)"]])):D.paper==="A5"?F("พิมพ์ลง",SEG("half",0,[[0,"กระดาษ A5"],[1,"A4 ครึ่งหน้า"]])):""}${F(D.half?"แนวแผ่น A4":"แนว",SEG("orient",D.w>D.h?"l":"p",[["p","▯ ตั้ง"],["l","▭ นอน"]]))}${D.half?`<p class="ks-hint" style="margin:-2px 0 6px">ใช้ ${D.w>D.h?"ครึ่งซ้าย":"ครึ่งบน"} ของแผ่น A4 (ขนาด A5) — พิมพ์แล้วพับ/ตัดครึ่ง</p>`:""}${F("สีพื้นหลัง",chip("pbg",p.bg||"#ffffff"))}
     <label class="ks-ck"><input type="checkbox" data-p="scl" ${FITZ?"checked":""}> เปลี่ยนขนาดกระดาษแล้วย่อ/ขยายชิ้นงานตาม</label><label class="ks-ck"><input type="checkbox" data-p="snapon"${D.snap?" checked":""}> ดูดแนวตอนลาก (เส้นชมพู)</label><label class="ks-ck"><input type="checkbox" data-p="safeon"${D.safe?" checked":""}> แสดงขอบปลอดภัย 5 mm (ไม่พิมพ์)</label>
     <h3>ชิ้นงานในหน้านี้ <small class="ks-hint">แตะเพื่อเลือก · บนสุดอยู่หน้าสุด</small></h3><ul class="ks-lay">${p.objs.slice().reverse().map(o=>{const ic=oIcon(o);return`<li data-lay="${o.id}" style="--lc:${ic[1]}"><span><i class="ks-li">${ic[0]}</i>${E(oName(o))}</span><button data-lh="${o.id}" title="ซ่อน/แสดง">${o.hide?"🙈":"👁"}</button><button data-ll="${o.id}" title="ล็อก">${o.lock?"🔒":"🔓"}</button></li>`}).join("")||'<li class="ks-hint">ยังว่าง — เริ่มจาก 📐 แบบหน้า หรือ ＋ เพิ่ม</li>'}</ul>
 `}
@@ -10152,7 +10166,8 @@ let _sideForce=false;
 function renderSideLive(){if(!R.side)return;const o=sel()[0];if(!o)return;R.side.querySelectorAll("input[data-p]").forEach(i=>{const k=i.dataset.p;if(document.activeElement===i)return;if(["x","y","w","h","r","brg","x1","y1","x2","y2","z"].includes(k)&&o[k]!=null){i.value=k==="z"?o[k]:r2(o[k]);const out=i.nextElementSibling;if(out&&out.tagName==="OUTPUT")out.textContent=k==="z"?(+o.z).toFixed(2):Math.round(o.brg||0)+"°"}})}
 let _liveSnap=false;
 function setP(k,v,live){const L=sel();if(!_liveSnap)snap();_liveSnap=!!live;
-  if(!L.length){const p=page();if(k==="half"){setHalf(!!+v);full();save();return}if((k==="paper"||k==="orient")&&D.half){D.half=0;D.w=148}if(k==="paper"){const P=PAPERS[v];if(P)resizePaper(D.w>D.h?P[2]:P[1],D.w>D.h?P[1]:P[2],v)}if(k==="pw")resizePaper(clamp(+v,30,600),D.h);if(k==="ph")resizePaper(D.w,clamp(+v,30,600));if(k==="orient"&&(v==="l")!==(D.w>D.h))resizePaper(D.h,D.w);
+  if(!L.length){const p=page();if(k==="half"){snap();if(D.paper==="A5"&&!+v){full();return}setHalf(!!+v);full();save();return}
+    if(D.half&&k==="orient"){snap();halfOrient(v==="l");full();save();return}if(D.half&&k==="paper"){snap();if(v==="A5")halfToA5();full();save();return}if(k==="paper"){const P=PAPERS[v];if(P)resizePaper(D.w>D.h?P[2]:P[1],D.w>D.h?P[1]:P[2],v)}if(k==="pw")resizePaper(clamp(+v,30,600),D.h);if(k==="ph")resizePaper(D.w,clamp(+v,30,600));if(k==="orient"&&(v==="l")!==(D.w>D.h))resizePaper(D.h,D.w);
     if(k==="pbg")p.bg=v;if(k==="snapon")D.snap=v;if(k==="safeon")D.safe=v;if(k==="scl"){FITZ=v;HIST.pop()}full();save();return}
   const num=["x","y","w","h","r","brg","fs","sw","rad","pad","lh","fo","op","z","x1","y1","x2","y2","lw","wpsz","rtw","cfs"];if(num.includes(k)){v=+v;if(!isFinite(v))return}
   if(/^ly:/.test(k)){const f=L[0];if(f&&f.t==="map"){f.lay=Object.assign({},f.lay);const lk=k.slice(3);if(lk==="ovl"){if(v)delete f.lay.ovl;else f.lay.ovl=0}else if(v)f.lay[lk]=1;else delete f.lay[lk];if(k==="ly:pwr"&&v&&typeof pwrWarn==="function")pwrWarn()}_liveSnap=false;upd();return}
@@ -10189,8 +10204,13 @@ function reflow(W1,H1,W2,H2){const sx=W2/W1,sy=H2/H1;D.pages.forEach(p=>p.objs.f
     if(full){o.x=r2(Math.min(o.x,Math.max(3,W2-o.w-3)));o.w=r2(Math.max(10,W2-o.x-Math.max(3,mr)))}else if(o.x+o.w>W2-3){o.w=r2(Math.max(10,Math.min(o.w,W2-6)));o.x=r2(Math.max(3,W2-3-o.w))}
     if(o.t==="table"&&o.gen&&full){o.fs=FS0;fitCols(o,true);fitRows(o)}else if(o.t==="table"&&o.gen)fitRows(o);
     if(o.y+o.h>H2-3)o.y=r2(Math.max(3,H2-3-o.h))}))}
-function setHalf(on){if(!!D.half===on)return;if(on){reflow(D.w,D.h,148,210);D.w=297;D.h=210;D.paper="A4";D.half=1}
-  else{reflow(148,210,210,297);D.half=0;D.w=210;D.h=297;D.paper="A4"}setTimeout(zoomFit,0)}
+/* v274 ครึ่งหน้า = งานขนาด A5 วางบนแผ่น A4 · A5 ตั้ง → แผ่น A4 นอน (ครึ่งซ้าย) · A5 นอน → แผ่น A4 ตั้ง (ครึ่งบน) */
+function setHalf(on){if(!!D.half===on)return;
+  if(on){if(D.paper==="A5"||Math.max(D.w,D.h)<=211){const pt=D.w<=D.h;if(Math.abs(Math.min(D.w,D.h)-148)>.5||Math.abs(Math.max(D.w,D.h)-210)>.5)reflow(D.w,D.h,pt?148:210,pt?210:148);D.w=pt?297:210;D.h=pt?210:297}
+    else{const ls=D.w>D.h;reflow(D.w,D.h,ls?148:210,ls?210:148)}D.paper="A4";D.half=1}
+  else{const[cw,ch]=HALFD();D.half=0;reflow(cw,ch,D.w,D.h);D.paper="A4"}setTimeout(zoomFit,0)}
+function halfToA5(){const[cw,ch]=HALFD();D.half=0;D.w=cw;D.h=ch;D.paper="A5";setTimeout(zoomFit,0)}
+function halfOrient(l){if((D.w>D.h)===l)return;const[cw,ch]=HALFD();reflow(cw,ch,ch,cw);const w=D.w;D.w=D.h;D.h=w;setTimeout(zoomFit,0)}
 function resizePaper(w,h,pk){const sx=w/D.w,sy=h/D.h;if(FITZ&&(Math.abs(sx-1)>.001||Math.abs(sy-1)>.001))reflow(D.w,D.h,w,h);
   D.w=r2(w);D.h=r2(h);if(pk)D.paper=pk;else{const f=Object.entries(PAPERS).find(([k,v])=>Math.abs(v[1]-Math.min(w,h))<.5&&Math.abs(v[2]-Math.max(w,h))<.5);D.paper=f?f[0]:"custom"}setTimeout(zoomFit,0)}
 function colorMenu(b){const k=b.dataset.cc,none=b.dataset.none==="1";const m=menu(b,`<div class="ks-pal">${none?`<button data-m="" class="no" title="ไม่มีสี"></button>`:""}${COLS.map(c=>`<button data-m="${c}" style="background:${c}!important" title="${c}"></button>`).join("")}</div><hr><label class="ks-ccx">🎨 สีอื่น… <input type="color" value="${/^#[0-9a-f]{6}$/i.test(b.querySelector("span").textContent)?b.querySelector("span").textContent.toLowerCase():"#111111"}"></label>`,v=>setP(k,v));
