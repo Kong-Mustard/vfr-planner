@@ -5143,7 +5143,7 @@ function pvFreeOn(pv,KL){const pg=pv.querySelector(".pv-page");if(!pg||pv.classL
   $("#pvAddBox").onclick=()=>{snap();const id="box-"+Date.now();const b=mk(id,null,{x:40,y:40,w:160,h:90},{fixedH:true,cls:"is-box"});select(b);save()};
   $("#pvDelBlk").onclick=()=>{if(!SEL.size){toast("แตะเลือกกล่องก่อน");return}snap();SEL.forEach(x=>{if(/^(txt|box)-/.test(x.dataset.blk))x.remove();else x.hidden=true});SEL.clear();sel=null;save();toast("ลบแล้ว (กด ↶ ย้อน เพื่อคืน)")};
   $("#pvUndo").onclick=()=>window._pvUndo&&window._pvUndo()}
-document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=="z"||e.shiftKey)return;if(!document.body.classList.contains("pvprev")||!window._pvUndo)return;
+document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||(e.code?e.code!=="KeyZ":e.key.toLowerCase()!=="z")||e.shiftKey)return;if(!document.body.classList.contains("pvprev")||!window._pvUndo)return;
   const a=document.activeElement;if(a&&(a.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(a.tagName)))return;e.preventDefault();e.stopImmediatePropagation();window._pvUndo()},true);
 /* ย้ายส่วนเลือกความถี่ + ชนิดแผนที่ จากหน้าต่าง Kneeboard มาไว้ข้างหน้าตัวอย่าง แล้วย้ายกลับเมื่อปิด */
 let kbPanelSaved=null;
@@ -8592,7 +8592,7 @@ function ckOpen(){if(document.getElementById("cmdk"))return;const base=ckItems()
   const key=e=>{if(e.key==="Escape"){e.preventDefault();close()}else if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(cur.length-1,sel+1);draw()}else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==="Enter"){e.preventDefault();doIt(sel)}};
   document.addEventListener("keydown",key,true);inp.addEventListener("input",()=>{sel=0;draw()});ul.addEventListener("click",e=>{const li=e.target.closest("li[data-n]");if(li)doIt(+li.dataset.n)});
   d.addEventListener("pointerdown",e=>{if(e.target===d)close()});draw();inp.focus();setTimeout(()=>inp.focus(),0)}
-document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.key==="k"||e.key==="K")){e.preventDefault();ckOpen()}});
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&(e.code?e.code==="KeyK":(e.key==="k"||e.key==="K"))){e.preventDefault();ckOpen()}});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-rk]"))ckOpen()});
 /* 5) แจ้งเตือนเมื่อหมวด METAR ของสนามตามเส้นทางเปลี่ยน (เช่น VFR → MVFR) */
 const CAT_ORD={VFR:0,MVFR:1,IFR:2,LIFR:3};
@@ -8669,7 +8669,7 @@ function undoPaint(){const b=document.getElementById("undoBar");if(!b)return;con
 function undoRun(){const it=UNDO_Q.pop();if(!it)return;try{it.fn()}catch(e){console.error(e)}if(UNDO_Q.length){undoPaint();clearTimeout(undoBar._t);undoBar._t=setTimeout(undoHide,8000)}else undoHide()}
 function undoHide(){UNDO_Q.length=0;const b=document.getElementById("undoBar");if(b)b.classList.remove("show")}
 document.addEventListener("keydown",e=>{const b=document.getElementById("undoBar");if(!b||!b.classList.contains("show")||!UNDO_Q.length)return;
-  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==="z"||e.key==="Z")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||"")){e.preventDefault();e.stopImmediatePropagation();undoRun()}},true);
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(e.code?e.code==="KeyZ":(e.key==="z"||e.key==="Z"))&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||"")){e.preventDefault();e.stopImmediatePropagation();undoRun()}},true);
 
 /* Kneeboard จัดวางอิสระ: การ์ดความถี่สูงขึ้น (ข้อมูลเพิ่ม/ตัวใหญ่ขึ้น) แล้วไปทับการ์ดใต้ (ข้อความโผล่นอกกรอบ)
    → ดันการ์ดที่อยู่คอลัมน์เดียวกันลงให้ต่อกันพอดี · ถ้าล้นท้ายหน้า ย่อการ์ดทั้งชุดลงเท่าที่จำเป็น (ไม่ต่ำกว่า 70%) */
@@ -9715,7 +9715,9 @@ function zoomFit(){if(!R.ws||!D)return;const r=R.ws.getBoundingClientRect();if(!
 
 /* ---------------- คีย์บอร์ด / คลิปบอร์ด ---------------- */
 function inField(t){return t&&(t.isContentEditable||/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))}
-function onKey(e){if(!document.body.classList.contains("ks-on"))return;if(TED){tedKey(e);return}const t=e.target,mod=e.ctrlKey||e.metaKey,k=e.key;
+/* คีย์ลัดคู่ Ctrl/⌘: อ่านจากตำแหน่งปุ่ม (e.code) — แป้นภาษาไทย e.key จะเป็น "ผ" แทน "z" ทำให้ Ctrl+Z ไม่ติด */
+function modKey(e){const m=/^Key([A-Z])$/.exec(e.code||"");if(m)return e.shiftKey?m[1]:m[1].toLowerCase();if(e.code==="BracketRight")return"]";if(e.code==="BracketLeft")return"[";return e.key}
+function onKey(e){if(!document.body.classList.contains("ks-on"))return;if(TED){tedKey(e);return}const t=e.target,mod=e.ctrlKey||e.metaKey,k=mod&&!e.altKey?modKey(e):e.key;
   if(EDIT){if(k==="Escape"){e.preventDefault();finishEdit(EDIT.r==null?false:true);return}
     if(EDIT.r!=null&&(k==="Enter"&&!e.shiftKey||k==="Tab")){e.preventDefault();const o=byId(EDIT.id),r=EDIT.r,c=EDIT.c;finishEdit();if(!o)return;let nr=r,nc=c;if(k==="Tab"){nc=e.shiftKey?c-1:c+1;if(nc>=o.cw.length){nc=0;nr=Math.min(r+1,o.c.length-1)}if(nc<0){nc=o.cw.length-1;nr=Math.max(0,r-1)}}else nr=Math.min(r+1,o.c.length-1);CSEL={id:o.id,r0:nr,c0:nc,r1:nr,c1:nc};paintObj(o);renderSide();return}
     return}
