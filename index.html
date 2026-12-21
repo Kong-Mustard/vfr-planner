@@ -6230,7 +6230,7 @@ function sopInfoRender(){const m=store.get("vfr_sop_meta"),box=$("#sopInfo");if(
   const u=$("#sopUndo");if(u)u.onclick=()=>{const p=store.get("vfr_sop_prev");if(!p)return;store.set("vfr_wpdb",p.wpdb);store.set("vfr_presets",p.presets);store.set("vfr_sop_prev",null);const mm=store.get("vfr_sop_meta")||{};mm.diff=null;store.set("vfr_sop_meta",mm);dbRender();psRender();sopInfoRender();render();toast("ย้อนกลับแล้ว")}}
 $("#dbImport").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   if(/\.xlsx$/i.test(f.name)){try{const rep={};let items;try{items=await dbFromXlsx(f,rep)}catch(err){/* ไฟล์ที่มีแต่ชีตจุด (AIRFIELD / REPORTING POINT / MY POINTS) */
-        const R=await placesFromXlsx(f,[]).catch(()=>null);if(R&&(R.af||R.rp||R.my)){repDlg(plReportHtml(R));toast(`นำเข้าข้อมูลจุด: สนาม ${R.af} · จุดรายงาน ${R.rp} · จุดของฉัน ${R.my}`);return}throw err}
+        const R=await placesFromXlsx(f,[]).catch(()=>null);if(R&&(R.af||R.rp||R.my||R.ct)){repDlg(plReportHtml(R));toast(`นำเข้าข้อมูลจุด: สนาม ${R.af} · จุดรายงาน ${R.rp} · จุดของฉัน ${R.my}`+(R.ct?` · ผู้ติดต่อ ${R.ct}`:""));return}throw err}
       rep.wN=items.length;let ps=null;try{ps=await psFromXlsx(f,rep)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}
       const oldW=dbAll(),oldP=psAll(),diff=oldW.length||PS_BANDS.some(b=>oldP[b.k].length)?sopDiff(oldW,items,oldP,ps):null;
       store.set("vfr_sop_prev",{wpdb:oldW,presets:oldP});dbMerge(items,true);if(ps)psSave(ps);
@@ -7404,7 +7404,14 @@ function xlRows(ws,headRe){let hdr=null;const out=[];ws.eachRow((row,ri)=>{const
 const xlPick=(o,...re)=>{for(const k of Object.keys(o))if(re.some(r=>r.test(k))){const v=o[k];if(v!=null&&String(v).trim()!=="")return v}return""};
 function xlPos(o){const la=xlPick(o,/^LAT/),lo=xlPick(o,/^LON/),mg=xlPick(o,/MGRS/);if(la!==""&&lo!==""){const a=isFinite(+la)&&isFinite(+lo)?[+la,+lo]:parseCoord(`${la} ${lo}`);if(a&&Math.abs(a[0])<=90&&Math.abs(a[1])<=180)return a}return mg?parseCoord(String(mg)):null}
 async function placesFromXlsx(f,dbItems){await loadScript("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");const wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());
-  const R={af:0,rp:0,my:0,guess:[],skip:[]},sh=re=>wb.worksheets.find(w=>re.test(w.name));
+  const R={af:0,rp:0,my:0,ct:0,guess:[],skip:[]},sh=re=>wb.worksheets.find(w=>re.test(w.name));
+  /* ชีต CONTACTS / ติดต่อ ในไฟล์ BASE → ผู้ติดต่อ (หัวคอลัมน์แบบ contacts_template) · นำเข้าซ้ำได้: ชื่อ+เบอร์เดิมจะแทนที่ ไม่ซ้ำ */
+  const CT=sh(/CONTACT|ติดต่อ/i);if(CT&&typeof CT_COLS!=="undefined"){let col=null;const rows=[];
+    CT.eachRow(r=>{const cells=[];r.eachCell({includeEmpty:true},(c,ci)=>cells[ci]=String(xlVal(c)??"").trim());
+      if(!col){const m={};cells.forEach((t,ci)=>{if(!t)return;const hit=CT_COLS.find(([k,,re])=>m[k]==null&&re.test(t));if(hit)m[hit[0]]=ci});if(m.name!=null&&Object.keys(m).length>=2)col=m;return}
+      if(cells.some(v=>/^ตัวอย่าง/.test(v)))return;const o=Object.fromEntries(CT_COLS.map(([k])=>[k,col[k]!=null?cells[col[k]]||"":""]));if(o.name||o.tel)rows.push(o)});
+    if(rows.length){try{await provLoad();const names=provNames();rows.forEach(o=>{const p=String(o.prov||"").replace(/^จ(\.|ังหวัด)\s*/,"").trim();o.prov=names.find(n=>n===p)||names.find(n=>p&&n.includes(p))||p})}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
+      const A=ctLoad(),k=o=>(String(o.name||"")+"|"+String(o.tel||"").replace(/\D/g,"")).toLowerCase();rows.forEach(o=>{const i=A.findIndex(x=>k(x)===k(o));if(i>=0)A[i]=o;else A.push(o)});ctSave(A);R.ct=rows.length;try{ctRender()}catch(e){}}}
   const A=sh(/AIRFIELD|สนาม/i);if(A){const C=custAll();xlRows(A,/ICAO|รหัส/i).forEach(o=>{const ic=String(xlPick(o,/ICAO|รหัส/)).trim().toUpperCase().replace(/\s+/g,""),p=xlPos(o);if(!ic||!p){R.skip.push("AIRFIELD "+(ic||"(ไม่มีรหัส)"));return}
     const sp=v=>String(v||"").split(/\s*[;\n]\s*/).filter(Boolean).join("\n");C[ic]={...(C[ic]||{}),name:String(xlPick(o,/^ชื่อ|NAME/)||ic).trim(),lat:+p[0].toFixed(6),lon:+p[1].toFixed(6),elev:xlPick(o,/ELEV|ความสูง/)===""?"":+xlPick(o,/ELEV|ความสูง/),
       rwy:String(xlPick(o,/RWY|ทางวิ่ง/)||""),comm:sp(xlPick(o,/ความถี่|FREQ|COMM/)),nav:sp(xlPick(o,/NAVAID|เครื่องช่วย/)),heli:/ฮ|HELI/i.test(String(xlPick(o,/ชนิด|TYPE/)))||undefined};R.af++});store.set("vfr_custom_ap",C);try{applyCustom()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
@@ -7417,8 +7424,8 @@ async function placesFromXlsx(f,dbItems){await loadScript("https://cdn.jsdelivr.
   (dbItems||[]).forEach(x=>{const txt=[x.name,x.dtd,x.fix,x.note,x.desc].filter(Boolean).join(" ");if(!/POINT|จุดรายงาน|\bRP\b/i.test(txt)||x.lat==null)return;const g=rpGuessAp(txt,x.lat,x.lon);if(!g)return;
     const n=String(x.name||x.dtd||"").replace(/\s*POINT\b/i,"").trim()||x.dtd;if(apHasPt(g.ic,n,x.lat,x.lon))return;if(rpAdd(g.ic,{n,lat:x.lat,lon:x.lon,lm:x.note||""})===true){R.rp++;R.guess.push(`No.${x.no} ${n} → ${g.ic} (${g.why})`)}});
   pinRefresh();pdRender();return R}
-function plReportHtml(R){if(!R||!(R.af||R.rp||R.my||R.skip.length))return"";
-  return`<h3>📂 ข้อมูลจุดที่นำเข้า</h3><p>สนามที่เพิ่มเอง <b>${R.af}</b> · จุดรายงาน <b>${R.rp}</b> · จุดของฉัน <b>${R.my}</b></p>
+function plReportHtml(R){if(!R||!(R.af||R.rp||R.my||R.ct||R.skip.length))return"";
+  return`<h3>📂 ข้อมูลจุดที่นำเข้า</h3><p>สนามที่เพิ่มเอง <b>${R.af}</b> · จุดรายงาน <b>${R.rp}</b> · จุดของฉัน <b>${R.my}</b>${R.ct?` · ผู้ติดต่อ <b>${R.ct}</b>`:""}</p>
     ${R.guess.length?`<details open><summary>ระบบเดาสนามให้ ${R.guess.length} จุด — ถ้าผิด ลากย้ายในแผง 📂 ได้</summary><ul>${R.guess.slice(0,80).map(g=>`<li>${esc(g)}</li>`).join("")}</ul></details>`:""}
     ${R.skip.length?`<details><summary>ข้าม ${R.skip.length} รายการ (ดูเหตุผล)</summary><ul>${R.skip.slice(0,60).map(g=>`<li>${esc(g)}</li>`).join("")}</ul></details>`:""}`}
 /* ส่งออก: เพิ่ม 3 ชีตต่อท้ายไฟล์ BASE (เรียกจากปุ่มส่งออกเดิม) */
