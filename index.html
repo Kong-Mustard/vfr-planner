@@ -2446,13 +2446,14 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
 </section>
 <section id="tab-wpdb" class="tabpanel" hidden>
  <div class="cp-wrap">
-  <div class="card section cp-intro"><div class="sechead"><h2 class="hd hd-blue">ข้อมูลของหน่วย</h2><button type="button" id="cpXlsOut" hidden>📤 ส่งออก Excel</button></div>
-   <p class="hint">🔒 เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต · ส่งต่อกันด้วยไฟล์ Excel</p>
+  <div class="card section cp-intro"><div class="sechead"><h2 class="hd hd-blue">ข้อมูลของหน่วย</h2><button type="button" id="cpXlsOut" hidden>📤 ส่งออก Excel</button>
+    <div class="btns"><button type="button" class="primary imp-all" data-impall>📥 นำเข้าไฟล์ BASE (Excel)</button><button type="button" onclick="document.getElementById('baseTpl').click()">⬇️ ไฟล์ตัวอย่าง</button></div></div>
+   <p class="hint imp-all-hint">📥 <b>ไฟล์ BASE ไฟล์เดียว นำเข้าครั้งเดียวครบ</b>: Waypoint · วิทยุ FM/VHF/UHF · NAV (ADF/VOR/TACAN) · เส้นทาง · สนามที่เพิ่มเอง · จุดรายงาน · จุดของฉัน · ผู้ติดต่อ — 🔒 เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต</p>
    <nav class="cp-subs" role="tablist" aria-label="หมวดในแท็บ Preset">
     <button type="button" data-cpsub="base" style="--cc:#b45309">📚 คลัง BASE</button><button type="button" data-cpsub="fl" style="--cc:#0d9488">🎛 ชุดเที่ยวบินนี้</button><button type="button" data-cpsub="afct" style="--cc:#0369a1">✈ สนาม &amp; ผู้ติดต่อ</button><button type="button" data-cpsub="log" style="--cc:#6d5bd0">📝 Flight plan &amp; ประวัติการบิน</button></nav>
    <nav class="cp-jump" aria-label="ไปที่หัวข้อในหน้านี้" hidden></nav></div>
   <div class="card section cp-sec" id="cpAf" data-sub="af" style="--cc:#0369a1"><div class="sechead"><h2 class="cp-h"><span>✈</span>ข้อมูลสนาม — ความถี่ / NAV ที่ไม่มีใน eAIP</h2>
-    <div class="btns"><button type="button" class="primary" id="afImpBtn">📥 นำเข้าความถี่จาก Excel</button><button type="button" id="afGuessPs" title="ใช้ Preset วิทยุที่นำเข้าไว้แล้ว (แท็บย่อย 📻 วิทยุ)">🔎 เดาจาก Preset ที่มีอยู่</button><input type="file" id="afImpFile" accept=".xlsx" hidden></div></div>
+    <div class="btns"><button type="button" class="primary" id="afGuessPs" title="จับคู่ความถี่ใน Preset ที่นำเข้าแล้ว (ชุดเที่ยวบิน หรือคลัง BASE) เข้ากับสนาม">🔗 จับคู่ความถี่กับสนาม</button><button type="button" id="afImpBtn" title="ใช้ไฟล์ Excel อื่นที่ยังไม่ได้นำเข้า">จากไฟล์อื่น…</button><input type="file" id="afImpFile" accept=".xlsx" hidden></div></div>
    <p class="hint">สนามทหาร / สนามที่ไม่มีใน eAIP (เช่น VTBH, VTBK) — กรอกเองหรือนำเข้า Excel ของหน่วย · ใช้ใน ⬚ เลือกพื้นที่ (แท็บ 1) และการ์ดความถี่ Kneeboard · 🔒 เก็บในเครื่องนี้เท่านั้น</p>
    <div id="afImp"></div><div id="afList"></div>
     <details id="custBox" class="custbox" open>
@@ -2477,7 +2478,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     </details>
   </div>
   <div class="card section cp-sec" id="cpPd" data-sub="pd" style="--cc:#b45309"><div class="sechead"><h2 class="cp-h"><span>📋</span>ข้อมูลจุด — ไฟล์ Excel ชุดเดียวกันทั้งหน่วย</h2>
-    <div class="btns"><button type="button" class="primary" onclick="document.getElementById('cpXlsOut').click()">📤 ส่งออก Excel</button><button type="button" onclick="document.getElementById('dbImport').click()">📥 นำเข้า Excel</button><button type="button" onclick="document.getElementById('cpTplDl').click()">⬇️ ไฟล์ตัวอย่าง</button><button type="button" onclick="kmlExport('all')">🌍 ส่งออก KML</button><button type="button" onclick="document.getElementById('kmlImport').click()">🌍 นำเข้า KML/KMZ</button></div></div>
+    <div class="btns"><button type="button" class="primary" onclick="document.getElementById('cpXlsOut').click()">📤 ส่งออก Excel</button><button type="button" onclick="document.getElementById('dbImport').click()" title="แทนชุดเที่ยวบินนี้ทั้งหมดด้วยไฟล์ที่เลือก เช่น ไฟล์จาก FalconView หรือไฟล์ที่ทำเฉพาะเที่ยวบิน (คลัง BASE ไม่เปลี่ยน)">🔁 แทนชุดนี้จากไฟล์…</button><button type="button" onclick="kmlExport('all')">🌍 ส่งออก KML</button><button type="button" onclick="document.getElementById('kmlImport').click()">🌍 นำเข้า KML/KMZ</button></div></div>
    <p class="hint">ทุกจุดที่เพิ่มบนแผนที่ (📍 ปักหมุด · ลากย้ายในแผง 📂) มารวมที่นี่ · <b>ส่งออก</b> แล้วส่งไฟล์ให้เพื่อน → เพื่อน <b>นำเข้า</b> ไฟล์เดียวกันก็ได้จุดชุดเดียวกัน · ชีต: WAYPOINT (BASE) · AIRFIELD · REPORTING POINT · MY POINTS + วิทยุ / ROUTE · จุดรายงานที่ไม่ใส่ชื่อสนาม ระบบเดาให้จาก ICAO ในชื่อ หรือสนามที่ใกล้สุด (≤ 25 NM) · 🔒 เก็บในเครื่องนี้เท่านั้น</p>
    <div id="pdBody" class="pd-body"></div></div>
   <div class="card section cp-sec" id="cpFm" data-sub="radio" style="--cc:#2563eb"><div class="sechead"><h2 class="cp-h"><span>📻</span>FM</h2><div class="btns"><button data-cpadd="fm">＋ เพิ่ม</button></div></div><div class="tablewrap"><table class="cp-tbl" data-cpband="fm"></table></div></div>
@@ -2508,7 +2509,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
    <div id="fplList"></div>
    <h3 class="cp-sub">Flight plan ในคลัง BASE</h3><div id="fplBase"></div></div>
   <div class="card section cp-sec" id="cpBase" data-sub="base" style="--cc:#b45309">
-   <div class="sechead"><h2 class="cp-h"><span>📚</span>คลัง BASE</h2><div class="btns"><button type="button" class="primary" id="baseImp">📥 นำเข้า BASE (Excel)</button><button type="button" id="baseTpl">⬇️ เทมเพลต BASE</button><button type="button" id="baseClr">ลบคลัง</button><input id="baseFile" type="file" accept=".xlsx" hidden></div></div>
+   <div class="sechead"><h2 class="cp-h"><span>📚</span>คลัง BASE</h2><div class="btns"><button type="button" id="baseImp" hidden>📥 เฉพาะคลัง</button><button type="button" id="baseTpl" hidden>⬇️ ไฟล์ตัวอย่าง</button><button type="button" id="baseClr">ลบคลัง</button><input id="baseFile" type="file" accept=".xlsx" hidden><input id="baseAllFile" type="file" accept=".xlsx" hidden></div></div>
    <p class="hint">คลังข้อมูลรวมทุกสนาม/ทุกความถี่ของหน่วย — <b>ไม่ใช่</b> ชุดที่ใส่การ์ด · ใช้หยิบมาเป็น Preset ของเที่ยวบิน และใช้เทียบกับไฟล์จาก FalconView · เก็บในเครื่องนี้เท่านั้น</p>
    <div id="baseInfo"></div>
    <div class="base-q"><input id="baseQ" type="search" placeholder="ค้นหา ID / callsign / รายละเอียด / ความถี่ เช่น VTUK, 122.7" autocomplete="off"><select id="baseCat" aria-label="หมวด"><option value="">ทุกหมวด</option><option value="wp">Waypoint</option><option value="fm">FM</option><option value="vhf">VHF</option><option value="uhf">UHF</option><option value="vor">VOR/ILS</option><option value="adf">ADF</option><option value="tcn">TACAN</option></select></div>
@@ -2519,7 +2520,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
    <div id="cmpBox"></div></div>
   <div class="card section cp-sec" id="cpCt" data-sub="ct" style="--cc:#6d5bd0">
    <div class="sechead"><h2 class="cp-h"><span>👥</span>ผู้ติดต่อ <b id="ctN"></b></h2>
-    <div class="btns"><button id="ctAdd" class="primary">＋ เพิ่ม</button><button id="ctImpAdd">📥 นำเข้า Excel / JSON</button><button id="ctImpRep">แทนที่ทั้งหมด</button><button id="ctExport">📤 ส่งออก JSON</button><button id="ctTpl">⬇ ไฟล์ตัวอย่าง Excel</button><button id="ctClear">ลบทั้งหมด</button></div></div>
+    <div class="btns"><button id="ctAdd" class="primary">＋ เพิ่ม</button><button id="ctImpAdd" title="ไฟล์รายชื่ออย่างเดียว — ถ้าอยู่ในไฟล์ BASE (ชีต CONTACTS) ใช้ปุ่ม 📥 นำเข้าไฟล์ BASE ด้านบนได้เลย">📥 นำเข้าเฉพาะรายชื่อ</button><button id="ctImpRep">แทนที่ทั้งหมด</button><button id="ctExport">📤 ส่งออก JSON</button><button id="ctTpl">⬇ ไฟล์ตัวอย่าง Excel</button><button id="ctClear">ลบทั้งหมด</button></div></div>
    <p class="hint ct-lock">🔒 <b>ข้อมูลส่วนบุคคล — เก็บในเครื่องนี้เท่านั้น</b> ไม่ขึ้น GitHub / อินเทอร์เน็ต ผู้อื่นที่เปิดแอปไม่เห็น · ย้ายไปเครื่องอื่นใช้ “ส่งออก JSON” แล้วนำเข้าที่เครื่องนั้น · ไฟล์ Excel ต้องมีหัวคอลัมน์ เช่น ชื่อ จนท. · ตำแหน่ง/หน้าที่ · หน่วย · จังหวัด · พื้นที่/อำเภอ · เบอร์โทร · วิทยุ/ความถี่ · พิกัด · หมายเหตุ (ไฟล์ตัวอย่างมี dropdown จังหวัดให้)</p>
    <div class="ct-filter"><input id="ctQ" type="search" placeholder="ค้นหา ชื่อ / หน่วย / เบอร์ / หน้าที่ เช่น รถเติมน้ำมัน" autocomplete="off"><select id="ctProvF" aria-label="กรองจังหวัด"></select></div>
    <div class="tablewrap"><table id="ctTable" class="ct-tbl"></table></div>
@@ -2548,13 +2549,12 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     <li><b>ไฟล์:</b> emergency_data.json / checklist_data.json ของ UH-60M Black Hawk — Import ครั้งเดียวต่อเครื่อง · ทำใหม่เมื่อ TM ฉบับแก้ไข</li>
     <li><b>ความปลอดภัย:</b> ข้อมูลจากคู่มือ (export controlled) เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต — ห้ามส่งไฟล์ต่อในช่องทางสาธารณะ</li></ul></div>
   <div class="card section dbox dwide">
-   <div class="sechead"><h2 class="hd hd-indigo">3. Preset — Waypoint / วิทยุ (Excel)</h2>
-    <div class="btns"><button type="button" id="cpTplDl">⬇️ โหลดไฟล์ตัวอย่าง</button><button class="primary" type="button" onclick="document.getElementById('dbImport').click()">📥 Import Excel</button><input id="dbImport" type="file" accept=".xlsx,.json,.csv,.txt,application/json,text/csv" hidden></div></div>
-   <ol class="dhelp"><li>กด <b>⬇️ โหลดไฟล์ตัวอย่าง</b> — ไฟล์เดียวกับ <b>คลัง BASE</b> (แท็บ 8) มีชีต <b>FM / VHF / UHF Presets · WAYPOINT · ADF-VOR Presets · ROUTE</b></li>
-    <li>ปุ่ม <b>📥 Import Excel</b> ที่นี่ = ใส่เป็น <b>ชุดปัจจุบัน</b> (ชุดที่จะเขียนลงการ์ด DTD) เช่น ไฟล์ที่ export จาก FalconView — แทนที่ชุดเดิมทั้งหมด</li>
-    <li>คลังข้อมูลรวมของหน่วย ให้นำเข้าที่ <b>แท็บ 8 › 📚 คลัง BASE</b> (คนละที่กัน เพื่อเอามาเทียบกันได้)</li>
-    <li>ห้ามเปลี่ยนชื่อชีต / ชื่อหัวคอลัมน์ · ห้ามใส่ comment ในเซลล์ · ย้ายแถว/สลับคอลัมน์ได้ · หลังนำเข้าจะมีรายงานว่าอ่านเจออะไรบ้าง</li>
-    <li>LAT/LONG เป็นทศนิยม (14.950535) · MGRS และ MORSE เว้นว่างได้ แอปคำนวณให้</li></ol>
+   <div class="sechead"><h2 class="hd hd-indigo">3. ข้อมูลของหน่วย — ไฟล์ BASE (Excel)</h2>
+    <div class="btns"><button type="button" id="cpTplDl">⬇️ ไฟล์ตัวอย่าง</button><button class="primary imp-all" type="button" data-impall>📥 นำเข้าไฟล์ BASE</button><input id="dbImport" type="file" accept=".xlsx,.json,.csv,.txt,application/json,text/csv" hidden></div></div>
+   <ol class="dhelp"><li><b>ไฟล์เดียว กดนำเข้าครั้งเดียว</b> — ได้ครบ: Waypoint · วิทยุ FM/VHF/UHF · NAV · เส้นทาง · สนามที่เพิ่มเอง · จุดรายงาน · จุดของฉัน · ผู้ติดต่อ (ปุ่มเดียวกับแท็บ 8)</li>
+    <li>ข้อมูลเข้า <b>คลัง BASE</b> เสมอ · ถ้า <b>ชุดเที่ยวบินนี้</b> ยังว่าง จะใส่ให้ทั้งหมดด้วย · ถ้ามีชุดเดิมอยู่ จะถามก่อนว่าแทนไหม</li>
+    <li>นำเข้าซ้ำได้ — ข้อมูลชื่อเดียวกันจะถูกแทนที่ ไม่ซ้ำ · หลังนำเข้าจะมีรายงานว่าเข้าอะไรไปบ้าง</li>
+    <li>ห้ามเปลี่ยนชื่อชีต / ชื่อหัวคอลัมน์ · LAT/LONG เป็นทศนิยม (14.950535) · MGRS และ MORSE เว้นว่างได้ แอปคำนวณให้</li></ol>
    <div id="sopInfo" class="sop-info"></div>
    <div id="sopDiff"></div>
   </div>
@@ -6303,7 +6303,7 @@ function afSave(){const C=custAll(),A=afAlias();let n=0;
 $("#afImpBtn").onclick=()=>$("#afImpFile").click();
 $("#afImpFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const ps=await psFromXlsx(f);let wp=[];try{wp=await dbFromXlsx(f)||[]}catch(er){}
   if(!ps){toast("ไม่พบชีต Preset (FM / VHF / UHF / ADF-VOR) ในไฟล์");return}AF_ROWS=afBuild(ps,Array.isArray(wp)?wp:[]);afImpRender();$("#afImp").scrollIntoView({behavior:"smooth",block:"start"})}catch(er){console.error(er);toast("อ่านไฟล์ไม่ได้: "+er.message)}};
-$("#afGuessPs").onclick=()=>{const ps=psAll();if(!PS_BANDS.some(b=>(ps[b.k]||[]).length)){toast("ยังไม่มี Preset — นำเข้าที่ 📻 วิทยุ ก่อน หรือกด 📥 นำเข้าจาก Excel");return}AF_ROWS=afBuild(ps,[]);afImpRender()};
+$("#afGuessPs").onclick=()=>{let ps=psAll();if(!PS_BANDS.some(b=>(ps[b.k]||[]).length)){const B=baseGet();if(B&&B.ps)ps=B.ps}if(!PS_BANDS.some(b=>(ps[b.k]||[]).length)){toast("ยังไม่มี Preset — กด 📥 นำเข้าไฟล์ BASE ด้านบนก่อน");return}AF_ROWS=afBuild(ps,(baseGet()||{}).wp||[]);afImpRender()};
 /* Morse จาก ID (ส่วนหน้า "/") */
 const MORSE={A:"•−",B:"−•••",C:"−•−•",D:"−••",E:"•",F:"••−•",G:"−−•",H:"••••",I:"••",J:"•−−−",K:"−•−",L:"•−••",M:"−−",N:"−•",O:"−−−",P:"•−−•",Q:"−−•−",R:"•−•",S:"•••",T:"−",U:"••−",V:"•••−",W:"•−−",X:"−••−",Y:"−•−−",Z:"−−••",
   0:"−−−−−",1:"•−−−−",2:"••−−−",3:"•••−−",4:"••••−",5:"•••••",6:"−••••",7:"−−•••",8:"−−−••",9:"−−−−•"};
@@ -6329,6 +6329,27 @@ function impReport(rep,title){const L=[];
   return`<h3>${esc(title)}</h3><ul class="imp-rep">${L.join("")}</ul>`}
 function repDlg(html){const d=document.createElement("dialog");d.className="bk-dlg";d.innerHTML=`<form method="dialog">${html}<div class="btns"><button value="ok" class="primary">ตกลง</button></div></form>`;document.body.appendChild(d);d.addEventListener("close",()=>d.remove());d.showModal()}
 $("#baseImp").onclick=()=>$("#baseFile").click();
+/* นำเข้าไฟล์ BASE ไฟล์เดียวครบ: คลัง BASE + (ชุดเที่ยวบินนี้ ถ้ายังว่าง / ถามก่อนแทน) + สนาม/จุดรายงาน/จุดของฉัน + ผู้ติดต่อ */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-impall]");if(!b)return;e.preventDefault();$("#baseAllFile").click()});
+async function baseImportAll(f){const rep={};let wp=[],ps=null,rt=[];
+  try{wp=await dbFromXlsx(f,rep)||[]}catch(err){}rep.wN=wp.length;try{ps=await psFromXlsx(f,rep)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}try{rt=await rtFromXlsx(f,rep)||[]}catch(err){}
+  const P=ps||{tcn:[]};PS_BANDS.forEach(b=>P[b.k]=P[b.k]||[]);const nPs=Object.values(P).reduce((m,L)=>m+(L?L.length:0),0),n=wp.length+nPs;
+  if(n)store.set("vfr_base",{file:f.name,at:new Date().toISOString(),wp,ps:P,rt});
+  const curP=psAll(),curEmpty=!dbAll().length&&!PS_BANDS.some(b=>(curP[b.k]||[]).length);let setNote="";
+  const fillCur=()=>{const oldW=dbAll(),oldP=psAll(),diff=oldW.length||PS_BANDS.some(b=>oldP[b.k].length)?sopDiff(oldW,wp,oldP,ps):null;store.set("vfr_sop_prev",{wpdb:oldW,presets:oldP});dbMerge(wp,true);if(ps)psSave(ps);
+    store.set("vfr_sop_meta",{file:f.name,at:new Date().toISOString(),diff});dbRender();psRender();sopInfoRender();render();if(typeof cmpRender==="function")cmpRender()};
+  if(n&&curEmpty){fillCur();setNote=`<li>✓ <b>ชุดเที่ยวบินนี้</b>: ยังว่างอยู่ — ใส่ให้ทั้งหมด</li>`}
+  else if(n)setNote=`<li>• <b>ชุดเที่ยวบินนี้</b>: คงชุดเดิมไว้ (${dbAll().length} จุด) <button type="button" id="impAllSet" class="primary">แทนด้วยข้อมูลทั้งไฟล์</button></li>`;
+  let PR=null;try{PR=await placesFromXlsx(f,wp)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}
+  if(!n&&!(PR&&(PR.af||PR.rp||PR.my||PR.ct))){toast("ไม่พบข้อมูลในไฟล์นี้ — ใช่ไฟล์ BASE ไหม?");repDlg(impReport(rep,"นำเข้าไม่ได้"));return}
+  try{baseRender()}catch(e){}try{if(typeof cmpRender==="function")cmpRender()}catch(e){}
+  const band=k=>(P[k]||[]).length;
+  repDlg(`<h3>📥 นำเข้า ${esc(f.name)} แล้ว</h3><ul class="imp-sum">${n?`<li>✓ <b>คลัง BASE</b>: Waypoint ${wp.length} · FM ${band("fm")} · VHF ${band("vhf")} · UHF ${band("uhf")} · NAV ${band("adf")+band("vor")+band("tcn")} · เส้นทาง ${rt.length}</li>`:""}${setNote}
+    ${PR?`<li>${PR.af||PR.rp||PR.my?"✓":"–"} <b>สนามที่เพิ่มเอง</b> ${PR.af} · <b>จุดรายงาน</b> ${PR.rp} · <b>จุดของฉัน</b> ${PR.my}</li><li>${PR.ct?"✓":"–"} <b>ผู้ติดต่อ</b> ${PR.ct}</li>`:""}</ul>
+    <details><summary>รายละเอียดการอ่านไฟล์</summary>${impReport(rep,"")}${plReportHtml(PR)}</details>`);
+  const sb=document.getElementById("impAllSet");if(sb)sb.onclick=()=>{fillCur();sb.replaceWith(Object.assign(document.createElement("b"),{textContent:"✓ แทนแล้ว"}));toast("ใส่ข้อมูลทั้งไฟล์เป็นชุดเที่ยวบินนี้แล้ว")};
+  toast(`นำเข้าไฟล์ BASE: ${n} รายการ`+(PR&&PR.ct?` · ผู้ติดต่อ ${PR.ct}`:"")+(PR&&(PR.af||PR.rp)?` · สนาม/จุดรายงาน ${PR.af+PR.rp}`:""))}
+$("#baseAllFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await baseImportAll(f)}catch(err){toast("อ่าน Excel ไม่ได้: "+(err.message||err))}};
 $("#baseFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const rep={};
   try{let wp=[];try{wp=await dbFromXlsx(f,rep)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}rep.wN=wp.length;const ps=await psFromXlsx(f,rep)||{tcn:[]};const rt=await rtFromXlsx(f,rep);
     PS_BANDS.forEach(b=>ps[b.k]=ps[b.k]||[]);const n=wp.length+Object.values(ps).reduce((m,L)=>m+L.length,0);
@@ -6341,7 +6362,7 @@ $("#baseTpl").onclick=async()=>{try{const b=await(await fetch("BASE_template.xls
 function baseItems(){const B=baseGet();if(!B)return[];const out=[];(B.wp||[]).forEach(x=>out.push({cat:"wp",id:x.dtd||x.name,desc:x.note||"",val:x.lat!=null?fmtMgrs(toMgrs(x.lat,x.lon)):"",x}));
   Object.keys(CAT_T).filter(k=>k!=="wp").forEach(k=>(B.ps[k]||[]).forEach(x=>out.push({cat:k,id:x.call||"",desc:[x.desc,x.fix].filter(Boolean).join(" · "),val:x.freq,x})));return out}
 function baseRender(){const B=baseGet(),info=$("#baseInfo");if(!info)return;
-  if(!B){info.innerHTML='<p class="placeholder" style="text-align:left;padding:12px"><b>ยังไม่มีคลัง BASE</b><br><span class="hint">กด ⬇️ เทมเพลต BASE → กรอกใน Excel → 📥 นำเข้า BASE</span></p>';$("#baseList").innerHTML="";return}
+  if(!B){info.innerHTML='<p class="placeholder" style="text-align:left;padding:12px"><b>ยังไม่มีคลัง BASE</b><br><span class="hint">กด ⬇️ ไฟล์ตัวอย่าง → กรอกใน Excel → 📥 นำเข้าไฟล์ BASE</span></p>';$("#baseList").innerHTML="";return}
   info.innerHTML=`<div class="sop-stats"><span>Waypoint <b>${(B.wp||[]).length}</b></span>${Object.keys(CAT_T).filter(k=>k!=="wp").map(k=>`<span>${CAT_T[k]} <b>${(B.ps[k]||[]).length}</b></span>`).join("")}<span>Flight plan <b>${(B.rt||[]).length}</b></span><span class="hint">${esc(B.file)} · ${new Date(B.at).toLocaleString("th-TH")}</span></div>`;
   const q=($("#baseQ").value||"").trim().toUpperCase(),cat=$("#baseCat").value;let L=baseItems().filter(r=>(!cat||r.cat===cat)&&(!q||(r.id+" "+r.desc+" "+r.val).toUpperCase().includes(q)));const tot=L.length;L=L.slice(0,300);
   $("#baseList").innerHTML=`<table class="cp-tbl base-tbl"><thead><tr><th>หมวด</th><th>No.</th><th>ID / Callsign</th><th>รายละเอียด</th><th>ความถี่ / พิกัด</th><th></th></tr></thead><tbody>${L.map(r=>`<tr><td><span class="base-cat c-${r.cat}">${CAT_T[r.cat]}</span></td><td>${esc(r.x.no??r.x.ch??"")}</td><td><b>${esc(r.id)}</b></td><td>${esc(r.desc)}</td><td class="mono">${esc(r.val||"")}</td>
