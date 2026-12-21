@@ -9062,6 +9062,8 @@ body.ks-on{overflow:hidden}
 @media (max-width:600px) and (pointer:coarse){#ks .ks-bot .zpm{display:none}}
 .ks-bot{scrollbar-width:none}.ks-bot::-webkit-scrollbar{display:none}
 /* ---- หน้าเริ่มต้น / เลือกความถี่ / แผงแนะนำ (v260) ---- */
+/* กระดาษ Kneeboard และรายการเลือกความถี่เป็นพื้นขาวเสมอ → ใช้สีโหมดสว่างแม้เครื่องตั้งโหมดมืด (เดิมตัวหนังสือจาง) */
+#ks .ks-page,#ks .ks-fqbody{--bg:#f2f4f7;--panel:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#0a6cff;--accent-soft:#e8f0ff;--input:#f2f4f7;--hl:#fff4c2;--hl-ink:#7a5200;color:#111827;color-scheme:light}
 body.ks-on .sch-tb{z-index:7050}#ks .ks-schbox #pvMap,#ks .ks-schbox{box-sizing:border-box}
 body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-start,#ks .ks-fq{position:absolute;inset:0;z-index:7000;background:rgba(10,14,22,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:5vh 14px}
