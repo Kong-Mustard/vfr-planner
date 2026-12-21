@@ -9041,6 +9041,7 @@ body.ks-on{overflow:hidden}
 @media (max-width:600px) and (pointer:coarse){#ks .ks-bot .zpm{display:none}}
 .ks-bot{scrollbar-width:none}.ks-bot::-webkit-scrollbar{display:none}
 /* ---- หน้าเริ่มต้น / เลือกความถี่ / แผงแนะนำ (v260) ---- */
+body.ks-on .sch-tb{z-index:7050}#ks .ks-schbox #pvMap,#ks .ks-schbox{box-sizing:border-box}
 body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-start,#ks .ks-fq{position:absolute;inset:0;z-index:7000;background:rgba(10,14,22,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:5vh 14px}
 #ks .ks-sbox,#ks .ks-fqb{background:#1b2230;border:1px solid #3a465c;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.55);padding:18px 20px;width:min(760px,100%);color:#e8edf5}
@@ -9249,6 +9250,31 @@ function drawRoute(M,o){M.rt.clearLayers();const W=W0(),pts=W.map(w=>[+w.lat,+w.
     L.polyline(pts,{color:S.col||"#111",weight:w,opacity:S.op??1,dashArray:dash(S.sd,w)||null,lineCap:S.sd==="dot"?"round":"butt",lineJoin:"round",interactive:false}).addTo(M.rt)}
   const P=o.wp||{};if(P.on!==false)W.forEach((w,i)=>{const s=Math.max(4,(+P.sz||5)*K);L.marker([+w.lat,+w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:"",html:`<div class="ks-wp ${E(P.sty||"ring")}" style="width:${s}px;height:${s}px;--c:${E(P.col||"#16a34a")}"></div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]})}).addTo(M.rt)});
   if(o.num)W.forEach((w,i)=>L.marker([+w.lat,+w.lon],{interactive:false,keyboard:false,icon:L.divIcon({className:"",html:`<span class="ks-wpn">${i+1}</span>`,iconSize:null,iconAnchor:[-((+P.sz||5)*K/2+2),(+P.sz||5)*K/2+12]})}).addTo(M.rt))}
+/* ---------- แผนผังเส้นทาง (แทร็กย่อ · ไม่ตามมาตราส่วน) ในกรอบแผนที่ — ใช้ตัววาดเดิมของ Kneeboard ----------
+   ป้ายที่จัดเองเก็บในกรอบ (o.schEd) จึงย้อนกลับได้ด้วย ↶ · ดับเบิลคลิกกรอบ = แก้ป้าย (ย้าย/หมุน/ย่อขยาย/แก้ข้อความ) */
+let SCHED=null;const SCH0=window.schDraw;
+/* ปุ่มในแถบแก้แผนผังเดิม (คืนค่า/แก้ข้อความ) เรียก schDraw เอง → ใน Studio ให้วาดลงกรอบที่กำลังแก้ */
+window.schDraw=function(pv,KL){if(SCHED&&document.body.classList.contains("ks-on")){const o=byId(SCHED),el=ELS.get(SCHED);if(o&&el){schSync();el._ssig="";schEnsure(o,el)}return}return SCH0(pv,KL)};
+function schRun(o,el,fn){const KL0=kbLay(),KL={...KL0,schCards:!!o.scc,pdf:!!o.pdf},kl=window.kbLay,km=kbMapMode,rot=state.kbRot,se=state.schEd;
+  window.kbLay=()=>KL;kbMapMode="sch";state.kbRot=o.brg||0;state.schEd=cl(o.schEd||{});
+  try{return fn(KL)}catch(e){er(e,"sch")}finally{window.kbLay=kl;kbMapMode=km;state.kbRot=rot;if(SCHED!==o.id)state.schEd=se;document.body.classList.remove("sch-cards")}}
+function schEnsure(o,el){const M=MAPS.get(o.id);if(M){try{M.m.remove()}catch(e){}MAPS.delete(o.id)}
+  const W=Math.round(o.w*K),H=Math.round(o.h*K);let box=el.querySelector(".ks-schbox");if(!box){el.innerHTML='<div class="ks-schbox"></div>';box=el.firstChild;el._ssig=""}
+  const other=document.getElementById("pvMap");if(!other||other===box)box.id="pvMap";
+  box.style.cssText=`position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#fff`;
+  const sig=JSON.stringify([W,H,rctx().k,o.schEd,o.scc,o.pdf,o.brg,state.emg,state.kbSel,state.g&&state.g.var]);
+  if(sig!==el._ssig&&box.id==="pvMap"){el._ssig=sig;const ed=SCHED===o.id;schRun(o,el,KL=>SCH0(el,KL));if(!ed)box.classList.remove("sch-edit")}
+  el.style.outline=o.st&&o.sw?`${o.sw*K}px solid ${o.st}`:"";el.style.outlineOffset=o.st&&o.sw?`-${o.sw*K}px`:""}
+function schEditOn(o){const el=ELS.get(o.id),box=el&&el.querySelector("#pvMap");if(!box){toast("แก้ได้ทีละแผนผัง (แผนผังแรกในหน้า)");return}
+  SCHED=o.id;state.schEd=cl(o.schEd||{});box.classList.add("sch-edit");try{schEditToggle(document,true)}catch(e){er(e,"schtb")}SEL=[];renderSel();renderSide();
+  toast("แก้ป้ายแผนผัง: ลากย้าย · ◯ หมุน · ◢ ย่อขยาย · คลิกนอกแผนผัง = เสร็จ")}
+function schEditOff(){if(!SCHED)return;const o=byId(SCHED);schSync();SCHED=null;const box=document.getElementById("pvMap");if(box){try{schTxtEnd(box);schSel(box,null)}catch(e){}box.classList.remove("sch-edit")}
+  document.querySelectorAll(".sch-tb").forEach(t=>t.remove());if(o){const el=ELS.get(o.id);if(el)el._ssig=""}renderPage()}
+function schSync(){if(!SCHED)return;const o=byId(SCHED);if(!o)return;const a=JSON.stringify(state.schEd||{}),b=JSON.stringify(o.schEd||{});if(a===b)return;snap();o.schEd=JSON.parse(a);const el=ELS.get(o.id);if(el)el._ssig="";save();renderTop()}
+document.addEventListener("pointerup",()=>{if(SCHED)setTimeout(schSync,0)},true);
+document.addEventListener("click",e=>{if(SCHED&&e.target.closest&&e.target.closest(".sch-tb"))setTimeout(schSync,0)},true);
+document.addEventListener("focusout",e=>{if(SCHED&&e.target.closest&&e.target.closest("#pvMap"))setTimeout(schSync,0)},true);
+document.addEventListener("pointerdown",e=>{if(!SCHED||!document.body.classList.contains("ks-on"))return;const t=e.target;if(t.closest&&(t.closest("#pvMap")||t.closest(".sch-tb")))return;schEditOff()},true);
 /* ชั้นข้อมูลจากแผนที่หลัก (จุดรายงาน VFR, P/R/D, CTR, NOTAM, VOR, Waypoint หน่วย, สายไฟ ฯลฯ) — คัดลอกชั้นของแผนที่หลักมาวาดในกรอบ */
 const OVL=[["vfr","◆ จุดรายงาน VFR",()=>vfrLayer],["P","พื้นที่ Prohibited",()=>areaLayers.P],["R","พื้นที่ Restricted",()=>areaLayers.R],["D","พื้นที่ Danger",()=>areaLayers.D],["ctr","CTR / ATZ / TMA",()=>ctrAll],["nt","NOTAM",()=>ntLayer],
   ["nav","VOR / NDB",()=>navLayer],["db","Waypoint หน่วย (No.)",()=>dbLayer],["sav","จุดที่บันทึก (สิ่งกีดขวาง / พื้นที่ฝึก)",()=>savLayer],["pwr","🗼⚡ สายไฟแรงสูง (OSM)",null],["lbl","ชื่อสถานที่",()=>labels]];
@@ -9285,7 +9311,7 @@ function paint(o,el,p){const ck=rctx().k;const sig=JSON.stringify(o)+"|"+(o.t===
   el.classList.toggle("hid",!!o.hide);el.classList.toggle("line",o.t==="line");
   if(o.t==="line"){if(el._sig===sig)return;el._sig=sig;const L1=lineInner(o);el.style.cssText=`left:${L1.x0}px;top:${L1.y0}px;width:${L1.w}px;height:${L1.h}px;opacity:${o.op??1};pointer-events:none`;el.innerHTML=L1.html;return}
   el.style.left=o.x*K+"px";el.style.top=o.y*K+"px";el.style.width=o.w*K+"px";el.style.height=o.h*K+"px";el.style.transform=o.r?`rotate(${o.r}deg)`:"";el.style.opacity=o.op??1;
-  if(o.t==="map"){mapEnsure(o,el);return}
+  if(o.t==="map"){if(o.sch)schEnsure(o,el);else mapEnsure(o,el);return}
   if(el._sig===sig)return;if(EDIT&&EDIT.id===o.id)return;el._sig=sig;
   if(o.t==="box")el.innerHTML=boxInner(o);
   else if(o.t==="table")el.innerHTML=tableInner(o);
@@ -9433,7 +9459,7 @@ function finishEdit(cancel){if(!EDIT)return;const ed=EDIT;EDIT=null;const o=byId
   if(R.page){renderPage();renderSide();renderTop();save()}}
 
 /* ---------------- ปรับแผนที่ในกรอบ (ลาก/ซูม/หมุน) ---------------- */
-function mapEdStart(o){finishEdit();SEL=[o.id];snap();MAPED=o.id;const M=MAPS.get(o.id);if(!M)return;const m=M.m;["dragging","touchZoom","scrollWheelZoom","doubleClickZoom"].forEach(k=>m[k]&&m[k].enable());
+function mapEdStart(o){if(o.sch){schEditOn(o);return}finishEdit();SEL=[o.id];snap();MAPED=o.id;const M=MAPS.get(o.id);if(!M)return;const m=M.m;["dragging","touchZoom","scrollWheelZoom","doubleClickZoom"].forEach(k=>m[k]&&m[k].enable());
   const el=ELS.get(o.id);el.classList.add("mapedit");let bar=el.querySelector(".ks-mapbar");if(!bar){bar=document.createElement("div");bar.className="ks-mapbar";el.appendChild(bar)}
   bar.innerHTML=`<button data-me="zi" title="ซูมเข้า">＋</button><button data-me="zo" title="ซูมออก">－</button><button data-me="rl" title="หมุนซ้าย 5°">⟲</button><button data-me="rr" title="หมุนขวา 5°">⟳</button><button data-me="fit" title="พอดีเส้นทาง">🎯</button><button data-me="ok" class="ks-pri">✓ เสร็จ</button>`;
   bar.style.transform=`translateX(-50%) scale(${1/Z})`;bar.style.transformOrigin="50% 0";
@@ -9557,6 +9583,9 @@ const BUILTIN=[
     const f=oMap({x:5,y:17,w:92,h:r2(bot-17)});p.objs.unshift(f);["dog","name","north","scale"].forEach(g=>runGen(g,f,p,true));
     runGen("emer",null,p,true);const em=p.objs.find(o=>o.gen==="emer");if(em){em.x=99;em.y=17}
     if(runGen("freq",null,p,true)){const q=p.objs.find(o=>o.gen==="freq");if(q){q.x=99;q.y=26;q.w=44;q.h=r2(Math.min(q.h,bot-26))}}return d}},
+  {id:"a5sch",n:"Kneeboard A5: แผนผังเส้นทาง (แทร็กย่อ) + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:5,y:5,w:138,h:200});
+    Object.assign(f,{sch:1,schEd:cl(state.schEd||{}),scc:1,pdf:1,lock:1});p.objs.push(f);const p2={id:uid(),objs:[]};d.pages.push(p2);runGen("summary",null,p2,true);const s=p2.objs[0];if(s){s.x=5;s.y=5;s.w=138}
+    runGen("navlog",null,p2,true);const nv=p2.objs.find(o=>o.gen==="navlog");if(nv){nv.x=5;nv.w=138;nv.y=19}return d}},
   {id:"vm",n:"แผนที่เต็มหน้า + ป้ายขา + ตาราง CP (A4)",make(){const d=newDoc("A4");D=d;const f=oMap({x:4,y:4,w:202,h:289});d.pages[0].objs.push(f);f.lay.dog=0;["legtag","name","cptbl"].forEach(g=>runGen(g,f,d.pages[0],true));return d}},
   {id:"a5nav",n:"Kneeboard A5: แผนที่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s=p.objs[0];s.x=5;s.y=5;s.w=138;
     runGen("navlog",null,p,true);const nv=p.objs.find(o=>o.gen==="navlog");nv.x=5;nv.w=138;nv.h=r2(Math.min(nv.h,70));nv.y=r2(D.h-nv.h-5);
@@ -9739,8 +9768,11 @@ function sideHtml(){const L=sel();
     if(T.cur==="lay"){const pg=pageOf(o.id),has=g=>pg.objs.some(x=>x.gen===g&&((x.pin&&x.pin.f)||x.fr)===o.id),ly=o.lay||{};
       const ck=(p,on,t)=>`<label class="ks-ck"><input type="checkbox" data-p="${p}"${on?" checked":""}> ${t}</label>`;
       const BS=baseOpts();
-      h+=`<h3>🗺 พื้นหลังแผนที่</h3><div class="ks-bases">${BS.map(([k,t])=>`<button data-seg="base" data-v="${E(k)}" class="${o.base===k?"on":""}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}</div>
-      <h3>ป้ายบนแผนที่ <small class="ks-hint">สร้างจากเส้นทาง · ลาก/แก้ได้</small></h3>${[["dog","⬡ กล่อง heading (doghouse)"],["name","🔖 ป้ายชื่อจุด"],["legtag","🏷 ป้ายขา (ALT · เวลา · ระยะ · MH)"],["cptbl","▦ ตาราง CP สะสม ที่แต่ละจุด"],["north","🧭 ลูกศรทิศเหนือ"],["scale","📏 มาตราส่วน"]].map(([g,t])=>ck("g:"+g,has(g),t)).join("")}
+      h+=`<h3>🗺 พื้นหลังแผนที่</h3><div class="ks-bases">${BS.map(([k,t])=>`<button data-seg="base" data-v="${E(k)}" class="${!o.sch&&o.base===k?"on":""}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}<button data-seg="base" data-v="__sch" class="${o.sch?"on":""}" title="ไม่ตามมาตราส่วน — เส้นต่อจุด + ทิศ/ระยะทุกขา">📐 แผนผังเส้นทาง (แทร็กย่อ)</button></div>`;
+      if(o.sch){h+=`<button data-act="schedit" class="ks-pri ks-wide">✏️ แก้ป้ายในแผนผัง (ย้าย/หมุน/แก้ข้อความ)</button>${ck("scc",o.scc,"📻 การ์ดความถี่ในแผนผัง")}${ck("pdf",o.pdf,"📄 แบบเอกสารเส้นทางบิน (DIST/TIME/ALT · FIC · สัญลักษณ์ ฮ.)")}
+        <p class="ks-hint">หมุนแผนผังได้ที่แท็บ "มุมมอง" · จุดสีเหลือง = สนาม ฮ ฉุกเฉินที่ติ๊กในแท็บวางแผน · ดับเบิลคลิกแผนผัง = แก้ป้าย</p>`}
+      else h+=`
+<h3>ป้ายบนแผนที่ <small class="ks-hint">สร้างจากเส้นทาง · ลาก/แก้ได้</small></h3>${[["dog","⬡ กล่อง heading (doghouse)"],["name","🔖 ป้ายชื่อจุด"],["legtag","🏷 ป้ายขา (ALT · เวลา · ระยะ · MH)"],["cptbl","▦ ตาราง CP สะสม ที่แต่ละจุด"],["north","🧭 ลูกศรทิศเหนือ"],["scale","📏 มาตราส่วน"]].map(([g,t])=>ck("g:"+g,has(g),t)).join("")}
       <h3>ชั้นข้อมูล</h3>${ck("ap",o.ap,"✈ สนามบิน / ฮ.")}${OVL.map(([k,t])=>ck("ly:"+k,ly[k],t)).join("")}
       ${F("แสดงจุดที่ห่างเส้นทาง",SEG("near",+o.near||0,[[5,"5 NM"],[10,"10 NM"],[20,"20 NM"],[0,"ทั้งหมด"]]))}<p class="ks-hint">ใช้ข้อมูลเดียวกับแผนที่หลัก — จุด/สนามที่ซ่อนไว้ในแผนที่หลักจะไม่แสดง</p>`}
     if(T.cur==="map")h+=`${o.lock?`<p class="ks-hint">🔒 กรอบล็อกไว้กันลากโดน — ถ้าจะย้าย/ย่อขยายกรอบ กด "ปลดล็อก" ด้านบน</p>`:""}<button data-act="medit" class="ks-pri ks-wide">🖐 เลื่อน / ซูมแผนที่ในกรอบ</button><div class="ks-row"><button data-act="mfit">🎯 พอดีเส้นทาง</button><button data-act="mnorth">🧭 เหนือขึ้น</button><button data-act="mrt">⤴ หมุนตามเส้นทาง</button></div>
@@ -9774,6 +9806,10 @@ function setP(k,v,live){const L=sel();if(!_liveSnap)snap();_liveSnap=!!live;
     case"cb":case"ci":case"cal":case"cbg":case"cfc":case"cfs":break;
     case"num":case"ap":case"sep":case"b":case"i":case"u":o[k]=v?1:0;break;
     case"near":o.near=+v||0;break;
+    case"base":{const pg=pageOf(o.id),pins=pg.objs.filter(x=>MAPGEN.includes(x.gen)&&((x.pin&&x.pin.f)||x.fr)===o.id&&x.gen!=="north");
+      if(v==="__sch"){if(!o.sch){o.sch=1;if(o.schEd==null)o.schEd=cl(state.schEd||{});if(o.scc==null)o.scc=kbLay().schCards?1:0;if(o.pdf==null)o.pdf=kbLay().pdf?1:0;pins.forEach(x=>{if(!x.hide){x.hide=1;x.schHid=1}})}}
+      else{if(o.sch){o.sch=0;pins.forEach(x=>{if(x.schHid){x.hide=0;delete x.schHid}})}o.base=v}break}
+    case"scc":case"pdf":o[k]=v?1:0;break;
     case"name":o.name=String(v).slice(0,40);break;
     default:o[k]=v}});
   if(["cb","ci","cal","cbg","cfc","cfs"].includes(k)){HIST.pop();_liveSnap=false;const m={cb:"b",ci:"i",cal:"al",cbg:"bg",cfc:"fc",cfs:"fs"}[k];cellSet(m,k==="cb"||k==="ci"?(v?1:0):v);return}
@@ -9795,7 +9831,7 @@ function onSide(e){const t=e.target;if(e.type==="click"){
     const lay=t.closest("[data-lh],[data-ll],[data-lay]");if(lay){const id=lay.dataset.lh||lay.dataset.ll||lay.dataset.lay,o=byId(id);if(!o)return;if(lay.dataset.lh){snap();o.hide=o.hide?0:1;upd()}else if(lay.dataset.ll){snap();o.lock=o.lock?0:1;upd()}else{SEL=[id];renderSel();renderSide()}return}
     const ac=t.closest("[data-act]");if(!ac)return;const a=ac.dataset.act,o=sel()[0];
     if(a==="tok"){menu(ac,tokMenuHtml(),k=>insTok(k));return}if(a==="endedit"){finishEdit();return}
-    if(a==="g2"){openMapLay();return}
+    if(a==="g2"){openMapLay();return}if(a==="schedit"&&o){schEditOn(o);return}
     if(a==="del")delSel();if(a==="dup")dupSel();if(a==="front"||a==="back")zorder(a);if(a==="lock")lockSel();if(a==="grp")group(true);if(a==="ugrp")group(false);if(a==="same"&&o)sameGen(o);
     if(a==="edit"&&o)startEdit(o);if(a==="editcell"&&o&&CSEL)startCell(o,Math.min(CSEL.r0,CSEL.r1),Math.min(CSEL.c0,CSEL.c1));if(a==="reimg"){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const f=i.files[0];if(!f)return;const keep=cl(o);await addImageFile(f);const n=sel()[0];if(n&&n.t==="img"){const src=n.src;page().objs=page().objs.filter(x=>x.id!==n.id);const t2=byId(keep.id);if(t2){t2.src=src;SEL=[t2.id]}HIST.pop();upd()}};i.click()}
     if(a==="medit"&&o)mapEdStart(o);if(a==="mfit"&&o){snap();fitRoute(o);upd()}if(a==="mnorth"&&o){snap();o.brg=0;upd()}if(a==="mrt"&&o){snap();o.brg=routeBrg();fitRoute(o);upd()}
@@ -9892,7 +9928,7 @@ function startScreen(){closeMenus();finishEdit();let w=R.root.querySelector(".ks
   w=document.createElement("div");w.className="ks-start";w.innerHTML=`<div class="ks-sbox"><h2>🗒 Kneeboard — เลือกแบบหน้า</h2>
     ${C.n<2?`<p class="ks-warn">⚠ ยังไม่มีเส้นทาง — ปิดหน้านี้ไปสร้างเส้นทางในแท็บวางแผนก่อน แล้วค่อยเปิด Kneeboard</p>`:`<p class="ks-hint">${E(lbl(C.W[0],0))} → ${E(lbl(C.W[C.n-1],C.n-1))} · ${C.n} จุด — เลือกแบบแล้วได้หน้าพร้อมพิมพ์ทันที ปรับต่อได้ทุกชิ้น</p>`}
     <h3>1 · พื้นหลังแผนที่</h3><div class="ks-bases">${baseOpts().map(([k,t])=>`<button data-sb="${E(k)}" class="${(SBASE||(typeof baseCur=="function"?baseCur():"sat"))===k?"on":""}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}</div>
-    <h3>2 · แบบหน้า</h3><div class="ks-sg">${card("a5kb","🗒","A5 แผนที่ + ความถี่","doghouse · ป้ายชื่อ · EMER · Nav log (แบบ Kneeboard เดิม)",1)}${card("a5two","📑","A5 2 หน้า","หน้า 1 แผนที่ + ป้ายขา · หน้า 2 พิกัด/Nav log/ความถี่")}${card("a5nav","🗺","A5 แผนที่ใหญ่ + Nav log","ไม่มีตารางความถี่")}${card("vm","🗾","A4 แผนที่เต็มหน้า","ป้ายขา + ตาราง CP")}${card("blankA5","⬜","หน้าเปล่า A5","จัดเองทั้งหมด")}</div>
+    <h3>2 · แบบหน้า</h3><div class="ks-sg">${card("a5kb","🗒","A5 แผนที่ + ความถี่","doghouse · ป้ายชื่อ · EMER · Nav log (แบบ Kneeboard เดิม)",1)}${card("a5sch","📐","A5 แผนผังเส้นทาง (แทร็กย่อ)","ไม่ตามมาตราส่วน · ทิศ/ระยะทุกขา · การ์ดความถี่ · หน้า 2 Nav log")}${card("a5two","📑","A5 2 หน้า","หน้า 1 แผนที่ + ป้ายขา · หน้า 2 พิกัด/Nav log/ความถี่")}${card("a5nav","🗺","A5 แผนที่ใหญ่ + Nav log","ไม่มีตารางความถี่")}${card("vm","🗾","A4 แผนที่เต็มหน้า","ป้ายขา + ตาราง CP")}${card("blankA5","⬜","หน้าเปล่า A5","จัดเองทั้งหมด")}</div>
     ${uk.length?`<h3>⭐ เทมเพลตของฉัน</h3><div class="ks-sg">${uk.map(k=>card("u:"+E(k),"⭐",E(k),"บันทึกไว้ในเครื่องนี้")).join("")}</div>`:""}
     <div class="ks-sf">${docHasContent()?`<button data-sc="keep">ใช้หน้านี้ต่อ</button>`:""}<button data-sc="close">✕ ปิด Kneeboard</button></div></div>`;
   R.root.appendChild(w);
