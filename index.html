@@ -9191,10 +9191,11 @@ function fitRoute(f,pad=.12){const W=W0();if(!W.length)return;if(W.length===1){f
 function routeBrg(){const W=W0();if(W.length<2)return 0;const a=W[0],b=W[W.length-1];try{return Math.round(trueCourse([+a.lat,+a.lon],[+b.lat,+b.lon]))}catch(e){return 0}}
 
 /* ---------------- ค่าเริ่มต้นของชิ้นงาน ---------------- */
-function oBox(x){return Object.assign({id:uid(),t:"box",x:20,y:20,w:40,h:12,r:0,shape:"rect",fill:"#ffffff",fo:1,st:"#111111",sw:.3,sd:"solid",rad:1.5,html:"",fs:11,fc:"#111111",ff:"",b:0,i:0,u:0,al:"center",va:"middle",pad:1.2,lh:1.2,sep:0,op:1},x)}
-function oText(x){return oBox(Object.assign({shape:"none",fill:"",st:"",html:"ข้อความ",al:"left",va:"top",w:50,h:9},x))}
+function oBox(x){return Object.assign({id:uid(),t:"box",x:20,y:20,w:40,h:12,r:0,shape:"rect",fill:"#ffffff",fo:1,st:"#111111",sw:.3,sd:"solid",rad:1.5,html:"",fs:FS0,fc:"#111111",ff:"",b:0,i:0,u:0,al:"center",va:"middle",pad:1.2,lh:1.2,sep:0,op:1},x)}
+const FS0=14; /* ขนาดตัวอักษรเริ่มต้นของข้อความ/ตารางใหม่ (pt) */
+function oText(x){return oBox(Object.assign({shape:"none",fill:"",st:"",html:"ข้อความ",al:"left",va:"top",w:60,h:11},x))}
 function oLine(x){return Object.assign({id:uid(),t:"line",x1:20,y1:20,x2:60,y2:20,st:"#111111",sw:.5,sd:"solid",a1:"none",a2:"none",op:1},x)}
-function oTable(r,c,x){const o=Object.assign({id:uid(),t:"table",x:10,y:10,w:Math.min(c*20,120),h:r*6,r:0,fs:9,fc:"#111111",ff:"",st:"#111111",sw:.25,al:"center",bg:"#ffffff",op:1},x);
+function oTable(r,c,x){const o=Object.assign({id:uid(),t:"table",x:10,y:10,w:Math.min(c*24,138),h:r*7.5,r:0,fs:FS0,fc:"#111111",ff:"",st:"#111111",sw:.25,al:"center",bg:"#ffffff",op:1},x);
   o.cw=Array(c).fill(1/c);o.rh=Array(r).fill(1/r);o.c=Array.from({length:r},()=>Array.from({length:c},()=>({v:""})));return o}
 function oMap(x){const o=Object.assign({id:uid(),t:"map",x:6,y:6,w:120,h:150,r:0,base:(typeof baseCur=="function"?baseCur():"sat"),c:[13.9,100.6],z:9,brg:0,st:"#111111",sw:.3,
   rt:{col:"#111111",w:3,sd:"solid",op:1,halo:0},wp:{on:1,sty:"ring",sz:5,col:"#16a34a"},num:0,ap:0,lock:1,lay:{},near:10},x);fitRoute(o);return o}
@@ -9537,6 +9538,12 @@ function tblOp(a){const o=tblOf();if(!o)return;finishEdit();snap();const g=crng(
   upd()}
 function fixSpans(o){const R0=o.c.length,C0=o.cw.length;o.c.forEach((row,r)=>row.forEach((c,ci)=>{if(c.rs>1)c.rs=Math.min(c.rs,R0-r);if(c.cs>1)c.cs=Math.min(c.cs,C0-ci)}))}
 /* ความสูงแถวพอดีข้อความ: วัดจากตารางจำลองนอกจอ (ความกว้างคอลัมน์เท่าเดิม) */
+/* ความกว้างคอลัมน์ตามข้อความจริง (ไม่ตัดตัวเลขขึ้นบรรทัดใหม่) — ตารางที่สร้างใหม่: ถ้ากว้างไม่พอ ลดตัวอักษรทีละ 0.5 pt (ต่ำสุด 9) */
+function fitCols(o,shrink){try{const tmp=document.createElement("div");tmp.className="ks-tbl";tmp.style.cssText="position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;width:auto;height:auto";(R&&R.page||document.body).appendChild(tmp);
+    const n=o.cw.length,mx=Array(n).fill(0),bind=bindOf(o);o.c.forEach(row=>row.forEach((c,ci)=>{if((c.cs||1)>1||ci>=n)return;const sp=document.createElement("span");sp.style.cssText=`display:inline-block;font-size:${(c.fs||o.fs)*PT}px;font-weight:${c.b?700:400};${o.ff?`font-family:${o.ff};`:""}`;
+      sp.innerHTML=toks(E(c.v||""),bind);tmp.appendChild(sp);mx[ci]=Math.max(mx[ci],sp.getBoundingClientRect().width);sp.remove()}));tmp.remove();
+    const need=mx.map(v=>Math.max(4*K,v+1.6*K+2*(o.sw||0)*K+8)),tot=need.reduce((a,b)=>a+b,0),W=o.w*K;
+    if(tot>W&&shrink&&o.fs>9){o.fs=Math.max(9,r2(o.fs-.5));return fitCols(o,true)}o.cw=tot<=W?need.map(v=>(v+(W-tot)/n)/W):need.map(v=>v/tot)}catch(e){er(e,"fitCols")}}
 function fitRows(o,minMm){try{const tmp=document.createElement("div");tmp.style.cssText=`position:absolute;left:-9999px;top:0;width:${o.w*K}px;visibility:hidden`;tmp.className="ks-page";
     const t=Object.assign({},o,{rh:o.rh.map(()=>1/o.rh.length),h:1});tmp.innerHTML=tableInner(t);tmp.querySelectorAll("tr").forEach(tr=>tr.style.height="auto");tmp.querySelectorAll("td>div").forEach(d=>{d.style.maxHeight="none"});
     document.body.appendChild(tmp);const tb=tmp.querySelector("table");tb.style.height="auto";const hs=[...tmp.querySelectorAll("tr")].map(tr=>Math.max((minMm||3.6)*K,tr.getBoundingClientRect().height+2));tmp.remove();
@@ -9568,19 +9575,19 @@ const GEN={
       const v=awayVec(f,i),pv={x:-v.y,y:v.x};return Object.assign(o,{id:uid(),gen:"cptbl",r:old?old.r:0,pin:Object.assign({f:f.id,k:"wp",i,dx:r2(pv.x*30+v.x*8),dy:r2(pv.y*30+v.y*8),ld:1,lc:"#f59e0b",lw:.5,lsd:"dash"},pr&&pr.pinS||{},old?{dx:old.pin.dx,dy:old.pin.dy}:{})})}},
   navlog:{n:"ตาราง Nav log",per:"one",mk(f,_,pr,old){const C=rctx(),H=["Go To","ALT","IAS","GS","MH","Dist","ETE","ETA","Fuel","ATE"],K0=["to","alt","ias","gs","mh","dist","ete","eta","fuel",""];
       const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.res.rows.map((r,i)=>K0.map(k=>({v:k?`{leg${i+1}.${k}}`:""}))));const w=D.w-12,h=Math.min(rows.length*5.2,D.h*.5);
-      const o=oTable(1,1,{w,h,fs:8});o.c=rows;o.cw=[.2,.08,.08,.08,.08,.09,.1,.09,.09,.11];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw;if(pr.c&&pr.c[0])o.c[0]=cl(pr.c[0])}
+      const o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.2,.08,.08,.08,.08,.09,.1,.09,.09,.11];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw;if(pr.c&&pr.c[0])o.c[0]=cl(pr.c[0])}if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);
       return Object.assign(o,{gen:"navlog",x:old?old.x:6,y:old?old.y:r2(D.h-h-6)})}},
   coords:{n:"ตารางพิกัด CP",per:"one",mk(f,_,pr,old){const C=rctx(),H=["CP","ชื่อ","LAT","LONG","MGRS"],K0=["cp","name","lat","lon","mgrs"];const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.W.map((w,i)=>K0.map(k=>({v:`{wp${i+1}.${k}}`}))));
-      const w=D.w-12,h=Math.min(rows.length*5.2,D.h*.5),o=oTable(1,1,{w,h,fs:8});o.c=rows;o.cw=[.1,.24,.2,.2,.26];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw}
+      const w=D.w-12,h=Math.min(rows.length*5.2,D.h*.5),o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.1,.24,.2,.2,.26];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw}if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);
       return Object.assign(o,{gen:"coords",x:old?old.x:6,y:old?old.y:6})}},
   freq:{n:"ตารางความถี่สนาม (จาก eAIP)",per:"one",mk(f,_,pr,old){let A=[];try{A=kbAirports()}catch(e){}const rows=[];A.forEach(a=>{let its=[];try{its=kbItems(a).filter(it=>kbOn(a,it))}catch(e){}if(!its.length)return;
         rows.push([{v:`${a.id}${a.elev!=null&&a.elev!==""&&isFinite(+a.elev)?` (ELEV ${Math.round(+a.elev)})`:""}`,b:1,bg:"#e5e7eb",cs:2,al:"left"},{v:""}]);its.forEach(it=>rows.push([{v:String(it.svc),b:1,al:"left"},{v:String(it.txt),al:"left"}]))});
-      if(!rows.length){toast("ไม่มีข้อมูลความถี่ของสนามบนเส้นทาง (ต้องมีข้อมูล eAIP)");return null}const w=Math.min(80,D.w-12),h=Math.min(rows.length*4.6,D.h-12),o=oTable(1,1,{w,h,fs:7.5});o.c=rows;o.cw=[.3,.7];o.rh=rows.map(()=>1/rows.length);
-      if(pr){["fs","fc","ff","st","sw","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===2)o.cw=pr.cw;if(pr.w)o.w=pr.w}fitRows(o);return Object.assign(o,{gen:"freq",x:old?old.x:6,y:old?old.y:6})}},
-  summary:{n:"กล่องสรุปเส้นทาง",per:"one",mk(f,_,pr,old){const o=Object.assign(oBox({w:Math.min(110,D.w-12),h:11,html:"<b>{from} → {to}</b><br>ระยะ {totd} NM · เวลา {tott} · ออก {dep}",fs:9,al:"left",pad:1.5,st:"#111111",sw:.3}),pr||{});return Object.assign(o,{id:uid(),gen:"summary",x:old?old.x:6,y:old?old.y:6})}},
+      if(!rows.length){toast("ไม่มีข้อมูลความถี่ของสนามบนเส้นทาง (ต้องมีข้อมูล eAIP)");return null}const w=D.w-12,h=Math.min(rows.length*4.6,D.h-12),o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.3,.7];o.rh=rows.map(()=>1/rows.length);
+      if(pr){["fs","fc","ff","st","sw","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===2)o.cw=pr.cw;if(pr.w)o.w=pr.w}if(!(pr&&pr.cw))fitCols(o,false);fitRows(o);return Object.assign(o,{gen:"freq",x:old?old.x:6,y:old?old.y:6})}},
+  summary:{n:"กล่องสรุปเส้นทาง",per:"one",mk(f,_,pr,old){const o=Object.assign(oBox({w:Math.min(110,D.w-12),h:11,html:"<b>{from} → {to}</b><br>ระยะ {totd} NM · เวลา {tott} · ออก {dep}",fs:FS0,h:15,al:"left",pad:1.5,st:"#111111",sw:.3}),pr||{});return Object.assign(o,{id:uid(),gen:"summary",x:old?old.x:6,y:old?old.y:6})}},
   north:{n:"ลูกศรทิศเหนือ (หมุนตามแผนที่)",per:"one",frame:true,mk(f,_,pr,old){const o=Object.assign(oBox({shape:"north",w:9,h:13,fill:"#111111",fc:"#111111",st:"",sw:0}),pr||{});return Object.assign(o,{id:uid(),gen:"north",fr:f.id,x:old?old.x:r2(f.x+f.w-o.w-3),y:old?old.y:r2(f.y+3)})}},
   scale:{n:"มาตราส่วน (NM)",per:"one",frame:true,mk(f,_,pr,old){const o=Object.assign(oBox({shape:"scale",w:40,h:8,fill:"",st:"",sw:0,fs:7,fc:"#111111"}),pr||{});return Object.assign(o,{id:uid(),gen:"scale",fr:f.id,x:old?old.x:r2(f.x+4),y:old?old.y:r2(f.y+f.h-o.h-3)})}},
-  emer:{n:"กล่อง EMER 121.5 / 243.0",per:"one",mk(f,_,pr,old){const o=Object.assign(oBox({w:44,h:7,html:"<b>EMER 121.5 / 243.0</b>",fs:9,fill:"#e02424",fc:"#ffffff",st:"#b91c1c",sw:.3,shape:"round",rad:1.5}),pr||{});return Object.assign(o,{id:uid(),gen:"emer",x:old?old.x:6,y:old?old.y:6})}}};
+  emer:{n:"กล่อง EMER 121.5 / 243.0",per:"one",mk(f,_,pr,old){const o=Object.assign(oBox({w:62,h:9,html:"<b>EMER 121.5 / 243.0</b>",fs:FS0,fill:"#e02424",fc:"#ffffff",st:"#b91c1c",sw:.3,shape:"round",rad:1.5}),pr||{});return Object.assign(o,{id:uid(),gen:"emer",x:old?old.x:6,y:old?old.y:6})}}};
 const DOGH='<span style="color:#0a6cff;font-weight:700;font-size:10pt">{mh}°</span><br>{dist0} NM<br>{etem} m.<br><span style="color:#444444">{mhb}°</span>';
 function runGen(kind,f,p,quiet,noProto){p=p||page();const G=GEN[kind],C=rctx();if(!G)return 0;if((G.per!=="one"||G.frame)&&!f){toast("ต้องมีกรอบแผนที่ก่อน");return 0}
   if(G.per!=="one"&&C.n<2){toast("ต้องมีเส้นทางอย่างน้อย 2 จุด");return 0}
@@ -9598,22 +9605,22 @@ function genMenuRun(kind){finishEdit();const p=page();let f=frames(p)[0];const G
 function regenAll(quiet){let n=0;D.pages.forEach(p=>{const kinds=[...new Set(p.objs.filter(o=>o.gen).map(o=>o.gen+"|"+((o.pin&&o.pin.f)||o.fr||"")))];kinds.forEach(k=>{const[g,fid]=k.split("|");const f=frames(p).find(x=>x.id===fid)||frames(p)[0];n+=runGen(g,f,p,true)})});D.wpn=rctx().n;if(!quiet)toast("อัปเดตตามเส้นทางแล้ว");return n}
 
 /* ---------------- เทมเพลต ---------------- */
+/* วางตาราง/กล่องเรียงลงหน้า ถ้าไม่พอขึ้นหน้าใหม่ให้เอง */
+function flowPut(d,pi,y,kinds){let p=d.pages[pi];kinds.forEach(g=>{const n0=p.objs.length;const tmp={id:uid(),objs:[]};if(!runGen(g,null,tmp,true))return;const o=tmp.objs[0];o.x=5;o.w=D.w-10;if(o.t==="table"){fitCols(o,o.gen!=="freq");fitRows(o)}
+    if(y+o.h>D.h-5&&y>10){p={id:uid(),objs:[]};d.pages.splice(++pi,0,p);y=5}o.y=r2(y);if(o.h>D.h-10)o.h=D.h-10;p.objs.push(o);y=r2(y+o.h+4)});return{pi,y}}
 const BUILTIN=[
-  {id:"a5kb",n:"Kneeboard A5: แผนที่ + doghouse + ความถี่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s=p.objs[0];s.x=5;s.y=5;s.w=138;
-    runGen("navlog",null,p,true);const nv=p.objs.find(o=>o.gen==="navlog");let bot=D.h-5;if(nv){nv.x=5;nv.w=138;nv.h=r2(Math.min(nv.h,58));nv.y=r2(D.h-nv.h-5);bot=nv.y-3}
-    const f=oMap({x:5,y:17,w:92,h:r2(bot-17)});p.objs.unshift(f);["dog","name","north","scale"].forEach(g=>runGen(g,f,p,true));
-    runGen("emer",null,p,true);const em=p.objs.find(o=>o.gen==="emer");if(em){em.x=99;em.y=17}
-    if(runGen("freq",null,p,true)){const q=p.objs.find(o=>o.gen==="freq");if(q){q.x=99;q.y=26;q.w=44;q.h=r2(Math.min(q.h,bot-26))}}return d}},
+  {id:"a5kb",n:"Kneeboard A5: แผนที่ + doghouse + ความถี่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=5;s0.y=5;s0.w=138;
+    runGen("emer",null,p,true);const em=p.objs.find(o=>o.gen==="emer");const top=r2(s0.y+s0.h+3);if(em){em.x=5;em.w=138;em.y=r2(D.h-em.h-5)}
+    const f=oMap({x:5,y:top,w:138,h:r2((em?em.y-3:D.h-5)-top)});p.objs.unshift(f);["dog","name","north","scale"].forEach(g=>runGen(g,f,p,true));
+    d.pages.push({id:uid(),objs:[]});flowPut(d,1,5,["navlog","freq"]);return d}},
   {id:"a5sch",n:"Kneeboard A5: แผนผังเส้นทาง (แทร็กย่อ) + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:5,y:5,w:138,h:200});
-    Object.assign(f,{sch:1,schEd:cl(state.schEd||{}),scc:1,pdf:1,lock:1});p.objs.push(f);const p2={id:uid(),objs:[]};d.pages.push(p2);runGen("summary",null,p2,true);const s=p2.objs[0];if(s){s.x=5;s.y=5;s.w=138}
-    runGen("navlog",null,p2,true);const nv=p2.objs.find(o=>o.gen==="navlog");if(nv){nv.x=5;nv.w=138;nv.y=19}return d}},
+    Object.assign(f,{sch:1,schEd:cl(state.schEd||{}),scc:1,pdf:1,lock:1});p.objs.push(f);d.pages.push({id:uid(),objs:[]});flowPut(d,1,5,["summary","navlog"]);return d}},
   {id:"vm",n:"แผนที่เต็มหน้า + ป้ายขา + ตาราง CP (A4)",make(){const d=newDoc("A4");D=d;const f=oMap({x:4,y:4,w:202,h:289});d.pages[0].objs.push(f);f.lay.dog=0;["legtag","name","cptbl"].forEach(g=>runGen(g,f,d.pages[0],true));return d}},
-  {id:"a5nav",n:"Kneeboard A5: แผนที่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s=p.objs[0];s.x=5;s.y=5;s.w=138;
-    runGen("navlog",null,p,true);const nv=p.objs.find(o=>o.gen==="navlog");nv.x=5;nv.w=138;nv.h=r2(Math.min(nv.h,70));nv.y=r2(D.h-nv.h-5);
-    const f=oMap({x:5,y:17,w:138,h:r2(nv.y-3-17)});p.objs.unshift(f);["name","north","scale"].forEach(g=>runGen(g,f,p,true));return d}},
-  {id:"a5two",n:"Kneeboard A5 2 หน้า: แผนที่ / ตาราง CP + ความถี่",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:5,y:5,w:138,h:200});p.objs.push(f);["legtag","name","north","scale"].forEach(g=>runGen(g,f,p,true));
-    const p2={id:uid(),objs:[]};d.pages.push(p2);runGen("coords",null,p2,true);const c=p2.objs[0];if(c){c.x=5;c.y=5;c.w=138}runGen("navlog",null,p2,true);const nv=p2.objs.find(o=>o.gen==="navlog");if(nv){nv.x=5;nv.w=138;nv.y=r2((c?c.y+c.h:5)+5)}
-    if(runGen("freq",null,p2,true)){const q=p2.objs.find(o=>o.gen==="freq");if(q){q.x=5;q.y=r2((nv?nv.y+nv.h:60)+5);q.w=90}}return d}},
+  {id:"a5nav",n:"Kneeboard A5: แผนที่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=5;s0.y=5;s0.w=138;const top=r2(s0.y+s0.h+3);
+    runGen("navlog",null,p,true);const nv=p.objs.find(o=>o.gen==="navlog");let bot=D.h-5;if(nv){nv.x=5;nv.w=138;fitRows(nv);if(nv.h<=80){nv.y=r2(D.h-nv.h-5);bot=nv.y-3}else{p.objs=p.objs.filter(o=>o!==nv);nv.y=5;d.pages.push({id:uid(),objs:[nv]})}}
+    const f=oMap({x:5,y:top,w:138,h:r2(bot-top)});p.objs.unshift(f);["name","north","scale"].forEach(g=>runGen(g,f,p,true));return d}},
+  {id:"a5two",n:"Kneeboard A5 2 หน้า: แผนที่ / ตาราง CP + ความถี่",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:5,y:5,w:138,h:200});f.lay.dog=0;p.objs.push(f);["legtag","name","north","scale"].forEach(g=>runGen(g,f,p,true));
+    d.pages.push({id:uid(),objs:[]});flowPut(d,1,5,["coords","navlog","freq"]);return d}},
   {id:"blankA5",n:"หน้าเปล่า A5",make(){return newDoc("A5")}},{id:"blankA4",n:"หน้าเปล่า A4",make(){return newDoc("A4")}}];
 function tpls(){try{return JSON.parse(localStorage.getItem("vfr_ks_tpl")||"{}")||{}}catch(e){return{}}}
 function tplsSave(o){try{localStorage.setItem("vfr_ks_tpl",JSON.stringify(o));return true}catch(e){toast("พื้นที่ในเครื่องเต็ม — บันทึกเทมเพลตไม่ได้");return false}}
@@ -9703,7 +9710,7 @@ function onTop(e){const b=e.target.closest("[data-a]");if(!b)return;const a=b.da
   if(a==="freq")return freqOpen();
   if(a==="add")return menu(b,`<button data-m="map">🗺 กรอบแผนที่</button><button data-m="text">𝐓 ข้อความ</button><button data-m="shape">◻ รูปทรง…</button><button data-m="line">╱ เส้น / ลูกศร…</button><button data-m="table">▦ ตาราง…</button><button data-m="img">🖼 รูปภาพ</button>`,
     k=>{/* เมนูย่อย (รูปทรง/เส้น/ตาราง) เปิดต่อจากปุ่มเดิม */b.dataset.a=k;try{onTop({target:b})}finally{b.dataset.a="add"}});
-  if(a==="text")return addObj(oText({fs:12}));if(a==="img")return pickImage();if(a==="pdf")return exportPdf();if(a==="print")return doPrint();
+  if(a==="text")return addObj(oText({fs:FS0}));if(a==="img")return pickImage();if(a==="pdf")return exportPdf();if(a==="print")return doPrint();
   if(a==="map"){if(rctx().n<1)toast("ยังไม่มีเส้นทาง — กรอบจะแสดงบริเวณเริ่มต้น");const f=oMap({x:6,y:6,w:r2(D.w-12),h:r2(Math.min(D.h-12,(D.w-12)*1.1))});return addObj(f,true)}
   if(a==="shape")return menu(b,`<div class="ks-shapes" style="grid-template-columns:repeat(4,1fr);gap:6px;padding:4px">${SHAPES.filter(s=>s[0]!=="none").map(([k,n])=>`<button data-m="${k}" title="${n}" style="flex-direction:column;align-items:center;font-size:10.5px">${shapeIcon(k)}<span>${n}</span></button>`).join("")}</div>`,k=>{const tall=/^tag[DU]$/.test(k);addObj(oBox({shape:k,w:tall?14:/^tag[RL]$|arrow|chev/.test(k)?34:30,h:tall?28:k==="arrow"||k==="chev"?14:18,html:""}))});
   if(a==="line")return menu(b,`<button data-m="l">╱ เส้นตรง</button><button data-m="a">➝ ลูกศร</button><button data-m="d">┄ เส้นประ</button><button data-m="aa">⟷ ลูกศรสองหัว</button>`,k=>{const cx=D.w/2;addObj(oLine({x1:cx-20,y1:D.h/2,x2:cx+20,y2:D.h/2,a2:k==="a"||k==="aa"?"arrow":"none",a1:k==="aa"?"arrow":"none",sd:k==="d"?"dash":"solid"}),true)});
@@ -9753,9 +9760,9 @@ function actBar(o){return`<div class="ks-acts"><button data-act="lock" title="${
 function sideHtml(){const L=sel();
   if(EDIT&&L[0]&&L[0].t==="box")return`<h3>✏️ กำลังแก้ข้อความ</h3><p class="ks-hint">เลือกบางคำแล้วกดเพื่อจัดรูปแบบเฉพาะส่วน · คลิกนอกกล่องเพื่อจบ</p><div class="ks-row"><button data-ex="bold"><b>B</b></button><button data-ex="italic"><i>I</i></button><button data-ex="underline"><u>U</u></button></div><div class="ks-row">${COLS.slice(0,10).map(c=>`<b data-exc="${c}" style="display:inline-block;width:22px;height:22px;border-radius:5px;background:${c};border:1px solid #475569;cursor:pointer"></b>`).join("")}</div><div class="ks-row"><button data-act="tok">＋ ข้อมูลเส้นทาง {…}</button><button data-act="endedit" class="ks-pri">✓ เสร็จ</button></div>`;
   if(!L.length){const p=page(),pk=Object.entries(PAPERS).find(([k,v])=>Math.abs(v[1]-Math.min(D.w,D.h))<.5&&Math.abs(v[2]-Math.max(D.w,D.h))<.5);
-    return`<div class="ks-sgd"><p>👆 <b>คลิกชิ้นงานบนหน้า</b> เพื่อปรับแต่ง — คลิก<b>แผนที่</b> = พื้นหลัง · ชั้นข้อมูล · doghouse</p>${frames().length?`<button data-act="g2">🗺 ปรับแผนที่</button>`:""}<p class="ks-hint">ลากย้ายได้อิสระ · ดับเบิลคลิก = แก้ข้อความ / เลื่อนแผนที่ในกรอบ · คลิกขวา = เมนู · เส้นทางเปลี่ยน ป้าย/ตารางอัปเดตเอง</p></div>
-    <h3>📄 หน้ากระดาษ <small class="ks-hint">(ยังไม่ได้เลือกชิ้นงาน)</small></h3>${F("ขนาด",`<select data-p="paper">${Object.entries(PAPERS).map(([k,v])=>`<option value="${k}"${pk&&pk[0]===k?" selected":""}>${v[0]} (${v[1]}×${v[2]})</option>`).join("")}${pk?"":`<option selected>กำหนดเอง</option>`}</select>`)}
-    ${F("แนว",SEG("orient",D.w>D.h?"l":"p",[["p","▯ ตั้ง"],["l","▭ นอน"]]))}${F("กำหนดเอง",NUM("pw",r2(D.w),30,600,1,"×")+NUM("ph",r2(D.h),30,600,1,"mm"))}${F("สีพื้นหลัง",chip("pbg",p.bg||"#ffffff"))}
+    return`<div class="ks-sgd"><h3>ลำดับการใช้งาน</h3><button data-act="g1"><b>1</b>📐 เลือกแบบหน้า / พื้นหลังแผนที่</button><button data-act="g2"><b>2</b>🗺 ปรับแผนที่ · ชั้นข้อมูล · doghouse</button><button data-act="g3"><b>3</b>📻 เลือกความถี่</button><div class="ks-g4"><button data-act="g4" class="ks-pri"><b>4</b>📄 บันทึก PDF</button><button data-act="g5">🖨 พิมพ์</button></div><p class="ks-hint">👆 คลิกชิ้นงานบนหน้าเพื่อปรับแต่ง · ลากย้ายได้อิสระ · ดับเบิลคลิก = แก้ข้อความ / เลื่อนแผนที่ในกรอบ · คลิกขวา = เมนู · เส้นทางเปลี่ยน ป้าย/ตารางอัปเดตเอง</p></div>
+    <h3>📄 หน้ากระดาษ <small class="ks-hint">(ยังไม่ได้เลือกชิ้นงาน)</small></h3>${F("ขนาด",`<select data-p="paper">${Object.entries(PAPERS).filter(([k])=>k==="A4"||k==="A5"||(pk&&pk[0]===k)).map(([k,v])=>`<option value="${k}"${pk&&pk[0]===k?" selected":""}>${v[0]} (${v[1]}×${v[2]})</option>`).join("")}${pk?"":`<option selected>กำหนดเอง</option>`}</select>`)}
+    ${F("แนว",SEG("orient",D.w>D.h?"l":"p",[["p","▯ ตั้ง"],["l","▭ นอน"]]))}${F("สีพื้นหลัง",chip("pbg",p.bg||"#ffffff"))}
     <label class="ks-ck"><input type="checkbox" data-p="scl" ${FITZ?"checked":""}> เปลี่ยนขนาดกระดาษแล้วย่อ/ขยายชิ้นงานตาม</label><label class="ks-ck"><input type="checkbox" data-p="snapon"${D.snap?" checked":""}> ดูดแนวตอนลาก (เส้นชมพู)</label><label class="ks-ck"><input type="checkbox" data-p="safeon"${D.safe?" checked":""}> แสดงขอบปลอดภัย 5 mm (ไม่พิมพ์)</label>
     <h3>ชิ้นงานในหน้านี้ <small class="ks-hint">แตะเพื่อเลือก · บนสุดอยู่หน้าสุด</small></h3><ul class="ks-lay">${p.objs.slice().reverse().map(o=>`<li data-lay="${o.id}"><span>${{box:"▭",line:"╱",table:"▦",img:"🖼",map:"🗺"}[o.t]} ${E(oName(o))}</span><button data-lh="${o.id}" title="ซ่อน/แสดง">${o.hide?"🙈":"👁"}</button><button data-ll="${o.id}" title="ล็อก">${o.lock?"🔒":"🔓"}</button></li>`).join("")||'<li class="ks-hint">ยังว่าง — เริ่มจาก 📐 แบบหน้า หรือ ＋ เพิ่ม</li>'}</ul>
 `}
@@ -9852,6 +9859,7 @@ function onSide(e){const t=e.target;if(e.type==="click"){
     const lay=t.closest("[data-lh],[data-ll],[data-lay]");if(lay){const id=lay.dataset.lh||lay.dataset.ll||lay.dataset.lay,o=byId(id);if(!o)return;if(lay.dataset.lh){snap();o.hide=o.hide?0:1;upd()}else if(lay.dataset.ll){snap();o.lock=o.lock?0:1;upd()}else{SEL=[id];renderSel();renderSide()}return}
     const ac=t.closest("[data-act]");if(!ac)return;const a=ac.dataset.act,o=sel()[0];
     if(a==="tok"){menu(ac,tokMenuHtml(),k=>insTok(k));return}if(a==="endedit"){finishEdit();return}
+    if(a==="g1"){startScreen();return}if(a==="g3"){freqOpen();return}if(a==="g4"){exportPdf();return}if(a==="g5"){doPrint();return}
     if(a==="g2"){openMapLay();return}if(a==="schedit"&&o){schEditOn(o);return}
     if(a==="del")delSel();if(a==="dup")dupSel();if(a==="front"||a==="back")zorder(a);if(a==="lock")lockSel();if(a==="grp")group(true);if(a==="ugrp")group(false);if(a==="same"&&o)sameGen(o);
     if(a==="edit"&&o)startEdit(o);if(a==="editcell"&&o&&CSEL)startCell(o,Math.min(CSEL.r0,CSEL.r1),Math.min(CSEL.c0,CSEL.c1));if(a==="reimg"){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const f=i.files[0];if(!f)return;const keep=cl(o);await addImageFile(f);const n=sel()[0];if(n&&n.t==="img"){const src=n.src;page().objs=page().objs.filter(x=>x.id!==n.id);const t2=byId(keep.id);if(t2){t2.src=src;SEL=[t2.id]}HIST.pop();upd()}};i.click()}
@@ -9949,7 +9957,7 @@ function startScreen(){closeMenus();finishEdit();let w=R.root.querySelector(".ks
   w=document.createElement("div");w.className="ks-start";w.innerHTML=`<div class="ks-sbox"><h2>🗒 Kneeboard — เลือกแบบหน้า</h2>
     ${C.n<2?`<p class="ks-warn">⚠ ยังไม่มีเส้นทาง — ปิดหน้านี้ไปสร้างเส้นทางในแท็บวางแผนก่อน แล้วค่อยเปิด Kneeboard</p>`:`<p class="ks-hint">${E(lbl(C.W[0],0))} → ${E(lbl(C.W[C.n-1],C.n-1))} · ${C.n} จุด — เลือกแบบแล้วได้หน้าพร้อมพิมพ์ทันที ปรับต่อได้ทุกชิ้น</p>`}
     <h3>1 · พื้นหลังแผนที่</h3><div class="ks-bases">${baseOpts().map(([k,t])=>`<button data-sb="${E(k)}" class="${(SBASE||(typeof baseCur=="function"?baseCur():"sat"))===k?"on":""}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}</div>
-    <h3>2 · แบบหน้า</h3><div class="ks-sg">${card("a5kb","🗒","A5 แผนที่ + ความถี่","doghouse · ป้ายชื่อ · EMER · Nav log (แบบ Kneeboard เดิม)",1)}${card("a5sch","📐","A5 แผนผังเส้นทาง (แทร็กย่อ)","ไม่ตามมาตราส่วน · ทิศ/ระยะทุกขา · การ์ดความถี่ · หน้า 2 Nav log")}${card("a5two","📑","A5 2 หน้า","หน้า 1 แผนที่ + ป้ายขา · หน้า 2 พิกัด/Nav log/ความถี่")}${card("a5nav","🗺","A5 แผนที่ใหญ่ + Nav log","ไม่มีตารางความถี่")}${card("vm","🗾","A4 แผนที่เต็มหน้า","ป้ายขา + ตาราง CP")}${card("blankA5","⬜","หน้าเปล่า A5","จัดเองทั้งหมด")}</div>
+    <h3>2 · แบบหน้า</h3><div class="ks-sg">${card("a5kb","🗒","A5 แผนที่ + ความถี่","หน้า 1 แผนที่เต็ม + doghouse + EMER · หน้าถัดไป Nav log + ความถี่",1)}${card("a5sch","📐","A5 แผนผังเส้นทาง (แทร็กย่อ)","ไม่ตามมาตราส่วน · ทิศ/ระยะทุกขา · การ์ดความถี่ · หน้า 2 Nav log")}${card("a5two","📑","A5 2 หน้า","หน้า 1 แผนที่ + ป้ายขา · หน้า 2 พิกัด/Nav log/ความถี่")}${card("a5nav","🗺","A5 แผนที่ใหญ่ + Nav log","ไม่มีตารางความถี่")}${card("vm","🗾","A4 แผนที่เต็มหน้า","ป้ายขา + ตาราง CP")}${card("blankA5","⬜","หน้าเปล่า A5","จัดเองทั้งหมด")}</div>
     ${uk.length?`<h3>⭐ เทมเพลตของฉัน</h3><div class="ks-sg">${uk.map(k=>card("u:"+E(k),"⭐",E(k),"บันทึกไว้ในเครื่องนี้")).join("")}</div>`:""}
     <div class="ks-sf">${docHasContent()?`<button data-sc="keep">ใช้หน้านี้ต่อ</button>`:""}<button data-sc="close">✕ ปิด Kneeboard</button></div></div>`;
   R.root.appendChild(w);
