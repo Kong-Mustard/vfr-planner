@@ -2450,10 +2450,10 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     <div class="btns"><button type="button" class="primary imp-all" data-impall>📥 นำเข้าไฟล์ BASE (Excel)</button><button type="button" onclick="document.getElementById('baseTpl').click()">⬇️ ไฟล์ตัวอย่าง</button></div></div>
    <p class="hint imp-all-hint">📥 <b>ไฟล์ BASE ไฟล์เดียว นำเข้าครั้งเดียวครบ</b>: Waypoint · วิทยุ FM/VHF/UHF · NAV (ADF/VOR/TACAN) · เส้นทาง · สนามที่เพิ่มเอง · จุดรายงาน · จุดของฉัน · ผู้ติดต่อ — 🔒 เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต</p>
    <nav class="cp-subs" role="tablist" aria-label="หมวดในแท็บ Preset">
-    <button type="button" data-cpsub="base" style="--cc:#b45309">📚 คลัง BASE</button><button type="button" data-cpsub="fl" style="--cc:#0d9488">🎛 ชุดเที่ยวบินนี้</button><button type="button" data-cpsub="afct" style="--cc:#0369a1">✈ สนาม &amp; ผู้ติดต่อ</button><button type="button" data-cpsub="log" style="--cc:#6d5bd0">📝 Flight plan &amp; ประวัติการบิน</button></nav>
+    <button type="button" data-cpsub="fl" style="--cc:#0d9488">📋 ข้อมูลของหน่วย</button><button type="button" data-cpsub="afct" style="--cc:#0369a1">✈ สนาม &amp; ผู้ติดต่อ</button><button type="button" data-cpsub="log" style="--cc:#6d5bd0">📝 Flight plan &amp; ประวัติการบิน</button></nav>
    <nav class="cp-jump" aria-label="ไปที่หัวข้อในหน้านี้" hidden></nav></div>
   <div class="card section cp-sec" id="cpAf" data-sub="af" style="--cc:#0369a1"><div class="sechead"><h2 class="cp-h"><span>✈</span>ข้อมูลสนาม — ความถี่ / NAV ที่ไม่มีใน eAIP</h2>
-    <div class="btns"><button type="button" class="primary" id="afGuessPs" title="จับคู่ความถี่ใน Preset ที่นำเข้าแล้ว (ชุดเที่ยวบิน หรือคลัง BASE) เข้ากับสนาม">🔗 จับคู่ความถี่กับสนาม</button><button type="button" id="afImpBtn" title="ใช้ไฟล์ Excel อื่นที่ยังไม่ได้นำเข้า">จากไฟล์อื่น…</button><input type="file" id="afImpFile" accept=".xlsx" hidden></div></div>
+    <div class="btns"><button type="button" class="primary" id="afGuessPs" title="จับคู่ความถี่ใน Preset ที่นำเข้าแล้วเข้ากับสนาม">🔗 จับคู่ความถี่กับสนาม</button><button type="button" id="afImpBtn" title="ใช้ไฟล์ Excel อื่นที่ยังไม่ได้นำเข้า">จากไฟล์อื่น…</button><input type="file" id="afImpFile" accept=".xlsx" hidden></div></div>
    <p class="hint">สนามทหาร / สนามที่ไม่มีใน eAIP (เช่น VTBH, VTBK) — กรอกเองหรือนำเข้า Excel ของหน่วย · ใช้ใน ⬚ เลือกพื้นที่ (แท็บ 1) และการ์ดความถี่ Kneeboard · 🔒 เก็บในเครื่องนี้เท่านั้น</p>
    <div id="afImp"></div><div id="afList"></div>
     <details id="custBox" class="custbox" open>
@@ -2478,7 +2478,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     </details>
   </div>
   <div class="card section cp-sec" id="cpPd" data-sub="pd" style="--cc:#b45309"><div class="sechead"><h2 class="cp-h"><span>📋</span>ข้อมูลจุด — ไฟล์ Excel ชุดเดียวกันทั้งหน่วย</h2>
-    <div class="btns"><button type="button" class="primary" onclick="document.getElementById('cpXlsOut').click()">📤 ส่งออก Excel</button><button type="button" onclick="document.getElementById('dbImport').click()" title="แทนชุดเที่ยวบินนี้ทั้งหมดด้วยไฟล์ที่เลือก เช่น ไฟล์จาก FalconView หรือไฟล์ที่ทำเฉพาะเที่ยวบิน (คลัง BASE ไม่เปลี่ยน)">🔁 แทนชุดนี้จากไฟล์…</button><button type="button" onclick="kmlExport('all')">🌍 ส่งออก KML</button><button type="button" onclick="document.getElementById('kmlImport').click()">🌍 นำเข้า KML/KMZ</button></div></div>
+    <div class="btns"><button type="button" class="primary" onclick="document.getElementById('cpXlsOut').click()">📤 ส่งออก Excel</button><button type="button" data-impall>📥 นำเข้าไฟล์ BASE</button><button type="button" onclick="kmlExport('all')">🌍 ส่งออก KML</button><button type="button" onclick="document.getElementById('kmlImport').click()">🌍 นำเข้า KML/KMZ</button></div></div>
    <p class="hint">ทุกจุดที่เพิ่มบนแผนที่ (📍 ปักหมุด · ลากย้ายในแผง 📂) มารวมที่นี่ · <b>ส่งออก</b> แล้วส่งไฟล์ให้เพื่อน → เพื่อน <b>นำเข้า</b> ไฟล์เดียวกันก็ได้จุดชุดเดียวกัน · ชีต: WAYPOINT (BASE) · AIRFIELD · REPORTING POINT · MY POINTS + วิทยุ / ROUTE · จุดรายงานที่ไม่ใส่ชื่อสนาม ระบบเดาให้จาก ICAO ในชื่อ หรือสนามที่ใกล้สุด (≤ 25 NM) · 🔒 เก็บในเครื่องนี้เท่านั้น</p>
    <div id="pdBody" class="pd-body"></div></div>
   <div class="card section cp-sec" id="cpFm" data-sub="radio" style="--cc:#2563eb"><div class="sechead"><h2 class="cp-h"><span>📻</span>FM</h2><div class="btns"><button data-cpadd="fm">＋ เพิ่ม</button></div></div><div class="tablewrap"><table class="cp-tbl" data-cpband="fm"></table></div></div>
@@ -2499,15 +2499,15 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
    <div class="tablewrap"><table id="dbTable"><thead><tr><th>Preset</th><th>ชื่อ / รหัส</th><th>พิกัด MGRS</th><th>Lat, Lon</th><th>หมายเหตุ</th><th></th></tr></thead><tbody></tbody></table></div>
   </div>
  <div class="card section cp-sec" id="cpPick" data-sub="wp" style="--cc:#0d9488">
-   <div class="sechead"><h2 class="cp-h"><span>＋</span>เพิ่ม Waypoint ของเที่ยวบินนี้</h2></div>
-   <p class="hint">Preset หลักของหน่วยใช้เลข 1–60 · จุดของเที่ยวบิน (เช่น VFR entry/exit ของปลายทาง) เพิ่มต่อจากเลขที่ตั้งไว้ · หยิบจาก <b>คลัง BASE</b> และจุด VFR ของ eAIP (AD 2.24)</p>
+   <div class="sechead"><h2 class="cp-h"><span>＋</span>เพิ่มจุด VFR ตามเส้นทาง</h2></div>
+   <p class="hint">เพิ่มจุด VFR ของ eAIP (AD 2.24) ที่อยู่ใกล้เส้นทาง เข้าเป็น Waypoint (เช่น VFR entry/exit ของปลายทาง) · เลขต่อจากที่ตั้งไว้</p>
    <div class="cp-pickbar"><label>เริ่มที่เลข <input id="cpStart" type="number" min="1" value="61" inputmode="numeric"></label><label>ห่างเส้นทางไม่เกิน <input id="cpCorr" type="number" min="1" value="10" inputmode="decimal"> NM</label></div>
    <div class="btns"><button type="button" class="primary" data-cppick="route">🧭 ตามเส้นทางแท็บ 1</button><button type="button" data-cppick="box">⬚ ลากกรอบบนแผนที่</button><button type="button" data-cppick="vfr">◆ จุด VFR ของสนามในเส้นทาง</button></div></div>
   <div class="card section cp-sec" id="cpFpl" data-sub="fpl" style="--cc:#0d9488">
    <div class="sechead"><h2 class="cp-h"><span>🗺</span>Flight plan (FLT PLANS) <b id="fplN"></b></h2><div class="btns"><button type="button" class="primary" id="fplFromRoute">＋ สร้างจากเส้นทางแท็บ 1</button></div></div>
    <p class="hint">เหมือนหน้า FPLN ในจอ FMS: เลข · ชื่อไม่เกิน 8 ตัว · ลำดับเลข Waypoint preset · กด ⇄ เพื่อกลับเส้นทาง (REVERSE)</p>
    <div id="fplList"></div>
-   <h3 class="cp-sub">Flight plan ในคลัง BASE</h3><div id="fplBase"></div></div>
+   <h3 class="cp-sub">Flight plan จากไฟล์ BASE</h3><div id="fplBase"></div></div>
   <div class="card section cp-sec" id="cpBase" data-sub="base" style="--cc:#b45309">
    <div class="sechead"><h2 class="cp-h"><span>📚</span>คลัง BASE</h2><div class="btns"><button type="button" id="baseImp" hidden>📥 เฉพาะคลัง</button><button type="button" id="baseTpl" hidden>⬇️ ไฟล์ตัวอย่าง</button><button type="button" id="baseClr">ลบคลัง</button><input id="baseFile" type="file" accept=".xlsx" hidden><input id="baseAllFile" type="file" accept=".xlsx" hidden></div></div>
    <p class="hint">คลังข้อมูลรวมทุกสนาม/ทุกความถี่ของหน่วย — <b>ไม่ใช่</b> ชุดที่ใส่การ์ด · ใช้หยิบมาเป็น Preset ของเที่ยวบิน และใช้เทียบกับไฟล์จาก FalconView · เก็บในเครื่องนี้เท่านั้น</p>
@@ -2552,7 +2552,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
    <div class="sechead"><h2 class="hd hd-indigo">3. ข้อมูลของหน่วย — ไฟล์ BASE (Excel)</h2>
     <div class="btns"><button type="button" id="cpTplDl">⬇️ ไฟล์ตัวอย่าง</button><button class="primary imp-all" type="button" data-impall>📥 นำเข้าไฟล์ BASE</button><input id="dbImport" type="file" accept=".xlsx,.json,.csv,.txt,application/json,text/csv" hidden></div></div>
    <ol class="dhelp"><li><b>ไฟล์เดียว กดนำเข้าครั้งเดียว</b> — ได้ครบ: Waypoint · วิทยุ FM/VHF/UHF · NAV · เส้นทาง · สนามที่เพิ่มเอง · จุดรายงาน · จุดของฉัน · ผู้ติดต่อ (ปุ่มเดียวกับแท็บ 8)</li>
-    <li>ข้อมูลเข้า <b>คลัง BASE</b> เสมอ · ถ้า <b>ชุดเที่ยวบินนี้</b> ยังว่าง จะใส่ให้ทั้งหมดด้วย · ถ้ามีชุดเดิมอยู่ จะถามก่อนว่าแทนไหม</li>
+    <li>ข้อมูลชุดเดียว — นำเข้าไฟล์ใหม่จะ <b>แทนที่</b> Waypoint / วิทยุ / NAV / เส้นทางเดิมทั้งหมด (ย้อนกลับได้จากปุ่ม ↩ ในรายงาน) · สนาม จุดรายงาน จุดของฉัน ผู้ติดต่อ: ชื่อเดิมแทนที่ ชื่อใหม่เพิ่มเข้า</li>
     <li>นำเข้าซ้ำได้ — ข้อมูลชื่อเดียวกันจะถูกแทนที่ ไม่ซ้ำ · หลังนำเข้าจะมีรายงานว่าเข้าอะไรไปบ้าง</li>
     <li>ห้ามเปลี่ยนชื่อชีต / ชื่อหัวคอลัมน์ · LAT/LONG เป็นทศนิยม (14.950535) · MGRS และ MORSE เว้นว่างได้ แอปคำนวณให้</li></ol>
    <div id="sopInfo" class="sop-info"></div>
@@ -6226,7 +6226,7 @@ function sopDiff(oldW,newW,oldP,newP){const out=[],byNo=L=>new Map(L.map(x=>[Str
 function sopInfoRender(){const m=store.get("vfr_sop_meta"),box=$("#sopInfo");if(!box)return;const d=psAll();
   box.innerHTML=`<div class="sop-stats"><span>Waypoint <b>${dbAll().length}</b></span>${PS_BANDS.map(b=>`<span>${b.t} <b>${d[b.k].length}</b></span>`).join("")}${m?`<span class="hint">นำเข้าล่าสุด: ${esc(m.file)} · ${new Date(m.at).toLocaleString("th-TH")}</span>`:""}</div>`;
   $("#sopDiff").innerHTML=m&&m.diff?(m.diff.length?`<details class="sop-d" open><summary>⚠ ไฟล์ล่าสุดต่างจากข้อมูลเดิม ${m.diff.length} รายการ</summary><ul>${m.diff.slice(0,120).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${store.get("vfr_sop_prev")?'<button id="sopUndo">↩ ย้อนกลับเป็นข้อมูลก่อนนำเข้า</button>':""}</details>`:'<p class="ok">✓ ไฟล์ล่าสุดตรงกับข้อมูลเดิมทุกจุด</p>'):"";
-  const u=$("#sopUndo");if(u)u.onclick=()=>{const p=store.get("vfr_sop_prev");if(!p)return;store.set("vfr_wpdb",p.wpdb);store.set("vfr_presets",p.presets);store.set("vfr_sop_prev",null);const mm=store.get("vfr_sop_meta")||{};mm.diff=null;store.set("vfr_sop_meta",mm);dbRender();psRender();sopInfoRender();render();toast("ย้อนกลับแล้ว")}}
+  const u=$("#sopUndo");if(u)u.onclick=()=>{const p=store.get("vfr_sop_prev");if(!p)return;store.set("vfr_wpdb",p.wpdb);store.set("vfr_presets",p.presets);if(p.base!==undefined)store.set("vfr_base",p.base);store.set("vfr_sop_prev",null);const mm=store.get("vfr_sop_meta")||{};mm.diff=null;store.set("vfr_sop_meta",mm);dbRender();psRender();sopInfoRender();render();toast("ย้อนกลับแล้ว")}}
 $("#dbImport").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   if(/\.xlsx$/i.test(f.name)){try{const rep={};let items;try{items=await dbFromXlsx(f,rep)}catch(err){/* ไฟล์ที่มีแต่ชีตจุด (AIRFIELD / REPORTING POINT / MY POINTS) */
         const R=await placesFromXlsx(f,[]).catch(()=>null);if(R&&(R.af||R.rp||R.my||R.ct)){repDlg(plReportHtml(R));toast(`นำเข้าข้อมูลจุด: สนาม ${R.af} · จุดรายงาน ${R.rp} · จุดของฉัน ${R.my}`+(R.ct?` · ผู้ติดต่อ ${R.ct}`:""));return}throw err}
@@ -6243,7 +6243,8 @@ safeInit(()=>{dbRender();},"dbRender");safeInit(()=>{psRender();},"psRender");sa
 /* ---------- แท็บ 8 ใหม่: แท็บย่อย · คลัง BASE · เพิ่มจุดของเที่ยวบิน (61+) · Flight plan · เทียบกับ BASE ---------- */
 const CP_SUB_KEY="vfr_cp_sub";
 /* แท็บ 8: รวม 8 หมวดเดิมเป็น 4 กลุ่ม (หมวดเดิมยังเรียกได้ เช่น cpSub("wp") → เปิดกลุ่ม แล้วเลื่อนไปที่หมวดนั้น) */
-const CP_GRP={base:["base"],fl:["wp","radio","pd"],afct:["af","ct"],log:["fpl","flog"]};
+/* ข้อมูลชั้นเดียว (21 ธ.ค. 2026): ไม่มี "คลัง BASE" แยกจาก "ชุดเที่ยวบินนี้" แล้ว — การ์ด cpBase/cpCmp ไม่อยู่ในกลุ่มไหน จึงถูกซ่อน */
+const CP_GRP={fl:["wp","radio","pd"],afct:["af","ct"],log:["fpl","flog"]};
 const CP_SUB_T={wp:"📍 Waypoint",radio:"📻 วิทยุ",pd:"📋 ข้อมูลจุด (Excel)",af:"✈ ข้อมูลสนาม",ct:"👥 ผู้ติดต่อ",fpl:"🗺 Flight plan",flog:"🛫 ประวัติการบิน"};
 function cpSub(k){const W=$("#tab-wpdb");if(!W)return;let g=k,target=null;if(!CP_GRP[g]){g=Object.keys(CP_GRP).find(x=>CP_GRP[x].includes(k))||"fl";target=k}
   const subs=CP_GRP[g];W.dataset.sub=g;
@@ -6333,22 +6334,24 @@ $("#baseImp").onclick=()=>$("#baseFile").click();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-impall]");if(!b)return;e.preventDefault();$("#baseAllFile").click()});
 async function baseImportAll(f){const rep={};let wp=[],ps=null,rt=[];
   try{wp=await dbFromXlsx(f,rep)||[]}catch(err){}rep.wN=wp.length;try{ps=await psFromXlsx(f,rep)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}try{rt=await rtFromXlsx(f,rep)||[]}catch(err){}
-  const P=ps||{tcn:[]};PS_BANDS.forEach(b=>P[b.k]=P[b.k]||[]);const nPs=Object.values(P).reduce((m,L)=>m+(L?L.length:0),0),n=wp.length+nPs;
-  if(n)store.set("vfr_base",{file:f.name,at:new Date().toISOString(),wp,ps:P,rt});
-  const curP=psAll(),curEmpty=!dbAll().length&&!PS_BANDS.some(b=>(curP[b.k]||[]).length);let setNote="";
-  const fillCur=()=>{const oldW=dbAll(),oldP=psAll(),diff=oldW.length||PS_BANDS.some(b=>oldP[b.k].length)?sopDiff(oldW,wp,oldP,ps):null;store.set("vfr_sop_prev",{wpdb:oldW,presets:oldP});dbMerge(wp,true);if(ps)psSave(ps);
-    store.set("vfr_sop_meta",{file:f.name,at:new Date().toISOString(),diff});dbRender();psRender();sopInfoRender();render();if(typeof cmpRender==="function")cmpRender()};
-  if(n&&curEmpty){fillCur();setNote=`<li>✓ <b>ชุดเที่ยวบินนี้</b>: ยังว่างอยู่ — ใส่ให้ทั้งหมด</li>`}
-  else if(n)setNote=`<li>• <b>ชุดเที่ยวบินนี้</b>: คงชุดเดิมไว้ (${dbAll().length} จุด) <button type="button" id="impAllSet" class="primary">แทนด้วยข้อมูลทั้งไฟล์</button></li>`;
+  const P=ps||{tcn:[]};PS_BANDS.forEach(b=>P[b.k]=P[b.k]||[]);P.tcn=P.tcn||[];const nPs=Object.values(P).reduce((m,L)=>m+(L?L.length:0),0),n=wp.length+nPs;let diff=null;
+  if(n){const oldW=dbAll(),oldP=psAll();diff=oldW.length||PS_BANDS.some(b=>oldP[b.k].length)?sopDiff(oldW,wp,oldP,P):null;store.set("vfr_sop_prev",{wpdb:oldW,presets:oldP,base:baseGet()});
+    dbMerge(wp,true);psSave(P);store.set("vfr_base",{file:f.name,at:new Date().toISOString(),wp,ps:P,rt});store.set("vfr_sop_meta",{file:f.name,at:new Date().toISOString(),diff})}
   let PR=null;try{PR=await placesFromXlsx(f,wp)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}
   if(!n&&!(PR&&(PR.af||PR.rp||PR.my||PR.ct))){toast("ไม่พบข้อมูลในไฟล์นี้ — ใช่ไฟล์ BASE ไหม?");repDlg(impReport(rep,"นำเข้าไม่ได้"));return}
-  try{baseRender()}catch(e){}try{if(typeof cmpRender==="function")cmpRender()}catch(e){}
+  [dbRender,psRender,sopInfoRender,render,baseRender].forEach(fn=>{try{fn()}catch(e){}});try{if(typeof cpRender==="function")cpRender()}catch(e){}try{fpnRender()}catch(e){}
   const band=k=>(P[k]||[]).length;
-  repDlg(`<h3>📥 นำเข้า ${esc(f.name)} แล้ว</h3><ul class="imp-sum">${n?`<li>✓ <b>คลัง BASE</b>: Waypoint ${wp.length} · FM ${band("fm")} · VHF ${band("vhf")} · UHF ${band("uhf")} · NAV ${band("adf")+band("vor")+band("tcn")} · เส้นทาง ${rt.length}</li>`:""}${setNote}
+  repDlg(`<h3>📥 นำเข้า ${esc(f.name)} แล้ว</h3><ul class="imp-sum">${n?`<li>✓ <b>Waypoint</b> ${wp.length} · <b>วิทยุ</b> FM ${band("fm")} · VHF ${band("vhf")} · UHF ${band("uhf")} · <b>NAV</b> ${band("adf")+band("vor")+band("tcn")} · <b>เส้นทาง</b> ${rt.length}${diff&&diff.length?` <span class="hint">(ต่างจากเดิม ${diff.length} รายการ — ดูในแท็บ 9 ข้อ 3)</span>`:""}</li>`:""}
     ${PR?`<li>${PR.af||PR.rp||PR.my?"✓":"–"} <b>สนามที่เพิ่มเอง</b> ${PR.af} · <b>จุดรายงาน</b> ${PR.rp} · <b>จุดของฉัน</b> ${PR.my}</li><li>${PR.ct?"✓":"–"} <b>ผู้ติดต่อ</b> ${PR.ct}</li>`:""}</ul>
     <details><summary>รายละเอียดการอ่านไฟล์</summary>${impReport(rep,"")}${plReportHtml(PR)}</details>`);
-  const sb=document.getElementById("impAllSet");if(sb)sb.onclick=()=>{fillCur();sb.replaceWith(Object.assign(document.createElement("b"),{textContent:"✓ แทนแล้ว"}));toast("ใส่ข้อมูลทั้งไฟล์เป็นชุดเที่ยวบินนี้แล้ว")};
   toast(`นำเข้าไฟล์ BASE: ${n} รายการ`+(PR&&PR.ct?` · ผู้ติดต่อ ${PR.ct}`:"")+(PR&&(PR.af||PR.rp)?` · สนาม/จุดรายงาน ${PR.af+PR.rp}`:""))}
+/* ย้ายข้อมูลเก่า 2 ชั้น → ชั้นเดียว (ครั้งเดียว): ใช้คลัง BASE เป็นหลัก · ของชุดเดิมที่ไม่มีในคลัง (ชื่อ/ความถี่ต่างกัน) ต่อท้าย · สำรองของเดิมไว้ใน vfr_sop_prev */
+safeInit(()=>{if(store.get("vfr_onelayer_v1"))return;const B=baseGet();store.set("vfr_onelayer_v1",new Date().toISOString());if(!B||!((B.wp||[]).length||PS_BANDS.some(b=>((B.ps||{})[b.k]||[]).length)))return;
+  const W=dbAll(),PS=psAll();store.set("vfr_sop_prev",{wpdb:W,presets:PS,base:B});
+  const key=x=>String(x.dtd||x.name||"").toUpperCase().trim(),bk=new Set((B.wp||[]).map(key));let mx=Math.max(0,...(B.wp||[]).map(x=>+x.no||0));
+  const outW=(B.wp||[]).map(x=>({...x}));W.forEach(x=>{if(bk.has(key(x))||(x.lat!=null&&outW.some(y=>y.lat!=null&&gcDistNm([x.lat,x.lon],[y.lat,y.lon])<0.05)))return;outW.push({...x,no:++mx})});dbMerge(outW,true);
+  const outP={tcn:[]};[...PS_BANDS.map(b=>b.k),"tcn"].forEach(k=>{const L=((B.ps||{})[k]||[]).map(x=>({...x}));let m=Math.max(0,...L.map(x=>+x.ch||0));(PS[k]||[]).forEach(x=>{if(L.some(y=>String(y.call).toUpperCase()===String(x.call).toUpperCase()&&String(y.freq)===String(x.freq)))return;L.push({...x,ch:++m})});outP[k]=L});psSave(outP);
+  store.set("vfr_base",{...B,wp:outW,ps:outP})},"onelayer");
 $("#baseAllFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{await baseImportAll(f)}catch(err){toast("อ่าน Excel ไม่ได้: "+(err.message||err))}};
 $("#baseFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const rep={};
   try{let wp=[];try{wp=await dbFromXlsx(f,rep)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}rep.wN=wp.length;const ps=await psFromXlsx(f,rep)||{tcn:[]};const rt=await rtFromXlsx(f,rep);
@@ -6398,7 +6401,7 @@ function pickCands(test,opt){const cur=dbAll(),used=new Set(cur.map(x=>String(x.
   return C}
 function pickDlg(C,title){if(!C.length){toast("ไม่พบรายการใหม่ในพื้นที่นี้");return}const d=document.createElement("dialog");d.className="bk-dlg pick-dlg";
   const P=state.wps.length?C.map(c=>c.lat!=null?routeDist(c.lat,c.lon):null):C.map(()=>null);
-  d.innerHTML=`<form method="dialog"><h3>${esc(title)}</h3><p class="hint">ติ๊กรายการที่จะเพิ่มเข้า <b>ชุดปัจจุบัน</b> · Waypoint ได้เลขต่อจาก ${cpStartNo()} · วิทยุได้ช่องว่างตัวแรกของย่าน</p>
+  d.innerHTML=`<form method="dialog"><h3>${esc(title)}</h3><p class="hint">ติ๊กรายการที่จะเพิ่มเข้า <b>ข้อมูลของหน่วย</b> · Waypoint ได้เลขต่อจาก ${cpStartNo()} · วิทยุได้ช่องว่างตัวแรกของย่าน</p>
     <div class="btns"><button type="button" data-pk="all">เลือกทั้งหมด</button><button type="button" data-pk="none">ไม่เลือก</button></div>
     <div class="pick-list">${C.map((c,i)=>`<label class="pick-r"><input type="checkbox" data-pi="${i}" checked><span class="base-cat c-${c.k}">${CAT_T[c.k]}</span><b>${esc(c.id)}</b><span>${esc(c.desc)}</span><i>${c.freq?esc(c.freq):P[i]!=null?P[i].toFixed(1)+" NM":""} · ${esc(c.src)}</i></label>`).join("")}</div>
     <div class="btns"><button value="ok" class="primary">＋ เพิ่มที่เลือก</button><button value="no" formnovalidate>ยกเลิก</button></div></form>`;
