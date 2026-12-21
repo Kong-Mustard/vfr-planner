@@ -9938,8 +9938,12 @@ function setP(k,v,live){const L=sel();if(!_liveSnap)snap();_liveSnap=!!live;
   if(live){renderPage();renderSideLive();R.side.querySelectorAll(`input[data-p="${k}"]+output`).forEach(out=>out.textContent=k==="z"?(+v).toFixed(2):k==="brg"?Math.round(v)+"°":k==="rtw"?v+"px":"");save();return}
   _liveSnap=false;upd()}
 /* A4 ครึ่งหน้า: จัดงานขนาด A5 ไว้ครึ่งซ้ายของ A4 แนวนอน (พิมพ์แล้วตัด/พับครึ่ง) */
-function setHalf(on){if(!!D.half===on)return;const fz=FITZ;FITZ=true;try{if(on){if(D.w>D.h)resizePaper(D.h,D.w);resizePaper(148,210,"A5");D.w=297;D.h=210;D.paper="A4";D.half=1}
-  else{D.half=0;D.w=148;D.h=210;resizePaper(210,297,"A4")}}finally{FITZ=fz}setTimeout(zoomFit,0)}
+function scaleAll(k){D.pages.forEach(p=>p.objs.forEach(o=>{if(o.t==="line"){["x1","x2","y1","y2"].forEach(q=>o[q]=r2(o[q]*k));if(o.sw)o.sw=r2(o.sw*k);return}
+    o.x=r2(o.x*k);o.y=r2(o.y*k);o.w=r2(o.w*k);o.h=r2(o.h*k);if(o.pin){o.pin.dx=r2(o.pin.dx*k);o.pin.dy=r2(o.pin.dy*k)}if(o.fs)o.fs=Math.max(6,r2(o.fs*k));if(o.cfs)o.cfs=Math.max(4,r2(o.cfs*k));
+    if(o.t==="table")o.c.forEach(r=>r.forEach(c=>{if(c.fs)c.fs=Math.max(6,r2(c.fs*k))}))}))}
+/* A4 ครึ่งหน้า: ย่องานทั้งหมดด้วยอัตราเดียว (รวมตัวอักษร) ให้พอดีพื้นที่ A5 ครึ่งซ้ายของ A4 แนวนอน · กลับเต็มหน้า = ขยายกลับเป็น A4 แนวตั้ง */
+function setHalf(on){if(!!D.half===on)return;if(on){scaleAll(Math.min(148/D.w,210/D.h));D.w=297;D.h=210;D.paper="A4";D.half=1}
+  else{scaleAll(Math.min(210/148,297/210));D.half=0;D.w=210;D.h=297;D.paper="A4"}setTimeout(zoomFit,0)}
 function resizePaper(w,h,pk){const sx=w/D.w,sy=h/D.h;if(FITZ&&(Math.abs(sx-1)>.001||Math.abs(sy-1)>.001)){const s=Math.min(sx,sy);D.pages.forEach(p=>p.objs.forEach(o=>{if(o.t==="line"){o.x1*=sx;o.x2*=sx;o.y1*=sy;o.y2*=sy;return}o.x=r2(o.x*sx);o.y=r2(o.y*sy);o.w=r2(o.w*(o.t==="map"?sx:s));o.h=r2(o.h*(o.t==="map"?sy:s));if(o.pin){o.pin.dx*=s;o.pin.dy*=s}}))}
   D.w=r2(w);D.h=r2(h);if(pk)D.paper=pk;else{const f=Object.entries(PAPERS).find(([k,v])=>Math.abs(v[1]-Math.min(w,h))<.5&&Math.abs(v[2]-Math.max(w,h))<.5);D.paper=f?f[0]:"custom"}setTimeout(zoomFit,0)}
 function colorMenu(b){const k=b.dataset.cc,none=b.dataset.none==="1";const m=menu(b,`<div class="ks-pal">${none?`<button data-m="" class="no" title="ไม่มีสี"></button>`:""}${COLS.map(c=>`<button data-m="${c}" style="background:${c}!important" title="${c}"></button>`).join("")}</div><hr><label class="ks-ccx">🎨 สีอื่น… <input type="color" value="${/^#[0-9a-f]{6}$/i.test(b.querySelector("span").textContent)?b.querySelector("span").textContent.toLowerCase():"#111111"}"></label>`,v=>setP(k,v));
