@@ -6859,11 +6859,34 @@ function gpsTouchMode(on){const h=$("#gpsHud"),B=document.body;if(on&&!GPS_TOUCH
 
 /* ---------- Undo / Redo (Ctrl+Z / Ctrl+Y) — เก็บสำเนาแผนในหน่วยความจำ ไม่เกิน 60 ขั้น ---------- */
 const HIST={u:[],r:[],cur:null,t:null,lock:false,MAX:60};
-function histSnap(){const o={...state};delete o.kbSel;return JSON.stringify(o)}
-function histPush(){HIST.t=null;if(HIST.lock)return;const j=histSnap();if(j===HIST.cur)return;
+/* ย้อน/ทำซ้ำได้แทบทุกการกระทำ (v261): นอกจากแผนปัจจุบัน (state) ยังเก็บข้อมูลผู้ใช้ในเครื่องด้วย — เส้นทางที่บันทึก/วาด, จุดของฉัน, ซ่อน/แสดงสถานที่,
+   สีโฟลเดอร์, Waypoint หน่วย, Preset, procedure, ผู้ติดต่อ, ปากกาบนแผนที่, สี/ลายเส้นทาง · ค่าที่ไม่เปลี่ยนใช้สตริงเดิมร่วมกัน (ไม่เปลืองหน่วยความจำ) */
+const UNDO_KEYS=["vfr_plans","vfr_ovl","vfr_altpts","vfr_xpts","vfr_pl_hide","vfr_pl2","vfr_plcol","vfr_points","vfr_custom_ap","vfr_wpdb","vfr_presets","vfr_procs","vfr_contacts","vfr_map_ink","vfr_rtline"],UNDO_SET=new Set(UNDO_KEYS);
+function histSnap(){const o={...state};delete o.kbSel;delete o.ks; /* Kneeboard Studio มีย้อนกลับของตัวเอง */const s=JSON.stringify(o),P=HIST.cur||{s:null,x:{}},x={};
+  UNDO_KEYS.forEach(k=>{let v=null;try{v=localStorage.getItem(k)}catch(e){}x[k]=P.x[k]===v?P.x[k]:v});return{s:P.s===s?P.s:s,x}}
+function histSame(a,b){return!!a&&!!b&&a.s===b.s&&UNDO_KEYS.every(k=>a.x[k]===b.x[k])}
+function histPush(){HIST.t=null;if(HIST.lock)return;const j=histSnap();if(histSame(j,HIST.cur))return;
   if(HIST.cur!=null){HIST.u.push(HIST.cur);if(HIST.u.length>HIST.MAX)HIST.u.shift();HIST.r.length=0}HIST.cur=j;histBtns()}
 function histSched(){if(HIST.lock)return;clearTimeout(HIST.t);HIST.t=setTimeout(histPush,500)}
-function histApply(j){HIST.lock=true;const kb=state.kbSel;state=JSON.parse(j);state.kbSel=kb;HIST.cur=j;fillForm();render();HIST.lock=false;histBtns()}
+/* โหลดข้อมูลในหน่วยความจำ/วาดใหม่ หลังคืนค่าจากประวัติ */
+function histReload(keys){const K=new Set(keys),T=f=>{try{f()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}};
+  if(K.has("vfr_pl_hide"))T(()=>{PL_HIDE.clear();((a=>Array.isArray(a)?a:[])(store.get("vfr_pl_hide"))).forEach(k=>PL_HIDE.add(k))});
+  if(K.has("vfr_xpts"))T(()=>{XPTS_C=null});
+  if(K.has("vfr_plans")||K.has("vfr_ovl"))T(()=>{refreshSel();ovlRender();ovlDraw()});
+  if(["vfr_pl_hide","vfr_pl2","vfr_plcol","vfr_xpts","vfr_altpts","vfr_custom_ap","vfr_wpdb","vfr_plans","vfr_ovl"].some(k=>K.has(k)))T(()=>{plRedraw();plRender()});
+  if(K.has("vfr_altpts"))T(()=>lmkDraw());if(K.has("vfr_wpdb"))T(()=>{dbRender();dbDraw()});if(K.has("vfr_points"))T(()=>fillDatalist());
+  if(K.has("vfr_custom_ap"))T(()=>{custList();custApDraw()});if(K.has("vfr_presets"))T(()=>psRender());if(K.has("vfr_procs"))T(()=>{peList();fillProcSelects()});
+  if(K.has("vfr_contacts"))T(()=>ctRender());if(K.has("vfr_map_ink"))T(()=>{if(mapInkLayer)mapInkDraw(mapInkLoad())})}
+function histApply(j){HIST.lock=true;try{const kb=state.kbSel,ks=state.ks;state=JSON.parse(j.s);state.kbSel=kb;if(ks!==undefined)state.ks=ks;else delete state.ks;
+    const ch=UNDO_KEYS.filter(k=>{let v=null;try{v=localStorage.getItem(k)}catch(e){}return v!==j.x[k]});
+    ch.forEach(k=>{try{j.x[k]==null?localStorage.removeItem(k):localStorage.setItem(k,j.x[k])}catch(e){typeof vfrErr=="function"&&vfrErr(e)}});
+    HIST.cur=j;if(ch.length)histReload(ch);fillForm();render()}finally{HIST.lock=false}histBtns()}
+/* ทุกครั้งที่ข้อมูลผู้ใช้ในเครื่องถูกเขียน → นับเป็น 1 ขั้นตอนให้ย้อนได้ (รวมการกระทำที่ติดกันภายใน 0.5 วินาทีเป็นขั้นเดียว) */
+{const S=Storage.prototype,_set=S.setItem,_rm=S.removeItem;
+  S.setItem=function(k,v){_set.call(this,k,v);if(HIST.ready&&!HIST.lock&&this===window.localStorage&&UNDO_SET.has(k))histSched()};
+  S.removeItem=function(k){_rm.call(this,k);if(HIST.ready&&!HIST.lock&&this===window.localStorage&&UNDO_SET.has(k))histSched()}}
+/* จุดตั้งต้นของประวัติ = สภาพตอนเปิดแอป (เดิมการแก้ครั้งแรกหลังเปิดแอปย้อนไม่ได้) */
+setTimeout(()=>{if(HIST.cur==null)histPush();HIST.ready=true},0);
 function undo(){if(window._drOn){drUndo();return}if(HIST.t){clearTimeout(HIST.t);histPush()}if(!HIST.u.length){toast("ย้อนกลับไม่ได้อีกแล้ว");return}HIST.r.push(HIST.cur);histApply(HIST.u.pop());toast("ย้อนกลับ ↶")}
 function redo(){if(window._drOn){drRedo();return}if(!HIST.r.length){toast("ไม่มีขั้นที่จะทำซ้ำ");return}HIST.u.push(HIST.cur);histApply(HIST.r.pop());toast("ทำซ้ำ ↷")}
 function histBtns(){const u=document.getElementById("btnUndo"),r=document.getElementById("btnRedo");if(window._drOn){if(u)u.classList.remove("off");if(r)r.classList.remove("off");return}if(u)u.classList.toggle("off",!HIST.u.length);if(r)r.classList.toggle("off",!HIST.r.length)}
