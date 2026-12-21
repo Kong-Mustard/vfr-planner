@@ -779,6 +779,7 @@ td input{background:var(--input)}
 .wpnum{background:#d6198f}
 .wpnum.rpt{background:#ffd400;color:#111;border-radius:4px}
 .leglabel{border-color:#d6198f}
+.rpmk.leaflet-interactive{cursor:move}.rpmk .rplabel{display:inline-block;user-select:none;-webkit-user-select:none}
 .rplabel{background:#ffd400;color:#111;border:1px solid #111;border-radius:4px;padding:1px 5px;font:700 12px var(--f-mono);white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 /* ---- เน้นข้อมูลสำคัญ ---- */
 .hlv{background:var(--accent);color:#fff;font-weight:800;border-radius:6px;padding:0 6px}
@@ -3195,6 +3196,16 @@ function brNear(b){const W=state.wps;let bi=0,bd=1e9;W.forEach((w,i)=>{const d=g
 function brInfo(b){const W=state.wps;if(!W.length)return"";const[i,d]=brNear(b),w=W[i],vr=num(state.g&&state.g.var,0),c=norm(trueCourse([w.lat,w.lon],[+b.lat,+b.lon])+vr);
   return`จาก ${w.name||"จุด "+(i+1)} · ${hdg(c)}° / ${d<10?d.toFixed(1):Math.round(d)} NM`}
 function brRender(){}
+/* ป้ายจุดรายงาน (▲ ชื่อ) ลากย้ายได้ — เก็บเป็นระยะห่างจากจุด (px) ตามชื่อจุด จึงอยู่ห่างเท่าเดิมทุกซูม · ดับเบิลคลิก = กลับตำแหน่งเดิม */
+const RP_OFF0=[14,-26];
+function rpLabel(w){const key=String(w.name||"").toUpperCase(),O=state.rpOff||{},off=Array.isArray(O[key])?O[key]:RP_OFF0,kb=document.body.classList.contains("printing");
+  const pw=map.latLngToLayerPoint([w.lat,w.lon]);
+  const mk=L.marker(map.layerPointToLatLng(pw.add(off)),{draggable:!kb,zIndexOffset:950,title:"ลากเพื่อย้ายป้าย · ดับเบิลคลิก = กลับตำแหน่งเดิม",icon:L.divIcon({className:"rpmk",html:`<span class="rplabel">▲ ${esc(w.name)}</span>`,iconSize:null,iconAnchor:[0,0]})}).addTo(routeLayer);
+  const save=ll=>{const p=map.latLngToLayerPoint(ll).subtract(map.latLngToLayerPoint([w.lat,w.lon]));state.rpOff={...(state.rpOff||{}),[key]:[Math.round(p.x),Math.round(p.y)]};store.set("vfr_current",state);try{histSched()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}};
+  mk.on("dragend",ev=>{window._suppressClick=Date.now();save(ev.target.getLatLng())});
+  mk.on("click",ev=>{L.DomEvent.stop(ev);window._suppressClick=Date.now()});
+  mk.on("dblclick",ev=>{if(ev.originalEvent)L.DomEvent.stop(ev.originalEvent);window._suppressClick=Date.now();if(state.rpOff&&state.rpOff[key]){delete state.rpOff[key];store.set("vfr_current",state);try{histSched()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}render()});
+  if(kb)kbDragInit(mk,{end:save});return mk}
 function drawMap(rows){
   routeLayer.clearLayers();
   brAll().forEach(b=>{if(!state.wps.length)return;const[i]=brNear(b),w=state.wps[i];
@@ -3215,7 +3226,7 @@ function drawMap(rows){
     /* จุดรายงาน (▲ ชื่อ) ที่ตรงกับ Waypoint หน่วย: แสดงป้ายเดียว ไม่ซ้อนชื่อ BASE (เลข preset ยังอยู่) */if(dm&&dm.name&&!w.rp&&String(dm.name).toUpperCase()!==String(w.name).toUpperCase())L.marker([w.lat,w.lon],{interactive:false,icon:L.divIcon({className:"",html:`<span class="wpdbl">${esc(dm.name)}</span>`,iconSize:null,iconAnchor:[-14,-4]})}).addTo(routeLayer);
     const m=L.marker([w.lat,w.lon],{draggable:true,icon:L.divIcon({className:"",html:(()=>{const cp=cpNoFor(w);const ic=String(w.name||"").toUpperCase(),isAp=/^VT[A-Z]{2}$/.test(ic)&&AP[ic];return`<div class="wpicon${w.rp?" rpt":""}${cp?" cp":" seq"}" data-n="${cp?esc(cp):i+1}" title="${cp?"Preset "+esc(cp):"ลำดับที่ "+(i+1)}">${cp?esc(cp):i+1}</div>${isAp?`<span class="wpap">${esc(ic)}</span>`:""}`})(),iconSize:[24,24],iconAnchor:[12,12]})})
       .bindTooltip(`${i+1}. ${esc(w.name||"WP")}${w.rp?" (จุดรายงาน)":""}<br>${fmtMgrs(toMgrs(w.lat,w.lon))}`).addTo(routeLayer);
-    if(w.rp)L.marker([w.lat,w.lon],{interactive:false,icon:L.divIcon({className:"",html:`<span class="rplabel">▲ ${esc(w.name)}</span>`,iconSize:null,iconAnchor:[-14,26]})}).addTo(routeLayer);
+    if(w.rp)rpLabel(w);
     m.on("drag",e=>ifrSnapHint(e.target.getLatLng()));
     m.on("click",e=>{L.DomEvent.stop(e);window._suppressClick=Date.now();wpAsk(i)});
     m.on("dragend",e=>{const p=e.target.getLatLng();ifrSnapHint(null);let f=snapNear(p);if(f&&f.name===w.name)f=null;w.lat=+p.lat.toFixed(6);w.lon=+p.lng.toFixed(6);
@@ -7263,7 +7274,7 @@ async function drFinish(){if(DR.W.length<2){toast("ต้องมีอย่�
   if(!r)return;let n=String(r.n||"").trim()||def;const P=plans();if(P[n]&&n!==DR.edit&&!confirm(`มีเส้นทางชื่อ "${n}" แล้ว — เขียนทับ?`))return;
   if(DR.edit&&n!==DR.edit){const oc=(ovlCfg()[DR.edit]||{}).c;delete P[DR.edit];const C=ovlCfg();delete C[DR.edit];store.set("vfr_ovl",C);if(oc)ovlSet(n,{c:oc})}
   let k=0;const wps=W.map(w=>({name:w.snap?String(w.name).slice(0,24):"WP"+(++k),lat:+w.lat.toFixed(6),lon:+w.lon.toFixed(6),vor:""}));
-  P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{},dogLeg:{},mapNotes:[]}));store.set("vfr_plans",P);refreshSel();
+  P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},rpOff:{},boxRotM:{},dogLeg:{},mapNotes:[]}));store.set("vfr_plans",P);refreshSel();
   DR.last=n;ovlSet(n,{on:true});if(!plVisOn("ovl")){visSet("ovl",true);visSave()}drEnd();PL_OPEN.add("3");plRender();toast(`บันทึก "${n}" แล้ว — กด ↪ ใช้ ในแผง 📂 เพื่อเปิดเป็นแผน`)}
 function plUsePlan(n){const p=plans()[n];if(!p)return;if(state.wps.length&&!confirm(`เปิด "${n}" เป็นแผนการบิน? (แผนที่เปิดอยู่ตอนนี้ถ้ายังไม่บันทึกจะหายไป)`))return;state=JSON.parse(JSON.stringify(p));fillForm();render();fit();toast("เปิดแผน "+n)}
 map.getContainer().addEventListener("click",e=>{if(!DR.on||e.target.closest(".leaflet-control,.map-tools,.ps-box,.pl-mbtn,.sa-float,.dr-hud"))return;e.stopPropagation();e.preventDefault();const ll=map.mouseEventToLatLng(e);e={latlng:ll};const s=drSnap(e.latlng);drPush(s?{name:s.name,lat:s.lat,lon:s.lon,snap:1}:{name:"จุด "+(DR.W.length+1),lat:e.latlng.lat,lon:e.latlng.lng})},true);
@@ -7437,7 +7448,7 @@ document.addEventListener("click",e=>{const ed=e.target.closest("[data-pded]");i
 function plColAll(){const o=store.get("vfr_plcol");return o&&typeof o==="object"?o:{}}
 const PL_COLS=["#ffd400","#ef4444","#f97316","#22c55e","#06b6d4","#3b82f6","#8b5cf6","#ec4899","#0f172a","#ffffff"];
 function plNode(k){let node=null;const f=a=>a.forEach(n=>{if(node)return;if(n.k===k)node=n;else if(n.kids)f(n.kids)});f(plTree());return node}
-function planFromWps(n,wps){const P=plans();P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},boxRotM:{},dogLeg:{},mapNotes:[]}));store.set("vfr_plans",P);try{refreshSel()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
+function planFromWps(n,wps){const P=plans();P[n]=JSON.parse(JSON.stringify({...state,example:false,planName:n,wps,legs:wps.slice(1).map(()=>blankLeg()),branches:[],callPos:{},schEd:{},boxPos:{},rpOff:{},boxRotM:{},dogLeg:{},mapNotes:[]}));store.set("vfr_plans",P);try{refreshSel()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
 async function plColDlg(k,label){const cur=k.startsWith("rt:")?((ovlCfg()[k.slice(3)]||{}).c||""):(plColAll()[k]||"");
   const r=await bkDlg(`<h3>🎨 สี — ${esc(label)}</h3><div class="pl-cols">${PL_COLS.map(c=>`<label><input type="radio" name="c" value="${c}" ${c===cur?"checked":""}><span style="background:${c}"></span></label>`).join("")}</div>
    <label>หรือเลือกเอง<input type="color" name="cc" value="${cur||"#ffd400"}"></label><menu><button value="del" formnovalidate>↺ ค่าเดิม</button><button value="cancel" formnovalidate>ยกเลิก</button><button value="ok" class="primary">ใช้สีนี้</button></menu>`,
