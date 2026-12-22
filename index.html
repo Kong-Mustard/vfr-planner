@@ -2148,6 +2148,41 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
 .gl-key.nv-mh{background:var(--accent);color:#fff;border-radius:5px;padding:0 6px;font-weight:800}
 .gl-key.nv-eta{background:var(--hl);color:var(--hl-ink,#7a5d00);border-radius:5px;padding:0 6px;font-weight:800}
 .gl-key.in{background:var(--nv-in);border:1.5px solid var(--nv-in-b);color:var(--nv-ink)}
+/* ===== ผิวแบบอุปกรณ์จริง (ก้องเลือก 3 อย่าง): ช่องกรอกยุบ · ตัวเลข 7-segment · เงานุ่มตามกล่อง =====
+   ฟอนต์ VFR Seg = ชุดย่อย (0-9 : . -) ดัดแปลงจากฟอนต์ 7-segment ของ keshikan (c) 2017 · SIL Open Font License 1.1 · https://openfontlicense.org */
+@font-face{font-family:"VFR Seg";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+:root{--in-sh:inset 2px 2px 5px rgba(51,65,85,.24),inset -2px -2px 4px rgba(255,255,255,.95);--card-sh:7px 7px 18px rgba(71,85,105,.20),-5px -5px 14px rgba(255,255,255,.95)}.lt,#procCard,.routebox{--in-sh:inset 2px 2px 5px rgba(51,65,85,.24),inset -2px -2px 4px rgba(255,255,255,.95)}
+:root[data-theme="dark"]{--in-sh:inset 2px 2px 6px rgba(0,0,0,.65),inset -1px -1px 3px rgba(255,255,255,.07);--card-sh:7px 7px 18px rgba(0,0,0,.55),-3px -3px 10px rgba(255,255,255,.04)}:root[data-theme="dark"] .rib .routebox{--in-sh:inset 2px 2px 6px rgba(0,0,0,.65),inset -1px -1px 3px rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--in-sh:inset 2px 2px 6px rgba(0,0,0,.65),inset -1px -1px 3px rgba(255,255,255,.07);--card-sh:7px 7px 18px rgba(0,0,0,.55),-3px -3px 10px rgba(255,255,255,.04)}:root:not([data-theme="light"]) .rib .routebox{--in-sh:inset 2px 2px 6px rgba(0,0,0,.65),inset -1px -1px 3px rgba(255,255,255,.07)}}
+.card,.rib{box-shadow:var(--card-sh)}
+/* :where = น้ำหนัก 0 → ช่องที่กำหนดเงาเองอยู่แล้วไม่ถูกทับ · ไม่แตะ Kneeboard Studio / หน้าพิมพ์ / ของบนแผนที่ */
+:where(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=button],[type=submit],[type=hidden]),select,textarea):where(:not(#ks *,#printView *,.pv-bar *,.pv-panel *,.fc-bar *,.sch-tb *,.leaflet-container *,.ps-in *,#cmdk *)){box-shadow:var(--in-sh)}
+.sum-fi,.rib-sumslot .sum-fi{box-shadow:var(--in-sh)}
+#navTable td input{border:1px solid color-mix(in srgb,var(--nv-in-b) 55%,transparent);box-shadow:var(--in-sh)}
+#navTable td input:focus{box-shadow:var(--in-sh),0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+/* ตัวเลขดิจิตอล */
+.sg{position:relative;display:inline-block;vertical-align:baseline;font:normal 400 1em/1 "VFR Seg",var(--f-mono);letter-spacing:.03em;white-space:nowrap}
+.sg::before{content:attr(data-g);content:attr(data-g) / "";position:absolute;left:0;top:0;opacity:.13;pointer-events:none}
+.summary.sum3{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 4px;padding:12px 8px;border-radius:14px;background:#0b0d10;box-shadow:inset 0 3px 9px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.12)}
+.summary.sum3>div,.summary.sum3>div.key{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;border:0;border-radius:6px;min-width:0;box-shadow:none}
+.summary.sum3>div.nl{grid-column:span 3}
+.summary.sum3>div>span,.summary.sum3>div.key>span{font:600 12px/1.1 var(--f-body);color:#b6bec9}
+.summary.sum3>div>b,.summary.sum3>div.key>b{display:block;font:700 21px/1 var(--f-mono)!important;color:#f5f3ec;white-space:nowrap}
+.summary.sum3>div.key>b{color:#ffb020}
+.summary.sum3 b small{font:700 12px/1 var(--f-body);color:#b6bec9}
+.summary.sum3 b.bad{background:none;color:#ff7b72!important}.summary.sum3 b.bad small{color:#ff7b72}
+.rib-sumslot .summary.sum3{display:flex;gap:14px;padding:2px 12px 2px;border-radius:10px}
+.rib-sumslot .summary.sum3>div{display:flex;flex-direction:column!important;align-items:flex-start;gap:2px;padding:0;background:none;border:0}
+.rib-sumslot .summary.sum3>div>span,.rib-sumslot .summary.sum3>div.key>span{display:block;font:600 11px/1 var(--f-body);color:#b6bec9}
+.rib-sumslot .summary.sum3>div>b,.rib-sumslot .summary.sum3>div.key>b{font-size:16px!important;line-height:16px!important}
+.rib-sumslot .summary.sum3 b small{font-size:11px;line-height:11px}
+@media (min-width:1000px) and (max-width:1499px){.rib-sumslot .example{display:none}.rib-sumslot .summary.sum3{gap:10px;padding:2px 10px 2px}}
+@media (min-width:1000px) and (max-width:1359px){.rib-sumslot .summary.sum3>div.nl{display:none}.rib-sumslot .summary.sum3{gap:8px;padding:2px 8px 2px}.rib-sumslot .summary.sum3>div>b,.rib-sumslot .summary.sum3>div.key>b{font-size:15px!important}.rib-sumslot .sum-in{gap:4px}.rib-sumslot #sDep{width:80px}}
+@media (min-width:1000px) and (max-width:1139px){.rib-sumslot .summary.sum3>div:not(.key){display:none}}
+#navTable tr.tot>td{background:#0b0d10;color:#f5f3ec;border-top:0;border-bottom:0;padding:11px 6px;font-size:16px;white-space:nowrap}
+#navTable tr.tot>td:first-child{font:700 14px var(--f-body);color:#b6bec9;border-radius:0 0 0 10px}#navTable tr.tot>td:last-child{border-radius:0 0 10px 0}
+#navTable tr.tot>td.bad{color:#ff7b72}
+@media print{.card,.rib,input,select,textarea,.sum-fi{box-shadow:none!important}#navTable tr.tot>td{background:#fff!important;color:#000!important}.sg::before{display:none}}
 </style>
 </head>
 <body>
@@ -2212,6 +2247,8 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
         <div><span>ระยะรวม</span><b id="sDist">–</b></div>
         <div><span>เวลารวม</span><b id="sEte">–</b></div>
         <div class="key"><span>ถึง (ETA)</span><b id="sEta">–</b></div>
+        <div class="nl" title="ทิศแม่เหล็กขาแรก (คิดลมแล้ว) — ค่าจาก NAVLOG แท็บ 2"><span>MH ขา 1</span><b id="sMh">–</b></div>
+        <div class="nl" title="น้ำมันเหลือที่ปลายทาง — ค่าจาก NAVLOG แท็บ 2 (คิดลม/ความเร็วของแต่ละขา)"><span>น้ำมันเหลือ</span><b id="sFuel">–</b></div>
       </div>
       <div class="sum-in" title="ใช้คำนวณเวลารวม / เวลาถึง ในแท็บนี้เท่านั้น — ไม่เกี่ยวกับ NAVLOG แท็บ 2">
         <label class="sum-f"><span>ความเร็ว IAS</span><span class="sum-fi"><input id="sTas" type="number" inputmode="numeric" min="30" max="250" step="5"><small>kt</small></span></label>
@@ -3575,7 +3612,7 @@ function render(){
     ${cell(r.dist.toFixed(1))}${cell(r.rem.toFixed(1))}${cell(isFinite(r.gs)?r.gs.toFixed(0):"–")}
     ${cell(mmss(r.ete))}${cell(hhmm(r.eta),"eta")}<td class="w-s"><input data-leg="${i}" data-k="ate" value="${esc(state.legs[i].ate||"")}" placeholder="mm:ss"></td>
     ${cell(isFinite(r.fLeg)?r.fLeg.toFixed(1):"–")}${cell(isFinite(r.fuel)?r.fuel.toFixed(1):"–",fCls)}<td class="w-s"><input data-leg="${i}" data-k="fact" value="${esc(state.legs[i].fact||"")}" placeholder="lb"></td></tr>`}).join("");
-  const tot=res.rows.length?`<tr class="tot"><td colspan="16" style="text-align:right">รวม</td><td>${res.total.toFixed(1)}</td><td></td><td></td><td>${mmss(res.cumMin)}</td><td>${hhmm(res.dep+res.cumMin)}</td><td></td><td>${(res.cumMin*num(state.burn,0)).toFixed(1)}</td><td class="${rv!=null&&res.fuel<rv?"bad":""}">${res.fuel.toFixed(1)}</td><td></td></tr>`:"";
+  const tot=res.rows.length?`<tr class="tot"><td colspan="15" style="text-align:right">รวม</td><td>${segHtml(res.total.toFixed(1))}</td><td></td><td></td><td>${segHtml(mmss(res.cumMin))}</td><td>${segHtml(hhmm(res.dep+res.cumMin))}</td><td></td><td>${segHtml((res.cumMin*num(state.burn,0)).toFixed(1))}</td><td class="${rv!=null&&res.fuel<rv?"bad":""}">${segHtml(res.fuel.toFixed(1))}</td><td></td></tr>`:"";
   $("#navTable tbody").innerHTML=body+tot||`<tr><td colspan="25" class="hint" style="padding:14px">ต้องมีอย่างน้อย 2 จุดถึงจะคำนวณ leg ได้</td></tr>`;
   // NAV LOG ย่อ (แท็บ 1)
   if($("#navMini"))$("#navMini tbody").innerHTML=res.rows.map((r,i)=>{const fCls=rv!=null&&r.fuel<rv?"bad":"";
@@ -6983,10 +7020,17 @@ $("#cpTplDl").onclick=async()=>{try{const b=await(await fetch("BASE_template.xls
 /* สรุปแท็บ 1: ความเร็ว (IAS) + เวลาเริ่ม ของแท็บนี้เอง — ไม่เชื่อม NAVLOG แท็บ 2 · ไม่คิดลม · เวลาเริ่มว่าง = เวลาปัจจุบันของเครื่อง (อัปเดตทุก 30 วินาที) */
 function sumTas(){const v=+state.sumTas;return v>=30&&v<=300?v:130}
 function sumDepMin(){const t=state.sumDep;if(/^\d{1,2}:\d{2}$/.test(t||"")){const[h,m]=t.split(":").map(Number);return h*60+m}const n=new Date();return n.getHours()*60+n.getMinutes()+n.getSeconds()/60}
+/* ตัวเลขดิจิตอล 7-segment: data-g = ขีดจางด้านหลัง */
+function segHtml(v,u){return v==null||v===""?"–":`<i class="sg" data-g="${String(v).replace(/\d/g,"8")}">${v}</i>${u?`<small> ${u}</small>`:""}`}
 function sumRender(){setTimeout(()=>{try{sunRender()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}},0);const ti=$("#sTas"),di=$("#sDep");if(ti&&document.activeElement!==ti)ti.value=sumTas();if(di&&document.activeElement!==di)di.value=state.sumDep||"";
   const live=!state.sumDep;$("#sDepClr").hidden=live;$("#sDepHint").textContent=live?"ว่าง = ใช้เวลาตอนนี้":"กำหนดเอง";
   const W=(state.wps||[]).filter(w=>isFinite(+w.lat));let d=0;for(let i=1;i<W.length;i++)d+=gcDistNm([+W[i-1].lat,+W[i-1].lon],[+W[i].lat,+W[i].lon]);const ok=W.length>1,min=d/sumTas()*60;
-  $("#sDist").textContent=ok?d.toFixed(1)+" NM":"–";$("#sEte").textContent=ok?mmss(min):"–";$("#sEta").textContent=ok?hhmm(Math.floor(sumDepMin()+min)):"–";$("#sEta").title=live?"เวลาปัจจุบัน + เวลารวม":"เวลาเริ่ม + เวลารวม"}
+  const put=(q,v,u)=>{const h=segHtml(v,u),e=$(q);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
+  put("#sDist",ok?d.toFixed(1):null,"NM");put("#sEte",ok?mmss(min):null);put("#sEta",ok?hhmm(Math.floor(sumDepMin()+min)):null);
+  /* MH ขาแรก / น้ำมันเหลือ: ใช้ค่าเดียวกับ NAVLOG เสมอ เพื่อไม่ให้ในแอปมีเลขน้ำมัน 2 ค่า */
+  let R=null;try{R=ok?compute():null}catch(e){typeof vfrErr=="function"&&vfrErr(e)}const r0=R&&R.rows[0],fu=R&&num(state.fuel0,0)>0&&num(state.burn,0)>0&&isFinite(R.fuel)?R.fuel:null,rv=state.reserve!==""&&state.reserve!=null?num(state.reserve):null;
+  put("#sMh",r0&&isFinite(r0.mh)?hdg(r0.mh):null,"°");put("#sFuel",fu==null?null:fu.toFixed(0),"LB");$("#sFuel").classList.toggle("bad",fu!=null&&(fu<0||(rv!=null&&fu<rv)));
+$("#sEta").title=live?"เวลาปัจจุบัน + เวลารวม":"เวลาเริ่ม + เวลารวม"}
 $("#sTas").addEventListener("input",e=>{const v=+e.target.value;if(v>=30&&v<=300){state.sumTas=v;store.set("vfr_current",state);sumRender()}});
 $("#sTas").addEventListener("change",e=>{if(!(+e.target.value>=30))e.target.value=sumTas()});
 $("#sDep").addEventListener("change",e=>{state.sumDep=e.target.value||"";store.set("vfr_current",state);sumRender()});
