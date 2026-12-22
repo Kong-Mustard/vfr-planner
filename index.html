@@ -3976,7 +3976,9 @@ function wxSumRender(){const box=$("#wxSum");if(!box)return;const W=state.wps;if
   const avg=(p,key)=>{if(!p)return null;const v=Object.values(p.per).map(x=>x[key]).filter(x=>x!=null&&isFinite(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
   const lightAt=(t,lat,lon)=>{try{const ymd=new Date(+t+BKK_MS).toISOString().slice(0,10),S=ASTRO.sunTimes(new Date(bkkMid(ymd)+12*36e5),lat,lon);
     if(t>=S.rise&&t<=S.set)return"☀️ กลางวัน 100%";if((t>=S.dawn&&t<S.rise)||(t>S.set&&t<=S.dusk))return"🌗 สนธยา (แสงอาทิตย์อ่อน)";
-    const I=ASTRO.illum(t),up=ASTRO.moonPos(t,lat,lon).alt>0,f=Math.round(I.f*100);return up?`🌙 ${f}% · จันทร์อยู่บนฟ้า`:`🌑 0% · จันทร์ใต้ขอบฟ้า (แสงจันทร์ ${f}%)`}catch(e){return null}};
+    /* กลางคืน: บอกแสงจันทร์ + เวลาจันทร์ตก (ถ้าอยู่บนฟ้า) หรือเวลาจันทร์ขึ้น (ถ้ายังไม่ขึ้น) นับจากเวลานั้น 24 ชม. */
+    const I=ASTRO.illum(t),up=ASTRO.moonPos(t,lat,lon).alt>0,f=Math.round(I.f*100),M=ASTRO.moonTimes(+t,lat,lon);
+    return up?`🌙 กลางคืน · แสงจันทร์ ${f}%${M.set?` (ตก ${bkkHM(+M.set)})`:""}`:`🌑 กลางคืน · มืด — จันทร์ยังไม่ขึ้น${M.rise?` (ขึ้น ${bkkHM(+M.rise)} · ${f}%)`:` (${f}%)`}`}catch(e){return null}};
   const ap=(name,role,k)=>{const ic=String(name).toUpperCase(),m=metarCache&&metarCache.metar[ic];const o=m?metarParts(m.raw):{};const p=mdl(k),sp=k===0?SMP[0]:SMP[SMP.length-1],w=k===0?W[0]:W.at(-1);
     const kv=(i,t,v,f)=>`<div class="wxs-kv"><span>${i} ${t}</span><b>${esc(v||"–")}${f&&v?' <small class="wxs-fc">พยากรณ์</small>':""}</b></div>`;
     const ws=avg(p,"ws"),wd=(()=>{if(!p)return null;const U=Object.values(p.per).filter(x=>x.ws!=null&&x.wd!=null);if(!U.length)return null;let u=0,v=0;U.forEach(x=>{const r=x.wd*Math.PI/180;u+=Math.sin(r);v+=Math.cos(r)});return(Math.round(Math.atan2(u,v)*180/Math.PI)+360)%360})();
