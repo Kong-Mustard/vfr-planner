@@ -801,6 +801,8 @@ tr.rprow td:first-child{box-shadow:inset 4px 0 0 #ffd400}
 .fcard.custom{border:2px dashed var(--warn)}
 .nt.hit{background:color-mix(in srgb,var(--bad) 7%,transparent)}
 .qnhbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--accent-soft);border:2px solid var(--accent);border-radius:14px;padding:10px 12px}
+.qnh-src{grid-column:1/-1;display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);line-height:1.3}
+.qnh-src button{flex:none;font-size:11.5px;padding:3px 8px;border-radius:8px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);cursor:pointer}
 .qnhbox .ttl{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:800 15px var(--f-display);color:var(--accent)}
 .qnhbox input{font:800 22px var(--f-mono);text-align:center;background:var(--panel)}
 .qnhchip{display:inline-block;font:800 13px var(--f-mono);background:var(--accent);color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px}
@@ -2379,7 +2381,8 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     <div id="wxSum" class="wx-sum"></div>
     <div class="qnhbox" id="wxQnhBox" style="max-width:420px;margin-bottom:10px"><div class="ttl"><span>QNH</span><span class="hint" style="font-weight:500">กรอกช่องใดก็ได้ อีกช่องแปลงให้</span></div>
         <label>inHg<input class="qnh-i" type="number" step="0.01" inputmode="decimal" placeholder="29.92"></label>
-        <label>hPa<input class="qnh-h" type="number" step="1" inputmode="decimal" placeholder="1013"></label></div>
+        <label>hPa<input class="qnh-h" type="number" step="1" inputmode="decimal" placeholder="1013"></label>
+        <div class="qnh-src" id="qnhSrc"><span id="qnhSrcT">📍 กำลังหาค่า ณ ตำแหน่งปัจจุบัน…</span><button type="button" id="qnhHere" title="อัปเดต QNH ณ ตำแหน่งเครื่องตอนนี้">↻ ตำแหน่งปัจจุบัน</button></div></div>
     <div class="wx-foot"><button type="button" id="wxGoMap">🗺 ลม + ฝนบนแผนที่</button><div class="wx-links"><span class="hint">ดูเพิ่ม:</span><a class="linkbtn" href="https://www.rainviewer.com/map.html?loc=14.0,100.6,6" target="_blank" rel="noopener">RainViewer ↗</a><a class="linkbtn" href="https://www.windy.com/?14.0,100.6,6" target="_blank" rel="noopener">Windy ↗</a><a class="linkbtn" href="https://weather.tmd.go.th/" target="_blank" rel="noopener">กรมอุตุฯ เรดาร์ ↗</a><a class="linkbtn" href="https://aviationweather.gov/" target="_blank" rel="noopener">AviationWeather ↗</a></div></div>
   </div>
   <div class="card section" data-wxsec="metar">
@@ -4023,7 +4026,7 @@ async function metarLoad(){const box=$("#metarList");
     const near=routeAirports(num($("#corridor").value,25)).map(a=>a.id);const ids=[...new Set([...W,...near])].filter(i=>d.metar[i]||d.taf[i]);
     const age=Math.round((Date.now()-new Date(d.fetched.replace("Z",":00Z")))/60000);
     $("#metarSrc").textContent=`${d.source||"aviationweather.gov"} · อัปเดต ${age} นาทีที่แล้ว · สนามตามเส้นทาง`;
-    metarCache=d;wxSumRender();setTimeout(()=>typeof staleCheck==="function"&&staleCheck(),0);
+    metarCache=d;wxSumRender();setTimeout(()=>qnhHere(false),0);setTimeout(()=>typeof staleCheck==="function"&&staleCheck(),0);
     box.innerHTML=ids.length?ids.map(i=>{const m=d.metar[i],t=d.taf[i];const qh=m?metarQnh(m.raw):null;return`<div class="metar"><div class="metar-h"><b>${i}</b>${m&&m.cat?`<span class="fc ${m.cat}">${m.cat}</span>`:""}${m?`<button type="button" class="mini mspk" data-spk="${i}" title="อ่านออกเสียง METAR" aria-label="อ่านออกเสียง METAR ${i}">🔊</button>`:""}${qh?`<span class="qnhchip">QNH ${(qh/HPA_PER_INHG).toFixed(2)} / ${Math.round(qh)}</span><button class="mini qnhuse" data-qnh="${qh}">ใช้ QNH นี้</button>`:""}</div>
       ${m?metarDecode(m.raw):'<p class="hint">ไม่มี METAR</p>'}<details><summary>ข้อความดิบ METAR${t?" / TAF":""}</summary><code>${m?esc(m.raw):""}</code>${t?`<br><code style="color:var(--muted)">${esc(t.raw)}</code>`:""}</details></div>`}).join("")
       :`<p class="hint">ไม่มี METAR/TAF ของสนามตามเส้นทาง (สนามทหารบางแห่งไม่มีในระบบสากล)</p>`
@@ -5790,6 +5793,25 @@ document.querySelectorAll(".qnh-h,.qnh-i").forEach(el=>{
   el.addEventListener("blur",()=>qnhFill())});
 function metarQnh(raw){const q=String(raw||"").match(/\bQ(\d{4})\b/);if(q)return+q[1];const a=String(raw||"").match(/\bA(\d{4})\b/);return a?+a[1]/100*HPA_PER_INHG:null}
 $("#metarList").addEventListener("click",e=>{const b=e.target.closest("[data-qnh]");if(!b)return;qnhSet(+b.dataset.qnh);toast("ตั้ง QNH = "+qnhText())});
+/* v276 QNH ณ ตำแหน่งเครื่องปัจจุบัน: METAR สนามใกล้สุด (≤30 NM, อายุ ≤3 ชม.) ถ้าไม่มีใช้ความกดอากาศระดับน้ำทะเล "ตอนนี้" จาก Open-Meteo
+   กรอกเองได้ตลอด — ค่าที่กรอกเองจะไม่ถูกแทนที่อัตโนมัติ 3 ชม. (กด ↻ เพื่ออัปเดตทันที) */
+const QH={busy:0};
+function qnhSrcShow(t){const e=$("#qnhSrcT");if(e)e.innerHTML=t}
+function qnhPos(){return new Promise(res=>{if(typeof GPS!=="undefined"&&GPS.last&&isFinite(GPS.last.lat))return res({lat:GPS.last.lat,lon:GPS.last.lon,gps:1});
+  if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),()=>res(null),{enableHighAccuracy:false,timeout:10000,maximumAge:600000})})}
+function metarAgeMin(raw){const m=String(raw||"").match(/\b(\d{2})(\d{2})(\d{2})Z\b/);if(!m)return null;const n=new Date();let t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+m[1],+m[2],+m[3]);if(t>Date.now()+36e5)t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+m[1],+m[2],+m[3]);return(Date.now()-t)/6e4}
+async function qnhHere(force){if(QH.busy)return;const man=state.qnhMan&&Date.now()-state.qnhMan<3*36e5;if(man&&!force){qnhSrcShow(`✏️ กรอกเอง · <b>${qnhText()}</b>`);return}
+  QH.busy=1;try{qnhSrcShow("📍 กำลังหาค่า ณ ตำแหน่งปัจจุบัน…");const P=await qnhPos();if(!P){qnhSrcShow("📍 ไม่ได้รับอนุญาตให้ใช้ตำแหน่งเครื่อง — กรอก QNH เอง หรืออนุญาตตำแหน่งแล้วกด ↻");return}
+    const ll=`${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`;let best=null;
+    if(metarCache&&metarCache.metar)Object.keys(metarCache.metar).forEach(ic=>{const a=AP[ic],m=metarCache.metar[ic];if(!a||!m||!isFinite(+a.lat))return;const q=metarQnh(m.raw),ag=metarAgeMin(m.raw);if(q==null||(ag!=null&&ag>180))return;
+      const d=gcDistNm([P.lat,P.lon],[+a.lat,+a.lon]);if(d<=30&&(!best||d<best.d))best={ic,d,q,raw:m.raw,ag}});
+    if(best){qnhSet(best.q);state.qnhMan=0;const z=(best.raw.match(/\b\d{2}(\d{4})Z\b/)||[])[1];qnhSrcShow(`📍 ตำแหน่งปัจจุบัน (${ll}) · METAR <b>${best.ic}</b> ห่าง ${Math.round(best.d)} NM${z?` · ${z}Z`:""}`);return}
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat.toFixed(3)}&longitude=${P.lon.toFixed(3)}&current=pressure_msl&timezone=Asia%2FBangkok`);if(!r.ok)throw Error("HTTP "+r.status);
+    const j=await r.json(),h=j&&j.current&&+j.current.pressure_msl;if(!(h>850&&h<1100))throw Error("ไม่มีค่าความกดอากาศ");qnhSet(Math.round(h*10)/10);state.qnhMan=0;
+    qnhSrcShow(`📍 ตำแหน่งปัจจุบัน (${ll}) · ค่าตอนนี้ ${String(j.current.time||"").slice(11,16)} น. จาก Open-Meteo (ไม่มี METAR ใน 30 NM — ค่าประมาณ)`)}
+  catch(e){qnhSrcShow("📍 ดึงค่า ณ ตำแหน่งปัจจุบันไม่ได้ ("+(e.message||e)+") — กรอกเองได้");typeof vfrErr=="function"&&vfrErr(e,"qnhHere")}finally{QH.busy=0}}
+$("#qnhHere").onclick=()=>qnhHere(true);setTimeout(()=>{if(!QH.busy&&!/ตำแหน่งปัจจุบัน \(/.test(($("#qnhSrcT")||{}).textContent||""))qnhHere(false)},6000);
+document.querySelectorAll("#wxQnhBox .qnh-h,#wxQnhBox .qnh-i").forEach(el=>el.addEventListener("input",()=>{state.qnhMan=Date.now();store.set("vfr_current",state);qnhSrcShow("✏️ กรอกเอง — กด ↻ เพื่อใช้ค่า ณ ตำแหน่งปัจจุบัน")}));
 
 /* ---------- Procedure เข้า-ออกสนาม → แทรกจุดรายงานลงเส้นทาง + NAV LOG ---------- */
 const NAVAID_RE=/\b(ARP|DVOR|VOR|NDB|TACAN|DME|LOC|ILS|GP)\b/;
@@ -9639,23 +9661,23 @@ const GEN={
       if(!pr){const T=[["","NM","MIN"],["TOTAL","{totd0}","{tott}"],["ACTUAL","{cumd0}","{cumt}"],["REMAIN","{remd0}","{remt}"]];o.c=T.map((row,r)=>row.map((v,c)=>({v,b:r===0||c===0?1:0})));o.cw=[.42,.29,.29]}
       const v=awayVec(f,i),pv={x:-v.y,y:v.x};return Object.assign(o,{id:uid(),gen:"cptbl",r:old?old.r:0,pin:Object.assign({f:f.id,k:"wp",i,dx:r2(pv.x*30+v.x*8),dy:r2(pv.y*30+v.y*8),ld:1,lc:"#f59e0b",lw:.8,lsd:"dash"},pr&&pr.pinS||{},old?{dx:old.pin.dx,dy:old.pin.dy}:{})})}},
   navlog:{n:"ตาราง Nav log",per:"one",mk(f,_,pr,old){const C=rctx(),H=["Go To","ALT","IAS","GS","MH","Dist","ETE","ETA","Fuel","ATE"],K0=["to","alt","ias","gs","mh","dist","ete","eta","fuel",""];
-      const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.res.rows.map((r,i)=>K0.map(k=>({v:k?`{leg${i+1}.${k}}`:""}))));const w=PW()-12,h=Math.min(rows.length*5.2,PH()*.5);
+      const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.res.rows.map((r,i)=>K0.map(k=>({v:k?`{leg${i+1}.${k}}`:""}))));const w=r2(PW()-2*KM),h=Math.min(rows.length*5.2,PH()*.5);
       const o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.2,.08,.08,.08,.08,.09,.1,.09,.09,.11];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw;if(pr.c&&pr.c[0])o.c[0]=cl(pr.c[0])}if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);
-      return Object.assign(o,{gen:"navlog",x:old?old.x:6,y:old?old.y:r2(D.h-h-6)})}},
+      return Object.assign(o,{gen:"navlog",x:old?old.x:KM,y:old?old.y:r2(PH()-h-KM)})}},
   coords:{n:"ตารางพิกัด CP",per:"one",mk(f,_,pr,old){const C=rctx(),H=["CP","ชื่อ","LAT","LONG","MGRS"],K0=["cp","name","lat","lon","mgrs"];const rows=[H.map(v=>({v,b:1,bg:"#e5e7eb"}))].concat(C.W.map((w,i)=>K0.map(k=>({v:`{wp${i+1}.${k}}`}))));
-      const w=PW()-12,h=Math.min(rows.length*5.2,D.h*.5),o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.1,.24,.2,.2,.26];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw}if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);
-      return Object.assign(o,{gen:"coords",x:old?old.x:6,y:old?old.y:6})}},
+      const w=r2(PW()-2*KM),h=Math.min(rows.length*5.2,PH()*.5),o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.1,.24,.2,.2,.26];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw}if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);
+      return Object.assign(o,{gen:"coords",x:old?old.x:KM,y:old?old.y:KM})}},
   cpinfo:{n:"ตารางจุด (POINT · Landmark · Radial/DME · MGRS · PRESET)",per:"one",mk(f,_,pr,old){const C=rctx();let v=null;try{v=refVor()}catch(e){}const vid=v?v.id:(kbLay().refVor||"BKK"),nb=()=>({v:""});
       const rows=[[{v:"{from} - {to}",cs:5,b:1,bg:"#000000",fc:"#ffffff",fs:FS0+4},nb(),nb(),nb(),nb()],["POINT","Landmark",`Radial/DME From ${vid}`,"MGRS","PRESET"].map(x=>({v:x,bg:"#ffffff"}))]
         .concat(C.W.map((w,i)=>["name","lm","rad","mgrs","no"].map((k,j)=>({v:`{wp${i+1}.${k}}`,b:j===0||j===2?1:0}))));
       brKs(null).forEach(b=>{let lm="",rd="",mg="";try{lm=wpLandmark(b)}catch(e){}try{rd=radDme(v,b)}catch(e){}try{mg=fmtMgrs(toMgrs(+b.lat,+b.lon))}catch(e){}rows.push([b.name,lm,rd,mg,""].map((x,j)=>({v:String(x||""),b:j===0||j===2?1:0,bg:"#fff200"})))});
-      const o=oTable(1,1,{w:PW()-12,h:rows.length*7,fs:FS0});o.c=rows;o.cw=[.16,.26,.22,.24,.12];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw}
-      if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);return Object.assign(o,{gen:"cpinfo",x:old?old.x:6,y:old?old.y:6})}},
+      const o=oTable(1,1,{w:r2(PW()-2*KM),h:rows.length*7,fs:FS0});o.c=rows;o.cw=[.16,.26,.22,.24,.12];o.rh=rows.map(()=>1/rows.length);if(pr){["fs","fc","ff","st","sw","al","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===o.cw.length)o.cw=pr.cw}
+      if(!(pr&&pr.cw))fitCols(o,!(pr&&pr.fs));fitRows(o);return Object.assign(o,{gen:"cpinfo",x:old?old.x:KM,y:old?old.y:KM})}},
   freq:{n:"ตารางความถี่สนาม (จาก eAIP)",per:"one",mk(f,_,pr,old){let A=[];try{A=kbAirports()}catch(e){}const rows=[];A.forEach(a=>{let its=[];try{its=kbItems(a).filter(it=>kbOn(a,it))}catch(e){}if(!its.length)return;
         rows.push([{v:`${a.id}${a.elev!=null&&a.elev!==""&&isFinite(+a.elev)?` (ELEV ${Math.round(+a.elev)})`:""}`,b:1,bg:"#e5e7eb",cs:2,al:"left"},{v:""}]);its.forEach(it=>rows.push([{v:String(it.svc),b:1,al:"left"},{v:String(it.txt),al:"left"}]))});
-      if(!rows.length){toast("ไม่มีข้อมูลความถี่ของสนามบนเส้นทาง (ต้องมีข้อมูล eAIP)");return null}const w=PW()-12,h=Math.min(rows.length*4.6,D.h-12),o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.3,.7];o.rh=rows.map(()=>1/rows.length);
+      if(!rows.length){toast("ไม่มีข้อมูลความถี่ของสนามบนเส้นทาง (ต้องมีข้อมูล eAIP)");return null}const w=r2(PW()-2*KM),h=Math.min(rows.length*4.6,D.h-12),o=oTable(1,1,{w,h,fs:FS0});o.c=rows;o.cw=[.3,.7];o.rh=rows.map(()=>1/rows.length);
       if(pr){["fs","fc","ff","st","sw","bg"].forEach(k=>{if(pr[k]!=null)o[k]=pr[k]});if(pr.cw&&pr.cw.length===2)o.cw=pr.cw;if(pr.w)o.w=pr.w}if(!(pr&&pr.cw))fitCols(o,false);fitRows(o);return Object.assign(o,{gen:"freq",x:old?old.x:6,y:old?old.y:6})}},
-  summary:{n:"กล่องสรุปเส้นทาง",per:"one",mk(f,_,pr,old){const o=Object.assign(oBox({w:Math.min(110,PW()-12),h:11,html:"<b>{from} → {to}</b><br>ระยะ {totd} NM · เวลา {tott} · ออก {dep}",fs:FS0,h:15,al:"left",pad:1.5,st:"#111111",sw:.3}),pr||{});return Object.assign(o,{id:uid(),gen:"summary",x:old?old.x:6,y:old?old.y:6})}},
+  summary:{n:"กล่องสรุปเส้นทาง",per:"one",mk(f,_,pr,old){const o=Object.assign(oBox({w:Math.min(110,PW()-2*KM),h:11,html:"<b>{from} → {to}</b><br>ระยะ {totd} NM · เวลา {tott} · ออก {dep}",fs:FS0,h:15,al:"left",pad:1.5,st:"#111111",sw:.3}),pr||{});return Object.assign(o,{id:uid(),gen:"summary",x:old?old.x:6,y:old?old.y:6})}},
   north:{n:"ลูกศรทิศเหนือ (หมุนตามแผนที่)",per:"one",frame:true,mk(f,_,pr,old){const o=Object.assign(oBox({shape:"north",w:9,h:13,fill:"#111111",fc:"#111111",st:"",sw:0}),pr||{});return Object.assign(o,{id:uid(),gen:"north",fr:f.id,x:old?old.x:r2(f.x+f.w-o.w-3),y:old?old.y:r2(f.y+3)})}},
   scale:{n:"มาตราส่วน (NM)",per:"one",frame:true,mk(f,_,pr,old){const o=Object.assign(oBox({shape:"scale",w:40,h:8,fill:"",st:"",sw:0,fs:7,fc:"#111111"}),pr||{});return Object.assign(o,{id:uid(),gen:"scale",fr:f.id,x:old?old.x:r2(f.x+4),y:old?old.y:r2(f.y+f.h-o.h-3)})}},
   emer:{n:"กล่อง EMER 121.5 / 243.0",per:"one",mk(f,_,pr,old){const o=Object.assign(oBox({w:62,h:9,html:"<b>EMER 121.5 / 243.0</b>",fs:FS0,fill:"#e02424",fc:"#ffffff",st:"#b91c1c",sw:.3,shape:"round",rad:1.5}),pr||{});return Object.assign(o,{id:uid(),gen:"emer",x:old?old.x:6,y:old?old.y:6})}}};
@@ -9671,29 +9693,30 @@ function runGen(kind,f,p,quiet,noProto){p=p||page();const G=GEN[kind],C=rctx();i
   p.objs=p.objs.filter(o=>!old.includes(o));if(pos>=0)p.objs.splice(Math.min(pos,p.objs.length),0,...made);else p.objs.push(...made);
   made.forEach(o=>delete o.pinS);if(made[0])D.proto[kind]=protoOf(made[0]);if(!quiet)SEL=made.map(o=>o.id);return made.length}
 function genMenuRun(kind){finishEdit();const p=page();let f=frames(p)[0];const G=GEN[kind];
-  if(!f&&(G.per!=="one"||G.frame)){if(rctx().n<2){toast("ต้องมีเส้นทางอย่างน้อย 2 จุด");return}snap();f=oMap({x:6,y:6,w:PW()-12,h:PH()-12});p.objs.unshift(f);toast("เพิ่มกรอบแผนที่ให้แล้ว")}else snap();
+  if(!f&&(G.per!=="one"||G.frame)){if(rctx().n<2){toast("ต้องมีเส้นทางอย่างน้อย 2 จุด");return}snap();f=oMap({x:KM,y:KM,w:r2(PW()-2*KM),h:r2(PH()-2*KM)});p.objs.unshift(f);toast("เพิ่มกรอบแผนที่ให้แล้ว")}else snap();
   const n=runGen(kind,f,p);if(!n){HIST.pop();return}D.wpn=rctx().n;upd();renderTop();toast(`สร้าง ${G.n.split(" (")[0]} ${n} ชิ้น — ลาก/แก้ได้อิสระ`)}
 function regenAll(quiet){let n=0;D.pages.forEach(p=>{const kinds=[...new Set(p.objs.filter(o=>o.gen).map(o=>o.gen+"|"+((o.pin&&o.pin.f)||o.fr||"")))];kinds.forEach(k=>{const[g,fid]=k.split("|");const f=frames(p).find(x=>x.id===fid)||frames(p)[0];n+=runGen(g,f,p,true)})});D.wpn=rctx().n;if(!quiet)toast("อัปเดตตามเส้นทางแล้ว");return n}
 
 /* ---------------- เทมเพลต ---------------- */
 /* พื้นที่ใช้งาน: A4 ครึ่งหน้า = A5 (แนวนอนของแผ่น → ครึ่งซ้าย 148×210 · แผ่นตั้ง → ครึ่งบน 210×148) */
-const HALFD=()=>D.w>D.h?[148,210]:[210,148],PW=()=>D&&D.half?HALFD()[0]:D.w,PH=()=>D&&D.half?HALFD()[1]:D.h;
+/* v276 ขอบรอบหน้า 0.1 mm (ผู้ใช้จัดระยะเอง) · ครึ่ง A4 จริง = 148.5 mm */
+const KM=.1,HALFD=()=>D.w>D.h?[D.w/2,D.h]:[D.w,D.h/2],PW=()=>D&&D.half?HALFD()[0]:D.w,PH=()=>D&&D.half?HALFD()[1]:D.h;
 /* วางตาราง/กล่องเรียงลงหน้า ถ้าไม่พอขึ้นหน้าใหม่ให้เอง */
-function flowPut(d,pi,y,kinds){let p=d.pages[pi];kinds.forEach(g=>{const n0=p.objs.length;const tmp={id:uid(),objs:[]};if(!runGen(g,null,tmp,true))return;const o=tmp.objs[0];o.x=5;o.w=PW()-10;if(o.t==="table"){fitCols(o,o.gen!=="freq");fitRows(o)}
-    if(y+o.h>PH()-5&&y>10){p={id:uid(),objs:[]};d.pages.splice(++pi,0,p);y=5}o.y=r2(y);if(o.h>PH()-10)o.h=PH()-10;p.objs.push(o);y=r2(y+o.h+4)});return{pi,y}}
+function flowPut(d,pi,y,kinds){let p=d.pages[pi];kinds.forEach(g=>{const n0=p.objs.length;const tmp={id:uid(),objs:[]};if(!runGen(g,null,tmp,true))return;const o=tmp.objs[0];o.x=KM;o.w=r2(PW()-2*KM);if(o.t==="table"){fitCols(o,o.gen!=="freq");fitRows(o)}
+    if(y+o.h>PH()-KM&&y>10){p={id:uid(),objs:[]};d.pages.splice(++pi,0,p);y=KM}o.y=r2(y);if(o.h>PH()-2*KM)o.h=r2(PH()-2*KM);p.objs.push(o);y=r2(y+o.h+4)});return{pi,y}}
 const BUILTIN=[
-  {id:"a5kb",n:"Kneeboard A5: แผนที่ + doghouse + ความถี่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=5;s0.y=5;s0.w=138;
-    runGen("emer",null,p,true);const em=p.objs.find(o=>o.gen==="emer");const top=r2(s0.y+s0.h+3);if(em){em.x=5;em.w=138;em.y=r2(D.h-em.h-5)}
-    const f=oMap({x:5,y:top,w:138,h:r2((em?em.y-3:D.h-5)-top)});p.objs.unshift(f);["dog","name","north","scale"].forEach(g=>runGen(g,f,p,true));
-    d.pages.push({id:uid(),objs:[]});flowPut(d,1,5,["navlog","freq"]);return d}},
-  {id:"a5sch",n:"Kneeboard A5: แผนผังเส้นทาง (แทร็กย่อ) + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:5,y:5,w:138,h:200});
-    Object.assign(f,{sch:1,schEd:cl(state.schEd||{}),scc:1,pdf:1,lock:1});p.objs.push(f);d.pages.push({id:uid(),objs:[]});flowPut(d,1,5,["summary","cpinfo","navlog"]);return d}},
-  {id:"vm",n:"แผนที่เต็มหน้า + ป้ายขา + ตาราง CP (A4)",make(){const d=newDoc("A4");D=d;const f=oMap({x:4,y:4,w:202,h:289});d.pages[0].objs.push(f);f.lay.dog=0;["legtag","name","cptbl"].forEach(g=>runGen(g,f,d.pages[0],true));return d}},
-  {id:"a5nav",n:"Kneeboard A5: แผนที่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=5;s0.y=5;s0.w=138;const top=r2(s0.y+s0.h+3);
-    runGen("navlog",null,p,true);const nv=p.objs.find(o=>o.gen==="navlog");let bot=D.h-5;if(nv){nv.x=5;nv.w=138;fitRows(nv);if(nv.h<=80){nv.y=r2(D.h-nv.h-5);bot=nv.y-3}else{p.objs=p.objs.filter(o=>o!==nv);nv.y=5;d.pages.push({id:uid(),objs:[nv]})}}
-    const f=oMap({x:5,y:top,w:138,h:r2(bot-top)});p.objs.unshift(f);["name","north","scale"].forEach(g=>runGen(g,f,p,true));return d}},
-  {id:"a5two",n:"Kneeboard A5 2 หน้า: แผนที่ / ตาราง CP + ความถี่",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:5,y:5,w:138,h:200});f.lay.dog=0;p.objs.push(f);["legtag","name","north","scale"].forEach(g=>runGen(g,f,p,true));
-    d.pages.push({id:uid(),objs:[]});flowPut(d,1,5,["cpinfo","navlog","freq"]);return d}},
+  {id:"a5kb",n:"Kneeboard A5: แผนที่ + doghouse + ความถี่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=KM;s0.y=KM;s0.w=r2(PW()-2*KM);
+    runGen("emer",null,p,true);const em=p.objs.find(o=>o.gen==="emer");const top=r2(s0.y+s0.h+3);if(em){em.x=KM;em.w=r2(PW()-2*KM);em.y=r2(PH()-em.h-KM)}
+    const f=oMap({x:KM,y:top,w:r2(PW()-2*KM),h:r2((em?em.y-3:PH()-KM)-top)});p.objs.unshift(f);["dog","name","north","scale"].forEach(g=>runGen(g,f,p,true));
+    d.pages.push({id:uid(),objs:[]});flowPut(d,1,KM,["navlog","freq"]);return d}},
+  {id:"a5sch",n:"Kneeboard A5: แผนผังเส้นทาง (แทร็กย่อ) + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:KM,y:KM,w:r2(PW()-2*KM),h:r2(PH()-2*KM)});
+    Object.assign(f,{sch:1,schEd:cl(state.schEd||{}),scc:1,pdf:1,lock:1});p.objs.push(f);d.pages.push({id:uid(),objs:[]});flowPut(d,1,KM,["summary","cpinfo","navlog"]);return d}},
+  {id:"vm",n:"แผนที่เต็มหน้า + ป้ายขา + ตาราง CP (A4)",make(){const d=newDoc("A4");D=d;const f=oMap({x:KM,y:KM,w:r2(PW()-2*KM),h:r2(PH()-2*KM)});d.pages[0].objs.push(f);f.lay.dog=0;["legtag","name","cptbl"].forEach(g=>runGen(g,f,d.pages[0],true));return d}},
+  {id:"a5nav",n:"Kneeboard A5: แผนที่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=KM;s0.y=KM;s0.w=r2(PW()-2*KM);const top=r2(s0.y+s0.h+3);
+    runGen("navlog",null,p,true);const nv=p.objs.find(o=>o.gen==="navlog");let bot=PH()-KM;if(nv){nv.x=KM;nv.w=r2(PW()-2*KM);fitRows(nv);if(nv.h<=80){nv.y=r2(PH()-nv.h-KM);bot=nv.y-3}else{p.objs=p.objs.filter(o=>o!==nv);nv.y=KM;d.pages.push({id:uid(),objs:[nv]})}}
+    const f=oMap({x:KM,y:top,w:r2(PW()-2*KM),h:r2(bot-top)});p.objs.unshift(f);["name","north","scale"].forEach(g=>runGen(g,f,p,true));return d}},
+  {id:"a5two",n:"Kneeboard A5 2 หน้า: แผนที่ / ตาราง CP + ความถี่",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:KM,y:KM,w:r2(PW()-2*KM),h:r2(PH()-2*KM)});f.lay.dog=0;p.objs.push(f);["legtag","name","north","scale"].forEach(g=>runGen(g,f,p,true));
+    d.pages.push({id:uid(),objs:[]});flowPut(d,1,KM,["cpinfo","navlog","freq"]);return d}},
   {id:"blankA5",n:"หน้าเปล่า A5",make(){return newDoc("A5")}},{id:"blankA4",n:"หน้าเปล่า A4",make(){return newDoc("A4")}}];
 function tpls(){try{return JSON.parse(localStorage.getItem("vfr_ks_tpl")||"{}")||{}}catch(e){return{}}}
 function tplsSave(o){try{localStorage.setItem("vfr_ks_tpl",JSON.stringify(o));return true}catch(e){toast("พื้นที่ในเครื่องเต็ม — บันทึกเทมเพลตไม่ได้");return false}}
@@ -10062,7 +10085,7 @@ function onTop(e){const b=e.target.closest("[data-a]");if(!b)return;const a=b.da
   if(a==="add")return menu(b,`<button data-m="map">🗺 กรอบแผนที่</button><button data-m="text">𝐓 ข้อความ</button><button data-m="shape">◻ รูปทรง…</button><button data-m="line">╱ เส้น / ลูกศร…</button><button data-m="table">▦ ตาราง…</button><button data-m="img">🖼 รูปภาพ</button>`,
     k=>{/* เมนูย่อย (รูปทรง/เส้น/ตาราง) เปิดต่อจากปุ่มเดิม */b.dataset.a=k;try{onTop({target:b})}finally{b.dataset.a="add"}});
   if(a==="text")return addObj(oText({fs:FS0}));if(a==="img")return pickImage();if(a==="pdf")return exportPdf();if(a==="xp")return menu(b,`<h4>ส่งไปแก้ต่อ</h4><p class="ks-hint" style="margin:0 0 6px">หน้าตาเหมือนหน้านี้ทั้ง 3 แบบ — เส้น จุด ป้าย กล่อง ตาราง แก้ได้ทุกชิ้น (พื้นแผนที่ดาวเทียมเป็นภาพ)</p><button data-m="pptx">📊 PowerPoint (.pptx)</button><button data-m="xlsx">📗 Excel (.xlsx) — ตารางเป็นเซลล์จริง</button><button data-m="docx">📘 Word (.docx)</button><hr><button data-m="png">🖼 ภาพ PNG (หน้านี้)</button>`,k=>{if(k==="pptx")ksPptx();if(k==="xlsx")ksXlsx();if(k==="docx")ksDocx();if(k==="png")exportPng()});if(a==="print")return doPrint();
-  if(a==="map"){if(rctx().n<1)toast("ยังไม่มีเส้นทาง — กรอบจะแสดงบริเวณเริ่มต้น");const f=oMap({x:6,y:6,w:r2(D.w-12),h:r2(Math.min(D.h-12,(D.w-12)*1.1))});return addObj(f,true)}
+  if(a==="map"){if(rctx().n<1)toast("ยังไม่มีเส้นทาง — กรอบจะแสดงบริเวณเริ่มต้น");const f=oMap({x:KM,y:KM,w:r2(PW()-2*KM),h:r2(Math.min(PH()-2*KM,(PW()-2*KM)*1.1))});return addObj(f,true)}
   if(a==="shape")return menu(b,`<div class="ks-shapes" style="grid-template-columns:repeat(4,1fr);gap:6px;padding:4px">${SHAPES.filter(s=>s[0]!=="none").map(([k,n])=>`<button data-m="${k}" title="${n}" style="flex-direction:column;align-items:center;font-size:10.5px">${shapeIcon(k)}<span>${n}</span></button>`).join("")}</div>`,k=>{const tall=/^tag[DU]$/.test(k);addObj(oBox({shape:k,w:tall?14:/^tag[RL]$|arrow|chev/.test(k)?34:30,h:tall?28:k==="arrow"||k==="chev"?14:18,html:""}))});
   if(a==="line")return menu(b,`<button data-m="l">╱ เส้นตรง</button><button data-m="a">➝ ลูกศร</button><button data-m="d">┄ เส้นประ</button><button data-m="aa">⟷ ลูกศรสองหัว</button>`,k=>{const cx=D.w/2;addObj(oLine({x1:cx-20,y1:D.h/2,x2:cx+20,y2:D.h/2,a2:k==="a"||k==="aa"?"arrow":"none",a1:k==="aa"?"arrow":"none",sd:k==="d"?"dash":"solid"}),true)});
   if(a==="table"){const m=menu(b,`<h4>ลากเลือกขนาดตาราง <span class="ks-tsz">1 × 1</span></h4><div class="ks-grid">${Array.from({length:64},(_,i)=>`<b data-m="${Math.floor(i/8)+1}x${i%8+1}"></b>`).join("")}</div>`,k=>{const[r,c]=k.split("x").map(Number);const t=oTable(r,c);if(r>1)t.c[0].forEach(x=>x.b=1);addObj(t)});
@@ -10208,10 +10231,10 @@ function reflow(W1,H1,W2,H2){const sx=W2/W1,sy=H2/H1;D.pages.forEach(p=>p.objs.f
     if(o.y+o.h>H2-3)o.y=r2(Math.max(3,H2-3-o.h))}))}
 /* v274 ครึ่งหน้า = งานขนาด A5 วางบนแผ่น A4 · A5 ตั้ง → แผ่น A4 นอน (ครึ่งซ้าย) · A5 นอน → แผ่น A4 ตั้ง (ครึ่งบน) */
 function setHalf(on){if(!!D.half===on)return;
-  if(on){if(D.paper==="A5"||Math.max(D.w,D.h)<=211){const pt=D.w<=D.h;if(Math.abs(Math.min(D.w,D.h)-148)>.5||Math.abs(Math.max(D.w,D.h)-210)>.5)reflow(D.w,D.h,pt?148:210,pt?210:148);D.w=pt?297:210;D.h=pt?210:297}
-    else{const ls=D.w>D.h;reflow(D.w,D.h,ls?148:210,ls?210:148)}D.paper="A4";D.half=1}
+  if(on){if(D.paper==="A5"||Math.max(D.w,D.h)<=211){const pt=D.w<=D.h;if(Math.abs(Math.min(D.w,D.h)-148.5)>.6||Math.abs(Math.max(D.w,D.h)-210)>.5)reflow(D.w,D.h,pt?148.5:210,pt?210:148.5);D.w=pt?297:210;D.h=pt?210:297}
+    else{const ls=D.w>D.h;reflow(D.w,D.h,ls?148.5:210,ls?210:148.5)}D.paper="A4";D.half=1}
   else{const[cw,ch]=HALFD();D.half=0;reflow(cw,ch,D.w,D.h);D.paper="A4"}setTimeout(zoomFit,0)}
-function halfToA5(){const[cw,ch]=HALFD();D.half=0;D.w=cw;D.h=ch;D.paper="A5";setTimeout(zoomFit,0)}
+function halfToA5(){const[cw,ch]=HALFD();D.half=0;D.w=Math.min(cw,210)===cw&&cw<150?148:cw;D.h=ch<150?148:ch;D.paper="A5";setTimeout(zoomFit,0)}
 function halfOrient(l){if((D.w>D.h)===l)return;const[cw,ch]=HALFD();reflow(cw,ch,ch,cw);const w=D.w;D.w=D.h;D.h=w;setTimeout(zoomFit,0)}
 function resizePaper(w,h,pk){const sx=w/D.w,sy=h/D.h;if(FITZ&&(Math.abs(sx-1)>.001||Math.abs(sy-1)>.001))reflow(D.w,D.h,w,h);
   D.w=r2(w);D.h=r2(h);if(pk)D.paper=pk;else{const f=Object.entries(PAPERS).find(([k,v])=>Math.abs(v[1]-Math.min(w,h))<.5&&Math.abs(v[2]-Math.max(w,h))<.5);D.paper=f?f[0]:"custom"}setTimeout(zoomFit,0)}
