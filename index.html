@@ -9145,7 +9145,8 @@ body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-page.half::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed #94a3b8;pointer-events:none;z-index:99990}
 #ks .ks-page.half.hp::after{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:1.5px dashed #94a3b8}
 #ks .ks-lay li{border-left:4px solid var(--lc,#475569);padding-left:6px!important}#ks .ks-li{font-style:normal;display:inline-block;width:1.5em;text-align:center;margin-right:4px}
-#ks .ks-spv{height:170px;border-radius:10px;border:1px solid #3a465c;margin:8px 0 2px;overflow:hidden;background:#fff}
+#ks .ks-spsch{position:absolute;inset:0;z-index:1200;background:#fff}.ks-spsch #pvMap{position:absolute;inset:0}
+.ks-spv{height:170px;border-radius:10px;border:1px solid #3a465c;margin:8px 0 2px;overflow:hidden;background:#fff}
 #ks .ks-bases{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}#ks .ks-bases button{white-space:normal;font-size:12.5px;padding:6px 9px}#ks .ks-sbox .ks-bases button{font-size:13.5px;padding:8px 12px}#ks .ks-bases button.on{background:#0d9488;border-color:#14b8a6;color:#fff}
 #ks .ks-sgd p{margin:0 0 8px;line-height:1.45}#ks .ks-sgd{background:#16233a;border:1px solid #2b4a7a;border-radius:12px;padding:10px 12px;margin-bottom:14px}#ks .ks-sgd h3{margin:0 0 8px}
 #ks .ks-sgd button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:0 0 6px;padding:9px 10px;border-radius:9px;background:#232c3d;border:1px solid #3a465c;color:#e8edf5;cursor:pointer;font:inherit;font-size:13.5px}
@@ -10209,9 +10210,7 @@ function setP(k,v,live){const L=sel();if(!_liveSnap)snap();_liveSnap=!!live;
     case"cb":case"ci":case"cal":case"cbg":case"cfc":case"cfs":break;
     case"num":case"ap":case"sep":case"b":case"i":case"u":o[k]=v?1:0;break;
     case"near":o.near=+v||0;break;
-    case"base":{const pg=pageOf(o.id),pins=pg.objs.filter(x=>MAPGEN.includes(x.gen)&&((x.pin&&x.pin.f)||x.fr)===o.id&&x.gen!=="north");
-      if(v==="__sch"){if(!o.sch){o.sch=1;if(o.schEd==null)o.schEd=cl(state.schEd||{});if(o.scc==null)o.scc=kbLay().schCards?1:0;if(o.pdf==null)o.pdf=kbLay().pdf?1:0;pins.forEach(x=>{if(!x.hide){x.hide=1;x.schHid=1}})}}
-      else{if(o.sch){o.sch=0;pins.forEach(x=>{if(x.schHid){x.hide=0;delete x.schHid}})}o.base=v}break}
+    case"base":setBase(o,v,pageOf(o.id));break;
     case"scc":case"pdf":o[k]=v?1:0;break;
     case"name":o.name=String(v).slice(0,40);break;
     default:o[k]=v}if(k==="r")autoFlip(o)});
@@ -10350,24 +10349,28 @@ function startScreen(){closeMenus();finishEdit();let w=R.root.querySelector(".ks
   const card=(id,ic,t,d,rec)=>`<button class="ks-sc${rec?" rec":""}" data-sc="${id}"><i>${ic}</i><b>${t}</b><small>${d}</small>${rec?"<em>แนะนำ</em>":""}</button>`;
   w=document.createElement("div");w.className="ks-start";w.innerHTML=`<div class="ks-sbox"><h2>🗒 Kneeboard — เลือกแบบหน้า</h2>
     ${C.n<2?`<p class="ks-warn">⚠ ยังไม่มีเส้นทาง — ปิดหน้านี้ไปสร้างเส้นทางในแท็บวางแผนก่อน แล้วค่อยเปิด Kneeboard</p>`:`<p class="ks-hint">${E(lbl(C.W[0],0))} → ${E(lbl(C.W[C.n-1],C.n-1))} · ${C.n} จุด — เลือกแบบแล้วได้หน้าพร้อมพิมพ์ทันที ปรับต่อได้ทุกชิ้น</p>`}
-    <h3>1 · พื้นหลังแผนที่ <small class="ks-hint">กดแล้วดูตัวอย่างด้านล่าง</small></h3><div class="ks-bases">${baseOpts().map(([k,t])=>`<button data-sb="${E(k)}" class="${(SBASE||(typeof baseCur=="function"?baseCur():"sat"))===k?"on":""}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}</div>${C.n>=2?'<div class="ks-spv"></div>':""}
+    <h3>1 · พื้นหลังแผนที่ <small class="ks-hint">กดแล้วดูตัวอย่างด้านล่าง</small></h3><div class="ks-bases">${baseOpts().map(([k,t])=>`<button data-sb="${E(k)}" class="${(SBASE||(typeof baseCur=="function"?baseCur():"sat"))===k?"on":""}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}<button data-sb="__sch" class="${SBASE==="__sch"?"on":""}" title="ไม่ตามมาตราส่วน — เส้นต่อจุด + ทิศ/ระยะทุกขา">📐 แทร็กย่อ</button></div>${C.n>=2?'<div class="ks-spv"><div class="ks-spsch" hidden><div id="pvMap"></div></div></div>':""}
     <h3>2 · ขนาดกระดาษ</h3><div class="ks-bases">${[["A5","A5"],["A4","A4 เต็มหน้า"],["A4h","A4 ครึ่งหน้า (A5 ซ้าย)"]].map(([k,t])=>`<button data-sp="${k}" class="${(SPAPER||"A5")===k?"on":""}">${t}</button>`).join("")}</div>
     <h3>3 · แบบหน้า</h3><div class="ks-sg">${card("a5kb","🗒","A5 แผนที่ + ความถี่","หน้า 1 แผนที่เต็ม + doghouse + EMER · หน้าถัดไป Nav log + ความถี่",1)}${card("a5sch","📐","A5 แผนผังเส้นทาง (แทร็กย่อ)","ไม่ตามมาตราส่วน · ทิศ/ระยะทุกขา · การ์ดความถี่ · หน้า 2 Nav log")}${card("a5two","📑","A5 2 หน้า","หน้า 1 แผนที่ + ป้ายขา · หน้า 2 พิกัด/Nav log/ความถี่")}${card("a5nav","🗺","A5 แผนที่ใหญ่ + Nav log","ไม่มีตารางความถี่")}${card("vm","🗾","A4 แผนที่เต็มหน้า","ป้ายขา + ตาราง CP")}${card("blankA5","⬜","หน้าเปล่า A5","จัดเองทั้งหมด")}</div>
     ${uk.length?`<h3>⭐ เทมเพลตของฉัน</h3><div class="ks-sg">${uk.map(k=>card("u:"+E(k),"⭐",E(k),"บันทึกไว้ในเครื่องนี้")).join("")}</div>`:""}
-    <div class="ks-sf">${docHasContent()?`<button data-sc="keep">ใช้หน้านี้ต่อ</button>`:""}<button data-sc="close">✕ ปิด Kneeboard</button></div></div>`;
+    <div class="ks-sf"><button data-sc="keep">${docHasContent()?"ใช้หน้านี้ต่อ":"✕ ปิดหน้าต่างนี้"}</button></div></div>`;
   R.root.appendChild(w);
   /* ตัวอย่างพื้นหลังแผนที่ + เส้นทาง (เปลี่ยนตามปุ่มที่กด) */
   const pvEl=w.querySelector(".ks-spv");if(pvEl){try{const m=L.map(pvEl,{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,rotate:false});
-    const pts=C.W.map(x=>[+x.lat,+x.lon]);m.fitBounds(pts,{padding:[18,18]});let bl=null;w._pv=k=>{if(bl)m.removeLayer(bl);bl=baseLayer(k);if(bl){bl.addTo(m);bl.bringToBack&&bl.bringToBack()}pvEl.style.background="#fff"};
+    const pts=C.W.map(x=>[+x.lat,+x.lon]);m.fitBounds(pts,{padding:[18,18]});let bl=null;const sw=pvEl.querySelector(".ks-spsch");w._pv=k=>{const sch=k==="__sch";sw.hidden=!sch;if(sch){schRun({id:"_pv",scc:0,pdf:0,brg:0,lay:{},schEd:state.schEd||{}},null,KL=>SCH0(sw,KL));return}if(bl)m.removeLayer(bl);bl=baseLayer(k);if(bl){bl.addTo(m);bl.bringToBack&&bl.bringToBack()}pvEl.style.background="#fff"};
     w._pv(SBASE||(typeof baseCur=="function"?baseCur():"sat"));L.polyline(pts,{color:"#d6198f",weight:3,interactive:false}).addTo(m);pts.forEach(q=>L.circleMarker(q,{radius:4,color:"#fff",weight:1.5,fillColor:"#16a34a",fillOpacity:1,interactive:false}).addTo(m))}catch(e){er(e,"startPv")}}
   w.addEventListener("click",e=>{const sp=e.target.closest("[data-sp]");if(sp){SPAPER=sp.dataset.sp;w.querySelectorAll("[data-sp]").forEach(x=>x.classList.toggle("on",x===sp));return}
     const sb=e.target.closest("[data-sb]");if(sb){SBASE=sb.dataset.sb;w.querySelectorAll("[data-sb]").forEach(x=>x.classList.toggle("on",x===sb));if(w._pv)w._pv(SBASE);return}
-    const b=e.target.closest("[data-sc]");if(!b){if(e.target===w&&docHasContent())w.remove();return}const k=b.dataset.sc;
-    const setB=()=>{if(!SBASE||!D)return;D.pages.forEach(p=>frames(p).forEach(o=>o.base=SBASE))};
-    if(k==="keep"){w.remove();if(SBASE&&D.pages.some(p=>frames(p).some(o=>o.base!==SBASE))){snap();setB();upd()}return}if(k==="close"){w.remove();ksClose();return}
+    const b=e.target.closest("[data-sc]");if(!b){if(e.target===w)w.remove();return}const k=b.dataset.sc;
+    const setB=()=>{if(!SBASE||!D)return;D.pages.forEach(p=>frames(p).forEach(o=>setBase(o,SBASE,p)))};
+    if(k==="keep"){w.remove();if(docHasContent()&&SBASE&&D.pages.some(p=>frames(p).some(o=>SBASE==="__sch"?!o.sch:(o.sch||o.base!==SBASE)))){snap();setB();full()}return}
     w.remove();const prev=D&&docHasContent()?JSON.stringify(D):null;mapEdEnd();
     if(k.startsWith("u:")){const t=tpls()[k.slice(2)];if(t){applyTplQuiet(t);if(SBASE){setB();upd()}}return}
     const bi=BUILTIN.find(x=>x.id===k);if(!bi)return;if(prev){HIST.push(prev);FUT=[]}D=bi.make();setB();if(D.paper==="A5"&&SPAPER==="A4"){const fz=FITZ;FITZ=true;resizePaper(210,297,"A4");FITZ=fz}else if(D.paper==="A5"&&SPAPER==="A4h")setHalf(true);D.wpn=rctx().n;SEL=[];CSEL=null;PG=0;full();zoomFit();save();renderTop();if(prev)toast("เปลี่ยนแบบแล้ว (↶ ย้อนกลับได้)")})}
+/* เปลี่ยนพื้นหลังกรอบแผนที่ · "__sch" = แผนผังเส้นทาง (แทร็กย่อ) ซ่อนป้ายที่ผูกกับแผนที่จริง */
+function setBase(o,v,pg){const pins=(pg?pg.objs:[]).filter(x=>MAPGEN.includes(x.gen)&&((x.pin&&x.pin.f)||x.fr)===o.id&&x.gen!=="north");
+  if(v==="__sch"){if(!o.sch){o.sch=1;if(o.schEd==null)o.schEd=cl(state.schEd||{});if(o.scc==null)o.scc=kbLay().schCards?1:0;if(o.pdf==null)o.pdf=kbLay().pdf?1:0;pins.forEach(x=>{if(!x.hide){x.hide=1;x.schHid=1}})}}
+  else{if(o.sch){o.sch=0;pins.forEach(x=>{if(x.schHid){x.hide=0;delete x.schHid}})}o.base=v}}
 function applyTplQuiet(t){const keep=window.confirm;window.confirm=()=>true;try{applyTpl(t)}finally{window.confirm=keep}}
 /* เลือกความถี่ (ใช้รายการเดียวกับ Kneeboard เดิม) — ตารางความถี่ทุกหน้าอัปเดตทันที */
 function freqRegen(){if(!D)return;let n=0;D.pages.forEach(p=>{if(p.objs.some(o=>o.gen==="freq"))n+=runGen("freq",null,p,true)});if(n)upd()}
