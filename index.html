@@ -1002,7 +1002,8 @@ dialog.ppc::backdrop{background:rgba(0,0,0,.45)}
 .nl-btns{display:flex;gap:8px;flex-wrap:wrap}.ppc-btn{background:#7c3aed!important;border-color:#7c3aed!important;font-size:13px!important;padding:6px 10px!important;white-space:nowrap}
 .is-calc .ppc-legend{display:none}.pt-src{font-size:13px;color:var(--muted);margin:2px 0 10px}.pt-bad{color:var(--bad)}.ppc-grid.pt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start}@media (max-width:900px){.ppc-grid.pt{grid-template-columns:minmax(0,1fr)}}
 .pt-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px 10px}.pt-f label{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:13px;color:var(--muted)}.pt input.ppc-in{background:var(--pf);border:1.5px solid var(--pfb);min-height:42px;font-size:17px}.pt input.ppc-in::placeholder{font-size:13px;font-weight:500;color:var(--muted)}
-.pt-e td{width:40%}.pt-more summary,.pt-d summary,.pt-why summary{cursor:pointer;font-weight:700;padding:4px 0;min-height:30px}.pt-d summary small{color:var(--muted);font-weight:600;margin-left:6px}
+.pt-e td{width:40%}.pt-ld{table-layout:fixed}.pt-ld td{width:auto}.pt-ld th{white-space:normal!important;overflow-wrap:anywhere;font-size:12.5px;line-height:1.2}.pt-ld td.hint{font-size:12px}.pt-2f{list-style:none;margin:6px 0;padding:0;line-height:1.7}.pt-imp{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:14px}.pt-imp .btns{margin:0}.pt-smp{background:repeating-linear-gradient(45deg,#fde047 0 14px,#facc15 14px 28px);color:#1c1917;font-weight:800;text-align:center;padding:8px;border-radius:10px;margin-bottom:10px}.pt-err{margin:4px 0;padding-left:20px;font-size:14px;color:var(--bad);font-weight:600}
+.pt-opt{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.pt-opt select{width:100%;min-width:0;min-height:42px;font:600 14px var(--f-body)}.pt-opt .bad select,.pt-opt .bad input{border-color:var(--bad)!important}.pt-more summary small{font-weight:600;color:var(--muted)}.pt-more summary,.pt-d summary,.pt-why summary{cursor:pointer;font-weight:700;padding:4px 0;min-height:30px}.pt-d summary small{color:var(--muted);font-weight:600;margin-left:6px}
 .pt-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}.pt-h{border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--card-sh);display:flex;flex-direction:column;gap:2px}.pt-h small{color:var(--muted);font-size:12.5px;line-height:1.3}.pt-h b{font-size:30px;line-height:1.25}.pt-h.over{border-color:var(--bad);background:rgba(220,38,38,.08)}.pt-h.over b,.pt-h.over small:last-child{color:var(--bad)}
 .pt-w{margin:0 0 6px;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;background:#fff3cd;color:#5c3d00}.pt-w.b{background:#fee2e2;color:#7f1d1d}.pt-why{font-size:13.5px;margin:4px 0 8px}.pt-why ul{margin:2px 0;padding-left:20px}.pt-act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pt-act button{min-height:42px}.pt-act button:disabled{opacity:.4;cursor:not-allowed}
 .pt-o td{text-align:center;font:700 14.5px var(--f-mono);padding:4px 6px!important}.pt-o th:first-child{text-align:left;white-space:normal;font-size:12.5px}.pt-o td.u{text-align:left}.pt-na{color:var(--muted)}.pt-stop{border-color:var(--bad)}.pt-cfg{width:100%;font-size:13.5px;border-collapse:collapse}.pt-cfg th{text-align:left;padding:4px 8px 4px 0}.pt-cfg td{padding:4px 6px;border-top:1px solid var(--line)}.pt-stop button{min-height:42px;margin-top:8px}
@@ -2659,14 +2660,14 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
   </div>
 
   <div class="card section dbox dwide" id="ppcData" data-dsec="ppc"><div class="sechead"><h2 class="hd hd-indigo">UH-60 PPC</h2>
-    <div class="btns"><button type="button" id="ppcTplDl">⬇️ ไฟล์ตัวอย่าง</button><button type="button" id="ppcOut">Export PPC</button><button type="button" id="ppcImpBtn" class="primary">📥 นำเข้า PPC / ตาราง</button><button type="button" id="ppcOpenBtn">📊 เปิด PPC</button><input id="ppcImport" type="file" accept=".json,.gz,application/json,application/gzip" hidden></div></div>
+    <div class="btns"><button type="button" id="ppcTplDl">⬇️ ไฟล์ตัวอย่าง</button><button type="button" id="ppcOut">Export PPC</button><button type="button" id="ppcImpBtn" class="primary">📥 นำเข้าค่าการ์ด</button><button type="button" id="ppcOpenBtn">📊 เปิด PPC</button><input id="ppcImport" type="file" multiple hidden></div></div>
    <p id="dataPpc" class="hint"></p>
-   <p class="hint"><span id="dataPt"></span> <button type="button" class="mini" id="ptDrop" hidden>ลบตาราง</button></p>
-   <p class="ds-key">ปุ่มเดียวรับ 2 แบบ: <b>ค่าการ์ด PPC</b> (แทนที่การ์ดเดิม ย้อนกลับได้) หรือ <b>ไฟล์ตาราง</b> (ให้แอปคำนวณ) · ⚠ เทียบกับ IPAC / TM ก่อนใช้บิน</p>
+   <div class="pt-imp"><div><b>ตัวคำนวณ PPC</b><div id="dataPt"></div></div><div class="btns"><button type="button" id="ptImpBtn" class="primary">📥 นำเข้า 2 ไฟล์คำนวณ</button><button type="button" class="mini" id="ptDrop" hidden>ลบ</button></div></div>
+   <p class="ds-key"><b>ค่าการ์ด</b> แทนที่การ์ดเดิมทั้งใบ (ย้อนกลับได้) · <b>2 ไฟล์คำนวณ</b> = ppc_full.json + ppc_engine.js รุ่นเดียวกัน เลือกพร้อมกันได้ · ⚠ เทียบกับ IPAC / TM ก่อนใช้บิน</p>
    <details class="ds-more"><summary>รายละเอียดเพิ่มเติม</summary><ul class="dhelp"><li><b>ใช้กับ:</b> ฟอร์ม PPC และการ์ด PDF — เปิดได้จากแท็บ 1 › Tools › PPC</li>
     <li><b>นำเข้า:</b> ค่าในไฟล์จะ <b>แทนที่ PPC เดิมทั้งชุด</b> (ย้อนกลับได้จากปุ่มในรายงาน) · ช่องที่ไม่มีในไฟล์จะว่าง ไม่เอาค่าเก่ามาปน</li>
     <li><b>ไฟล์ตัวอย่าง:</b> มีครบทุกช่อง พร้อมคำอธิบายแต่ละช่องใน _help</li>
-    <li><b>ไฟล์ตาราง (ppc_tables.json หรือ .gz):</b> นำเข้าครั้งเดียว ใช้ออฟไลน์ได้ ไม่รวมในไฟล์สำรองข้อมูล เก็บไฟล์ต้นฉบับไว้ด้วย · แอปไม่มีตารางมาให้ในตัว</li>
+    <li><b>2 ไฟล์คำนวณ:</b> นำเข้าครั้งเดียว ใช้ออฟไลน์ได้ · แอปทดสอบคู่ไฟล์ก่อนใช้ทุกครั้ง · ตัวคำนวณรันในกล่องแยกที่ไม่มีเน็ตและอ่านข้อมูลแอปไม่ได้ · ไม่รวมในไฟล์สำรองข้อมูล เก็บต้นฉบับไว้ด้วย · แอปไม่มีสองไฟล์นี้มาให้</li>
     <li><b>ความปลอดภัย:</b> เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต</li></ul></details></div>
   <div class="card section dbox dwide" data-dsec="plan"><div class="sechead"><h2 class="hd hd-orange">ไฟล์แผนการบิน</h2>
     <div class="btns"><button id="exportJson">Export แผนปัจจุบัน</button><button type="button" onclick="document.getElementById('importJson').click()">Import ไฟล์แผน</button><input id="importJson" type="file" accept=".json,application/json" hidden></div></div>
@@ -7200,9 +7201,10 @@ function ppcLoad(){let o=null;try{o=JSON.parse(localStorage.getItem("vfr_ppc"))}
 function ppcSave(o){try{localStorage.setItem("vfr_ppc",JSON.stringify(o))}catch(e){toast("บันทึก PPC ไม่ได้ (หน่วยความจำเต็ม?)")}}
 const ppcN=v=>{const n=parseFloat(String(v??"").replace(/,/g,""));return isFinite(n)?n:0};
 function ppcIn(o,ph,k){const v=o.ph[ph].in[k];if(v!=null&&v!=="")return v;const d=o.ph.dep.in[k];if(ph!=="dep"&&d!=null&&d!=="")return d;return PPC_FPM_DEF[k]??""}
-/* น้ำหนักรวม = Operating + โหลด + น้ำมัน − taxi (ตรงกับตัวอย่าง IPAC 12500+700+2412 = 15612) */
-function ppcCalc(o,ph){const g=k=>ppcN(ppcIn(o,ph,"w_"+k));const fuel=g("fuel")+g("xfuel");const stores=g("jett")+g("int")+g("sling");
-  const gross=g("opw")+stores+fuel-g("taxi");return{gross,fuel,stores,zfw:gross-fuel,fixed:g("opw")-g("jops")}}
+/* Cruise ใช้น้ำมันเต็ม ไม่หัก taxi · น้ำหนักรวม = Operating + โหลด + น้ำมัน − taxi (ตรงกับตัวอย่าง IPAC 12500+700+2412 = 15612) */
+function ppcCalc(o,ph){const g=k=>ppcN(ppcIn(o,ph,"w_"+k)),fuel=g("fuel")+g("xfuel")-(ph==="crs"?0:g("taxi")),stores=g("jett")+g("int")+g("sling"),gross=g("opw")+stores+fuel;
+  /* ผังการ์ด IPAC: FUEL = หลังหัก taxi · ZFW = GWT − fuel − jettisonable − internal */
+  return{gross,fuel,stores,zfw:gross-fuel-g("jett")-g("int"),fixed:g("opw")-g("jops")}}
 const ppcOpts=(id,list)=>`<datalist id="ppcl-${id}">${(PPC_OPT[list]||[]).map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`;
 function ppcField(ph,sect,k,val,cls=""){return`<input class="ppc-in ${cls}" data-ph="${ph}" data-s="${sect}" data-k="${k}" type="text" inputmode="decimal" autocomplete="off" value="${esc(val??"")}">`}
 function ppcRender(){const o=ppcLoad(),b=$("#ppcForm");if(!b)return;$("#ppcDlg").classList.toggle("is-calc",ppcTab==="calc");
@@ -7239,9 +7241,9 @@ function ppcOpen(){const d=$("#ppcDlg");if(!d)return;const o=ppcLoad();
   if((o.ph.dep.in.w_fuel==null||o.ph.dep.in.w_fuel==="")&&num(state.fuel0,0)>0){o.ph.dep.in.w_fuel=String(num(state.fuel0,0));ppcSave(o)}
   if(!o.meta.date&&state.date)o.meta.date=state.date;if(!o.meta.acft&&state.acft)o.meta.acft=state.acft;
   if(!ppcOpen.on){ppcOpen.on=1;if(impGet("ppctab"))ppcTab="calc"}
-  ppcRender();d.showModal();if(!PT)ptLoad().then(x=>{if(x&&ppcTab==="calc"&&d.open)ppcRender()})}
+  const ld=ptP?ptP.done?null:ptP:ptLoad();ppcRender();d.showModal();if(ld)ld.then(()=>{if(ppcTab==="calc"&&d.open)ppcRender()})}
 function ppcUpd(t){const o=ppcLoad(),s=t.dataset.s,k=t.dataset.k,ph=t.dataset.ph;
-  if(s==="meta")o.meta[k]=t.value;else if(s==="cfg")o.cfg[k]=t.value;else o.ph[ph][s][k]=t.value;if(o.calc&&s==="out"&&PT_MAP[ptTabs(ph)][k])o.calc.edit=1;ppcSave(o);
+  if(s==="meta")o.meta[k]=t.value;else if(s==="cfg")o.cfg[k]=t.value;else o.ph[ph][s][k]=t.value;if(o.calc&&s==="out"&&PT_MAP[ph][k])o.calc.edit=1;ppcSave(o);
   if(ppcTab==="calc"){ptShow();return}
   if(s==="in"&&k.startsWith("w_")){const c=ppcCalc(o,ph);$("#ppcGross").textContent=c.gross;$("#ppcFixed").textContent=c.fixed;$("#ppcZfw").textContent=c.zfw}}
 /* ประมาณ PA/FAT จาก METAR + elevation (ค่าอ้างอิงเท่านั้น) */
@@ -7316,139 +7318,171 @@ async function ppcPrint(){if(isIOSApp()){toast("แอปบนหน้าจ�
   await ppcPvDraw();const sv=$("#ppcPvPage svg");if(!sv){toast("โหลดแม่แบบการ์ดไม่ได้");return}box.innerHTML=sv.outerHTML;
   box.style.cssText=`width:${w-10}mm;height:${h-10.5}mm`;const st=document.createElement("style");st.textContent=`@media print{@page{size:${w}mm ${h}mm;margin:5mm}}`;document.head.appendChild(st);
   document.body.classList.add("ppc-printing");let fin=false;const done=()=>{if(fin)return;fin=true;document.body.classList.remove("ppc-printing");st.remove();box.innerHTML=""};window.addEventListener("afterprint",done,{once:true});setTimeout(()=>window.print(),60)}
-/* ---------- ตาราง PPC (ppc-tables v1) — ผู้ใช้นำเข้าไฟล์เอง เก็บใน IndexedDB ของเครื่องนี้ ไม่ขึ้นเว็บ ----------
-   โค้ดนี้เป็นตัวอ่านตารางทั่วไป: ช่วงแกน/ตัวเลข/config มาจากไฟล์ทั้งหมด ห้ามใส่ค่าจากคู่มือหรือ IPAC ในโค้ด
-   {type:"ppc-tables",v:1,ipac_version,config:{},tables:{"dep.pht":{unit,axes:[{in,v:[]}],data:[]}}} · แกนสุดท้ายวิ่งเร็วสุด · null = ไม่มีค่า */
+/* ---------- คำนวณ PPC จาก 2 ไฟล์ที่ผู้ใช้นำเข้าเอง (ppc-full + engine) ----------
+   ในแอปมีแค่หน้าจอ + ตัวรับไฟล์ · ห้ามใส่ตาราง/กฎ/ลำดับการคิดของ IPAC ในโค้ดนี้ และห้าม commit ppc_full.json / ppc_engine.js
+   ทั้งสองไฟล์เก็บใน IndexedDB ของเครื่องนี้ · engine รันใน iframe sandbox (ต้นทางแยก + CSP ไม่มีเน็ต) แตะข้อมูลแอปหรือส่งออกไม่ได้ */
 const PTDB={p:null,open(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open("vfr_ppctab",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>{this.p=null;no(r.error)}}))},
   async get(k){const db=await this.open();return new Promise((ok,no)=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})},
   async set(k,v){const db=await this.open();return new Promise((ok,no)=>{const t=db.transaction("kv","readwrite");v==null?t.objectStore("kv").delete(k):t.objectStore("kv").put(v,k);t.oncomplete=()=>ok(true);t.onerror=t.onabort=()=>no(t.error||Error("เก็บไม่ได้"))})}};
-let PT=null,ptP=null;
-function ptLoad(){return ptP||(ptP=PTDB.get("cur").then(x=>{PT=x||null;ptP.done=1;return PT}).catch(e=>{ptP=null;typeof vfrErr=="function"&&vfrErr(e);return PT=null}))}
-/* ช่องบนการ์ด → [ตาราง, ค่าแทนของแกน etf] */
-const PT_ARR={tr:["tr"],tr1:["tr_se",1],tr2:["tr_se",2],mtq:["mta"],mtq1:["mta_se",1],mtq2:["mta_se",2],pht:["pht"],pht1:["pht_se",1],pht2:["pht_se",2],gwt_oge:["gwt_oge"],gwt_ige:["gwt_ige"],hh:["hovht"],mse_wo:["minse_wo"],mse_w:["minse"]};
-const PT_MAP={arr:PT_ARR,dep:{...PT_ARR,gng_oge:["gng_oge"],gng_ige:["gng_ige"],g30:["g30"],g40:["g40"],g50:["g50"]},
-  crs:{angle:["maxang"],vne:["vne"],mtq:["mta"],mtq1:["mta_se",1],mtq2:["mta_se",2],min:["minias"],max:["maxias"],min_s:["minias_se"],max_s:["maxias_se"],ctas:["tas"],ctas_s:["tas_se"],ctq:["tq"],cont:["cont"],ctq_s:["tq_se"],cont_s:["cont_se"],
-    ff:["ff"],ff_s:["ff_se"],mr_ias:["maxrng_ias"],mr_tq:["maxrng_tq"],me_ias:["maxend_ias"],me_tq:["maxend_tq"],crit:["crit"],mgwt:["gwt"],mgwt_s:["gwt_se"],opt:["optias"],opt_s:["optias_se"],rc_ias:["maxrc_ias"],rc_tq:["maxrc_tq"],
-    malt:["maxalt"],malt_wo:["maxalt_se_wo"],malt_w:["maxalt_se"],mealt:["maxalt_ias"],mealt_wo:["maxalt_ias_se_wo"],mealt_w:["maxalt_ias_se"]}};
-const ptTabs=ph=>ph.startsWith("arr")?"arr":ph;
-const PT_APX=/\.(hovht|maxrc_ias|maxrc_tq)$/;/* ช่องที่ประมาณค่าระหว่างจุดได้ไม่แม่น → ขึ้น ~ */
-const PT_IN={pa:"PA",fat:"FAT",pa_max:"PA MAX",fat_max:"FAT MAX",gwt:"น้ำหนักรวม (GWT)",gwt_wo:"น้ำหนักหลังทิ้ง stores",atf:"ATF",etf:"ETF",etf_min:"ETF ตัวต่ำ",hh:"Hover height",ias:"Cruise IAS",ias_se:"Cruise IAS (SE)","dep.gwt_oge":"Max GWT OGE","dep.gwt_ige":"Max GWT IGE"};
-/* ตรวจไฟล์ทั้งไฟล์ก่อนเก็บ — ผิดแม้ตารางเดียวไม่รับ */
-function ptParse(txt){let j;try{j=JSON.parse(String(txt).replace(/^\uFEFF/,""))}catch(e){throw Error("ไฟล์เสียหรือโหลดมาไม่ครบ ("+e.message+")")}
-  const isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
-  if(!isO(j)||j.type!=="ppc-tables")throw Error('ไม่ใช่ไฟล์ตาราง PPC (ไม่พบ type "ppc-tables")');
-  if(j.v!==1)throw Error("ไฟล์เป็นรุ่น v"+j.v+" แอปนี้อ่านได้เฉพาะ v1");
-  if(!isO(j.tables)||!Object.keys(j.tables).length)throw Error("ไม่มีตารางในไฟล์");
-  const T={},known=new Set(Object.keys(PT_IN));let n=0;
-  for(const name of Object.keys(j.tables)){const t=j.tables[name],bad=m=>{throw Error(`ตาราง ${name}: ${m}`)};
-    if(!/^[\w.]{1,40}$/.test(name)||name==="__proto__")throw Error("ชื่อตารางไม่ถูกต้อง: "+name.slice(0,40));
-    if(!isO(t)||!Array.isArray(t.axes)||!t.axes.length||t.axes.length>8||!Array.isArray(t.data))bad("โครงไม่ครบ");
-    let size=1;const axes=t.axes.map(a=>{if(!isO(a)||!Array.isArray(a.v)||!a.v.length)bad("แกนไม่มีค่า");if(!known.has(a.in))bad(`ไม่รู้จักแกน "${String(a.in).slice(0,30)}"`);
-      a.v.forEach((x,i)=>{if(typeof x!=="number"||!isFinite(x)||i&&x<=a.v[i-1])bad(`แกน ${a.in} ต้องเป็นตัวเลขเรียงจากน้อยไปมาก`)});size*=a.v.length;return{in:a.in,v:a.v.slice()}});
-    if(new Set(axes.map(a=>a.in)).size!==axes.length)bad("มีแกนซ้ำ");
-    if(t.data.length!==size)bad(`จำนวนข้อมูล ${t.data.length} ไม่ตรงกับแกน (ต้องมี ${size})`);
-    const d=new Float32Array(size);for(let i=0;i<size;i++){const x=t.data[i];if(x===null)d[i]=NaN;else if(typeof x==="number"&&isFinite(x))d[i]=x;else bad(`ข้อมูลตัวที่ ${i+1} ไม่ใช่ตัวเลข`)}
-    T[name]={unit:String(t.unit||""),axes,data:d};n+=size;t.data=null}
-  for(const nm in T)T[nm].axes.forEach(a=>{if(a.in.includes(".")&&(!T[a.in]||T[a.in].axes.some(b=>b.in.includes("."))))throw Error(`ตาราง ${nm}: ต้องใช้ตาราง ${a.in} แต่ไม่มีในไฟล์หรืออ้างวนกัน`)});
-  const need=new Set();for(const p in PT_MAP)Object.values(PT_MAP[p]).forEach(m=>need.add(p+"."+m[0]));
-  const cfg={};if(isO(j.config))Object.entries(j.config).forEach(([k,v])=>{if(["string","number"].includes(typeof v))cfg[k]=typeof v==="string"?v.slice(0,120):v});
-  const ver=String(j.ipac_version||"").slice(0,40),sample=/sample/i.test(ver)||Object.values(cfg).some(v=>/^sample$/i.test(String(v)));
-  return{ver,cfg,sample,tables:T,n,miss:[...need].filter(k=>!T[k]),extra:Object.keys(T).filter(k=>!need.has(k))}}
-/* อ่านค่า 1 จุด → {v} หรือ {why} · ไม่ประมาณนอกตาราง · จุดที่มีน้ำหนัก >0 เป็น null = ไม่มีค่า */
-function ptEval(P,name,I,memo){memo=memo||{};if(memo[name])return memo[name];const t=P.tables[name],R=r=>memo[name]=r;if(!t)return R({why:"ไม่มีตาราง "+name});
-  const lo=[],w=[];for(const a of t.axes){let x;if(a.in.includes(".")){const r=ptEval(P,a.in,I,memo);if(r.v==null)return R({why:r.why});x=r.v}else{x=I[a.in];if(x==null||!isFinite(x))return R({why:(I._bad&&I._bad[a.in])||"ยังไม่กรอก "+PT_IN[a.in]})}
-    const v=a.v,m=v.length,e=1e-7*Math.max(1,Math.abs(v[0]),Math.abs(v[m-1]));if(x<v[0]-e||x>v[m-1]+e)return R({why:`${PT_IN[a.in]} ${+x.toFixed(3)} อยู่นอกตาราง (${v[0]} ถึง ${v[m-1]})`});x=Math.min(v[m-1],Math.max(v[0],x));
-    let i=0,j=m-1;while(j-i>1){const k=(i+j)>>1;if(v[k]<=x)i=k;else j=k}let f=m>1?(x-v[i])/(v[i+1]-v[i]):0;if(f<1e-9)f=0;else if(f>1-1e-9)f=1;lo.push(i);w.push(f)}
-  const n=t.axes.length;let s=0;for(let c=0;c<1<<n;c++){let q=1,ix=0;for(let k=0;k<n&&q;k++){const b=c>>k&1;q*=b?w[k]:1-w[k];ix=ix*t.axes[k].v.length+lo[k]+b}if(!q)continue;const y=t.data[ix];if(y!==y)return R({why:"ตารางไม่มีค่าที่เงื่อนไขนี้ (N/A)"});s+=q*+y.toPrecision(7)}
-  return R({v:s,unit:t.unit})}
+const PT_BOOT=`<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'"><script>
+var __E=null;addEventListener("message",function(ev){if(ev.source!==parent)return;var m=ev.data,out;try{
+ if(m.op==="init"){var er=null,h=function(e){er=e.message||"error"};addEventListener("error",h);var s=document.createElement("script");s.textContent=m.code;document.head.appendChild(s);removeEventListener("error",h);
+  if(er)throw Error(er);if(typeof PPCEngine!=="function")throw Error("ไม่พบ PPCEngine ในไฟล์");var D=JSON.parse(m.data);__E=PPCEngine(D);
+  ["selftest","dep","arr","crs"].forEach(function(k){if(typeof __E[k]!=="function")throw Error("engine ไม่มี "+k+"()")});var f=__E.selftest();
+  out={fails:f&&f.length||0,n:(D.selftest||[]).length,first:f&&f.length?JSON.stringify(f[0]).slice(0,200):""}}
+ else out=m.jobs.map(function(j){try{return JSON.parse(JSON.stringify(__E[j.fn](j.x,j.c)))}catch(e){return{fail:String(e&&e.message||e)}}});
+ parent.postMessage({id:m.id,ok:out},"*")}catch(e){parent.postMessage({id:m.id,err:String(e&&e.message||e)},"*")}});parent.postMessage({ready:1},"*")<\/script>`;
+function ptBox(){const f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");f.style.display="none";f.title="PPC engine";let n=0;const W=new Map();let rdy;const ready=new Promise(r=>rdy=r);
+  const on=e=>{if(e.source!==f.contentWindow)return;const m=e.data||{};if(m.ready){rdy();return}const w=W.get(m.id);if(!w)return;W.delete(m.id);clearTimeout(w.t);m.err!=null?w.no(Error(String(m.err))):w.ok(m.ok)};
+  addEventListener("message",on);f.srcdoc=PT_BOOT;document.body.appendChild(f);
+  return{async call(msg,ms=30000){await Promise.race([ready,new Promise((_,no)=>setTimeout(()=>no(Error("เปิดตัวคำนวณไม่ได้")),10000))]);return new Promise((ok,no)=>{const id=++n;W.set(id,{ok,no,t:setTimeout(()=>{W.delete(id);no(Error("ตัวคำนวณไม่ตอบ"))},ms)});f.contentWindow.postMessage({...msg,id},"*")})},
+    kill(){removeEventListener("message",on);f.remove()}}}
+let PT=null,ptP=null,PTERR="",PTPEND=null;
+const ptIsO=x=>x&&typeof x==="object"&&!Array.isArray(x);
+/* ข้อมูลจอ (ไม่รวมตาราง) — ตรวจรูปแบบก่อนใช้ */
+function ptMeta(j){if(!ptIsO(j)||j.type!=="ppc-full")throw Error('ไม่ใช่ไฟล์ข้อมูล PPC ชุดเต็ม (ไม่พบ type "ppc-full")');if(j.v!==1)throw Error("ไฟล์ข้อมูลเป็นรุ่น v"+j.v+" แอปนี้อ่านได้เฉพาะ v1");
+  const X=j.inputs&&j.inputs.x,C=j.inputs&&j.inputs.c,ph=j.template&&j.template.phases;if(!Array.isArray(X)||!Array.isArray(C)||!ptIsO(ph)||!ptIsO(j.tables)||!Array.isArray(j.selftest)||!j.selftest.length)throw Error("ไฟล์ข้อมูลไม่ครบ (inputs / template / tables / selftest)");
+  const noC=PT_C.filter(d=>!C.some(q=>q.key===d[0])).map(d=>d[0]);if(noC.length)throw Error("ไฟล์ข้อมูลไม่มีตัวเลือก: "+noC.join(", "));const newC=C.filter(q=>q.key!=="ktas"&&!PT_C.some(d=>d[0]===q.key)).map(q=>q.key);if(newC.length)throw Error("ไฟล์ข้อมูลมีตัวเลือกใหม่ที่แอปยังไม่รู้จัก: "+newC.join(", "));
+  const F={};Object.entries(ph).forEach(([p,t])=>{F[p]={};(t.rows||[]).forEach(r=>(r.fields||[]).forEach(f=>{if(f.out)F[p][f.out]={dec:Number.isInteger(f.dec)&&f.dec>=0&&f.dec<6?f.dec:0,unit:String(f.unit||"").slice(0,12)}}))});
+  const miss=[];Object.entries(PT_MAP).forEach(([p,m])=>Object.values(m).forEach(k=>{if(!(F[p]||{})[k])miss.push(p+"."+k)}));if(miss.length)throw Error("ผังการ์ดในไฟล์ขาดช่อง: "+miss.slice(0,6).join(", "));
+  const ver=String(j.ipac_version||"").slice(0,40);return{ver,acft:String(j.aircraft||"").slice(0,30),sample:!!j.SAMPLE||/sample/i.test(ver),x:X,c:C,F,acc:ptIsO(j.accuracy)?j.accuracy:{}}}
+async function ptStart(rec){const box=ptBox();try{const dt=new TextDecoder(),txt=dt.decode(rec.data.u),r=await box.call({op:"init",code:dt.decode(rec.engine.u),data:txt},60000);
+    if(r.fails)throw Error(`ทดสอบตัวเองไม่ผ่าน ${r.fails} จุด — ไฟล์เสียหรือสองไฟล์คนละรุ่น`);return{...rec.meta,hash:rec.data.hash+"-"+rec.engine.hash,at:rec.at,files:[rec.data.name,rec.engine.name],n:r.n,box}}catch(e){box.kill();throw e}}
+function ptLoad(){return ptP||(ptP=(async()=>{let r=null;try{r=await PTDB.get("cur");PTPEND=await PTDB.get("pend")||null;if(r&&!r.engine){await PTDB.set("cur",null);r=null;PTERR="ไฟล์ตารางรุ่นเก่า (ppc_tables.json) เลิกใช้แล้ว ลบออกให้แล้ว — นำเข้าชุดใหม่ 2 ไฟล์"}
+    if(r){PT=await ptStart(r);PTERR=""}}catch(e){PT=null;PTERR="เปิดตัวคำนวณไม่ได้: "+(e&&e.message||e)}ptP.done=1;return PT})())}
+/* ช่องบนการ์ด → ชื่อผลลัพธ์จาก engine */
+const PT_ARR={tr:"tr",tr1:"tr1",tr2:"tr2",mtq:"mta",mtq1:"mta1",mtq2:"mta2",pht:"pht",pht1:"pht1",pht2:"pht2",gwt_oge:"gwt_oge",gwt_ige:"gwt_ige",hh:"hovht",mse_wo:"minse_wo",mse_w:"minse"};
+const PT_MAP={arr1:PT_ARR,arr2:PT_ARR,dep:{...PT_ARR,gng_oge:"gng_oge",gng_ige:"gng_ige",g30:"g30",g40:"g40",g50:"g50"},
+  crs:{angle:"maxang",vne:"vne",mtq:"mta",mtq1:"mta1",mtq2:"mta2",min:"minias",max:"maxias",min_s:"minias_se",max_s:"maxias_se",ctas:"tas",ctas_s:"tas_se",ctq:"tq",cont:"cont",ctq_s:"tq_se",cont_s:"cont_se",ff:"ff",ff_s:"ff_se",mr_ias:"maxrng_ias",mr_tq:"maxrng_tq",me_ias:"maxend_ias",me_tq:"maxend_tq",crit:"crit",
+    mgwt:"gwt",mgwt_s:"gwt_se",opt:"optias",opt_s:"optias_se",rc_ias:"maxrc_ias",rc_tq:"maxrc_tq",malt:"maxalt",malt_wo:"maxalt_se_wo",malt_w:"maxalt_se",mealt:"maxalt_ias",mealt_wo:"maxalt_ias_se_wo",mealt_w:"maxalt_ias_se"}};
+const ptOutK=ph=>ph.startsWith("arr")?"arr":ph;
+const PT_APX=new Set(["maxalt","maxalt_se","maxalt_se_wo","maxrc_ias"]);/* ช่องประมาณ → ขึ้น ~ */
+/* ตัวเลือก: [key ของ engine, ช่อง FPM, ช่อง cfg, ช่วงที่เก็บ] */
+const PT_C=[["antiice","anti"],["heater","heater"],["lim_de","lim_dual"],["lim_se","lim_single"],["highdrag",0,"config"],["irs",0,"irs"],["ecs","ecs","ecs"],["obogs","obogs","obogs"],["eibf","eibf","eibf"],["volcano","volc","volc"],["blade",0,"bek"],["skis",0,"skis"],["cabin","cabin"],["cockpit","cockpit"],["gunner","crch"],["xmsn","trans"],["struct","struct"],["lapse","lapse",0,"crs"],
+  ["tqreq_f","tqrf"],["tqreq_inc","tqri"],["tqav_f","tqaf"],["tqav_dec","tqad"],["ff_f","fff",0,"crs"],["ff_inc","ffi",0,"crs"]];
+const PT_XN={oper:"Operating weight",fuel:"Internal fuel",ext:"External fuel",jett:"Jettisonable load",internal:"Internal load",sling:"Sling load",dl_fixed:"Download (Internal)",dl_jett:"Download (Jettisonable)",drag_fixed:"Drag (Internal)",drag_jett:"Drag (Jettisonable)",drag_sling:"Drag (Sling)",etf1:"ETF #1",etf2:"ETF #2",pa:"PA",fat:"FAT",pa_max:"PA MAX",fat_max:"FAT MAX",hh:"Hover height",ias:"Cruise IAS (Dual)",ias_se:"Cruise IAS (SE)"};
+const PT_PN={dep:"DEP",crs:"CRUISE",arr1:"ARR",arr2:"ARR 2"};
 /* ตัวเลขจากช่องกรอก: ว่าง=null · ผิดรูป=NaN */
 function ptNum(v){const s=String(v??"").trim().replace(/−/g,"-");if(!s)return null;return/^[-+]?((\d{1,3}(,\d{3})+|\d+)(\.\d*)?|\.\d+)$/.test(s)?parseFloat(s.replace(/,/g,"")):NaN}
-function ptInputs(o,ph){const D=o.ph.dep.out,O=o.ph[ph].out,I={_bad:{}},put=(k,v,l,need)=>{const x=ptNum(v);if(x!==x)I._bad[k]=`${l||PT_IN[k]} ไม่ใช่ตัวเลข`;else if(x==null){if(need)I._bad[k]="ยังไม่กรอก "+(l||PT_IN[k])}else return x;return null};
-  let miss="";const W=k=>{const r=ptNum(ppcIn(o,ph,"w_"+k)),l=PPC_WT.find(x=>x[0]===k)[1];if(r!==r)miss=miss||`${l} ไม่ใช่ตัวเลข`;else if(r==null&&(k==="opw"||k==="fuel"))miss=miss||"ยังไม่กรอก "+l;else if(r<0)miss=miss||`${l} ติดลบ`;return r||0};["opw","fuel","xfuel","jett","int","sling","taxi"].forEach(W);
-  if(miss)I._bad.gwt=I._bad.gwt_wo=miss;else{const c=ppcCalc(o,ph);I.gwt=c.gross;I.gwt_wo=c.gross-W("jett")-W("sling")-W("xfuel")}
-  const e1=put("e1",D.etf1,"ETF #1",1),e2=put("e2",D.etf2,"ETF #2",1),cap=x=>x==null?null:Math.min(1,x);I.e1=cap(e1);I.e2=cap(e2);if(I.e1!=null&&I.e2!=null){I.atf=(I.e1+I.e2)/2;I.etf_min=Math.min(I.e1,I.e2)}else I._bad.atf=I._bad.etf_min=I._bad.e1||I._bad.e2;
-  if(ph==="dep"){I.pa=put("pa",D.pa_dep,"PA (DEP)",1);I.fat=put("fat",D.fat_dep,"FAT (DEP)",1);I.pa_max=put("pa_max",D.pa_max,"",1);I.fat_max=put("fat_max",D.fat_max,"",1)}
-  else{const L={crs:"CRUISE",arr1:"ARRIVAL",arr2:"ARRIVAL 2"}[ph];I.pa=put("pa",O.pa,`PA (${L})`,1);I.fat=put("fat",O.fat,`FAT (${L})`,1);if(ph==="crs"){I.ias=put("ias",O.cias,"",1);I.ias_se=put("ias_se",O.cias_s,"",1)}}
-  if(ph!=="crs")I.hh=put("hh",ppcIn(o,ph,"hige"),"",1);return I}
 const ptHas2=o=>["pa","fat"].some(k=>String(o.ph.arr2.out[k]??"").trim()!=="");
-/* คำนวณทั้งใบ → {dep:{I,out:{key:{v,t,why,unit,apx}}},…} (t = ข้อความที่ลงการ์ด) */
-function ptCalc(P,o){const R={};["dep","crs","arr1","arr2"].forEach(ph=>{if(ph==="arr2"&&!ptHas2(o))return;const g=ptTabs(ph),I=ptInputs(o,ph),memo={},m1={},m2={},out={};
-  Object.entries(PT_MAP[g]).forEach(([k,[t,e]])=>{const nm=g+"."+t,J=e?{...I,etf:e===1?I.e1:I.e2,_bad:{...I._bad,etf:e===1?I._bad.e1:I._bad.e2}}:I;let r=ptEval(P,nm,J,e===1?m1:e===2?m2:memo);
-    if(nm==="crs.ff_se"&&r.v!=null){const q=ptEval(P,"crs.tq",I,memo);if(q.v==null)r={why:q.why}}
-    const x={...r,apx:PT_APX.test(nm)};if(r.v!=null){const oge=t==="hovht"&&r.v>=100-1e-5;if(oge)x.apx=false;x.t=oge?"OGE":(x.apx?"~":"")+(r.unit==="ratio"?r.v.toFixed(3):String(Math.round(r.v)||0))}out[k]=x});
-  if(ph==="dep")out.atf=I.atf!=null?{v:I.atf,t:I.atf.toFixed(3),unit:"ratio"}:{why:I._bad.atf};R[ph]={I,out}});return R}
-/* config ของตาราง ↔ ค่าบนการ์ด: ต้องตรงทุกข้อก่อนคำนวณ · [ป้าย, ช่อง cfg, ช่อง FPM] */
-const PT_CFG={engine:["Engine Type","engine"],ir_suppressor:["IR Suppressor","irs"],configuration:["Configuration","config"],blade_erosion_kit:["Blade Erosion Kit","bek"],eibf:["EIBF","eibf"],ecs:["ECS","ecs","ecs"],obogs:["OBOGS","obogs","obogs"],skis:["Skis","skis"],volcano:["Volcano","volc","volc"],option2_cabin_heater:["Option II Cabin Heater","opt2","opt2"],
-  cabin_doors:["Cabin Doors",0,"cabin"],cockpit_doors:["Cockpit Doors",0,"cockpit"],gunner_windows:["Gunner Windows",0,"crch"],anti_ice:["Anti-Ice",0,"anti"],heater:["Heater",0,"heater"],op_limit_dual:["Operating Limit (Dual)",0,"lim_dual"],op_limit_single:["Operating Limit (Single)",0,"lim_single"],transmission_limit:["Transmission Limit",0,"trans"],max_structural_weight_lb:["Structural Weight Limit",0,"struct"],
-  torque_required_factor:["Torque Required Factor",0,"tqrf"],torque_required_increase_pct:["Torque Required Increase",0,"tqri"],torque_available_factor:["Torque Available Factor",0,"tqaf"],torque_available_decrease_pct:["Torque Available Decrease",0,"tqad"],fuel_flow_factor:["Fuel Flow Factor",0,"fff"],fuel_flow_increase_pph:["Fuel Flow Increase",0,"ffi"],temperature_lapse:["Temperature Lapse",0,"lapse"],drag_sqft:["Drag รวม (sq ft)",0,"#d_"],download_tw:["Download รวม (T/W)",0,"#dl_"]};
-const ptNorm=v=>{const n=ptNum(v);if(n!=null&&n===n)return"#"+(+n.toFixed(4));const s=String(v??"").toLowerCase().replace(/[^a-z0-9]/g,"");return/^(un|not)installed$|^none$|^no$|^false$/.test(s)?"none":/^yes$|^true$/.test(s)?"installed":s};
-const ptSum=(o,ph,p)=>["jett","int","sling"].reduce((a,k)=>a+ppcN(ppcIn(o,ph,p+k)),0);
-function ptCfgDiff(P,o){const L=[],cd=k=>o.cfg[k]??(PPC_CFG.find(x=>x[0]===k)||[])[3]??"",phs=["dep","crs","arr1",...(ptHas2(o)?["arr2"]:[])];
-  Object.entries(PT_CFG).forEach(([k,[l,c,f]])=>{const t=P.cfg[k];if(t==null||t==="")return;const N=ptNorm(t),add=(w,v)=>{if(ptNorm(v)!==N)L.push({k,l:l+(w?` (${w})`:""),card:String(v),tab:String(t)})};if(c)add("",cd(c));
-    if(f)phs.forEach(ph=>{if(["fff","ffi","lapse"].includes(f)&&ph!=="crs")return;add(PPC_PH.find(x=>x[0]===ph)[1].replace(/.*\[|\]/g,""),f[0]==="#"?+ptSum(o,ph,f.slice(1)).toFixed(4):ppcIn(o,ph,f))})});
-  /* รวมข้อเดียวกันที่ต่างเหมือนกันทุกช่วง */
-  const G=new Map();L.forEach(x=>{const b=x.k+"|"+x.card;if(G.has(b))G.get(b).l=PT_CFG[x.k][0];else G.set(b,x)});return[...G.values()]}
-function ptCfgUse(P,o){Object.entries(PT_CFG).forEach(([k,[l,c,f]])=>{const t=P.cfg[k];if(t==null||t==="")return;if(c&&ptNorm(o.cfg[c]??(PPC_CFG.find(x=>x[0]===c)||[])[3])!==ptNorm(t))o.cfg[c]=String(t);
-  if(f&&f[0]!=="#")["dep","crs","arr1","arr2"].forEach(ph=>{const g=["fff","ffi","lapse"].includes(f)?"crs":"dep";if(ptNorm(ppcIn(o,ph,f))!==ptNorm(t)){if(ph==="dep"||g==="crs"&&ph==="crs")o.ph[ph].in[f]=String(t);else delete o.ph[ph].in[f]}})})}
+const ptNorm=v=>{const s=String(v??"").toLowerCase().replace(/w\/o\b/g,"without ").replace(/w\//g,"with ").replace(/[^a-z0-9]/g,"");return s==="notinstalled"||s==="none"?"uninstalled":s==="maxcontinuous"?"mcp":s==="intermediate30minute"?"irp30minute":s};
+const ptCdef=(o,k)=>o.cfg[k]??(PPC_CFG.find(x=>x[0]===k)||[])[3]??"";
+const ptQ=k=>PT.c.find(q=>q.key===k);
+/* ค่าบนการ์ด → ค่าที่ engine รับ · {v} หรือ {bad,raw} */
+function ptOpt(o,ph,d){const[key,f,c,own]=d,q=ptQ(key),raw=f?ppcIn(o,own||ph,f):ptCdef(o,c);
+  if(!Array.isArray(q.options)){const n=ptNum(raw);return n==null||n!==n?{bad:1,raw}:{v:n,raw}}
+  const isNum=q.options.every(p=>/^\d+$/.test(p.label)),m=q.options.find(p=>isNum?+p.value===ptNum(raw):ptNorm(p.label)===ptNorm(raw));if(!m)return{bad:1,raw};
+  /* ช่อง Config ต้องไม่ขัดกับช่อง FPM */
+  if(f&&c){const un=ptNorm(m.label)==="uninstalled",cu=ptNorm(ptCdef(o,c))==="uninstalled";if(un!==cu)return{bad:1,raw:`${raw} แต่หน้า Config เป็น ${ptCdef(o,c)}`}}
+  return{v:m.value,raw,label:m.label}}
+/* อินพุต 1 ช่วง → {x,c,err[],I} · ช่องว่างที่จำเป็นปล่อยให้ engine แจ้ง missing */
+function ptJob(o,ph){const D=o.ph.dep.out,O=o.ph[ph].out,x={},err=[],crs=ph==="crs",N=(k,v,l,dflt)=>{const n=ptNum(v);if(n!==n)err.push(`${l||PT_XN[k]||k} ไม่ใช่ตัวเลข`);else if(n!=null)x[k]=n;else if(dflt!=null)x[k]=dflt},g=k=>ppcIn(o,ph,k);
+  N("oper",g("w_opw"));N("fuel",g("w_fuel"));x.aux=0;N("ext",g("w_xfuel"),"",0);N("jett",g("w_jett"),"",0);N("internal",g("w_int"),"",0);N("sling",g("w_sling"),"",0);const tx=ptNum(g("w_taxi"));if(tx!==tx)err.push("Taxi fuel ไม่ใช่ตัวเลข");else if(tx<0)err.push("Taxi fuel ติดลบ");
+  /* Taxi fuel: DEP/ARR หักจากน้ำมันภายใน · Cruise ใช้เต็ม */
+  if(!crs&&x.fuel!=null&&tx>0){if(tx>x.fuel)err.push("Taxi fuel มากกว่า Internal fuel");else x.fuel-=tx}
+  N("drag_fixed",g("d_int"),"",0);N("drag_jett",g("d_jett"),"",0);N("drag_sling",g("d_sling"),"",0);if(!crs){N("dl_fixed",g("dl_int"),"",0);N("dl_jett",g("dl_jett"),"",0)}
+  ["dl_sling","w_jops"].forEach(k=>{const n=ptNum(g(k));if(n!=null&&n!==0)err.push((k==="w_jops"?"Jett Operating Items":"Download ของ Sling")+" ยังคำนวณไม่ได้ ใช้ IPAC")});
+  N("etf1",D.etf1);N("etf2",D.etf2);if(ph==="dep"){N("pa",D.pa_dep);N("fat",D.fat_dep);N("pa_max",D.pa_max);N("fat_max",D.fat_max)}else{N("pa",O.pa);N("fat",O.fat)}if(crs){N("ias",O.cias);N("ias_se",O.cias_s)}else N("hh",g("hige"));
+  const c={ktas:0};PT_C.forEach(d=>{const r=ptOpt(o,ph,d);if(r.bad)err.push(`${ptQ(d[0]).label}: "${r.raw||"ว่าง"}" ไม่ตรงกับตัวเลือก`);else c[d[0]]=r.v});if(ptNorm(ptCdef(o,"engine"))!=="701d")err.push(`Engine Type: "${ptCdef(o,"engine")}" ใช้ไม่ได้ ไฟล์นี้ทำไว้สำหรับ 701D`);
+  const W=["oper","fuel","ext","jett","internal","sling"].map(k=>x[k]),I={...x,gwt:W.some(v=>v==null)?null:W.reduce((a,b)=>a+b,0)};if(x.etf1!=null&&x.etf2!=null)I.atf=(Math.min(1,x.etf1)+Math.min(1,x.etf2))/2;
+  return{ph,fn:crs?"crs":ph==="dep"?"dep":"arr",x,c,err,I}}
+const ptFmt=(v,d)=>(Math.round(v*10**d+1e-6)/10**d+0).toFixed(d);/* ปัดครึ่งขึ้น */
+function ptErrs(E,ph){const L=Array.isArray(E)?E:[E],o=[];L.forEach(e=>{if(!ptIsO(e)){o.push(String(e).slice(0,120));return}const F=(Array.isArray(e.fields)?e.fields:e.fields!=null?[e.fields]:[]).map(String),nm=k=>PT_XN[k]||(ptQ(k)||{}).label||k;
+    if(e.code==="combo")o.push("ชุดตัวเลือกนี้ IPAC ไม่รับ: "+F.map(nm).join(" + "));else if(!F.length)o.push(String(e.code||"ผิดพลาด"));
+    else F.forEach(k=>{const q=PT.x.find(z=>z.key===k)||ptQ(k)||{},r=q.min!=null||q.max!=null?` (${q.min??"–"} ถึง ${q.max??"–"})`:"";o.push(e.code==="missing"?"ยังไม่กรอก "+nm(k):e.code==="range"?`${nm(k)} อยู่นอกช่วง${r}`:`${nm(k)} ใช้ไม่ได้`)})});return o.length?o:["คำนวณไม่ได้"]}
+/* คำนวณทั้งใบ → {dep:{I,err,out:{key:{v,t,why,unit,apx}}},…} (t = ข้อความที่ลงการ์ด) */
+async function ptCalc(P,o){const J=["dep","crs","arr1",...(ptHas2(o)?["arr2"]:[])].map(ph=>ptJob(o,ph)),run=J.filter(j=>!j.err.length),A=run.length?await P.box.call({op:"calc",jobs:run.map(({fn,x,c})=>({fn,x,c}))}):[],R={};
+  J.forEach(j=>{const r=j.err.length?null:A[run.indexOf(j)],err=j.err.length?j.err:!ptIsO(r)?["ตัวคำนวณไม่คืนผล"]:r.fail?["ตัวคำนวณผิดพลาด: "+String(r.fail).slice(0,120)]:r.errors&&(!Array.isArray(r.errors)||r.errors.length)?ptErrs(r.errors,j.ph):[],out={};
+    Object.entries(PT_MAP[j.ph]).forEach(([k,n])=>{const f=P.F[j.ph][n];if(err.length){out[k]={why:err[0]};return}const v=r[n];
+      if(n==="hovht"&&v==="OGE")out[k]={v:Infinity,t:"OGE",unit:f.unit};else if(typeof v==="number"&&isFinite(v)){const apx=PT_APX.has(n);out[k]={v,t:(apx?"~":"")+ptFmt(v,f.dec),unit:f.unit,apx}}else out[k]={why:"N/A ที่เงื่อนไขนี้ (เหมือน IPAC)"}});
+    if(j.ph==="dep")out.atf=j.I.atf!=null?{v:j.I.atf,t:ptFmt(j.I.atf,3),unit:"ratio"}:{why:"ยังไม่กรอก ETF"};R[j.ph]={I:j.I,c:j.c,err,out}});return R}
 const ptSig=o=>JSON.stringify(["dep","crs","arr1","arr2"].map(ph=>{const g=o.ph[ph],K=ph==="dep"?["pa_dep","pa_max","fat_dep","fat_max","etf1","etf2"]:ph==="crs"?["pa","fat","cias","cias_s"]:["pa","fat"];return[K.map(k=>g.out[k]||""),Object.keys(ppcKeys(ph,"in")).map(k=>ppcIn(o,ph,k))]}).concat([PPC_CFG.map(([k,,,d])=>o.cfg[k]??d)]));
 /* ข้อเตือนที่ต้องเห็นก่อนบิน */
-function ptWarn(P,o,R){const W=[],v=(p,k)=>R[p]&&R[p].out[k]&&R[p].out[k].v,N={dep:"DEP",crs:"CRUISE",arr1:"ARR",arr2:"ARR 2"},D=R.dep.I,F=x=>Math.round(x).toLocaleString("en-US");
+function ptWarn(o,R){const W=[],v=(p,k)=>R[p]&&R[p].out[k]&&R[p].out[k].v,D=R.dep.I,F=x=>Math.round(x).toLocaleString("en-US");
   if(D.fat!=null&&D.fat_max!=null&&D.fat_max<D.fat)W.push(["w","FAT MAX ต่ำกว่า FAT ตอน DEP — กรอกสลับกันหรือเปล่า"]);if(D.pa!=null&&D.pa_max!=null&&D.pa_max<D.pa)W.push(["w","PA MAX ต่ำกว่า PA ตอน DEP — กรอกสลับกันหรือเปล่า"]);
-  const st=ptNum(P.cfg.max_structural_weight_lb);Object.keys(R).forEach(p=>{const I=R[p].I;if(I.gwt==null)return;if(st>0&&I.gwt>st)W.push(["b",`${N[p]}: น้ำหนัก ${F(I.gwt)} lb เกิน Structural limit ${F(st)} lb`]);
+  if(Object.values(R).some(r=>r.I.sling>0&&!r.I.drag_sling))W.push(["b","มี Sling load แต่ยังไม่ใส่ Drag ของสลิง — ผล Cruise จะดีเกินจริง"]);if(Object.values(R).some(r=>(r.I.jett>0||r.I.ext>0)&&!r.I.drag_jett))W.push(["w","มีของติดนอกตัวเครื่อง แต่ Drag (Jettisonable) เป็น 0 — ตรวจอีกครั้ง"]);
+  Object.keys(R).forEach(p=>{const I=R[p].I,st=R[p].c.struct;if(I.gwt==null||R[p].err.length)return;if(st>0&&I.gwt>st)W.push(["b",`${PT_PN[p]}: น้ำหนัก ${F(I.gwt)} lb เกิน Structural limit ${F(st)} lb`]);
     if(p==="crs"){if(v(p,"mgwt")!=null&&I.gwt>v(p,"mgwt"))W.push(["b",`CRUISE: น้ำหนัก ${F(I.gwt)} เกิน Max allowable GWT ${F(v(p,"mgwt"))} lb`]);if(v(p,"ctq")!=null&&v(p,"mtq")!=null&&v(p,"ctq")>v(p,"mtq"))W.push(["b",`CRUISE: Cruise torque ${F(v(p,"ctq"))}% เกิน Max torque available ${F(v(p,"mtq"))}%`]);
       if(I.ias!=null&&v(p,"vne")!=null&&I.ias>v(p,"vne"))W.push(["b",`CRUISE: IAS ${I.ias} เกิน Vne ${F(v(p,"vne"))} kt`])}
-    else{const ig=v(p,"gwt_ige"),og=v(p,"gwt_oge");if(ig!=null&&I.gwt>ig)W.push(["b",`${N[p]}: น้ำหนัก ${F(I.gwt)} เกิน Max GWT IGE ${F(ig)} lb`]);else if(og!=null&&I.gwt>og)W.push(["w",`${N[p]}: น้ำหนัก ${F(I.gwt)} เกิน Max GWT OGE ${F(og)} lb — hover ได้เฉพาะ IGE`]);
-      if(v(p,"pht")!=null&&v(p,"mtq")!=null&&v(p,"pht")>v(p,"mtq"))W.push(["b",`${N[p]}: Predicted hover torque ${F(v(p,"pht"))}% เกิน Max torque available ${F(v(p,"mtq"))}%`])}});return W}
+    else{const ig=v(p,"gwt_ige"),og=v(p,"gwt_oge");if(ig!=null&&I.gwt>ig)W.push(["b",`${PT_PN[p]}: น้ำหนัก ${F(I.gwt)} เกิน Max GWT IGE ${F(ig)} lb`]);else if(og!=null&&I.gwt>og)W.push(["w",`${PT_PN[p]}: น้ำหนัก ${F(I.gwt)} เกิน Max GWT OGE ${F(og)} lb — hover ได้เฉพาะ IGE`]);
+      if(v(p,"pht")!=null&&v(p,"mtq")!=null&&v(p,"pht")>v(p,"mtq"))W.push(["b",`${PT_PN[p]}: Predicted hover torque ${F(v(p,"pht"))}% เกิน Max torque available ${F(v(p,"mtq"))}%`])}});return W}
+const ptNeed=()=>{const p=PTPEND||{};return`<ul class="pt-2f"><li>${p.data?"✓":"○"} <b>ppc_full.json</b> ข้อมูล${p.data?" — รับแล้ว":""}</li><li>${p.engine?"✓":"○"} <b>ppc_engine.js</b> ตัวคำนวณ${p.engine?" — รับแล้ว":""}</li></ul>`};
+/* ตัวเลือกของเครื่อง: เลือกที่นี่ = ใช้ทุกช่วง */
+function ptOptsHtml(o){const nd=[],h=PT_C.map((d,i)=>{const q=ptQ(d[0]),r=ptOpt(o,"dep",d),def=Array.isArray(q.options)?q.default:+q.default;if(r.bad||r.v!==def)nd.push(q.label);
+    const inp=Array.isArray(q.options)?`<select data-pto="${i}">${r.bad?`<option value="" selected>⚠ ${esc(r.raw||"เลือก")}</option>`:""}${q.options.map(p=>`<option value="${esc(String(p.value))}"${!r.bad&&p.value===r.v?" selected":""}>${esc(p.label)}</option>`).join("")}</select>`:`<input class="ppc-in" data-pto="${i}" type="text" inputmode="decimal" value="${esc(r.raw)}">`;return`<label class="${r.bad?"bad":""}"><span>${esc(q.label)}${!Array.isArray(q.options)&&q.unit?` (${esc(q.unit)})`:""}</span>${inp}</label>`}).join("");
+  const ov=[];["crs","arr1","arr2"].forEach(ph=>PT_C.forEach(d=>{if(!d[1]||d[3])return;const a=ppcIn(o,ph,d[1]),b=ppcIn(o,"dep",d[1]);if(ptNorm(a)!==ptNorm(b))ov.push(`${PT_PN[ph]}: ${ptQ(d[0]).label} = ${a}`)}));
+  return{nd,ov,h}}
+function ptOptSet(t){const o=ppcLoad(),d=PT_C[+t.dataset.pto],q=ptQ(d[0]);let v=t.value;if(Array.isArray(q.options)){const p=q.options.find(z=>String(z.value)===v);if(!p)return;v=p.label}
+  if(d[1]){const own=d[3]||"dep";o.ph[own].in[d[1]]=v;["dep","crs","arr1","arr2"].forEach(p=>{if(p!==own)delete o.ph[p].in[d[1]]})}if(d[2])o.cfg[d[2]]=d[1]?(ptNorm(v)==="uninstalled"?"Uninstalled":"Installed"):v;ppcSave(o);
+  if(t.tagName==="SELECT"){const e=t.querySelector('option[value=""]');if(e){e.remove();t.closest("label").classList.remove("bad")}}const s=$("#ptOvr");if(s){const z=ptOptsHtml(o);s.innerHTML=ptOvrHtml(z);$("#ptOptS").innerHTML=ptOptSum(z)}ptShow()}
+const ptOvrHtml=z=>z.ov.length?`<p class="pt-w">⚠ ช่วงอื่นตั้งไว้ต่างจาก DEP — ${esc(z.ov.join(" · "))}</p>`:"",ptOptSum=z=>`ตัวเลือกเครื่อง <small>${z.nd.length?`ต่างจากค่าเริ่มต้น ${z.nd.length} ข้อ: ${esc(z.nd.join(", "))}`:"ค่าเริ่มต้นทั้งหมด"}</small>`;
 function ptRender(){const b=$("#ppcForm"),o=ppcLoad();
-  if(!PT){b.innerHTML=`<div class="ppc-sec pt-none"><h3>ยังไม่มีไฟล์ตารางในเครื่องนี้</h3><p>นำเข้า <b>ppc_tables.json</b> ครั้งเดียว แล้วกรอกแค่ช่องหลัก แอปจะอ่านค่าจากตารางให้ (ใช้ออฟไลน์ได้)</p><button type="button" class="primary" data-ptimp>📥 เลือกไฟล์ตาราง</button><p class="hint">ไฟล์เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นเว็บ · ไม่มีไฟล์ก็กรอกผลจาก IPAC เองในแท็บถัดไปได้เหมือนเดิม</p></div>`;return}
-  const f=(ph,s,k,l,v,x="")=>`<label><span>${l}</span>${ppcField(ph,s,k,v).replace("<input",`<input aria-label="${l} ${ph}" ${x}`)}</label>`,D=o.ph.dep,C=o.ph.crs,A=o.ph.arr1,B=o.ph.arr2,own=(p,k)=>o.ph[p].in[k]??"",cell=(ph,k,l)=>`<td>${ppcField(ph,"out",k,o.ph[ph].out[k]).replace("<input",`<input aria-label="${l}"`)}</td>`;
-  const row=(n,ph,a,t)=>`<tr><th>${n}</th>${cell(ph,a,n+" PA")}${cell(ph,t,n+" FAT")}</tr>`,ph0=k=>esc(ppcIn(o,"dep",k)||"0"),opt=["w_jett","w_int","w_sling","w_xfuel"].some(k=>ptNum(D.in[k]))||["crs","arr1","arr2"].some(p=>own(p,"w_fuel"))||ptHas2(o);
-  b.innerHTML=`<div class="pt-src">${PT.sample?'<b class="pt-bad">⚠ ตารางตัวอย่าง ตัวเลขสมมติทั้งหมด ห้ามใช้บิน</b>':`ตาราง: <b>${esc(PT.ver?"IPAC "+PT.ver:PT.file)}</b>`} · รหัสไฟล์ <b>${esc(PT.hash)}</b> · นำเข้า ${impDate(PT.at,true)}</div>
+  if(!PT){b.innerHTML=`<div class="ppc-sec pt-none"><h3>${ptP&&!ptP.done?"⏳ กำลังเปิดตัวคำนวณ…":"ยังไม่มีตัวคำนวณในเครื่องนี้"}</h3>${PTERR?`<p class="pt-w b">⛔ ${esc(PTERR)}</p>`:""}${ptP&&!ptP.done?"":`<p>นำเข้า 2 ไฟล์ครั้งเดียว (เลือกพร้อมกันได้) แล้วกรอกแค่ช่องหลัก ใช้ออฟไลน์ได้</p>${ptNeed()}<button type="button" class="primary" data-ptimp>📥 เลือกไฟล์</button><p class="hint">เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นเว็บ · ไม่มีไฟล์ก็กรอกผลจาก IPAC เองในแท็บถัดไปได้</p>`}</div>`;return}
+  const f=(ph,s,k,l,v,x="")=>`<label><span>${l}</span>${ppcField(ph,s,k,v).replace("<input",`<input aria-label="${l} ${ph}" ${x}`)}</label>`,D=o.ph.dep,C=o.ph.crs,own=(p,k)=>o.ph[p].in[k]??"",cell=(ph,k,l)=>`<td>${ppcField(ph,"out",k,o.ph[ph].out[k]).replace("<input",`<input aria-label="${l}"`)}</td>`,di=(k,l)=>`<td>${ppcField("dep","in",k,D.in[k]).replace("<input",`<input aria-label="${l}" placeholder="0"`)}</td>`;
+  const row=(n,ph,a,t)=>`<tr><th>${n}</th>${cell(ph,a,n+" PA")}${cell(ph,t,n+" FAT")}</tr>`,ph0=k=>esc(ppcIn(o,"dep",k)||"0"),ld=["w_jett","w_int","w_sling","w_xfuel","d_jett","d_int","d_sling","dl_jett","dl_int"].some(k=>ptNum(D.in[k])),ot=["crs","arr1","arr2"].some(p=>own(p,"w_fuel"))||ptHas2(o),z=ptOptsHtml(o);
+  b.innerHTML=`<div class="pt-src">${PT.sample?'<b class="pt-bad">⚠ SAMPLE ตัวเลขสมมติทั้งหมด ห้ามใช้บิน</b>':`ข้อมูล: <b>IPAC ${esc(PT.ver||"ไม่ระบุรุ่น")}</b> · ${esc(PT.acft)}`} · รหัสชุด <b>${esc(PT.hash)}</b> · นำเข้า ${impDate(PT.at,true)}</div>
    <div class="ppc-grid pt"><div>
     <div class="ppc-sec"><h3>น้ำหนัก (lb)</h3><div class="pt-f">${f("dep","in","w_opw","Operating weight",D.in.w_opw)}${f("dep","in","w_fuel","Internal fuel",D.in.w_fuel)}${f("dep","in","w_taxi","Taxi fuel",D.in.w_taxi,'placeholder="0"')}</div></div>
     <div class="ppc-sec"><h3>Torque factor (ETF)</h3><div class="pt-f">${f("dep","out","etf1","Engine #1",D.out.etf1)}${f("dep","out","etf2","Engine #2",D.out.etf2)}</div></div>
     <div class="ppc-sec"><h3>PA / FAT</h3><table class="pt-e"><thead><tr><th></th><th>PA (ft)</th><th>FAT (°C)</th></tr></thead><tbody>${row("DEP","dep","pa_dep","fat_dep")}${row("MAX","dep","pa_max","fat_max")}${row("CRUISE","crs","pa","fat")}${row("ARR","arr1","pa","fat")}</tbody></table></div>
     <div class="ppc-sec"><h3>Cruise IAS (kt)</h3><div class="pt-f">${f("crs","out","cias","2 เครื่อง (Dual)",C.out.cias)}${f("crs","out","cias_s","เครื่องเดียว (SE)",C.out.cias_s)}</div></div>
-    <details class="ppc-sec pt-more"${opt?" open":""}><summary>โหลด · น้ำมันช่วงอื่น · Hover height · ARR 2</summary>
-     <div class="pt-f">${f("dep","in","w_jett","Jettisonable load",D.in.w_jett,'placeholder="0"')}${f("dep","in","w_int","Internal load",D.in.w_int,'placeholder="0"')}${f("dep","in","w_sling","Sling load",D.in.w_sling,'placeholder="0"')}${f("dep","in","w_xfuel","External fuel",D.in.w_xfuel,'placeholder="0"')}
-      ${f("crs","in","w_fuel","น้ำมันตอน Cruise",own("crs","w_fuel"),`placeholder="= DEP ${ph0("w_fuel")}"`)}${f("arr1","in","w_fuel","น้ำมันตอน ARR",own("arr1","w_fuel"),`placeholder="= DEP ${ph0("w_fuel")}"`)}${f("dep","in","hige","Hover height IGE (ft)",ppcIn(o,"dep","hige"))}</div>
+    <details class="ppc-sec pt-more"${ld?" open":""}><summary>โหลด / สลิง / ถังนอก</summary>
+     <table class="pt-e pt-ld"><thead><tr><th></th><th>น้ำหนัก (lb)</th><th>Drag (sq ft)</th><th>Download (T/W)</th></tr></thead><tbody><tr><th>Internal</th>${di("w_int","Internal weight")}${di("d_int","Internal drag")}${di("dl_int","Internal download")}</tr><tr><th>Jettisonable</th>${di("w_jett","Jettisonable weight")}${di("d_jett","Jettisonable drag")}${di("dl_jett","Jettisonable download")}</tr><tr><th>Sling</th>${di("w_sling","Sling weight")}${di("d_sling","Sling drag")}<td></td></tr><tr><th>External fuel</th>${di("w_xfuel","External fuel")}<td colspan="2" class="hint">drag ใส่ที่ Jettisonable</td></tr></tbody></table></details>
+    <details class="ppc-sec pt-more"${ot?" open":""}><summary>น้ำมันช่วงอื่น · Hover height · ARR 2</summary>
+     <div class="pt-f">${f("crs","in","w_fuel","น้ำมันตอน Cruise",own("crs","w_fuel"),`placeholder="= DEP ${ph0("w_fuel")}"`)}${f("arr1","in","w_fuel","น้ำมันตอน ARR",own("arr1","w_fuel"),`placeholder="= DEP ${ph0("w_fuel")}"`)}${f("dep","in","hige","Hover height IGE (ft)",ppcIn(o,"dep","hige"))}</div>
      <table class="pt-e"><tbody>${row("ARR 2","arr2","pa","fat")}</tbody></table></details>
+    <details class="ppc-sec pt-more"${z.nd.length||z.ov.length?" open":""}><summary id="ptOptS">${ptOptSum(z)}</summary><div class="pt-f pt-opt">${z.h}</div><div id="ptOvr">${ptOvrHtml(z)}</div><p class="hint">เลือกที่นี่ใช้ทุกช่วงการบิน</p></details>
    </div><div id="ptRes"></div></div>`;ptShow()}
-function ptShow(){const e=$("#ptRes");if(!e||!PT)return;const o=ppcLoad(),diff=PT.sample?[]:ptCfgDiff(PT,o);
-  if(diff.length){const fx=diff.some(x=>/^(drag|download)/.test(x.k));e.innerHTML=`<div class="ppc-sec pt-stop"><h3>⛔ ยังไม่คำนวณ: ตั้งค่าเครื่องไม่ตรงกับตาราง</h3><p>ตารางนี้ใช้ได้กับ config ชุดเดียว ถ้าเครื่องจริงต่างจากนี้ ผลจะผิด</p><table class="pt-cfg"><thead><tr><th></th><th>บนการ์ด</th><th>ในตาราง</th></tr></thead><tbody>${diff.map(x=>`<tr><th>${esc(x.l)}</th><td>${esc(x.card||"–")}</td><td><b>${esc(x.tab)}</b></td></tr>`).join("")}</tbody></table>
-     ${fx?'<p class="hint">Drag / Download แก้ที่แท็บ Departure (ตารางนี้ใช้กับค่าอื่นไม่ได้)</p>':""}<button type="button" class="primary" data-ptcfg>เครื่องจริงตรงกับตาราง ใช้ค่าตามตาราง</button><p class="hint">ถ้าเครื่องจริงไม่ตรง ให้ใช้ IPAC แล้วกรอกผลเอง</p></div>`;return}
-  const R=ptCalc(PT,o),W=ptWarn(PT,o,R),why=new Map(),val=(p,k,s="")=>{const x=R[p].out[k];if(!x)return esc(o.ph[p].out[k]||"–");if(x.t==null){const g=why.get(x.why)||[];g.push(k);why.set(x.why,g);return`<span class="pt-na" title="${esc(x.why||"")}">–</span>`}return`<span${x.apx?' title="ค่าประมาณ ให้ยึด IPAC"':""}>${x.unit==="lb"||x.unit==="ft"&&x.t!=="OGE"?x.t.replace(/\B(?=(\d{3})+$)/g,","):x.t}</span>${s}`};
-  const hero=(t,p,k,m,c)=>{const x=R[p].out[k],y=R[p].out[m],over=x.v!=null&&y.v!=null&&x.v>y.v;return`<div class="pt-h${over?" over":""}"><small>${t}</small><b>${x.t!=null?segHtml(x.t,"%"):"–"}</b><small>${x.t==null?esc(x.why||""):y.t!=null?`Max ${y.t}%${over?" · เกิน!":` · เหลือ ${Math.round(y.v)-Math.round(x.v)}`}`:""}</small></div>`};
-  const sec=(p,t)=>{const rows=PPC_OUT[ptTabs(p)].filter(([,d,s])=>[...d,...s].some(k=>R[p].out[k]));return`<details class="ppc-sec pt-d" open><summary>${t} <small>GWT ${R[p].I.gwt!=null?Math.round(R[p].I.gwt).toLocaleString("en-US")+" lb":"–"}</small></summary><table class="pt-o"><thead><tr><th></th><th class="hd-d">Dual</th><th class="hd-s">SE</th><th></th></tr></thead><tbody>${rows.map(([l,d,s,u])=>`<tr><th>${l}</th><td>${d.map(k=>val(p,k)).join(" / ")}</td><td>${s.map(k=>val(p,k)).join(" / ")}</td><td class="u">${u}</td></tr>`).join("")}</tbody></table></details>`};
-  const body=sec("dep","Departure")+sec("crs","Cruise")+sec("arr1","Arrival")+(R.arr2?sec("arr2","Arrival 2"):"");
-  e.innerHTML=`<div class="pt-hero">${hero("Predicted Hover TQ · DEP","dep","pht","mtq")}${hero("Cruise TQ","crs","ctq","mtq")}${hero("Predicted Hover TQ · ARR","arr1","pht","mtq")}</div>
-   ${W.map(([c,t])=>`<p class="pt-w ${c}">${c==="b"?"⛔":"⚠"} ${esc(t)}</p>`).join("")}${why.size?`<details class="pt-why"${why.size<4?" open":""}><summary>ช่องที่ว่างเพราะอะไร</summary><ul>${[...why].map(([w,k])=>`<li>${esc(w||"")} <small>(${k.length} ช่อง)</small></li>`).join("")}</ul></details>`:""}
-   <div class="pt-act"><button type="button" class="primary" data-ptput${PT.sample?" disabled":""}>✓ ใส่ผลลงการ์ด</button><button type="button" data-ptcmp>⇄ เทียบกับค่าบนการ์ด</button>${ptOld?'<button type="button" data-ptundo>↩ คืนผลเดิมบนการ์ด</button>':""}</div>
-   <p class="hint">${PT.sample?"ตารางตัวอย่างลงการ์ดไม่ได้ กันหยิบไปใช้ผิด · ":""}~ = ค่าประมาณ ให้ยึด IPAC · ผลมาจากการอ่านตาราง ต้องเทียบกับ IPAC ก่อนใช้บิน</p>${body}`}
-function ptPut(){const o=ppcLoad();if(!PT||PT.sample||ptCfgDiff(PT,o).length)return;const R=ptCalc(PT,o),old=JSON.stringify(o);let hand=0,n=0;
+let ptSeq=0;
+async function ptShow(){const e=$("#ptRes"),sq=++ptSeq;if(!e||!PT)return;const o=ppcLoad();let R;try{R=await ptCalc(PT,o)}catch(x){if(sq===ptSeq&&e.isConnected)e.innerHTML=`<p class="pt-w b">⛔ ${esc(x.message||x)} — ปิดแล้วเปิดแอปใหม่</p>`;return}
+  if(sq!==ptSeq||!e.isConnected)return;const W=ptWarn(o,R),na={},val=(p,k)=>{const x=R[p].out[k];if(!x)return esc(o.ph[p].out[k]||"–");if(x.t==null){if(!R[p].err.length)na[p]=(na[p]||0)+1;return`<span class="pt-na" title="${esc(x.why||"")}">–</span>`}return`<span${x.apx?' title="ค่าประมาณ ให้ยึด IPAC"':""}>${x.unit==="lb"||x.unit==="ft"&&x.t!=="OGE"?x.t.replace(/\B(?=(\d{3})+$)/g,","):x.t}</span>`};
+  const hero=(t,p,k,m,s)=>{const x=R[p].out[k],y=R[p].out[m],over=x.v!=null&&y.v!=null&&x.v>y.v;return`<div class="pt-h${over?" over":""}"><small>${t}</small><b>${x.t!=null?segHtml(x.t,"%"):"–"}</b><small>${x.t==null?esc(x.why||""):y.t!=null?`Max ${y.t}%${over?" · เกิน!":` · เหลือ ${Math.round(y.v)-Math.round(x.v)}`}`:""}</small></div>`};
+  const sec=(p,t)=>{const rows=PPC_OUT[ptOutK(p)].filter(([,d,s])=>[...d,...s].some(k=>R[p].out[k]));return`<details class="ppc-sec pt-d" open><summary>${t} <small>GWT ${R[p].I.gwt!=null?Math.round(R[p].I.gwt).toLocaleString("en-US")+" lb":"–"}</small></summary>${R[p].err.length?`<ul class="pt-err">${[...new Set(R[p].err)].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<table class="pt-o"><thead><tr><th></th><th class="hd-d">Dual</th><th class="hd-s">SE</th><th></th></tr></thead><tbody>${rows.map(([l,d,s,u])=>`<tr><th>${l}</th><td>${d.map(k=>val(p,k)).join(" / ")}</td><td>${s.map(k=>val(p,k)).join(" / ")}</td><td class="u">${u}</td></tr>`).join("")}</tbody></table>${na[p]?`<p class="hint">– = N/A ที่เงื่อนไขนี้ ${na[p]} ช่อง</p>`:""}`}</details>`};
+  const body=sec("dep","Departure")+sec("crs","Cruise")+sec("arr1","Arrival")+(R.arr2?sec("arr2","Arrival 2"):""),bad=Object.keys(R).filter(p=>R[p].err.length),A=ptAcc();
+  e.innerHTML=`${PT.sample?'<div class="pt-smp">SAMPLE — ตัวเลขสมมติ ห้ามใช้บิน</div>':""}<div class="pt-hero">${hero("Predicted Hover TQ · DEP","dep","pht","mtq")}${hero("Cruise TQ","crs","ctq","mtq")}${hero("Predicted Hover TQ · ARR","arr1","pht","mtq")}</div>
+   ${W.map(([c,t])=>`<p class="pt-w ${c}">${c==="b"?"⛔":"⚠"} ${esc(t)}</p>`).join("")}
+   <div class="pt-act"><button type="button" class="primary" data-ptput${PT.sample||bad.length?" disabled":""}>✓ ใส่ผลลงการ์ด</button><button type="button" data-ptcmp>⇄ เทียบกับค่าบนการ์ด</button>${ptOld?'<button type="button" data-ptundo>↩ คืนผลเดิมบนการ์ด</button>':""}</div>
+   <p class="hint">${PT.sample?"SAMPLE ลงการ์ดไม่ได้ กันหยิบไปใช้ผิด · ":bad.length?`ยังลงการ์ดไม่ได้ เพราะ ${bad.map(p=>PT_PN[p]).join(", ")} ยังไม่ครบ · `:""}~ = ค่าประมาณ ให้ยึด IPAC · IPAC เป็นตัวหลัก เทียบก่อนใช้บิน</p>${body}${A?`<details class="ppc-sec pt-more"><summary>ความคลาดเคลื่อนเทียบ IPAC</summary><div class="tablewrap">${A}</div></details>`:""}`}
+/* ตารางความแม่นจากไฟล์ (โครงอ่านแบบทั่วไป) */
+function ptAcc(){const a=PT.acc||{},F=ptIsO(a.fields)?a.fields:{},K=Object.keys(F);if(!K.length)return"";const flat=v=>ptIsO(v)?Object.entries(v).map(([k,x])=>`${k} ${typeof x==="object"&&x?JSON.stringify(x):x}`).join(" · "):Array.isArray(v)?v.join(" · "):String(v);
+  return`<table class="pt-cfg"><tbody>${K.map(k=>`<tr><th>${esc(k)}</th><td>${esc(flat(F[k]).slice(0,300))}</td></tr>`).join("")}</tbody></table>`}
+async function ptPut(){const o=ppcLoad();if(!PT||PT.sample)return;const R=await ptCalc(PT,o),old=JSON.stringify(o);if(ptSig(ppcLoad())!==ptSig(o)||Object.values(R).some(r=>r.err.length)){ptShow();return}let hand=0,n=0;
   Object.keys(R).forEach(p=>Object.entries(R[p].out).forEach(([k,x])=>{const a=String(o.ph[p].out[k]??"").trim();if(a&&a!==(x.t||"")&&(!o.calc||o.calc.edit))hand++}));
   if(hand&&!confirm(`บนการ์ดมีค่าที่กรอกหรือนำเข้าไว้ และต่างจากผลคำนวณ ${hand} ช่อง\nแทนที่ด้วยผลคำนวณไหม?`))return;
   Object.keys(R).forEach(p=>Object.entries(R[p].out).forEach(([k,x])=>{if(x.t!=null){o.ph[p].out[k]=x.t;n++}else delete o.ph[p].out[k]}));if(!R.arr2)Object.keys(PT_ARR).forEach(k=>delete o.ph.arr2.out[k]);
   o.calc={at:new Date().toISOString(),hash:PT.hash,ver:PT.ver,sig:ptSig(o)};if(PT.ver)o.meta.ver=PT.ver;ptOld=old;ppcSave(o);toast(`ใส่ผลลงการ์ดแล้ว ${n} ช่อง`);ptShow()}
 let ptOld=null;
-function ptCompare(){const o=ppcLoad(),R=ptCalc(PT,o),D=[];let same=0,none=0;const nm={dep:"DEP",crs:"CRUISE",arr1:"ARR",arr2:"ARR 2"};
-  Object.keys(R).forEach(p=>PPC_OUT[ptTabs(p)].forEach(([l,d,s])=>[...d,...s].forEach(k=>{const x=R[p].out[k];if(!x)return;const c=String(o.ph[p].out[k]??"").trim();if(!c){none++;return}const a=ptNum(c.replace(/^~/,"")),t=x.t??"–";
-    if(c===t||a!=null&&a===a&&x.v!=null&&t!=="OGE"&&a===ptNum(t.replace(/^~/,""))){same++;return}D.push([nm[p]+" · "+l,c,t,a!=null&&a===a&&x.v!=null&&t!=="OGE"?+(ptNum(t.replace(/^~/,""))-a).toFixed(3):""])})));
-  repDlg(`<h3>⇄ เทียบกับค่าบนการ์ด</h3>${o.calc?'<p class="ppc-pv-w">⚠ ค่าบนการ์ดมาจากปุ่ม "ใส่ผลลงการ์ด" ของแอปเอง ไม่ใช่ผลจาก IPAC การเทียบนี้จึงไม่ได้พิสูจน์ว่าถูก</p>':""}<ul class="imp-sum"><li>✓ ตรงกัน <b>${same}</b> ช่อง</li><li>${D.length?"⚠":"✓"} ต่างกัน <b>${D.length}</b> ช่อง</li>${none?`<li>– การ์ดไม่มีค่าให้เทียบ ${none} ช่อง</li>`:""}</ul>${D.length?`<div class="tablewrap"><table class="pt-cfg"><thead><tr><th></th><th>การ์ด</th><th>ตาราง</th><th>ต่าง</th></tr></thead><tbody>${D.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]===""?"":(r[3]>0?"+":"")+r[3]}</td></tr>`).join("")}</tbody></table></div>`:""}
+async function ptCompare(){const o=ppcLoad(),R=await ptCalc(PT,o),D=[];let same=0,none=0;const nz=s=>ptNum(String(s).replace(/^~/,""));
+  Object.keys(R).forEach(p=>PPC_OUT[ptOutK(p)].forEach(([l,d,s])=>[...d,...s].forEach(k=>{const x=R[p].out[k];if(!x)return;const c=String(o.ph[p].out[k]??"").trim();if(!c){none++;return}const a=nz(c),t=x.t??"–",num=a!=null&&a===a&&x.v!=null&&t!=="OGE";
+    if(c===t||num&&a===nz(t)){same++;return}D.push([PT_PN[p]+" · "+l,c,t,num?+(nz(t)-a).toFixed(3):""])})));
+  repDlg(`<h3>⇄ เทียบกับค่าบนการ์ด</h3>${o.calc?'<p class="ppc-pv-w">⚠ ค่าบนการ์ดมาจากปุ่ม "ใส่ผลลงการ์ด" ของแอปเอง ไม่ใช่ผลจาก IPAC การเทียบนี้จึงไม่ได้พิสูจน์ว่าถูก</p>':""}<ul class="imp-sum"><li>✓ ตรงกัน <b>${same}</b> ช่อง</li><li>${D.length?"⚠":"✓"} ต่างกัน <b>${D.length}</b> ช่อง</li>${none?`<li>– การ์ดไม่มีค่าให้เทียบ ${none} ช่อง</li>`:""}</ul>${D.length?`<div class="tablewrap"><table class="pt-cfg"><thead><tr><th></th><th>การ์ด</th><th>แอป</th><th>ต่าง</th></tr></thead><tbody>${D.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]===""?"":(r[3]>0?"+":"")+r[3]}</td></tr>`).join("")}</tbody></table></div>`:""}
    <p class="hint">วิธีเทียบ: กรอกหรือนำเข้าผลจาก IPAC ลงการ์ดก่อน ด้วยอินพุตชุดเดียวกัน แล้วกดปุ่มนี้</p>`)}
-/* การ์ดที่ใส่ผลจากตาราง: บอกบนการ์ดเสมอ + เตือนถ้าแก้อินพุตหลังคำนวณ */
-const ptMark=o=>o.calc?`VALUES INTERPOLATED FROM TABLE FILE ${String(o.calc.hash||"").replace(/[^\w]/g,"")} - VERIFY WITH IPAC${ptSig(o)!==o.calc.sig?" - INPUTS CHANGED AFTER CALC":""}`:"";
-async function ptImport(buf,name){let u=new Uint8Array(buf);const busy=toast("⏳ กำลังอ่านตาราง…");await new Promise(r=>setTimeout(r,50));
-  try{if(u[0]===0x1f&&u[1]===0x8b){if(typeof DecompressionStream==="undefined")throw Error("เบราว์เซอร์นี้เปิดไฟล์ .gz ไม่ได้ ใช้ไฟล์ .json แทน");u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())}
-    const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",u))].slice(0,4).map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase(),P=ptParse(ppcText(u));
-    const rec={...P,hash,file:String(name||"").slice(0,120),at:new Date().toISOString()};delete rec.miss;delete rec.extra;
-    try{await PTDB.set("cur",rec)}catch(e){throw Error("เก็บลงเครื่องไม่ได้ พื้นที่อาจไม่พอ ("+(e&&e.message||e)+")")}
-    PT=rec;ptP=Promise.resolve(rec);impMark("ppctab",name);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
-    ppcInfo();if($("#ppcDlg").open)ppcRender();
-    repDlg(`<h3>📥 นำเข้าตาราง PPC แล้ว</h3>${P.sample?'<p class="ppc-pv-w">⚠ เป็นตารางตัวอย่าง ตัวเลขสมมติทั้งหมด ห้ามใช้บิน</p>':""}<ul class="imp-sum"><li>✓ <b>${Object.keys(P.tables).length}</b> ตาราง · ${P.n.toLocaleString("en-US")} ค่า</li><li>เวอร์ชัน ${esc(P.ver||"ไม่ระบุ")}</li><li>รหัสไฟล์ <b>${hash}</b> <small>(ทุกคนในทีมต้องได้รหัสเดียวกัน)</small></li>${P.miss.length?`<li>⚠ ขาด ${P.miss.length} ตาราง ช่องนั้นจะว่าง: ${P.miss.map(esc).join(", ")}</li>`:""}${P.extra.length?`<li>– ไม่ได้ใช้ ${P.extra.length} ตาราง</li>`:""}</ul><p class="hint">เก็บในเครื่องนี้เท่านั้น ไม่รวมในไฟล์สำรองข้อมูล เก็บไฟล์ต้นฉบับไว้ด้วย</p><div class="btns"><button type="button" id="ptGo">⚡ เปิดหน้าคำนวณ</button></div>`);
-    const d=[...document.querySelectorAll("dialog.bk-dlg")].pop();d.querySelector("#ptGo").onclick=()=>{d.close();ppcTab="calc";$("#ppcDlg").open?ppcRender():ppcOpen()};return true}
-  catch(e){repDlg(`<h3>⚠ นำเข้าตารางไม่ได้</h3><p>${esc(e.message||e)}</p><p class="hint">${PT?"ตารางเดิมยังอยู่ ไม่ถูกแตะ":"ยังไม่มีอะไรถูกบันทึก"}</p>`);return false}}
-async function ptDrop(){if(!confirm("ลบตาราง PPC ออกจากเครื่องนี้?"))return;try{await PTDB.set("cur",null)}catch(e){toast("ลบไม่ได้: "+(e&&e.message||e));return}PT=null;impMark("ppctab","",null);ppcInfo();toast("ลบตาราง PPC แล้ว")}
+/* การ์ดที่ใส่ผลจากแอป: บอกบนการ์ดเสมอ + เตือนถ้าแก้อินพุตหลังคำนวณ */
+const ptMark=o=>o.calc?`VALUES COMPUTED BY APP FROM FILE SET ${String(o.calc.hash||"").replace(/[^\w-]/g,"")} - VERIFY WITH IPAC${ptSig(o)!==o.calc.sig?" - INPUTS CHANGED AFTER CALC":""}`:"";
+/* นำเข้า: เลือกพร้อมกัน 2 ไฟล์หรือทีละไฟล์ · ใช้จริงเมื่อคู่ผ่าน selftest เท่านั้น ชุดเดิมอยู่จนกว่าชุดใหม่จะผ่าน */
+async function ptImport(files){toast("⏳ กำลังอ่านไฟล์…");await new Promise(r=>setTimeout(r,50));await ptLoad();const got={},msg=[];let card=null;
+  try{for(const x of files){if(x.size>15e7)throw Error(x.name+": ไฟล์ใหญ่เกินไป");let u=new Uint8Array(await x.arrayBuffer());
+      if(u[0]===0x1f&&u[1]===0x8b){if(typeof DecompressionStream==="undefined")throw Error("เบราว์เซอร์นี้เปิดไฟล์ .gz ไม่ได้ ใช้ไฟล์ที่ไม่บีบอัด");u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())}
+      const txt=ppcText(u).replace(/^\uFEFF/,""),rec=async()=>{const b=new TextEncoder().encode(txt);return{u:b,name:String(x.name||"").slice(0,120),hash:[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].slice(0,3).map(z=>z.toString(16).padStart(2,"0")).join("").toUpperCase()}};
+      if(/^\s*[\[{]/.test(txt)){let j;try{j=JSON.parse(txt)}catch(e){throw Error(x.name+": ไฟล์เสียหรือโหลดมาไม่ครบ")}
+        if(j&&j.type==="ppc-tables")throw Error(x.name+": เป็นไฟล์ตารางรุ่นเก่า เลิกใช้แล้ว — ใช้ ppc_full.json คู่กับ ppc_engine.js");
+        if(j&&j.type==="ppc-full"){const meta=ptMeta(j);j=null;got.data={...await rec(),meta}}else card=[txt,x.name]}
+      else if(/\bPPCEngine\b/.test(txt))got.engine=await rec();else throw Error(x.name+": ไม่ใช่ไฟล์ PPC ที่รู้จัก")}
+    if(card){if(!got.data&&!got.engine)return ppcImport(...card);msg.push("ไฟล์ค่าการ์ด "+card[1]+" ให้นำเข้าแยกต่างหาก")}
+    const cur=await PTDB.get("cur").catch(()=>null),P=PTPEND||{},mk=(d,e)=>({data:d,engine:e,meta:d.meta,at:new Date().toISOString()});
+    /* คู่ที่จะลอง: ไฟล์ใหม่คู่กัน → คู่กับไฟล์ที่รอ → คู่กับชุดที่ใช้อยู่ */
+    const T=got.data&&got.engine?[mk(got.data,got.engine)]:[...(got.data&&P.engine?[mk(got.data,P.engine)]:[]),...(got.engine&&P.data?[mk(P.data,got.engine)]:[]),...(cur&&cur.engine?[got.data?mk(got.data,cur.engine):mk(cur.data,got.engine)]:[])];
+    let ok=null,er="",rec=null;for(const t of T){try{ok=await ptStart(t);rec=t;break}catch(e){er=e.message||String(e)}}
+    if(ok){try{await PTDB.set("cur",rec);await PTDB.set("pend",null)}catch(e){ok.box.kill();throw Error("เก็บลงเครื่องไม่ได้ พื้นที่อาจไม่พอ ("+(e&&e.message||e)+")")}
+      if(PT&&PT.box)PT.box.kill();PT=ok;PTPEND=null;PTERR="";ptP=Promise.resolve(ok);ptP.done=1;impMark("ppctab",ok.files.join(" + "));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
+      ppcInfo();if($("#ppcDlg").open)ppcRender();
+      repDlg(`<h3>📥 ตัวคำนวณ PPC พร้อมใช้</h3>${ok.sample?'<p class="ppc-pv-w">⚠ SAMPLE ตัวเลขสมมติทั้งหมด ห้ามใช้บิน</p>':""}<ul class="imp-sum"><li>✓ ทดสอบตัวเองผ่าน ${ok.n} เที่ยว</li><li>ข้อมูล IPAC ${esc(ok.ver||"ไม่ระบุรุ่น")} · ${esc(ok.acft)}</li><li>รหัสชุด <b>${esc(ok.hash)}</b> <small>(ทุกคนในทีมต้องได้รหัสเดียวกัน)</small></li>${msg.map(m=>`<li>– ${esc(m)}</li>`).join("")}</ul><p class="hint">เก็บในเครื่องนี้เท่านั้น ไม่รวมในไฟล์สำรองข้อมูล เก็บไฟล์ต้นฉบับไว้ด้วย</p><div class="btns"><button type="button" id="ptGo">⚡ เปิดหน้าคำนวณ</button></div>`);
+      const d=[...document.querySelectorAll("dialog.bk-dlg")].pop();d.querySelector("#ptGo").onclick=()=>{d.close();ppcTab="calc";$("#ppcDlg").open?ppcRender():ppcOpen()};return true}
+    if(got.data&&got.engine)throw Error(er||"สองไฟล์นี้ใช้คู่กันไม่ได้");
+    PTPEND={...P,...got};await PTDB.set("pend",PTPEND);ppcInfo();if($("#ppcDlg").open&&!PT)ppcRender();const w=PTPEND.data&&PTPEND.engine;
+    repDlg(`<h3>${w?"⚠ สองไฟล์นี้ใช้คู่กันไม่ได้":"รับไฟล์แล้ว 1 จาก 2"}</h3>${ptNeed()}<p>${w||er?esc(er)+"<br>":""}${w?"เลือกไฟล์รุ่นเดียวกันทั้งคู่แล้วลองใหม่":`เลือก <b>${got.data?"ppc_engine.js":"ppc_full.json"}</b> รุ่นเดียวกันต่อได้เลย`}</p>${PT?'<p class="hint">ระหว่างนี้ยังใช้ชุดเดิม</p>':""}`);if(w){PTPEND=null;await PTDB.set("pend",null);ppcInfo()}return false}
+  catch(e){repDlg(`<h3>⚠ นำเข้าไม่ได้</h3><p>${esc(e.message||e)}</p><p class="hint">${PT?"ชุดเดิมยังอยู่ ไม่ถูกแตะ":"ยังไม่มีอะไรถูกบันทึก"}</p>`);return false}}
+async function ptDrop(){if(!confirm("ลบไฟล์คำนวณ PPC (ข้อมูล + ตัวคำนวณ) ออกจากเครื่องนี้?"))return;await ptLoad();try{await PTDB.set("cur",null);await PTDB.set("pend",null)}catch(e){toast("ลบไม่ได้: "+(e&&e.message||e));return}if(PT&&PT.box)PT.box.kill();PT=null;PTPEND=null;PTERR="";impMark("ppctab","",null);ppcInfo();toast("ลบไฟล์คำนวณ PPC แล้ว")}
 const ppcText=u=>new TextDecoder(u[0]===0xFF&&u[1]===0xFE?"utf-16le":u[0]===0xFE&&u[1]===0xFF?"utf-16be":"utf-8").decode(u);
 /* ---------- PPC JSON: นำเข้า / ส่งออก (แท็บ 9 › PPC) — เก็บในเครื่องเท่านั้น ----------
    โครงไฟล์: {type:"ppc",v:1,ppc:{meta:{},cfg:{},ph:{dep|crs|arr1|arr2:{in:{},out:{}}}}} · คีย์ขึ้นต้น "_" = คำอธิบาย แอปข้ามให้ */
@@ -7487,7 +7521,7 @@ function ppcParse(txt,name){let j;try{j=JSON.parse(String(txt).replace(/^\uFEFF/
   if(isO(r.calc)&&typeof r.calc.hash==="string"){o.calc={};["at","hash","ver","sig"].forEach(k=>o.calc[k]=String(r.calc[k]??"").slice(0,20000));if(r.calc.edit)o.calc.edit=1}
   return{o,n,cnt,skip,bad}}
 function ppcCount(){let raw=null;try{raw=localStorage.getItem("vfr_ppc")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}if(!raw)return 0;const o=ppcLoad(),c=x=>Object.values(x).filter(v=>v!=null&&v!=="").length;return c(o.meta)+c(o.cfg)+Object.values(o.ph).reduce((a,p)=>a+c(p.in)+c(p.out),0)}
-function ppcInfo(){const e=$("#dataPpc");if(!e)return;const g=impGet("ppctab"),z=$("#dataPt");if(z){z.innerHTML=PT?`✓ ตารางคำนวณ: <b>${esc(PT.sample?"ตัวอย่าง (ตัวเลขสมมติ)":PT.ver?"IPAC "+PT.ver:"มีแล้ว")}</b> · ${Object.keys(PT.tables).length} ตาราง · รหัสไฟล์ ${esc(PT.hash)} · ${esc(PT.file)} · ${impDate(PT.at)}`:g?(ptP&&ptP.done?"⚠ ตารางหายจากเครื่องนี้ (เบราว์เซอร์ล้างพื้นที่) — นำเข้าใหม่":"ตารางคำนวณ: กำลังเปิด…"):"ยังไม่มีตารางคำนวณในเครื่องนี้";$("#ptDrop").hidden=!g}const n=ppcCount(),o=n?ppcLoad():null;e.innerHTML=n?`✓ มีข้อมูล PPC ในเครื่องนี้ <b>${n}</b> ช่อง${o.meta.tail?" · Tail "+esc(o.meta.tail):""}${o.meta.date?" · วันที่ในการ์ด "+esc(o.meta.date):""}${impGet("ppc")?` · นำเข้าล่าสุด: ${esc(impGet("ppc").file)} · ${impDate(impGet("ppc").at)}`:""}`:"ยังไม่มีข้อมูล PPC ในเครื่องนี้"}
+function ppcInfo(){const e=$("#dataPpc");if(!e)return;const g=impGet("ppctab"),z=$("#dataPt");if(z){z.innerHTML=PT?`✓ <b>${esc(PT.sample?"SAMPLE (ตัวเลขสมมติ)":"IPAC "+(PT.ver||"ไม่ระบุรุ่น"))}</b> · รหัสชุด ${esc(PT.hash)} · ${esc(PT.files.join(" + "))} · ${impDate(PT.at)}`:PTERR?`⛔ ${esc(PTERR)}`:PTPEND?ptNeed():g?(ptP&&ptP.done?"⚠ ไฟล์หายจากเครื่องนี้ (เบราว์เซอร์ล้างพื้นที่) — นำเข้าใหม่":"กำลังเปิด…"):"ยังไม่มีในเครื่องนี้";$("#ptDrop").hidden=!g&&!PTPEND}const n=ppcCount(),o=n?ppcLoad():null;e.innerHTML=n?`✓ มีข้อมูล PPC ในเครื่องนี้ <b>${n}</b> ช่อง${o.meta.tail?" · Tail "+esc(o.meta.tail):""}${o.meta.date?" · วันที่ในการ์ด "+esc(o.meta.date):""}${impGet("ppc")?` · นำเข้าล่าสุด: ${esc(impGet("ppc").file)} · ${impDate(impGet("ppc").at)}`:""}`:"ยังไม่มีข้อมูล PPC ในเครื่องนี้"}
 function ppcImport(txt,name){let R;try{R=ppcParse(txt,name)}catch(e){repDlg(`<h3>⚠ นำเข้า PPC ไม่ได้</h3><p>${esc(e.message)}</p><p class="hint">ข้อมูล PPC เดิมไม่ถูกแตะ · ดูรูปแบบที่ใช้ได้จากปุ่ม ⬇️ ไฟล์ตัวอย่าง</p>`);return false}
   let old=null;const oldAt=impGet("ppc");try{old=localStorage.getItem("vfr_ppc");localStorage.setItem("vfr_ppc",JSON.stringify(R.o))}catch(e){repDlg("<h3>⚠ บันทึก PPC ไม่ได้</h3><p>หน่วยความจำของเบราว์เซอร์เต็ม — ข้อมูลเดิมยังอยู่</p>");return false}
   impMark("ppc",name);ppcInfo();if($("#ppcDlg").open)ppcRender();
@@ -7497,8 +7531,7 @@ function ppcImport(txt,name){let R;try{R=ppcParse(txt,name)}catch(e){repDlg(`<h3
   const d=[...document.querySelectorAll("dialog.bk-dlg")].pop(),u=d.querySelector("#ppcUndoImp");d.querySelector("#ppcGo").onclick=()=>{d.close();ppcOpen()};
   if(u)u.onclick=()=>{try{localStorage.setItem("vfr_ppc",old)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}impMark("ppc","",oldAt);ppcInfo();d.close();toast("กลับไปใช้ PPC เดิมแล้ว")};return true}
 safeInit(()=>{const f=$("#ppcImport");if(!f)return;$("#ppcImpBtn").onclick=()=>f.click();
-  f.onchange=async e=>{const x=e.target.files[0];e.target.value="";if(!x)return;if(x.size>15e7){toast("ไฟล์ใหญ่เกินไป — ไม่ใช่ไฟล์ PPC");return}
-    try{const u=new Uint8Array(await x.arrayBuffer()),head=ppcText(u.slice(0,4000));if(u[0]===0x1f&&u[1]===0x8b||x.size>2e6||/"type"\s*:\s*"ppc-tables"/.test(head))await ptImport(u,x.name);else ppcImport(ppcText(u),x.name)}catch(err){toast("อ่านไฟล์ไม่ได้: "+(err.message||err))}};
+  f.onchange=async e=>{const L=[...e.target.files];e.target.value="";if(L.length)await ptImport(L)};$("#ptImpBtn").onclick=()=>f.click();
   $("#ptDrop").onclick=ptDrop;if(impGet("ppctab"))setTimeout(()=>ptLoad().then(ppcInfo),1500);
   $("#ppcTplDl").onclick=()=>download("PPC_template.json",JSON.stringify(ppcTemplate(),null,1),"application/json");
   $("#ppcOut").onclick=()=>{if(!ppcCount()){toast("ยังไม่มีข้อมูล PPC ให้ส่งออก");return}const o=ppcLoad();download(`PPC_${(o.meta.tail||o.meta.acft||"H-60M").replace(/[^\w-]/g,"")}_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(ppcTemplate(o),null,1),"application/json")};
@@ -7507,13 +7540,13 @@ safeInit(()=>{(function ppcInit(){const d=$("#ppcDlg");if(!d)return;
   $("#ppcClose").onclick=()=>d.close();$("#ppcPdfBtn").onclick=ppcPdf;$("#ppcPrevBtn").onclick=ppcPreview;$("#ppcPvClose").onclick=()=>$("#ppcPv").close();$("#ppcPrintBtn").onclick=ppcPrint;$("#ppcPvPdf").onclick=ppcPdf;
   $("#ppcPaper").addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;try{localStorage.setItem("vfr_ppc_paper",b.dataset.pp)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}ppcPvDraw()});
   $("#ppcTabs").addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(!b)return;ppcTab=b.dataset.pt;ppcRender()});
-  d.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("ppc-in"))ppcUpd(t)});
+  d.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.pto!=null){ptOptSet(t);return}if(t.classList&&t.classList.contains("ppc-in"))ppcUpd(t)});
   d.addEventListener("click",e=>{const c=e.target.closest("[data-ppccopy]"),a=e.target.closest("[data-ppcauto]");
     if(c){const o=ppcLoad(),ph=c.dataset.ppccopy;o.ph[ph].in={...o.ph.dep.in};ppcSave(o);ppcRender();toast("คัดลอกอินพุตจาก DEP แล้ว")}
     if(a)ppcAuto(a.dataset.ppcauto);const q=x=>e.target.closest("[data-pt"+x+"]");
-    if(q("imp"))$("#ppcImport").click();if(q("put"))ptPut();if(q("cmp"))ptCompare();
-    if(q("undo")&&ptOld){const o=ppcLoad(),z=JSON.parse(ptOld);["dep","crs","arr1","arr2"].forEach(p=>[...Object.keys(PT_MAP[ptTabs(p)]),...(p==="dep"?["atf"]:[])].forEach(k=>{const v=z.ph[p].out[k];if(v==null)delete o.ph[p].out[k];else o.ph[p].out[k]=v}));if(z.calc)o.calc=z.calc;else delete o.calc;ptOld=null;ppcSave(o);ppcRender();toast("คืนผลเดิมบนการ์ดแล้ว")}
-    if(q("cfg")&&PT){const o=ppcLoad();ptCfgUse(PT,o);ppcSave(o);ptShow()}});
+    if(q("imp"))$("#ptImpBtn").click();if(q("put"))ptPut();if(q("cmp"))ptCompare();
+    if(q("undo")&&ptOld){const o=ppcLoad(),z=JSON.parse(ptOld);["dep","crs","arr1","arr2"].forEach(p=>[...Object.keys(PT_MAP[p]),...(p==="dep"?["atf"]:[])].forEach(k=>{const v=z.ph[p].out[k];if(v==null)delete o.ph[p].out[k];else o.ph[p].out[k]=v}));if(z.calc)o.calc=z.calc;else delete o.calc;ptOld=null;ppcSave(o);ppcRender();toast("คืนผลเดิมบนการ์ดแล้ว")}
+});
   $("#ppcClear").onclick=()=>{if(!confirm("ล้างข้อมูล PPC ทั้งหมด?"))return;try{localStorage.removeItem("vfr_ppc")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}ptOld=null;impMark("ppc","",null);ppcRender();ppcInfo();toast("ล้าง PPC แล้ว")}})();},"ppcInit");
 /* ---------- ผู้ติดต่อ (ฐานข้อมูลส่วนตัว) — นำเข้าจาก Excel/JSON · เก็บในเครื่องนี้เท่านั้น ไม่ส่งออกไปไหน ---------- */
 const CT_COLS=[["name","ชื่อ จนท.",/ชื่อ|name/i],["role","ตำแหน่ง/หน้าที่",/ตำแหน่ง|หน้าที่|role|position/i],["unit","หน่วย",/หน่วย|unit/i],["prov","จังหวัด",/จังหวัด|province/i],
