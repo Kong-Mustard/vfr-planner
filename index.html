@@ -137,7 +137,8 @@ body.pvprev .pv-page::after{content:"ขอบล่างหน้า A5";posit
 .pv-bar{position:fixed;top:0;left:0;right:0;z-index:3001;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.3);font:15px var(--f-body)}
 .pv-bar{flex-wrap:wrap}.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1500px;width:100%;margin:0 auto}.data-grid .dwide{grid-column:1/-1}
 @media (max-width:900px){.data-grid{grid-template-columns:minmax(0,1fr)}}
-#dataNav{max-width:1500px;margin:0 auto 10px}#tab-data [data-dsec][hidden]{display:none!important}
+#dataNav{max-width:1500px;margin:0 auto 10px}
+#dataNav button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;line-height:1.25}#dataNav small{font:500 12px/1.2 var(--f-body);color:inherit;opacity:.85}#tab-data [data-dsec][hidden]{display:none!important}
 #tab-data .ds-key{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
 .ds-more{margin-top:12px}.ds-more>summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px;padding:8px 0;width:fit-content}
 .ds-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.ds-row>div:first-child{flex:1 1 280px;min-width:0}
@@ -994,7 +995,9 @@ dialog.ppc::backdrop{background:rgba(0,0,0,.45)}
 .ppc-meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 12px}.ppc-meta input.ppc-in{text-align:left;font:600 15px var(--f-body)}
 .ppc-rmk{display:flex;flex-direction:column;font-size:13px;color:var(--muted);margin-top:8px}.ppc-rmk textarea{font:14px var(--f-body)}
 .nl-btns{display:flex;gap:8px;flex-wrap:wrap}.ppc-btn{background:#7c3aed!important;border-color:#7c3aed!important;font-size:13px!important;padding:6px 10px!important;white-space:nowrap}
-.ppc-prev{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.ppc-prev svg{width:100%;height:auto;display:block}
+.ppc-pv-bg{overflow:auto;background:#64748b;padding:18px;flex:1 1 auto;min-height:0}.ppc-page{background:#fff;margin:0 auto;width:100%;max-width:min(1150px,calc((94vh - 170px)*1.414));box-shadow:0 6px 24px rgba(0,0,0,.45);box-sizing:border-box;display:flex}.ppc-page svg,#ppcPrint svg{width:100%;height:100%;display:block}
+.ppc-pv-w{margin:10px 18px 0;padding:8px 12px;border-radius:10px;background:#fff3cd;color:#5c3d00;font-size:14px;font-weight:600}#ppcPv .ppc-head{padding-bottom:12px}#ppcPaper button{min-height:40px;padding:6px 14px;font-weight:700}
+#ppcPrint{display:none}@media print{body.ppc-printing{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}body.ppc-printing>*:not(#ppcPrint){display:none!important}body.ppc-printing #ppcPrint{display:block!important;margin:0;padding:0;overflow:hidden;break-after:avoid}}
 dialog.kb{border:0;border-radius:22px;padding:0;width:min(720px,94vw);max-height:88vh;box-shadow:var(--shadow);background:var(--panel);color:var(--ink)}
 .fpl-cta{flex:1 1 280px;max-width:520px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 16px;border-radius:16px;border:2px solid #0ea5e9;
   background:linear-gradient(135deg,color-mix(in srgb,#0ea5e9 16%,var(--panel)),color-mix(in srgb,#6366f1 12%,var(--panel)));color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(14,165,233,.22);transition:transform .12s,box-shadow .12s}
@@ -2605,13 +2608,13 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
 </section>
 <section id="tab-data" class="tabpanel" hidden>
  <div class="wx-subnav" id="dataNav" role="tablist" aria-label="เลือกข้อมูล">
-  <button type="button" role="tab" data-ds="base">📥 ไฟล์ BASE</button>
-  <button type="button" role="tab" data-ds="ppc">📊 PPC</button>
-  <button type="button" role="tab" data-ds="tm">🚨 NORMAL / EMER</button>
-  <button type="button" role="tab" data-ds="eaip">📡 eAIP</button>
-  <button type="button" role="tab" data-ds="plan">✈ ไฟล์แผน</button>
-  <button type="button" role="tab" data-ds="bk">💾 สำรองข้อมูล</button>
-  <button type="button" role="tab" data-ds="help">📖 วิธีใช้</button>
+  <button type="button" role="tab" data-ds="base"><span>📥 ไฟล์ BASE</span><small data-dd="base"></small></button>
+  <button type="button" role="tab" data-ds="ppc"><span>📊 PPC</span><small data-dd="ppc"></small></button>
+  <button type="button" role="tab" data-ds="tm"><span>🚨 NORMAL / EMER</span><small data-dd="tm"></small></button>
+  <button type="button" role="tab" data-ds="eaip"><span>📡 eAIP</span><small data-dd="eaip"></small></button>
+  <button type="button" role="tab" data-ds="plan"><span>✈ ไฟล์แผน</span><small data-dd="plan"></small></button>
+  <button type="button" role="tab" data-ds="bk"><span>💾 สำรองข้อมูล</span><small data-dd="bk"></small></button>
+  <button type="button" role="tab" data-ds="help"><span>📖 วิธีใช้</span><small data-dd="help">คู่มือฉบับย่อ</small></button>
  </div>
  <div class="data-grid">
   <div class="card section dbox dwide" data-dsec="eaip"><div class="sechead"><h2 class="hd hd-green">ข้อมูล eAIP</h2><input id="importEaip" type="file" accept=".json,application/json" hidden></div>
@@ -2748,10 +2751,17 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
 </dialog>
 <dialog id="ppcDlg" class="ppc" aria-labelledby="ppcTitle">
   <div class="ppc-head"><h2 id="ppcTitle">UH-60 PPC</h2><span class="hint">กรอกตามผล IPAC · เก็บในเครื่องนี้เท่านั้น</span>
-    <div class="btns"><button id="ppcClear" class="mini" type="button">ล้าง</button><button id="ppcPrevBtn" type="button">👁 ดูการ์ด</button><button id="ppcPdfBtn" class="primary" type="button">📄 PDF</button><button id="ppcClose" type="button" aria-label="ปิด">✕</button></div></div>
+    <div class="btns"><button id="ppcClear" class="mini" type="button">ล้าง</button><button id="ppcPdfBtn" type="button">📄 PDF</button><button id="ppcPrevBtn" class="primary" type="button">🖨 ดูตัวอย่าง / พิมพ์</button><button id="ppcClose" type="button" aria-label="ปิด">✕</button></div></div>
   <div id="ppcTabs" class="seg ppc-tabs" role="group" aria-label="ช่วงการบิน"></div>
   <div class="ppc-legend"><span><i style="background:var(--pw);border-color:var(--pwb)"></i>น้ำหนัก</span><span><i style="background:var(--pg);border-color:var(--pgb)"></i>Drag / Download</span><span><i style="background:var(--pf);border-color:var(--pfb)"></i>FPM / ตั้งค่า</span><span><i style="background:var(--pd);border-color:var(--pdb)"></i>Dual-Engine</span><span><i style="background:var(--ps);border-color:var(--psb)"></i>Single-Engine</span></div>
-  <div id="ppcBody" class="ppc-body"><div id="ppcForm"></div><div id="ppcPrev" class="ppc-prev" hidden></div></div>
+  <div id="ppcBody" class="ppc-body"><div id="ppcForm"></div></div>
+</dialog>
+<dialog id="ppcPv" class="ppc" aria-labelledby="ppcPvT">
+  <div class="ppc-head"><h2 id="ppcPvT">ตัวอย่างหน้าพิมพ์ PPC</h2>
+    <div class="seg" id="ppcPaper" role="group" aria-label="ขนาดกระดาษ"><button type="button" data-pp="A4">A4</button><button type="button" data-pp="A5">A5</button><button type="button" data-pp="Letter">Letter</button></div>
+    <div class="btns"><button id="ppcPvPdf" type="button">📄 PDF</button><button id="ppcPrintBtn" class="primary" type="button">🖨 พิมพ์</button><button id="ppcPvClose" type="button">← กลับไปแก้</button></div></div>
+  <div id="ppcPvWarn"></div>
+  <div class="ppc-pv-bg"><div id="ppcPvPage" class="ppc-page"></div></div>
 </dialog>
 <dialog id="kbDlg" class="kb" aria-labelledby="kbTitle">
   <div class="kb-head"><h2 id="kbTitle">เลือกความถี่ที่จะพิมพ์ลง Kneeboard</h2>
@@ -2926,7 +2936,7 @@ function renderFreq(){
   const nm=num($("#corridor").value,25);const list=routeAirports(nm);
   const st=$("#eaipStatus");
   if(EAIP){const age=Math.round((Date.now()-new Date(EAIP.edition))/864e5);
-    st.innerHTML=`ข้อมูล eAIP ฉบับ <b>${esc(EAIP.edition)}</b> (import ${esc(EAIP.fetched||"")}, ${Object.keys(EAIP.airports||{}).length} สนาม)`+(age>28?` · <span class="bad">ฉบับนี้อาจหมดอายุแล้ว (${age} วัน) ให้รันสคริปต์ใหม่</span>`:"");}
+    st.innerHTML=`ข้อมูล eAIP ฉบับ <b>${esc(EAIP.edition)}</b> (ดึงล่าสุด ${esc((EAIP.fetched||"").replace("T"," "))} · ${Object.keys(EAIP.airports||{}).length} สนาม)`+(age>28?` · <span class="bad">ฉบับนี้อาจหมดอายุแล้ว (${age} วัน) ให้รันสคริปต์ใหม่</span>`:"");}
   else st.innerHTML=`<span class="warnc">ยังไม่มีข้อมูลความถี่ — รัน eaip_update.py แล้วกด Import ข้อมูล eAIP</span> · ตอนนี้แสดงเฉพาะรายชื่อสนามใกล้เส้นทาง`;
   $("#freqList").innerHTML=list.map(a=>{const e=a.eaip;
     const comm=e?e.comm.map(c=>`<div class="r"><b>${esc(c.svc)}</b><span>${esc(c.freq)}${typeof psTags==="function"?psTags(c.freq,a.id):""}${c.callsign?`<br><small>${esc(c.callsign)}</small>`:""}</span></div>`).join(""):"";
@@ -3790,7 +3800,7 @@ $("#delPlan").onclick=()=>{const p=plans();if(!p[state.planName]){toast("แผ�
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const fname=()=>(state.planName||"vfr_plan").replace(/[\\/:*?"<>|]/g,"_");
 $("#exportJson").onclick=()=>download(fname()+".json",JSON.stringify(state,null,1),"application/json");
-$("#importJson").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const s=planClean(JSON.parse(t));if(!s.wps.length&&!Array.isArray(JSON.parse(t).wps))throw 0;state=s;state.g=state.g||EXAMPLE.g;state.legs=state.legs||[];fillForm();render();fit();toast("เปิดไฟล์แผนแล้ว")}catch(err){toast("ไฟล์นี้ไม่ใช่ไฟล์แผนของแอป")}});e.target.value=""};
+$("#importJson").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const s=planClean(JSON.parse(t));if(!s.wps.length&&!Array.isArray(JSON.parse(t).wps))throw 0;state=s;state.g=state.g||EXAMPLE.g;state.legs=state.legs||[];fillForm();render();fit();impMark("plan",f.name);toast("เปิดไฟล์แผนแล้ว")}catch(err){toast("ไฟล์นี้ไม่ใช่ไฟล์แผนของแอป")}});e.target.value=""};
 /* ---------- พื้นที่ P/R/D จาก eAIP ENR 5.1 ---------- */
 const AREA_COL={P:"#d1242f",R:"#e07a00",D:"#2f6fd6"},AREA_NAME={P:"Prohibited",R:"Restricted",D:"Danger"};
 const areaLayers={P:L.layerGroup().addTo(map),R:L.layerGroup().addTo(map),D:L.layerGroup().addTo(map)};
@@ -3953,9 +3963,21 @@ function wxSecSet(k){if(!/^(sum|metar|route|px|moon|all)$/.test(k))k="sum";try{l
   setTimeout(()=>{try{if(k==="px"||k==="all")pxSafeRender()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}window.dispatchEvent(new Event("resize"))},30)}
 document.querySelector("#tab-wx .wx-subnav").addEventListener("click",e=>{const b=e.target.closest("[data-wxs]");if(b)wxSecSet(b.dataset.wxs)});
 safeInit(()=>{wxSecSet((()=>{try{return localStorage.getItem("vfr_wxsec")||"sum"}catch(e){return"sum"}})());},"wxSecSet");
+/* วันที่นำเข้าไฟล์ล่าสุดของแต่ละชุด (vfr_impat: {ppc|ep|cl|plan:{at,file}}) · BASE = vfr_sop_meta · eAIP = วันที่บอทดึง · สำรอง = vfr_lastbackup */
+function impGet(k){const m=store.get("vfr_impat");return m&&typeof m==="object"&&m[k]||null}
+function impMark(k,file,raw){const m=store.get("vfr_impat"),o=m&&typeof m==="object"?m:{};if(raw!==undefined){if(raw)o[k]=raw;else delete o[k]}else o[k]={at:new Date().toISOString(),file:String(file||"").slice(0,120)};store.set("vfr_impat",o);dataDates()}
+function impDate(at,noTime){const d=new Date(at);if(isNaN(d))return"";return d.toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})+(noTime?"":" · "+d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}))}
+function dataDates(){const nav=document.getElementById("dataNav");if(!nav)return;const set=(k,t,tip)=>{const e=nav.querySelector(`[data-dd="${k}"]`);if(e){e.textContent=t;e.parentNode.title=tip||""}};
+  const up=(k,m,has)=>m&&has?set(k,impDate(m.at),"นำเข้าล่าสุด: "+(m.file||"")):set(k,has?"มีข้อมูลแล้ว":"ยังไม่มีข้อมูล",has?"นำเข้าก่อนที่แอปจะเริ่มจดวันที่":"");
+  const b=store.get("vfr_sop_meta");up("base",b&&b.at?b:null,!!(b&&b.at)||dbAll().length>0);
+  up("ppc",impGet("ppc"),ppcCount()>0);
+  const T=[EP&&impGet("ep"),CL&&impGet("cl")].filter(Boolean).sort((x,y)=>x.at<y.at?1:-1);up("tm",T[0],!!(EP||CL));
+  set("eaip",EAIP&&EAIP.fetched?"ดึง "+impDate(EAIP.fetched,true):"ยังไม่มีข้อมูล",EAIP?`ดึงจาก AIP Thailand ล่าสุด ${EAIP.fetched||"?"} · ฉบับ ${EAIP.edition||"?"}`:"");
+  const pl=impGet("plan");set("plan",pl?impDate(pl.at):"ยังไม่เคยนำเข้า",pl?"นำเข้าล่าสุด: "+pl.file:"");
+  const k=store.get("vfr_lastbackup");set("bk",k?impDate(k):"ยังไม่เคยสำรอง",k?"สำรองล่าสุด":"")}
 /* แท็บ 9: เลือกทีละเรื่องแบบแท็บ 3 · จำหัวข้อล่าสุด */
 function dataSecSet(k){const S=[...document.querySelectorAll("#tab-data [data-dsec]")];if(!S.some(c=>c.dataset.dsec===k))k="base";try{localStorage.setItem("vfr_datasec",k)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
-  S.forEach(c=>c.hidden=c.dataset.dsec!==k);document.querySelectorAll("#dataNav [data-ds]").forEach(b=>{const on=b.dataset.ds===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)})}
+  S.forEach(c=>c.hidden=c.dataset.dsec!==k);document.querySelectorAll("#dataNav [data-ds]").forEach(b=>{const on=b.dataset.ds===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});try{dataDates()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
 $("#dataNav").addEventListener("click",e=>{const b=e.target.closest("[data-ds]");if(!b)return;dataSecSet(b.dataset.ds);b.scrollIntoView({block:"nearest",inline:"nearest"})});
 safeInit(()=>{dataSecSet((()=>{try{return localStorage.getItem("vfr_datasec")||"base"}catch(e){return"base"}})());},"dataSecSet");
 $("#wxWind").addEventListener("change",wxDrawWind);$("#wxRadar").addEventListener("change",wxLoadRadar);
@@ -5679,7 +5701,7 @@ function epHome(M){const q=($("#epHomeQ")&&$("#epHomeQ").value)||"";const idx=ne
     <p class="hint">หัวข้ออื่นทั้งหมดอยู่ในรายการด้านซ้าย · อ้างอิง/ฝึกเท่านั้น ใช้ CL จริงเสมอ</p></div>`;
   const qi=$("#epHomeQ");qi.oninput=()=>{$("#epSearch").value=qi.value;epRenderList();if(qi.value.trim()){const v=qi.value.toLowerCase();M.querySelectorAll(".ep-big").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(v))}else M.querySelectorAll(".ep-big").forEach(b=>b.hidden=false)};
   M.onclick=e=>{const b=e.target.closest(".ep-big,.ep-chip");if(!b)return;epSel=+b.dataset.i;recentAdd("ep",EP.procedures[epSel].id);epRenderList();epRenderMain();$("#epMain").scrollIntoView({block:"start"})}}
-function epRenderList(){acftHdr();const L=$("#epList");{const dt=$("#dataTm");if(dt)dt.innerHTML=EP?`มีข้อมูลแล้ว: <b>${esc(EP.source||"")}</b> (${esc(EP.date||"")}) · EMER ${EP.procedures.length} หัวข้อ`+(EP.normal?` · NORMAL ${EP.normal.procedures.length} หัวข้อ`:""):'<b style="color:var(--bad)">ยังไม่มีข้อมูล</b> — กด Import แล้วเลือกไฟล์ emergency_data.json'}
+function epRenderList(){setTimeout(dataDates);acftHdr();const L=$("#epList");{const dt=$("#dataTm");if(dt)dt.innerHTML=EP?`มีข้อมูลแล้ว: <b>${esc(EP.source||"")}</b> (${esc(EP.date||"")}) · EMER ${EP.procedures.length} หัวข้อ`+(EP.normal?` · NORMAL ${EP.normal.procedures.length} หัวข้อ`:""):'<b style="color:var(--bad)">ยังไม่มีข้อมูล</b> — กด Import แล้วเลือกไฟล์ emergency_data.json'}
   if(!EP){L.innerHTML="";$("#epSrc").textContent="";epRenderMain();return}
   const q=$("#epSearch").value.trim().toLowerCase();let html="",grp="",n=0;
   const inTitle=p=>(p.id+" "+p.title).toLowerCase().includes(q);
@@ -5720,8 +5742,8 @@ $("#epList").addEventListener("click",e=>{const b=e.target.closest(".ep-item");i
 $("#epSearch").addEventListener("input",epRenderList);
 $("#epAll").onclick=()=>{epMemOnly=false;$("#epAll").classList.add("on");$("#epMem").classList.remove("on");epRenderList()};
 $("#epMem").onclick=()=>{epMemOnly=true;$("#epMem").classList.add("on");$("#epAll").classList.remove("on");epRenderList()};
-$("#epImport").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(d&&d.kind==="vfr-checklist"){clSave(d);e.target.value="";return}if(!Array.isArray(d.procedures))throw 0;
-  EP=d;epSel=null;toast(store.set("vfr_ep",d)?`นำเข้า ${d.procedures.length} หัวข้อแล้ว`:"เก็บในเครื่องไม่ได้ ต้อง import ใหม่ทุกครั้ง");epRenderList();epRenderMain();if(typeof qzRender==="function"){qz=null;qzRender()}if(typeof npRenderList==="function"){npSel=null;npRenderList();npRenderMain()}}catch(err){toast("ไฟล์นี้ไม่ใช่ข้อมูล EMER Proc.")}});e.target.value=""};
+$("#epImport").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(d&&d.kind==="vfr-checklist"){clSave(d,f.name);e.target.value="";return}if(!Array.isArray(d.procedures))throw 0;
+  EP=d;epSel=null;impMark("ep",f.name);toast(store.set("vfr_ep",d)?`นำเข้า ${d.procedures.length} หัวข้อแล้ว`:"เก็บในเครื่องไม่ได้ ต้อง import ใหม่ทุกครั้ง");epRenderList();epRenderMain();if(typeof qzRender==="function"){qz=null;qzRender()}if(typeof npRenderList==="function"){npSel=null;npRenderList();npRenderMain()}}catch(err){toast("ไฟล์นี้ไม่ใช่ข้อมูล EMER Proc.")}});e.target.value=""};
 let epClearArm=false;$("#epClear").onclick=e=>{if(!epClearArm){epClearArm=true;e.target.textContent="กดอีกครั้งเพื่อยืนยัน";setTimeout(()=>{epClearArm=false;e.target.textContent="ลบข้อมูล EMER Proc."},3000);return}
   try{localStorage.removeItem("vfr_ep")}catch(err){typeof vfrErr=="function"&&vfrErr(err)}EP=null;epSel=null;epClearArm=false;e.target.textContent="ลบข้อมูล EMER Proc.";epRenderList()};
 safeInit(()=>{epRenderList();},"epRenderList");safeInit(()=>{epRenderMain();},"epRenderMain");
@@ -6123,10 +6145,10 @@ const CLDB={db:null,open(){return this.db||(this.db=new Promise((ok,no)=>{const 
   async set(k,v){const db=await this.open();return new Promise((ok,no)=>{const t=db.transaction("kv","readwrite");v==null?t.objectStore("kv").delete(k):t.objectStore("kv").put(v,k);t.oncomplete=()=>ok(true);t.onerror=()=>no(t.error)})}};
 let CL=null,clCur=0,clHist=[],clZoom=+(store.get("vfr_cl_zoom")||720),clLoaded=false;
 async function clLoad(){if(clLoaded)return CL;try{CL=await CLDB.get("checklist")||null}catch(e){CL=null}clLoaded=true;clStatus();return CL}
-function clStatus(){const el=$("#dataCl");if(el)el.innerHTML=CL?`Checklist: <b>${esc(CL.title)}</b> (${esc(CL.date||"")}) · ${CL.pages.length} หน้า`:'Checklist: <b style="color:var(--bad)">ยังไม่มี</b> — กด Import แล้วเลือกไฟล์ checklist_data.json'}
-async function clSave(d){if(!d||d.kind!=="vfr-checklist"||!Array.isArray(d.pages)){toast("ไฟล์นี้ไม่ใช่ checklist_data.json");return}
-  try{await CLDB.set("checklist",d);CL=d;clLoaded=true;clStatus();toast(`นำเข้า Checklist ${d.pages.length} หน้าแล้ว`)}catch(e){toast("เก็บ Checklist ในเครื่องไม่ได้ (พื้นที่ไม่พอ?)")}}
-$("#clImport").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let d=null;try{d=JSON.parse(t)}catch(er){}clSave(d)});e.target.value=""};
+function clStatus(){setTimeout(dataDates);const el=$("#dataCl");if(el)el.innerHTML=CL?`Checklist: <b>${esc(CL.title)}</b> (${esc(CL.date||"")}) · ${CL.pages.length} หน้า`:'Checklist: <b style="color:var(--bad)">ยังไม่มี</b> — กด Import แล้วเลือกไฟล์ checklist_data.json'}
+async function clSave(d,file){if(!d||d.kind!=="vfr-checklist"||!Array.isArray(d.pages)){toast("ไฟล์นี้ไม่ใช่ checklist_data.json");return}
+  try{await CLDB.set("checklist",d);CL=d;clLoaded=true;impMark("cl",file);clStatus();toast(`นำเข้า Checklist ${d.pages.length} หน้าแล้ว`)}catch(e){toast("เก็บ Checklist ในเครื่องไม่ได้ (พื้นที่ไม่พอ?)")}}
+$("#clImport").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let d=null;try{d=JSON.parse(t)}catch(er){}clSave(d,f.name)});e.target.value=""};
 $("#clClear").onclick=async()=>{if(!CL){toast("ยังไม่มี Checklist");return}await CLDB.set("checklist",null);CL=null;clStatus();toast("ลบ Checklist แล้ว")};
 setTimeout(()=>clLoad(),300);
 function clIdx(id){return CL.pages.findIndex(p=>p.id===id)}
@@ -6342,7 +6364,7 @@ function sopDiff(oldW,newW,oldP,newP){const out=[],byNo=L=>new Map(L.map(x=>[Str
     n.forEach((x,k)=>{const p=o.get(k);if(!p)out.push(`➕ ${b.t} ช่อง ${k} ${x.call} ${x.freq}`);else if(Math.abs(num(p.freq,0)-num(x.freq,0))>0.001||p.call!==x.call)out.push(`✏️ ${b.t} ช่อง ${k}: ${p.call} ${p.freq} → ${x.call} ${x.freq}`)});
     o.forEach((x,k)=>{if(!n.has(k))out.push(`➖ ${b.t} ช่อง ${k} ${x.call} ${x.freq}`)})});
   return out}
-function sopInfoRender(){const m=store.get("vfr_sop_meta"),box=$("#sopInfo");if(!box)return;const d=psAll();
+function sopInfoRender(){const m=store.get("vfr_sop_meta"),box=$("#sopInfo");if(!box)return;setTimeout(dataDates);const d=psAll();
   box.innerHTML=`<div class="sop-stats"><span>Waypoint <b>${dbAll().length}</b></span>${PS_BANDS.map(b=>`<span>${b.t} <b>${d[b.k].length}</b></span>`).join("")}${m?`<span class="hint">นำเข้าล่าสุด: ${esc(m.file)} · ${new Date(m.at).toLocaleString("th-TH")}</span>`:""}</div>`;
   $("#sopDiff").innerHTML=m&&m.diff?(m.diff.length?`<details class="sop-d" open><summary>⚠ ไฟล์ล่าสุดต่างจากข้อมูลเดิม ${m.diff.length} รายการ</summary><ul>${m.diff.slice(0,120).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${store.get("vfr_sop_prev")?'<button id="sopUndo">↩ ย้อนกลับเป็นข้อมูลก่อนนำเข้า</button>':""}</details>`:'<p class="ok">✓ ไฟล์ล่าสุดตรงกับข้อมูลเดิมทุกจุด</p>'):"";
   const u=$("#sopUndo");if(u)u.onclick=()=>{const p=store.get("vfr_sop_prev");if(!p)return;store.set("vfr_wpdb",p.wpdb);store.set("vfr_presets",p.presets);if(p.base!==undefined)store.set("vfr_base",p.base);store.set("vfr_sop_prev",null);const mm=store.get("vfr_sop_meta")||{};mm.diff=null;store.set("vfr_sop_meta",mm);dbRender();psRender();sopInfoRender();render();toast("ย้อนกลับแล้ว")}}
@@ -6709,7 +6731,7 @@ VIS.forEach(v=>{if(!visMode(v)&&visOn(v.k))visSet(v.k,false,true)});if(!visOn("v
 /* ---------- สำรอง / กู้คืนข้อมูลทั้งหมดในเครื่อง (ยกเว้น eAIP ที่โหลดใหม่ได้เอง) ---------- */
 const BK_SKIP=new Set(["vfr_eaip","vfr_lastbackup"]);
 function bkKeys(){const k=[];try{for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(/^vfr_/.test(n)&&!BK_SKIP.has(n))k.push(n)}}catch(e){typeof vfrErr=="function"&&vfrErr(e)}return k.sort()}
-function bkInfo(){const t=store.get("vfr_lastbackup"),el=$("#bkInfo");if(!el)return;
+function bkInfo(){setTimeout(dataDates);const t=store.get("vfr_lastbackup"),el=$("#bkInfo");if(!el)return;
   if(!t){el.innerHTML='<span class="bad">ยังไม่เคยสำรอง</span>';return}const d=Math.floor((Date.now()-new Date(t))/864e5);
   el.innerHTML=`สำรองล่าสุด ${new Date(t).toLocaleDateString("th-TH")} (${d} วันก่อน)`+(d>14?' — <span class="bad">ควรสำรองใหม่</span>':"")}
 /* ครบทุกอย่าง: localStorage (vfr_*) + IndexedDB (checklist, ประวัติการบิน) · ตั้งรหัสผ่านเข้ารหัสไฟล์ได้ (AES-GCM 256 + PBKDF2) */
@@ -7187,9 +7209,8 @@ function ppcOpen(){const d=$("#ppcDlg");if(!d)return;const o=ppcLoad();
   /* ค่าเริ่มต้นจากแผน (เฉพาะช่องที่ยังว่าง): น้ำมันเริ่มต้น */
   if((o.ph.dep.in.w_fuel==null||o.ph.dep.in.w_fuel==="")&&num(state.fuel0,0)>0){o.ph.dep.in.w_fuel=String(num(state.fuel0,0));ppcSave(o)}
   if(!o.meta.date&&state.date)o.meta.date=state.date;if(!o.meta.acft&&state.acft)o.meta.acft=state.acft;
-  ppcRender();d.showModal();let pv="0";try{pv=localStorage.getItem("vfr_ppc_prev")||"0"}catch(e){typeof vfrErr=="function"&&vfrErr(e)}const box=$("#ppcPrev");box.hidden=pv!=="1";$("#ppcPrevBtn").textContent=box.hidden?"👁 ดูการ์ด":"✕ ปิดการ์ด";if(!box.hidden)ppcPrevDraw()}
-let ppcPT=0;function ppcPrevRefresh(){const box=$("#ppcPrev");if(!box||box.hidden)return;clearTimeout(ppcPT);ppcPT=setTimeout(ppcPrevDraw,250)}
-function ppcUpd(t){setTimeout(ppcPrevRefresh);const o=ppcLoad(),s=t.dataset.s,k=t.dataset.k,ph=t.dataset.ph;
+  ppcRender();d.showModal()}
+function ppcUpd(t){const o=ppcLoad(),s=t.dataset.s,k=t.dataset.k,ph=t.dataset.ph;
   if(s==="meta")o.meta[k]=t.value;else if(s==="cfg")o.cfg[k]=t.value;else o.ph[ph][s][k]=t.value;ppcSave(o);
   if(s==="in"&&k.startsWith("w_")){const c=ppcCalc(o,ph);$("#ppcGross").textContent=c.gross;$("#ppcFixed").textContent=c.fixed;$("#ppcZfw").textContent=c.zfw}}
 /* ประมาณ PA/FAT จาก METAR + elevation (ค่าอ้างอิงเท่านั้น) */
@@ -7243,9 +7264,24 @@ function ppcSvg(o,T){const E=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&l
   h+=T.D.map(([x,y,sz,al,fmt])=>{let any=false;const t=fmt.replace(/\{([^}]+)\}/g,(m,p)=>{const v=ppcVal(o,p);if(v!=="")any=true;return v});if(!any)return"";
     return`<text x="${x}" y="${y}" font-size="${sz}" fill="#1d4ed8" font-weight="bold" text-anchor="${al==="c"?"middle":al==="r"?"end":"start"}" xml:space="preserve">${E(sz<=5.5&&t.length>34?t.slice(0,34):t)}</text>`}).join("");
   return h+"</svg>"}
-async function ppcPrevDraw(){const box=$("#ppcPrev");try{box.innerHTML=ppcSvg(ppcLoad(),await ppcTpl())}catch(e){box.innerHTML='<p class="hint" style="padding:10px">โหลดแม่แบบไม่ได้ (ครั้งแรกต้องต่อเน็ต)</p>'}}
-async function ppcPreview(){const box=$("#ppcPrev"),btn=$("#ppcPrevBtn");box.hidden=!box.hidden;btn.textContent=box.hidden?"👁 ดูการ์ด":"✕ ปิดการ์ด";
-  try{localStorage.setItem("vfr_ppc_prev",box.hidden?"0":"1")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}if(!box.hidden){await ppcPrevDraw();box.scrollIntoView({block:"start",behavior:"smooth"})}}
+/* ตัวอย่างหน้าพิมพ์ = SVG ชุดเดียวกับที่ส่งเครื่องพิมพ์ (แนวนอน) · ขอบ 5 mm */
+const PPC_PAPER={A4:[297,210],A5:[210,148],Letter:[279.4,215.9]};
+function ppcPaper(){let p="A4";try{p=localStorage.getItem("vfr_ppc_paper")||"A4"}catch(e){typeof vfrErr=="function"&&vfrErr(e)}return PPC_PAPER[p]?p:"A4"}
+/* ตัดขอบขาวของแม่แบบออก ให้การ์ดเต็มกระดาษ (ตัวหนังสือใหญ่ขึ้น โดยเฉพาะ A5) */
+function ppcCrop(sv){let a=1e9,b=1e9,c=-1e9,d=-1e9;[...sv.children].slice(1).forEach(e=>{const g=e.getBBox();if(!g.width&&!g.height)return;a=Math.min(a,g.x);b=Math.min(b,g.y);c=Math.max(c,g.x+g.width);d=Math.max(d,g.y+g.height)});
+  a=Math.max(0,a-2);b=Math.max(0,b-2);c=Math.min(792,c+2);d=Math.min(612,d+2);if(c-a>400&&d-b>300)sv.setAttribute("viewBox",[a,b,c-a,d-b].map(x=>x.toFixed(1)).join(" "))}
+async function ppcPvDraw(){const p=ppcPaper(),[w,h]=PPC_PAPER[p],pg=$("#ppcPvPage"),o=ppcLoad();document.querySelectorAll("#ppcPaper [data-pp]").forEach(b=>{b.classList.toggle("on",b.dataset.pp===p);b.setAttribute("aria-pressed",b.dataset.pp===p)});
+  pg.style.aspectRatio=w+" / "+h;pg.style.padding=(5/w*100)+"%";
+  const W=[],has=x=>Object.values(x).some(v=>v!=null&&v!=="");if(!ppcN(ppcIn(o,"dep","w_opw")))W.push("ยังไม่กรอก Operating weight — Gross ในการ์ดยังใช้ไม่ได้");
+  const N=[["dep","Departure"],["crs","Cruise"],["arr1","Arrival"]].filter(([k])=>!has(o.ph[k].out)).map(x=>x[1]);if(N.length)W.push("ยังไม่มีผล PPC: "+N.join(", "));
+  $("#ppcPvWarn").innerHTML=W.length?`<div class="ppc-pv-w">⚠ ${W.join(" · ")}</div>`:"";
+  try{pg.innerHTML=ppcSvg(o,await ppcTpl());ppcCrop(pg.querySelector("svg"));$("#ppcPrintBtn").disabled=false}catch(e){pg.innerHTML='<p style="padding:20px;color:#111">โหลดแม่แบบการ์ดไม่ได้ (ครั้งแรกต้องต่อเน็ต)</p>';$("#ppcPrintBtn").disabled=true}}
+async function ppcPreview(){const d=$("#ppcPv");if(!d.open)d.showModal();await ppcPvDraw()}
+async function ppcPrint(){if(isIOSApp()){toast("แอปบนหน้าจอโฮมของ iPad สั่งพิมพ์ไม่ได้ — กด 📄 PDF แล้วพิมพ์จากไฟล์");return}
+  const p=ppcPaper(),[w,h]=PPC_PAPER[p];let box=$("#ppcPrint");if(!box){box=document.createElement("div");box.id="ppcPrint";document.body.appendChild(box)}
+  await ppcPvDraw();const sv=$("#ppcPvPage svg");if(!sv){toast("โหลดแม่แบบการ์ดไม่ได้");return}box.innerHTML=sv.outerHTML;
+  box.style.cssText=`width:${w-10}mm;height:${h-10.5}mm`;const st=document.createElement("style");st.textContent=`@media print{@page{size:${w}mm ${h}mm;margin:5mm}}`;document.head.appendChild(st);
+  document.body.classList.add("ppc-printing");let fin=false;const done=()=>{if(fin)return;fin=true;document.body.classList.remove("ppc-printing");st.remove();box.innerHTML=""};window.addEventListener("afterprint",done,{once:true});setTimeout(()=>window.print(),60)}
 /* ---------- PPC JSON: นำเข้า / ส่งออก (แท็บ 9 › PPC) — เก็บในเครื่องเท่านั้น ----------
    โครงไฟล์: {type:"ppc",v:1,ppc:{meta:{},cfg:{},ph:{dep|crs|arr1|arr2:{in:{},out:{}}}}} · คีย์ขึ้นต้น "_" = คำอธิบาย แอปข้ามให้ */
 const PPC_META={acft:"Aircraft",tail:"Tail / S/N",date:"Date",route:"Route File",ver:"IPAC Version"};
@@ -7264,9 +7300,10 @@ function ppcTemplate(o){const src=o||null,out={type:"ppc",v:1,app:"VFR Planner",
   ["dep","crs","arr1","arr2"].forEach(ph=>{out.ppc.ph[ph]={in:{},out:{}};["in","out"].forEach(s=>{const K=ppcKeys(ph,s);Object.keys(K).forEach(k=>{if(s==="in")out._help.in[k]=K[k][0];else{const g=ph.startsWith("arr")?"arr1/arr2":ph;(out._help.out[g]=out._help.out[g]||{})[k]=K[k][0]}
     out.ppc.ph[ph][s][k]=src?src.ph[ph][s][k]??"":""})})});return out}
 /* อ่านไฟล์ → {o, n, skip[], bad[]} หรือ throw ข้อความไทย */
-function ppcParse(txt){let j;try{j=JSON.parse(String(txt).replace(/^\uFEFF/,""))}catch(e){throw Error("ไฟล์ .json เสียหรือรูปแบบไม่ถูก ("+e.message+")")}
+function ppcParse(txt,name){let j;try{j=JSON.parse(String(txt).replace(/^\uFEFF/,""))}catch(e){throw Error("ไฟล์ .json เสียหรือรูปแบบไม่ถูก ("+e.message+")")}
   const isO=x=>x&&typeof x==="object"&&!Array.isArray(x),U=x=>{if(typeof x==="string"){try{return JSON.parse(x)}catch(e){return null}}return x};
   if(isO(j)&&isO(j.data)&&j.backup&&j.data.vfr_ppc==null)throw Error("เป็นไฟล์สำรองทั้งหมด ไม่มีข้อมูล PPC — ใช้ปุ่มกู้คืนที่แท็บ 9 › สำรองข้อมูล");
+  if(isO(j)&&!["ppc","vfr_ppc","ph","dep","crs","arr1"].some(k=>j[k]!=null)&&!(isO(j.data)&&["vfr_ppc","ph","dep"].some(k=>j.data[k]!=null))&&(/table|chart|grid/i.test(name||"")||Object.keys(j).some(k=>/table|chart|axis|axes|grid/i.test(k))))throw Error("ไฟล์นี้ดูเป็น 'ตาราง performance' ไม่ใช่ค่าของการ์ด PPC — แอปรับเฉพาะค่าผลลัพธ์ที่จัดช่องตามไฟล์ตัวอย่าง (PPC_template.json)");
   let r=null;for(const c of [j&&j.ppc,j&&j.vfr_ppc,j&&j.data&&j.data.vfr_ppc,j&&j.data,j]){const x=U(c);if(isO(x)&&["ph","dep","crs","arr1","meta","cfg"].some(k=>isO(x[k]))){r=x;break}}
   if(!r)throw Error("ไม่ใช่ไฟล์ PPC ของแอปนี้"+(isO(j)?` — ช่องบนสุดในไฟล์: ${Object.keys(j).slice(0,8).join(", ")||"ว่าง"}`:""));
   const o={meta:{},cfg:{},ph:{}},skip=[],bad=[];let n=0;
@@ -7281,28 +7318,29 @@ function ppcParse(txt){let j;try{j=JSON.parse(String(txt).replace(/^\uFEFF/,""))
   if(!n)throw Error("ไฟล์นี้ไม่มีค่า PPC เลย (ทุกช่องว่าง หรือชื่อช่องไม่ตรงกับไฟล์ตัวอย่าง)"+(skip.length?" — เช่น "+skip.slice(0,4).join(", "):""));
   return{o,n,cnt,skip,bad}}
 function ppcCount(){let raw=null;try{raw=localStorage.getItem("vfr_ppc")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}if(!raw)return 0;const o=ppcLoad(),c=x=>Object.values(x).filter(v=>v!=null&&v!=="").length;return c(o.meta)+c(o.cfg)+Object.values(o.ph).reduce((a,p)=>a+c(p.in)+c(p.out),0)}
-function ppcInfo(){const e=$("#dataPpc");if(!e)return;const n=ppcCount(),o=n?ppcLoad():null;e.innerHTML=n?`✓ มีข้อมูล PPC ในเครื่องนี้ <b>${n}</b> ช่อง${o.meta.tail?" · Tail "+esc(o.meta.tail):""}${o.meta.date?" · วันที่ "+esc(o.meta.date):""}`:"ยังไม่มีข้อมูล PPC ในเครื่องนี้"}
-function ppcImport(txt,name){let R;try{R=ppcParse(txt)}catch(e){repDlg(`<h3>⚠ นำเข้า PPC ไม่ได้</h3><p>${esc(e.message)}</p><p class="hint">ข้อมูล PPC เดิมไม่ถูกแตะ · ดูรูปแบบที่ใช้ได้จากปุ่ม ⬇️ ไฟล์ตัวอย่าง</p>`);return false}
-  let old=null;try{old=localStorage.getItem("vfr_ppc");localStorage.setItem("vfr_ppc",JSON.stringify(R.o))}catch(e){repDlg("<h3>⚠ บันทึก PPC ไม่ได้</h3><p>หน่วยความจำของเบราว์เซอร์เต็ม — ข้อมูลเดิมยังอยู่</p>");return false}
-  ppcInfo();if($("#ppcDlg").open){ppcRender();ppcPrevRefresh()}
+function ppcInfo(){const e=$("#dataPpc");if(!e)return;const n=ppcCount(),o=n?ppcLoad():null;e.innerHTML=n?`✓ มีข้อมูล PPC ในเครื่องนี้ <b>${n}</b> ช่อง${o.meta.tail?" · Tail "+esc(o.meta.tail):""}${o.meta.date?" · วันที่ในการ์ด "+esc(o.meta.date):""}${impGet("ppc")?` · นำเข้าล่าสุด: ${esc(impGet("ppc").file)} · ${impDate(impGet("ppc").at)}`:""}`:"ยังไม่มีข้อมูล PPC ในเครื่องนี้"}
+function ppcImport(txt,name){let R;try{R=ppcParse(txt,name)}catch(e){repDlg(`<h3>⚠ นำเข้า PPC ไม่ได้</h3><p>${esc(e.message)}</p><p class="hint">ข้อมูล PPC เดิมไม่ถูกแตะ · ดูรูปแบบที่ใช้ได้จากปุ่ม ⬇️ ไฟล์ตัวอย่าง</p>`);return false}
+  let old=null;const oldAt=impGet("ppc");try{old=localStorage.getItem("vfr_ppc");localStorage.setItem("vfr_ppc",JSON.stringify(R.o))}catch(e){repDlg("<h3>⚠ บันทึก PPC ไม่ได้</h3><p>หน่วยความจำของเบราว์เซอร์เต็ม — ข้อมูลเดิมยังอยู่</p>");return false}
+  impMark("ppc",name);ppcInfo();if($("#ppcDlg").open)ppcRender();
   const N={dep:"Departure",crs:"Cruise",arr1:"Arrival",arr2:"Arrival 2"},L=(t,a)=>a.length?`<details><summary>⚠ ${t} ${a.length} ช่อง</summary><p class="hint">${a.slice(0,40).map(esc).join("<br>")}${a.length>40?"<br>…":""}</p></details>`:"";
   repDlg(`<h3>📥 นำเข้า PPC แล้ว</h3><p class="hint">${esc(name||"")}</p><ul class="imp-sum"><li>✓ รวม <b>${R.n}</b> ช่อง</li>${Object.entries(N).map(([k,t])=>`<li>${R.cnt[k]?"✓":"–"} ${t} ${R.cnt[k]||"ไม่มีข้อมูล"}${R.cnt[k]?" ช่อง":""}</li>`).join("")}</ul>${L("ค่าผิดรูปแบบ ไม่ได้นำเข้า",R.bad)}${L("ชื่อช่องที่แอปไม่รู้จัก ข้ามไป",R.skip)}
     <p class="hint">ตรวจค่ากับ IPAC / TM ก่อนใช้บิน</p><div class="btns">${old?'<button type="button" id="ppcUndoImp">↩ ใช้ PPC เดิม</button>':""}<button type="button" id="ppcGo">📊 เปิด PPC</button></div>`);
   const d=[...document.querySelectorAll("dialog.bk-dlg")].pop(),u=d.querySelector("#ppcUndoImp");d.querySelector("#ppcGo").onclick=()=>{d.close();ppcOpen()};
-  if(u)u.onclick=()=>{try{localStorage.setItem("vfr_ppc",old)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}ppcInfo();d.close();toast("กลับไปใช้ PPC เดิมแล้ว")};return true}
+  if(u)u.onclick=()=>{try{localStorage.setItem("vfr_ppc",old)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}impMark("ppc","",oldAt);ppcInfo();d.close();toast("กลับไปใช้ PPC เดิมแล้ว")};return true}
 safeInit(()=>{const f=$("#ppcImport");if(!f)return;$("#ppcImpBtn").onclick=()=>f.click();
-  f.onchange=async e=>{const x=e.target.files[0];e.target.value="";if(!x)return;if(x.size>2e6){toast("ไฟล์ใหญ่เกินไป — ไม่ใช่ไฟล์ PPC");return}try{ppcImport(await x.text(),x.name)}catch(err){toast("อ่านไฟล์ไม่ได้: "+(err.message||err))}};
+  f.onchange=async e=>{const x=e.target.files[0];e.target.value="";if(!x)return;if(x.size>2e6){toast("ไฟล์ใหญ่เกินไป — ไม่ใช่ไฟล์ PPC");return}try{const u=new Uint8Array(await x.arrayBuffer());ppcImport(new TextDecoder(u[0]===0xFF&&u[1]===0xFE?"utf-16le":u[0]===0xFE&&u[1]===0xFF?"utf-16be":"utf-8").decode(u),x.name)}catch(err){toast("อ่านไฟล์ไม่ได้: "+(err.message||err))}};
   $("#ppcTplDl").onclick=()=>download("PPC_template.json",JSON.stringify(ppcTemplate(),null,1),"application/json");
   $("#ppcOut").onclick=()=>{if(!ppcCount()){toast("ยังไม่มีข้อมูล PPC ให้ส่งออก");return}const o=ppcLoad();download(`PPC_${(o.meta.tail||o.meta.acft||"H-60M").replace(/[^\w-]/g,"")}_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(ppcTemplate(o),null,1),"application/json")};
   $("#ppcOpenBtn").onclick=()=>ppcOpen();$("#ppcDlg").addEventListener("close",ppcInfo);ppcInfo()},"ppcJson");
 safeInit(()=>{(function ppcInit(){const d=$("#ppcDlg");if(!d)return;
-  $("#ppcClose").onclick=()=>d.close();$("#ppcPdfBtn").onclick=ppcPdf;$("#ppcPrevBtn").onclick=ppcPreview;
-  $("#ppcTabs").addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(!b)return;ppcTab=b.dataset.pt;ppcRender();ppcPrevRefresh()});
+  $("#ppcClose").onclick=()=>d.close();$("#ppcPdfBtn").onclick=ppcPdf;$("#ppcPrevBtn").onclick=ppcPreview;$("#ppcPvClose").onclick=()=>$("#ppcPv").close();$("#ppcPrintBtn").onclick=ppcPrint;$("#ppcPvPdf").onclick=ppcPdf;
+  $("#ppcPaper").addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;try{localStorage.setItem("vfr_ppc_paper",b.dataset.pp)}catch(err){typeof vfrErr=="function"&&vfrErr(err)}ppcPvDraw()});
+  $("#ppcTabs").addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(!b)return;ppcTab=b.dataset.pt;ppcRender()});
   d.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("ppc-in"))ppcUpd(t)});
   d.addEventListener("click",e=>{const c=e.target.closest("[data-ppccopy]"),a=e.target.closest("[data-ppcauto]");
     if(c){const o=ppcLoad(),ph=c.dataset.ppccopy;o.ph[ph].in={...o.ph.dep.in};ppcSave(o);ppcRender();toast("คัดลอกอินพุตจาก DEP แล้ว")}
     if(a)ppcAuto(a.dataset.ppcauto)});
-  $("#ppcClear").onclick=()=>{if(!confirm("ล้างข้อมูล PPC ทั้งหมด?"))return;try{localStorage.removeItem("vfr_ppc")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}ppcRender();ppcInfo();toast("ล้าง PPC แล้ว")}})();},"ppcInit");
+  $("#ppcClear").onclick=()=>{if(!confirm("ล้างข้อมูล PPC ทั้งหมด?"))return;try{localStorage.removeItem("vfr_ppc")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}impMark("ppc","",null);ppcRender();ppcInfo();toast("ล้าง PPC แล้ว")}})();},"ppcInit");
 /* ---------- ผู้ติดต่อ (ฐานข้อมูลส่วนตัว) — นำเข้าจาก Excel/JSON · เก็บในเครื่องนี้เท่านั้น ไม่ส่งออกไปไหน ---------- */
 const CT_COLS=[["name","ชื่อ จนท.",/ชื่อ|name/i],["role","ตำแหน่ง/หน้าที่",/ตำแหน่ง|หน้าที่|role|position/i],["unit","หน่วย",/หน่วย|unit/i],["prov","จังหวัด",/จังหวัด|province/i],
   ["area","พื้นที่/อำเภอ",/พื้นที่|อำเภอ|area|district/i],["tel","เบอร์โทร",/เบอร์|โทร|tel|phone|mobile/i],["radio","วิทยุ/ความถี่",/วิทยุ|ความถี่|radio|freq/i],["pos","พิกัด",/พิกัด|mgrs|coord|lat/i],["note","หมายเหตุ",/หมายเหตุ|note|remark/i]];
