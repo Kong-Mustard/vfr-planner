@@ -9292,12 +9292,18 @@ body.ks-on{overflow:hidden}
 body.ks-on .sch-tb{z-index:7050}#ks .ks-schbox #pvMap,#ks .ks-schbox{box-sizing:border-box}
 body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-start,#ks .ks-fq{position:absolute;inset:0;z-index:7000;background:rgba(10,14,22,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:5vh 14px}
-#ks .ks-sbox,#ks .ks-fqb{background:#1b2230;border:1px solid #3a465c;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.55);padding:18px 20px;width:min(760px,100%);color:#e8edf5}
+#ks .ks-sbox,#ks .ks-fqb{background:#1b2230;border:1px solid #3a465c;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.55);padding:18px 20px;width:min(900px,100%);color:#e8edf5}
 #ks .ks-sbox h2{margin:0 0 4px;font-size:20px;color:#fff}#ks .ks-sbox h3{color:#e8edf5}#ks .ks-sc,#ks .ks-sgd button{white-space:normal}#ks .ks-sbox h3{margin:16px 0 6px;font-size:14px}
 #ks .ks-warn{background:#7c2d12;border:1px solid #f97316;border-radius:8px;padding:8px 10px;margin:8px 0}
 #ks .ks-sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
 #ks .ks-sc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#232c3d;border:1.5px solid #3a465c;border-radius:12px;padding:12px 14px;color:#e8edf5;cursor:pointer;min-height:92px}
 #ks .ks-sc:hover{border-color:#60a5fa;background:#26324a}#ks .ks-sc.rec{border-color:#2563eb;background:#1e2f52}
+#ks .ks-s2{display:flex;gap:20px;align-items:flex-start}#ks .ks-sl{flex:1;min-width:0}#ks .ks-sr{flex:none;position:sticky;top:0}
+#ks .ks-start .ks-sg{grid-template-columns:1fr 1fr;gap:8px;margin-top:0}#ks .ks-start .ks-sc{flex-direction:row;align-items:center;gap:12px;min-height:0;padding:9px 11px}#ks .ks-start .ks-sc i{flex:none;width:92px;text-align:center;line-height:0}#ks .ks-start .ks-sc i svg{display:block}#ks .ks-start .ks-sc span{display:flex;flex-direction:column;gap:3px}
+#ks .ks-start .ks-sc.on{border-color:#14b8a6;background:#123c3c;box-shadow:0 0 0 1px #14b8a6}#ks .ks-start .ks-sc em{top:-8px}
+#ks .ks-start .off{opacity:.35;pointer-events:none}#ks .ks-sum{margin-top:16px;padding:9px 12px;border-radius:9px;background:#16233a;border:1px solid #2b4a7a;font-size:13.5px}
+#ks .ks-sf .ks-pri{background:#2563eb;border-color:#3b82f6;color:#fff;font-weight:700}#ks .ks-sf{flex-wrap:wrap}
+@media(max-width:820px){#ks .ks-s2{flex-direction:column}#ks .ks-sr{position:static}#ks .ks-start .ks-sg{grid-template-columns:1fr}}
 #ks .ks-sc i{font-style:normal;font-size:24px}#ks .ks-sc b{font-size:14.5px}#ks .ks-sc small{color:#9fb0c8;font-size:12px;line-height:1.35}
 #ks .ks-sc em{position:absolute;top:8px;right:10px;font-style:normal;font-size:11px;background:#2563eb;color:#fff;border-radius:99px;padding:1px 8px}
 #ks .ks-sf{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}#ks .ks-sf button,#ks .ks-fqf button{background:#232c3d;border:1px solid #3a465c;color:#e8edf5;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
@@ -9308,8 +9314,8 @@ body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-page.half::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed #94a3b8;pointer-events:none;z-index:99990}
 #ks .ks-page.half.hp::after{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:1.5px dashed #94a3b8}
 #ks .ks-lay li{border-left:4px solid var(--lc,#475569);padding-left:6px!important}#ks .ks-li{font-style:normal;display:inline-block;width:1.5em;text-align:center;margin-right:4px}
-#ks .ks-spsch{position:absolute;inset:0;z-index:1200;background:#fff}.ks-spsch #pvMap{position:absolute;inset:0}
-.ks-spv{height:170px;border-radius:10px;border:1px solid #3a465c;margin:8px 0 2px;overflow:hidden;background:#fff}
+#ks .ks-spsch{position:absolute;inset:0;z-index:1200;background:#fff}.ks-spsch #pvMap{position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0}
+.ks-spv{width:240px;height:340px;border-radius:6px;border:1px solid #3a465c;overflow:hidden;background:#fff;position:relative}
 #ks .ks-bases{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}#ks .ks-bases button{white-space:normal;font-size:12.5px;padding:6px 9px}#ks .ks-sbox .ks-bases button{font-size:13.5px;padding:8px 12px}#ks .ks-bases button.on{background:#0d9488;border-color:#14b8a6;color:#fff}
 #ks .ks-sgd p{margin:0 0 8px;line-height:1.45}#ks .ks-sgd{background:#16233a;border:1px solid #2b4a7a;border-radius:12px;padding:10px 12px;margin-bottom:14px}#ks .ks-sgd h3{margin:0 0 8px}
 #ks .ks-sgd button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:0 0 6px;padding:9px 10px;border-radius:9px;background:#232c3d;border:1px solid #3a465c;color:#e8edf5;cursor:pointer;font:inherit;font-size:13.5px}
@@ -9870,8 +9876,8 @@ function flowPut(d,pi,y,kinds){let p=d.pages[pi];kinds.forEach(g=>{const n0=p.ob
     if(y+o.h>PH()-KM&&y>10){p={id:uid(),objs:[]};d.pages.splice(++pi,0,p);y=KM}o.y=r2(y);if(o.h>PH()-2*KM)o.h=r2(PH()-2*KM);p.objs.push(o);y=r2(y+o.h+4)});return{pi,y}}
 const BUILTIN=[
   {id:"a5kb",n:"Kneeboard A5: แผนที่ + doghouse + ความถี่ + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];runGen("summary",null,p,true);const s0=p.objs[0];s0.x=KM;s0.y=KM;s0.w=r2(PW()-2*KM);
-    runGen("emer",null,p,true);const em=p.objs.find(o=>o.gen==="emer");const top=r2(s0.y+s0.h+3);if(em){em.x=KM;em.w=r2(PW()-2*KM);em.y=r2(PH()-em.h-KM)}
-    const f=oMap({x:KM,y:top,w:r2(PW()-2*KM),h:r2((em?em.y-3:PH()-KM)-top)});p.objs.unshift(f);["dog","name","north","scale"].forEach(g=>runGen(g,f,p,true));
+    const top=r2(s0.y+s0.h+3); /* v282 ไม่ใส่กล่อง EMER เป็นค่าเริ่มต้น — แผนที่ยืดเต็มถึงล่าง (ใส่เองได้ที่ ⚡ ตารางเส้นทาง) */
+    const f=oMap({x:KM,y:top,w:r2(PW()-2*KM),h:r2(PH()-KM-top)});p.objs.unshift(f);["dog","name","north","scale"].forEach(g=>runGen(g,f,p,true));
     d.pages.push({id:uid(),objs:[]});flowPut(d,1,KM,["navlog","freq"]);return d}},
   {id:"a5sch",n:"Kneeboard A5: แผนผังเส้นทาง (แทร็กย่อ) + Nav log",make(){const d=newDoc("A5");D=d;const p=d.pages[0];const f=oMap({x:KM,y:KM,w:r2(PW()-2*KM),h:r2(PH()-2*KM)});
     Object.assign(f,{sch:1,schEd:cl(state.schEd||{}),scc:1,pdf:1,lock:1});p.objs.push(f);d.pages.push({id:uid(),objs:[]});flowPut(d,1,KM,["summary","cpinfo","navlog"]);return d}},
@@ -10255,7 +10261,7 @@ function onTop(e){const b=e.target.closest("[data-a]");if(!b)return;const a=b.da
   if(a==="table"){const m=menu(b,`<h4>ลากเลือกขนาดตาราง <span class="ks-tsz">1 × 1</span></h4><div class="ks-grid">${Array.from({length:64},(_,i)=>`<b data-m="${Math.floor(i/8)+1}x${i%8+1}"></b>`).join("")}</div>`,k=>{const[r,c]=k.split("x").map(Number);const t=oTable(r,c);if(r>1)t.c[0].forEach(x=>x.b=1);addObj(t)});
     m.addEventListener("pointerover",e=>{const t=e.target.closest("b[data-m]");if(!t)return;const[r,c]=t.dataset.m.split("x").map(Number);m.querySelectorAll("b").forEach(x=>{const[a2,b2]=x.dataset.m.split("x").map(Number);x.classList.toggle("on",a2<=r&&b2<=c)});m.querySelector(".ks-tsz").textContent=`${r} × ${c}`});return}
   if(a==="gen"){const hasF=frames().length;return menu(b,`<h4>ใส่ลงหน้านี้ — สร้างใหม่จะแทนที่ชุดเดิมโดยคงตำแหน่งที่ลากไว้</h4>${Object.entries(GEN).filter(([k])=>!MAPGEN.includes(k)).map(([k,g])=>`<button data-m="${k}">${{cpinfo:"📌",dog:"⬡",emer:"🚨",legtag:"🏷",name:"🔖",cptbl:"▦",navlog:"📋",coords:"📍",freq:"📻",summary:"📝",north:"🧭",scale:"📏"}[k]} ${g.n}${!hasF&&(g.per!=="one"||g.frame)?"<small>+ กรอบแผนที่</small>":""}</button>`).join("")}<hr><button data-m="__lay">🗺 ป้ายบนแผนที่ (doghouse · ชื่อจุด · ป้ายขา…) → ตั้งที่กรอบแผนที่</button><button data-m="__all">🔄 อัปเดตทั้งหมดตามเส้นทางปัจจุบัน</button>`,k=>{if(k==="__all"){snap();regenAll();upd();return}if(k==="__lay"){openMapLay();return}genMenuRun(k)})}
-  if(a==="tpl"){const T=tpls(),ks=Object.keys(T).sort((x,y)=>T[y].at-T[x].at);return menu(b,`<button data-m="start">▶ เลือกแบบหน้า / พื้นหลังแผนที่…</button><hr>${ks.length?`<h4>ลบเทมเพลตของฉัน</h4>${ks.map(k=>`<button data-m="x:${E(k)}">🗑 ${E(k)}</button>`).join("")}<hr>`:""}<button data-m="save">💾 บันทึกเป็นเทมเพลต…</button><button data-m="exp">⬆ ส่งออกไฟล์เทมเพลต (.json)</button><button data-m="imp">⬇ นำเข้าไฟล์เทมเพลต…</button>`,(k,el)=>{
+  if(a==="tpl"){const T=tpls(),ks=Object.keys(T).sort((x,y)=>T[y].at-T[x].at);return menu(b,`<button data-m="start">▶ สร้างหน้า / เปลี่ยนภาพแผนที่…</button><hr>${ks.length?`<h4>ลบเทมเพลตของฉัน</h4>${ks.map(k=>`<button data-m="x:${E(k)}">🗑 ${E(k)}</button>`).join("")}<hr>`:""}<button data-m="save">💾 บันทึกเป็นเทมเพลต…</button><button data-m="exp">⬆ ส่งออกไฟล์เทมเพลต (.json)</button><button data-m="imp">⬇ นำเข้าไฟล์เทมเพลต…</button>`,(k,el)=>{
       if(k==="start")startScreen();else if(k.startsWith("b:"))useBuiltin(k.slice(2));else if(k.startsWith("u:")){const t=tpls()[k.slice(2)];if(t)applyTpl(t)}else if(k.startsWith("x:")){const T2=tpls(),n=k.slice(2);if(confirm(`ลบเทมเพลต "${n}"?`)){delete T2[n];tplsSave(T2);toast("ลบแล้ว")}}
       else if(k==="save")tplSaveAs();else if(k==="exp")exportJson();else if(k==="imp"){const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=()=>i.files[0]&&importJson(i.files[0]);i.click()}})}
   if(a==="more")return menu(b,`<button data-m="clear">🧹 ล้างหน้านี้</button><button data-m="help">❓ วิธีใช้ / คีย์ลัด</button>`,k=>{
@@ -10298,7 +10304,7 @@ function actBar(o){return`<div class="ks-acts"><button data-act="lock" title="${
 function sideHtml(){const L=sel();
   if(EDIT&&L[0]&&L[0].t==="box")return`<h3>✏️ กำลังแก้ข้อความ</h3><p class="ks-hint">เลือกบางคำแล้วกดเพื่อจัดรูปแบบเฉพาะส่วน · คลิกนอกกล่องเพื่อจบ</p><div class="ks-row"><button data-ex="bold"><b>B</b></button><button data-ex="italic"><i>I</i></button><button data-ex="underline"><u>U</u></button></div><div class="ks-row">${COLS.slice(0,10).map(c=>`<b data-exc="${c}" style="display:inline-block;width:22px;height:22px;border-radius:5px;background:${c};border:1px solid #475569;cursor:pointer"></b>`).join("")}</div><div class="ks-row"><button data-act="tok">＋ ข้อมูลเส้นทาง {…}</button><button data-act="endedit" class="ks-pri">✓ เสร็จ</button></div>`;
   if(!L.length){const p=page(),pk=Object.entries(PAPERS).find(([k,v])=>Math.abs(v[1]-Math.min(D.w,D.h))<.5&&Math.abs(v[2]-Math.max(D.w,D.h))<.5);
-    return`<div class="ks-sgd"><h3>ลำดับการใช้งาน</h3><button data-act="g1"><b>1</b>📐 เลือกแบบหน้า / พื้นหลังแผนที่</button><button data-act="g2"><b>2</b>🗺 ปรับแผนที่ · ชั้นข้อมูล · doghouse</button><button data-act="g3"><b>3</b>📻 เลือกความถี่</button><div class="ks-g4"><button data-act="g4" class="ks-pri"><b>4</b>📄 บันทึก PDF</button><button data-act="g5">🖨 พิมพ์</button></div><p class="ks-hint">👆 คลิกชิ้นงานบนหน้าเพื่อปรับแต่ง · ลากย้ายได้อิสระ · ดับเบิลคลิก = แก้ข้อความ / เลื่อนแผนที่ในกรอบ · คลิกขวา = เมนู · เส้นทางเปลี่ยน ป้าย/ตารางอัปเดตเอง</p></div>
+    return`<div class="ks-sgd"><h3>ลำดับการใช้งาน</h3><button data-act="g1"><b>1</b>📐 สร้างหน้า / เปลี่ยนภาพแผนที่</button><button data-act="g2"><b>2</b>🗺 ปรับแผนที่ · ชั้นข้อมูล · doghouse</button><button data-act="g3"><b>3</b>📻 เลือกความถี่</button><div class="ks-g4"><button data-act="g4" class="ks-pri"><b>4</b>📄 บันทึก PDF</button><button data-act="g5">🖨 พิมพ์</button></div><p class="ks-hint">👆 คลิกชิ้นงานบนหน้าเพื่อปรับแต่ง · ลากย้ายได้อิสระ · ดับเบิลคลิก = แก้ข้อความ / เลื่อนแผนที่ในกรอบ · คลิกขวา = เมนู · เส้นทางเปลี่ยน ป้าย/ตารางอัปเดตเอง</p></div>
     <h3>📄 หน้ากระดาษ <small class="ks-hint">(ยังไม่ได้เลือกชิ้นงาน)</small></h3>${F("ขนาด",`<select data-p="paper">${Object.entries(PAPERS).filter(([k])=>k==="A4"||k==="A5"||(pk&&pk[0]===k)).map(([k,v])=>`<option value="${k}"${pk&&pk[0]===k?" selected":""}>${v[0]} (${v[1]}×${v[2]})</option>`).join("")}${pk?"":`<option selected>กำหนดเอง</option>`}</select>`)}
     ${D.paper==="A4"?F("ใช้พื้นที่",SEG("half",D.half?1:0,[[0,"เต็มหน้า"],[1,"ครึ่งหน้า (A5)"]])):D.paper==="A5"?F("พิมพ์ลง",SEG("half",0,[[0,"กระดาษ A5"],[1,"A4 ครึ่งหน้า"]])):""}${F(D.half?"แนวแผ่น A4":"แนว",SEG("orient",D.w>D.h?"l":"p",[["p","▯ ตั้ง"],["l","▭ นอน"]]))}${D.half?`<p class="ks-hint" style="margin:-2px 0 6px">ใช้ ${D.w>D.h?"ครึ่งซ้าย":"ครึ่งบน"} ของแผ่น A4 (ขนาด A5) — พิมพ์แล้วพับ/ตัดครึ่ง</p>`:""}${F("สีพื้นหลัง",chip("pbg",p.bg||"#ffffff"))}
     <label class="ks-ck"><input type="checkbox" data-p="scl" ${FITZ?"checked":""}> เปลี่ยนขนาดกระดาษแล้วย่อ/ขยายชิ้นงานตาม</label><label class="ks-ck"><input type="checkbox" data-p="snapon"${D.snap?" checked":""}> ดูดแนวตอนลาก (เส้นชมพู)</label><label class="ks-ck"><input type="checkbox" data-p="safeon"${D.safe?" checked":""}> แสดงขอบปลอดภัย 5 mm (ไม่พิมพ์)</label>
@@ -10506,30 +10512,55 @@ function ksOpen(){try{build();try{finishEdit()}catch(_){}
 const MAPGEN=["dog","name","legtag","cptbl","north","scale"]; /* ป้ายที่ผูกกับกรอบแผนที่ → ตั้งที่แท็บแรกของกรอบแผนที่ที่เดียว */
 function openMapLay(){const f=frames()[0];if(!f){toast("หน้านี้ยังไม่มีกรอบแผนที่ — กด ＋ เพิ่ม › กรอบแผนที่");return}closeMenus();STAB.map="lay";SEL=[f.id];CSEL=null;renderSel();renderSide();R.root.classList.add("side-open")}
 function baseOpts(){return(typeof BASES!=="undefined"?BASES:[]).map(x=>[x[0],x[1]]).concat([["none","พื้นขาว"]])}
-let SBASE=null,SPAPER=null;
-/* หน้าเริ่มต้น: เลือกแบบครั้งเดียวได้หน้าพร้อมพิมพ์ */
+let SBASE=null,SPAPER=null,SLAY="a5kb";
+/* v282 หน้าเริ่มต้น: ① บนหน้ามีอะไร → ② ภาพในกรอบแผนที่ → ③ กระดาษ → กดปุ่มสร้าง (เลือกก่อน ยังไม่เปลี่ยนงานเดิมจนกว่าจะกดปุ่ม)
+   "แทร็กย่อ" เป็นภาพในกรอบแผนที่แบบหนึ่ง ไม่แยกเป็นแบบหน้าอีก */
+const SLAYS=[["a5kb","แผนที่ + Nav log + ความถี่","หน้า 1 แผนที่ · หน้า 2 Nav log และความถี่"],["a5two","แผนที่เต็มหน้า + ตารางครบ","หน้า 1 แผนที่ล้วน · หน้า 2 ตารางจุด, Nav log, ความถี่"],
+  ["a5nav","แผนที่ + Nav log หน้าเดียว","อยู่แผ่นเดียวจบ ไม่มีความถี่"],["vm","แผนที่เต็มหน้าอย่างเดียว","มีป้ายขา + ตารางจุด (CP) บนแผนที่"],["blankA5","หน้าเปล่า","วางเองทั้งหมด"]];
+/* ภาพย่อของหน้า: กรอบเขียว = แผนที่ · เส้นแถว = ตาราง */
+function layThumb(k){const pg=(x,inn)=>`<g transform="translate(${x},1)"><rect width="42" height="58" rx="2" fill="#fff" stroke="#94a3b8"/>${inn}</g>`,
+    mp=(y,h)=>`<rect x="3" y="${y}" width="36" height="${h}" fill="#a7d7b5"/><path d="M27 ${y+h*.14}L${22} ${y+h*.5}L13 ${y+h*.84}" fill="none" stroke="#d6198f" stroke-width="2"/>`,
+    hd='<rect x="3" y="3" width="36" height="5" fill="#cbd5e1"/>',tb=(y,n)=>{let r=`<rect x="3" y="${y}" width="36" height="4" fill="#64748b"/>`;for(let i=1;i<=n;i++)r+=`<rect x="3" y="${y+i*4}" width="36" height="3" fill="#dbe3ee"/>`;return r};
+  const P={a5kb:[hd+mp(10,45),tb(3,5)+tb(30,5)],a5two:[mp(3,52),tb(3,3)+tb(21,3)+tb(39,3)],a5nav:[hd+mp(10,27),0],vm:[mp(3,52)+'<rect x="6" y="6" width="9" height="6" fill="#fff" stroke="#64748b" stroke-width=".6"/><rect x="26" y="34" width="9" height="6" fill="#fff" stroke="#64748b" stroke-width=".6"/>',0],blankA5:["",0]}[k]||["",0];
+  if(k==="a5nav")P[0]+=tb(39,3);return`<svg viewBox="0 0 92 60" width="92" height="60" aria-hidden="true">${pg(P[1]?1:25,P[0])}${P[1]?pg(48,P[1]):""}</svg>`}
 function startScreen(){closeMenus();finishEdit();let w=R.root.querySelector(".ks-start");if(w)w.remove();const C=rctx(),T=tpls(),uk=Object.keys(T).sort((x,y)=>T[y].at-T[x].at);
-  const card=(id,ic,t,d,rec)=>`<button class="ks-sc${rec?" rec":""}" data-sc="${id}"><i>${ic}</i><b>${t}</b><small>${d}</small>${rec?"<em>แนะนำ</em>":""}</button>`;
-  w=document.createElement("div");w.className="ks-start";w.innerHTML=`<div class="ks-sbox"><h2>🗒 Kneeboard — เลือกแบบหน้า</h2>
-    ${C.n<2?`<p class="ks-warn">⚠ ยังไม่มีเส้นทาง — ปิดหน้านี้ไปสร้างเส้นทางในแท็บวางแผนก่อน แล้วค่อยเปิด Kneeboard</p>`:`<p class="ks-hint">${E(lbl(C.W[0],0))} → ${E(lbl(C.W[C.n-1],C.n-1))} · ${C.n} จุด — เลือกแบบแล้วได้หน้าพร้อมพิมพ์ทันที ปรับต่อได้ทุกชิ้น</p>`}
-    <h3>1 · พื้นหลังแผนที่ <small class="ks-hint">กดแล้วดูตัวอย่างด้านล่าง</small></h3><div class="ks-bases">${baseOpts().map(([k,t])=>`<button data-sb="${E(k)}" class="${(SBASE||(typeof baseCur=="function"?baseCur():"sat"))===k?"on":""}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}<button data-sb="__sch" class="${SBASE==="__sch"?"on":""}" title="ไม่ตามมาตราส่วน — เส้นต่อจุด + ทิศ/ระยะทุกขา">📐 แทร็กย่อ</button></div>${C.n>=2?'<div class="ks-spv"><div class="ks-spsch" hidden><div id="pvMap"></div></div></div>':""}
-    <h3>2 · ขนาดกระดาษ</h3><div class="ks-bases">${[["A5","A5"],["A4","A4 เต็มหน้า"],["A4h","A4 ครึ่งหน้า (A5 ซ้าย)"]].map(([k,t])=>`<button data-sp="${k}" class="${(SPAPER||"A5")===k?"on":""}">${t}</button>`).join("")}</div>
-    <h3>3 · แบบหน้า</h3><div class="ks-sg">${card("a5kb","🗒","A5 แผนที่ + ความถี่","หน้า 1 แผนที่เต็ม + doghouse + EMER · หน้าถัดไป Nav log + ความถี่",1)}${card("a5sch","📐","A5 แผนผังเส้นทาง (แทร็กย่อ)","ไม่ตามมาตราส่วน · ทิศ/ระยะทุกขา · การ์ดความถี่ · หน้า 2 Nav log")}${card("a5two","📑","A5 2 หน้า","หน้า 1 แผนที่ + ป้ายขา · หน้า 2 พิกัด/Nav log/ความถี่")}${card("a5nav","🗺","A5 แผนที่ใหญ่ + Nav log","ไม่มีตารางความถี่")}${card("vm","🗾","A4 แผนที่เต็มหน้า","ป้ายขา + ตาราง CP")}${card("blankA5","⬜","หน้าเปล่า A5","จัดเองทั้งหมด")}</div>
-    ${uk.length?`<h3>⭐ เทมเพลตของฉัน</h3><div class="ks-sg">${uk.map(k=>card("u:"+E(k),"⭐",E(k),"บันทึกไว้ในเครื่องนี้")).join("")}</div>`:""}
-    <div class="ks-sf"><button data-sc="keep">${docHasContent()?"ใช้หน้านี้ต่อ":"✕ ปิดหน้าต่างนี้"}</button></div></div>`;
+  const has=docHasContent(),f0=has?D.pages.flatMap(p=>frames(p))[0]:null,cur=f0?(f0.sch?"__sch":f0.base):null;
+  if(cur)SBASE=cur;else if(!SBASE)SBASE=typeof baseCur=="function"?baseCur():"sat";
+  if(!baseOpts().some(x=>x[0]===SBASE)&&SBASE!=="__sch")SBASE="sat";
+  if(has)SPAPER=D.half?"A4h":D.paper==="A4"?"A4":"A5";else if(!SPAPER)SPAPER="A5";
+  if(!SLAYS.some(x=>x[0]===SLAY)&&!(SLAY.startsWith("u:")&&T[SLAY.slice(2)]))SLAY="a5kb";
+  const card=(id,ic,t,d,rec)=>`<button class="ks-sc" data-sc="${E(id)}" aria-pressed="false"><i>${ic}</i><span><b>${t}</b><small>${d}</small></span>${rec?"<em>แนะนำ</em>":""}</button>`;
+  w=document.createElement("div");w.className="ks-start";w.innerHTML=`<div class="ks-sbox"><h2>🗒 สร้างหน้า Kneeboard</h2>
+    ${C.n<2?`<p class="ks-warn">⚠ ยังไม่มีเส้นทาง — ปิดหน้านี้ไปสร้างเส้นทางในแท็บวางแผนก่อน แล้วค่อยเปิด Kneeboard</p>`:`<p class="ks-hint">${E(lbl(C.W[0],0))} → ${E(lbl(C.W[C.n-1],C.n-1))} · ${C.n} จุด</p>`}
+    <div class="ks-s2"><div class="ks-sl">
+      <h3>1 · บนหน้ามีอะไรบ้าง</h3><div class="ks-sg">${SLAYS.map(([k,t,d],i)=>card(k,layThumb(k),t,d,i===0)).join("")}${uk.map(k=>card("u:"+k,"⭐",E(k),"เทมเพลตของฉัน — ใช้แผนที่และกระดาษตามที่บันทึกไว้")).join("")}</div>
+      <div class="ks-sbb"><h3>2 · ภาพในกรอบแผนที่</h3><div class="ks-bases"><button data-sb="__sch" title="ไม่ตามมาตราส่วน — เส้นต่อจุด + ทิศ/ระยะทุกขา">📐 แทร็กย่อ</button>${baseOpts().map(([k,t])=>`<button data-sb="${E(k)}">${/^pm:/.test(k)?"🎖 ":""}${E(t)}</button>`).join("")}</div></div>
+      <div class="ks-spp"><h3>3 · กระดาษ</h3><div class="ks-bases">${[["A5","A5"],["A4","A4 เต็มหน้า"],["A4h","A4 ครึ่งหน้า (ตัดเป็น A5)"]].map(([k,t])=>`<button data-sp="${k}">${t}</button>`).join("")}</div></div>
+    </div>${C.n>=2?'<div class="ks-sr"><h3>ตัวอย่างภาพในกรอบแผนที่</h3><div class="ks-spv"><div class="ks-spsch" hidden><div id="pvMap"></div></div></div></div>':""}</div>
+    <div class="ks-sum" aria-live="polite"></div>
+    <div class="ks-sf"><button data-go="close">${has?"ปิด — ใช้หน้าเดิม":"✕ ปิดหน้าต่างนี้"}</button>${f0?`<button data-go="base" hidden>เปลี่ยนแค่ภาพแผนที่ของหน้าเดิม</button>`:""}<button data-go="make" class="ks-pri">✓ ${has?"สร้างแทนหน้าเดิม":"สร้างหน้านี้"}</button></div></div>`;
   R.root.appendChild(w);
-  /* ตัวอย่างพื้นหลังแผนที่ + เส้นทาง (เปลี่ยนตามปุ่มที่กด) */
   const pvEl=w.querySelector(".ks-spv");if(pvEl){try{const m=L.map(pvEl,{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,rotate:false});
-    const pts=C.W.map(x=>[+x.lat,+x.lon]);m.fitBounds(pts,{padding:[18,18]});let bl=null;const sw=pvEl.querySelector(".ks-spsch");w._pv=k=>{const sch=k==="__sch";sw.hidden=!sch;if(sch){schRun({id:"_pv",scc:0,pdf:0,brg:0,lay:{},schEd:state.schEd||{}},null,KL=>SCH0(sw,KL));return}if(bl)m.removeLayer(bl);bl=baseLayer(k);if(bl){bl.addTo(m);bl.bringToBack&&bl.bringToBack()}pvEl.style.background="#fff"};
-    w._pv(SBASE||(typeof baseCur=="function"?baseCur():"sat"));L.polyline(pts,{color:"#d6198f",weight:3,interactive:false}).addTo(m);pts.forEach(q=>L.circleMarker(q,{radius:4,color:"#fff",weight:1.5,fillColor:"#16a34a",fillOpacity:1,interactive:false}).addTo(m))}catch(e){er(e,"startPv")}}
-  w.addEventListener("click",e=>{const sp=e.target.closest("[data-sp]");if(sp){SPAPER=sp.dataset.sp;w.querySelectorAll("[data-sp]").forEach(x=>x.classList.toggle("on",x===sp));return}
-    const sb=e.target.closest("[data-sb]");if(sb){SBASE=sb.dataset.sb;w.querySelectorAll("[data-sb]").forEach(x=>x.classList.toggle("on",x===sb));if(w._pv)w._pv(SBASE);return}
-    const b=e.target.closest("[data-sc]");if(!b){if(e.target===w)w.remove();return}const k=b.dataset.sc;
-    const setB=()=>{if(!SBASE||!D)return;D.pages.forEach(p=>frames(p).forEach(o=>setBase(o,SBASE,p)))};
-    if(k==="keep"){w.remove();if(docHasContent()&&SBASE&&D.pages.some(p=>frames(p).some(o=>SBASE==="__sch"?!o.sch:(o.sch||o.base!==SBASE)))){snap();setB();full()}return}
-    w.remove();const prev=D&&docHasContent()?JSON.stringify(D):null;mapEdEnd();
-    if(k.startsWith("u:")){const t=tpls()[k.slice(2)];if(t){applyTplQuiet(t);if(SBASE){setB();upd()}}return}
-    const bi=BUILTIN.find(x=>x.id===k);if(!bi)return;if(prev){HIST.push(prev);FUT=[]}D=bi.make();setB();if(D.paper==="A5"&&SPAPER==="A4"){const fz=FITZ;FITZ=true;resizePaper(210,297,"A4");FITZ=fz}else if(D.paper==="A5"&&SPAPER==="A4h")setHalf(true);D.wpn=rctx().n;SEL=[];CSEL=null;PG=0;full();zoomFit();save();renderTop();if(prev)toast("เปลี่ยนแบบแล้ว (↶ ย้อนกลับได้)")})}
+    const pts=C.W.map(x=>[+x.lat,+x.lon]);m.fitBounds(pts,{padding:[22,22]});let bl=null;const sw=pvEl.querySelector(".ks-spsch");w._pv=k=>{const sch=k==="__sch";sw.hidden=!sch;if(sch){schRun({id:"_pv",scc:0,pdf:0,brg:0,lay:{},schEd:state.schEd||{}},null,KL=>SCH0(sw,KL));return}if(bl)m.removeLayer(bl);bl=baseLayer(k);if(bl){bl.addTo(m);bl.bringToBack&&bl.bringToBack()}pvEl.style.background="#fff"};
+    L.polyline(pts,{color:"#d6198f",weight:3,interactive:false}).addTo(m);pts.forEach(q=>L.circleMarker(q,{radius:4,color:"#fff",weight:1.5,fillColor:"#16a34a",fillOpacity:1,interactive:false}).addTo(m));w._map=m}catch(e){er(e,"startPv")}}
+  const bn=k=>k==="__sch"?"แทร็กย่อ":(baseOpts().find(x=>x[0]===k)||["",""])[1];
+  const sync=pv=>{const ut=SLAY.startsWith("u:"),bk=SLAY==="blankA5",on=(q,v)=>w.querySelectorAll(`[data-${q}]`).forEach(x=>{const y=x.dataset[q]===v;x.classList.toggle("on",y);x.setAttribute("aria-pressed",y)});on("sc",SLAY);on("sb",SBASE);on("sp",SPAPER);
+    w.querySelector(".ks-sbb").classList.toggle("off",ut||bk);w.querySelector(".ks-spp").classList.toggle("off",ut);const sr=w.querySelector(".ks-sr");if(sr)sr.classList.toggle("off",ut||bk);
+    const pn={A5:"A5",A4:"A4 เต็มหน้า",A4h:"A4 ครึ่งหน้า"}[SPAPER];
+    w.querySelector(".ks-sum").innerHTML=ut?`จะได้: <b>เทมเพลต ${E(SLAY.slice(2))}</b>`:bk?`จะได้: <b>หน้าเปล่า</b> · กระดาษ <b>${pn}</b>`:`จะได้: <b>${SLAYS.find(x=>x[0]===SLAY)[1]}</b> · ภาพแผนที่ <b>${E(bn(SBASE))}</b> · กระดาษ <b>${pn}</b>${SLAY==="a5kb"&&SBASE==="__sch"?" <small>(การ์ดความถี่อยู่บนแผนผังหน้า 1 · หน้า 2 เป็นตารางจุด + Nav log)</small>":""}`;
+    const bb=w.querySelector('[data-go="base"]');if(bb)bb.hidden=SBASE===cur;if(pv&&w._pv)try{w._pv(SBASE)}catch(e){er(e,"startPv")}};
+  sync(true);
+  const close=()=>{if(w._map)try{w._map.remove()}catch(e){}w.remove()};
+  w.addEventListener("click",e=>{if(e.target===w){close();return}const t=e.target.closest("[data-sc],[data-sb],[data-sp],[data-go]");if(!t)return;const d=t.dataset;
+    if(d.sc){SLAY=d.sc;sync();return}if(d.sb){SBASE=d.sb;sync(true);return}if(d.sp){SPAPER=d.sp;sync();return}
+    const setB=()=>D.pages.forEach(p=>frames(p).forEach(o=>setBase(o,SBASE,p)));
+    if(d.go==="close"){close();return}if(d.go==="base"){close();snap();setB();full();save();toast("เปลี่ยนภาพแผนที่แล้ว (↶ ย้อนกลับได้)");return}
+    close();const prev=docHasContent()?JSON.stringify(D):null;mapEdEnd();
+    if(SLAY.startsWith("u:")){const u=tpls()[SLAY.slice(2)];if(u)applyTplQuiet(u);return}
+    /* แทร็กย่อ + ความถี่: การ์ดความถี่อยู่บนแผนผังเลย จึงใช้แบบที่จัดไว้สำหรับแทร็กย่อ */
+    const bi=BUILTIN.find(x=>x.id===(SLAY==="a5kb"&&SBASE==="__sch"?"a5sch":SLAY));if(!bi)return;if(prev){HIST.push(prev);FUT=[]}D=bi.make();setB();
+    const fz=FITZ;FITZ=true;try{if(SPAPER==="A4h"){if(D.paper!=="A5")resizePaper(148,210,"A5");setHalf(true)}else if(SPAPER!==D.paper)SPAPER==="A4"?resizePaper(210,297,"A4"):resizePaper(148,210,"A5")}finally{FITZ=fz}
+    D.wpn=rctx().n;SEL=[];CSEL=null;PG=0;full();zoomFit();save();renderTop();if(prev)toast("สร้างหน้าใหม่แล้ว (↶ ย้อนกลับได้)")})}
 /* เปลี่ยนพื้นหลังกรอบแผนที่ · "__sch" = แผนผังเส้นทาง (แทร็กย่อ) ซ่อนป้ายที่ผูกกับแผนที่จริง */
 function setBase(o,v,pg){const pins=(pg?pg.objs:[]).filter(x=>MAPGEN.includes(x.gen)&&((x.pin&&x.pin.f)||x.fr)===o.id&&x.gen!=="north");
   if(v==="__sch"){if(!o.sch){o.sch=1;if(o.schEd==null)o.schEd=cl(state.schEd||{});if(o.scc==null)o.scc=kbLay().schCards?1:0;if(o.pdf==null)o.pdf=kbLay().pdf?1:0;pins.forEach(x=>{if(!x.hide){x.hide=1;x.schHid=1}})}}
