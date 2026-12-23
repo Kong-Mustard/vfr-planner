@@ -137,6 +137,10 @@ body.pvprev .pv-page::after{content:"ขอบล่างหน้า A5";posit
 .pv-bar{position:fixed;top:0;left:0;right:0;z-index:3001;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.3);font:15px var(--f-body)}
 .pv-bar{flex-wrap:wrap}.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1500px;width:100%;margin:0 auto}.data-grid .dwide{grid-column:1/-1}
 @media (max-width:900px){.data-grid{grid-template-columns:minmax(0,1fr)}}
+#dataNav{max-width:1500px;margin:0 auto 10px}#tab-data [data-dsec][hidden]{display:none!important}
+#tab-data .ds-key{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
+.ds-more{margin-top:12px}.ds-more>summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px;padding:8px 0;width:fit-content}
+.ds-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.ds-row>div:first-child{flex:1 1 280px;min-width:0}
 #tab-data .hint,#tab-data .dhelp{color:var(--ink);opacity:.86;font-size:14.5px;line-height:1.55}
 .dhelp{margin:8px 0 0;padding-left:20px}.dhelp li{margin:3px 0}.dhelp b{opacity:1}
 .backup-box{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
@@ -2600,64 +2604,80 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
  </div>
 </section>
 <section id="tab-data" class="tabpanel" hidden>
+ <div class="wx-subnav" id="dataNav" role="tablist" aria-label="เลือกข้อมูล">
+  <button type="button" role="tab" data-ds="base">📥 ไฟล์ BASE</button>
+  <button type="button" role="tab" data-ds="ppc">📊 PPC</button>
+  <button type="button" role="tab" data-ds="tm">🚨 NORMAL / EMER</button>
+  <button type="button" role="tab" data-ds="eaip">📡 eAIP</button>
+  <button type="button" role="tab" data-ds="plan">✈ ไฟล์แผน</button>
+  <button type="button" role="tab" data-ds="bk">💾 สำรองข้อมูล</button>
+  <button type="button" role="tab" data-ds="help">📖 วิธีใช้</button>
+ </div>
  <div class="data-grid">
-  <div class="card section dbox"><div class="sechead"><h2 class="hd hd-green">1. ข้อมูล eAIP</h2><input id="importEaip" type="file" accept=".json,application/json" hidden></div>
+  <div class="card section dbox dwide" data-dsec="eaip"><div class="sechead"><h2 class="hd hd-green">ข้อมูล eAIP</h2><input id="importEaip" type="file" accept=".json,application/json" hidden></div>
    <p id="eaipStatus" class="hint"></p>
-   <ul class="dhelp"><li><b>ใช้กับ:</b> ความถี่ สนามบิน navaid airway พื้นที่ P/R/D และ CTR ในแท็บ 1, Kneeboard และ Flight Plan</li>
+   <p class="ds-key">อัปเดตเองอัตโนมัติ ไม่ต้องกดอะไร · ใช้ประกอบกับ AIP ฉบับปัจจุบันเสมอ</p>
+   <details class="ds-more"><summary>รายละเอียดเพิ่มเติม</summary><ul class="dhelp"><li><b>ใช้กับ:</b> ความถี่ สนามบิน navaid airway พื้นที่ P/R/D และ CTR ในแท็บ 1, Kneeboard และ Flight Plan</li>
     <li><b>อัปเดต:</b> ระบบดึงจาก AIP Thailand ให้อัตโนมัติทุก 5 วัน — เปิดแอปตอนต่อเน็ตก็ได้ชุดล่าสุดเอง ไม่ต้องกดอะไร</li>
-    <li><b>ตรวจ:</b> ดูวันที่ฉบับด้านบน ถ้าเก่าเกิน 28 วันแอปจะขึ้นเตือน — ตรวจกับ AIP ฉบับปัจจุบันเสมอ</li></ul></div>
-  <div class="card section dbox"><div class="sechead"><h2 class="hd hd-red">2. ข้อมูล TM (EMER / NORMAL)</h2>
+    <li><b>ตรวจ:</b> ดูวันที่ฉบับด้านบน ถ้าเก่าเกิน 28 วันแอปจะขึ้นเตือน — ตรวจกับ AIP ฉบับปัจจุบันเสมอ</li></ul></details></div>
+  <div class="card section dbox dwide" data-dsec="tm"><div class="sechead"><h2 class="hd hd-red">NORMAL / EMER (ข้อมูลจาก TM)</h2>
+   </div>
+   <div class="ds-row"><div><b>EMER / NORMAL Proc.</b><p id="dataTm" class="hint"></p></div>
     <div class="btns"><button class="primary" type="button" onclick="document.getElementById('epImport').click()">Import emergency_data.json</button><button id="epClear">ลบข้อมูล TM</button><input id="epImport" type="file" accept=".json,application/json" hidden></div></div>
-   <p id="dataTm" class="hint"></p>
-   <div class="btns" style="margin:6px 0"><button class="primary" type="button" onclick="document.getElementById('clImport').click()">Import checklist_data.json</button><button id="clClear" type="button">ลบ Checklist</button><input id="clImport" type="file" accept=".json,application/json" hidden></div>
-   <p id="dataCl" class="hint"></p>
-   <ul class="dhelp"><li><b>ใช้กับ:</b> แท็บ 5 NORMAL, แท็บ 6 EMER และแท็บ 10 ข้อสอบ</li>
+   <div class="ds-row"><div><b>Checklist</b><p id="dataCl" class="hint"></p></div>
+    <div class="btns"><button class="primary" type="button" onclick="document.getElementById('clImport').click()">Import checklist_data.json</button><button id="clClear" type="button">ลบ Checklist</button><input id="clImport" type="file" accept=".json,application/json" hidden></div></div>
+   <p class="ds-key">⚠ ข้อมูลจากคู่มือ (export controlled) — เก็บในเครื่องนี้เท่านั้น ห้ามส่งไฟล์ต่อในช่องทางสาธารณะ</p>
+   <details class="ds-more"><summary>รายละเอียดเพิ่มเติม</summary><ul class="dhelp"><li><b>ใช้กับ:</b> แท็บ 5 NORMAL, แท็บ 6 EMER และแท็บ 10 ข้อสอบ</li>
     <li><b>ไฟล์:</b> emergency_data.json / checklist_data.json ของ UH-60M Black Hawk — Import ครั้งเดียวต่อเครื่อง · ทำใหม่เมื่อ TM ฉบับแก้ไข</li>
-    <li><b>ความปลอดภัย:</b> ข้อมูลจากคู่มือ (export controlled) เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต — ห้ามส่งไฟล์ต่อในช่องทางสาธารณะ</li></ul></div>
-  <div class="card section dbox dwide">
-   <div class="sechead"><h2 class="hd hd-indigo">3. ข้อมูลของหน่วย — ไฟล์ BASE (Excel)</h2>
+    <li><b>ความปลอดภัย:</b> ข้อมูลจากคู่มือ (export controlled) เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต — ห้ามส่งไฟล์ต่อในช่องทางสาธารณะ</li></ul></details></div>
+  <div class="card section dbox dwide" data-dsec="base">
+   <div class="sechead"><h2 class="hd hd-indigo">ข้อมูลของหน่วย — ไฟล์ BASE (Excel)</h2>
     <div class="btns"><button type="button" id="cpTplDl">⬇️ ไฟล์ตัวอย่าง</button><button class="primary imp-all" type="button" data-impall>📥 นำเข้าไฟล์ BASE</button><input id="dbImport" type="file" accept=".xlsx,.json,.csv,.txt,application/json,text/csv" hidden></div></div>
-   <ol class="dhelp"><li><b>ไฟล์เดียว กดนำเข้าครั้งเดียว</b> — ได้ครบ: Waypoint · วิทยุ FM/VHF/UHF · NAV · เส้นทาง · สนามที่เพิ่มเอง · จุดรายงาน · จุดของฉัน · ผู้ติดต่อ (ปุ่มเดียวกับแท็บ 8)</li>
-    <li>ข้อมูลชุดเดียว — นำเข้าไฟล์ใหม่จะ <b>แทนที่</b> Waypoint / วิทยุ / NAV / เส้นทางเดิมทั้งหมด (ย้อนกลับได้จากปุ่ม ↩ ในรายงาน) · สนาม จุดรายงาน จุดของฉัน ผู้ติดต่อ: ชื่อเดิมแทนที่ ชื่อใหม่เพิ่มเข้า</li>
-    <li>นำเข้าซ้ำได้ — ข้อมูลชื่อเดียวกันจะถูกแทนที่ ไม่ซ้ำ · หลังนำเข้าจะมีรายงานว่าเข้าอะไรไปบ้าง</li>
-    <li>ห้ามเปลี่ยนชื่อชีต / ชื่อหัวคอลัมน์ · LAT/LONG เป็นทศนิยม (14.950535) · MGRS และ MORSE เว้นว่างได้ แอปคำนวณให้</li></ol>
+   <p class="ds-key">ไฟล์เดียวได้ครบ Waypoint · วิทยุ · NAV · เส้นทาง · สนาม · ผู้ติดต่อ · ⚠ นำเข้าใหม่จะ<b>แทนที่</b> Waypoint / วิทยุ / NAV / เส้นทางเดิม (ย้อนกลับได้)</p>
    <div id="sopInfo" class="sop-info"></div>
    <div id="sopDiff"></div>
+   <details class="ds-more"><summary>รายละเอียดเพิ่มเติม</summary><ol class="dhelp"><li><b>ไฟล์เดียว กดนำเข้าครั้งเดียว</b> — ได้ครบ: Waypoint · วิทยุ FM/VHF/UHF · NAV · เส้นทาง · สนามที่เพิ่มเอง · จุดรายงาน · จุดของฉัน · ผู้ติดต่อ (ปุ่มเดียวกับแท็บ 8)</li>
+    <li>ข้อมูลชุดเดียว — นำเข้าไฟล์ใหม่จะ <b>แทนที่</b> Waypoint / วิทยุ / NAV / เส้นทางเดิมทั้งหมด (ย้อนกลับได้จากปุ่ม ↩ ในรายงาน) · สนาม จุดรายงาน จุดของฉัน ผู้ติดต่อ: ชื่อเดิมแทนที่ ชื่อใหม่เพิ่มเข้า</li>
+    <li>นำเข้าซ้ำได้ — ข้อมูลชื่อเดียวกันจะถูกแทนที่ ไม่ซ้ำ · หลังนำเข้าจะมีรายงานว่าเข้าอะไรไปบ้าง</li>
+    <li>ห้ามเปลี่ยนชื่อชีต / ชื่อหัวคอลัมน์ · LAT/LONG เป็นทศนิยม (14.950535) · MGRS และ MORSE เว้นว่างได้ แอปคำนวณให้</li></ol></details>
   </div>
 
-  <div class="card section dbox dwide" id="ppcData"><div class="sechead"><h2 class="hd hd-indigo">4. UH-60 PPC (ไฟล์ .json)</h2>
+  <div class="card section dbox dwide" id="ppcData" data-dsec="ppc"><div class="sechead"><h2 class="hd hd-indigo">UH-60 PPC</h2>
     <div class="btns"><button type="button" id="ppcTplDl">⬇️ ไฟล์ตัวอย่าง</button><button type="button" id="ppcOut">Export PPC</button><button type="button" id="ppcImpBtn" class="primary">📥 นำเข้า PPC (.json)</button><button type="button" id="ppcOpenBtn">📊 เปิด PPC</button><input id="ppcImport" type="file" accept=".json,application/json" hidden></div></div>
    <p id="dataPpc" class="hint"></p>
-   <ul class="dhelp"><li><b>ใช้กับ:</b> ฟอร์ม PPC และการ์ด PDF — เปิดได้จากแท็บ 1 › Tools › PPC</li>
+   <p class="ds-key">⚠ นำเข้าใหม่จะ<b>แทนที่ PPC เดิมทั้งชุด</b> (ย้อนกลับได้) · แอปไม่ได้คำนวณ performance ให้ — ตรวจกับ IPAC / TM ก่อนใช้บิน</p>
+   <details class="ds-more"><summary>รายละเอียดเพิ่มเติม</summary><ul class="dhelp"><li><b>ใช้กับ:</b> ฟอร์ม PPC และการ์ด PDF — เปิดได้จากแท็บ 1 › Tools › PPC</li>
     <li><b>นำเข้า:</b> ค่าในไฟล์จะ <b>แทนที่ PPC เดิมทั้งชุด</b> (ย้อนกลับได้จากปุ่มในรายงาน) · ช่องที่ไม่มีในไฟล์จะว่าง ไม่เอาค่าเก่ามาปน</li>
     <li><b>ไฟล์ตัวอย่าง:</b> มีครบทุกช่อง พร้อมคำอธิบายแต่ละช่องใน _help · แอปแสดงค่าตามไฟล์ ไม่ได้คำนวณ performance ให้ — ตรวจกับ IPAC / TM ก่อนใช้บิน</li>
-    <li><b>ความปลอดภัย:</b> เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต</li></ul></div>
-  <div class="card section dbox"><div class="sechead"><h2 class="hd hd-orange">5. ไฟล์แผนการบิน</h2>
+    <li><b>ความปลอดภัย:</b> เก็บในเครื่องนี้เท่านั้น ไม่ขึ้นอินเทอร์เน็ต</li></ul></details></div>
+  <div class="card section dbox dwide" data-dsec="plan"><div class="sechead"><h2 class="hd hd-orange">ไฟล์แผนการบิน</h2>
     <div class="btns"><button id="exportJson">Export แผนปัจจุบัน</button><button type="button" onclick="document.getElementById('importJson').click()">Import ไฟล์แผน</button><input id="importJson" type="file" accept=".json,application/json" hidden></div></div>
-   <ul class="dhelp"><li><b>Export:</b> บันทึกแผนที่เปิดอยู่เป็นไฟล์ .json หนึ่งไฟล์ (เส้นทาง ลม น้ำมัน Flight Plan ครบ)</li>
+   <p class="ds-key">บันทึกแผนที่เปิดอยู่เป็นไฟล์ หรือเปิดไฟล์แผนจากเครื่องอื่น · ⚠ Import จะแทนที่แผนที่เปิดอยู่</p>
+   <details class="ds-more"><summary>รายละเอียดเพิ่มเติม</summary><ul class="dhelp"><li><b>Export:</b> บันทึกแผนที่เปิดอยู่เป็นไฟล์ .json หนึ่งไฟล์ (เส้นทาง ลม น้ำมัน Flight Plan ครบ)</li>
     <li><b>Import:</b> เปิดไฟล์แผนจากเพื่อนหรือจากอีกเครื่อง — แผนที่เปิดอยู่จะถูกแทนที่</li>
-    <li>ไฟล์นี้เอาไปเปิดในเครื่องอื่นได้</li></ul></div>
-  <div class="card section dbox"><div class="sechead"><h2 class="hd hd-indigo">6. สำรอง / กู้คืนข้อมูลทั้งหมด</h2></div>
-   <ul class="dhelp"><li><b>สำรอง:</b> รวมแผนทั้งหมด waypoint/preset หน่วย ข้อมูล TM สนามที่กรอกเอง เป็นไฟล์เดียว — ควรทำทุกครั้งหลัง Import ข้อมูลใหม่</li>
-    <li><b>กู้คืน:</b> ใช้ย้ายไปเครื่องใหม่ หรือเมื่อข้อมูลหาย (ล้างเบราว์เซอร์ / Safari ลบข้อมูลเว็บที่ไม่ได้เปิด 7 วัน)</li>
-    <li>เก็บไฟล์สำรองไว้ที่ปลอดภัย เพราะมีข้อมูลหน่วยอยู่ด้วย</li></ul>
+    <li>ไฟล์นี้เอาไปเปิดในเครื่องอื่นได้</li></ul></details></div>
+  <div class="card section dbox dwide" data-dsec="bk"><div class="sechead"><h2 class="hd hd-indigo">สำรอง / กู้คืนข้อมูลทั้งหมด</h2></div>
+   
    <div class="backup-box">
   <div><b>⚠ ข้อมูลที่บันทึกอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น</b> — แผน, waypoint หน่วย, ข้อมูล EMER Proc., สนาม/procedure ที่กรอกเอง ไม่ซิงก์ข้ามเครื่อง และอาจหายถ้าล้างข้อมูลเบราว์เซอร์ ควรสำรองเป็นประจำ
     <span id="bkInfo" class="bk-info"></span></div>
   <div class="btns"><button id="bkSave" class="primary">สำรองข้อมูลทั้งหมด</button><button type="button" onclick="document.getElementById('bkLoad').click()">กู้คืนจากไฟล์สำรอง</button><input id="bkLoad" type="file" accept=".json,application/json" hidden></div>
-</div></div>
-  <div class="card section dbox dwide" id="userGuide"><div class="sechead"><h2 class="hd hd-teal">6. คู่มือการใช้งานฉบับย่อ</h2></div>
+</div>
+   <details class="ds-more"><summary>รายละเอียดเพิ่มเติม</summary><ul class="dhelp"><li><b>สำรอง:</b> รวมแผนทั้งหมด waypoint/preset หน่วย ข้อมูล TM สนามที่กรอกเอง เป็นไฟล์เดียว — ควรทำทุกครั้งหลัง Import ข้อมูลใหม่</li>
+    <li><b>กู้คืน:</b> ใช้ย้ายไปเครื่องใหม่ หรือเมื่อข้อมูลหาย (ล้างเบราว์เซอร์ / Safari ลบข้อมูลเว็บที่ไม่ได้เปิด 7 วัน)</li>
+    <li>เก็บไฟล์สำรองไว้ที่ปลอดภัย เพราะมีข้อมูลหน่วยอยู่ด้วย</li></ul></details></div>
+  <div class="card section dbox dwide" id="userGuide" data-dsec="help"><div class="sechead"><h2 class="hd hd-teal">คู่มือการใช้งานฉบับย่อ</h2></div>
    <div class="ug-grid">
     <div class="ug"><b>1 วางแผน</b><p>พิมพ์ต้นทาง/ปลายทาง (ICAO · ชื่อจุด · MGRS · lat,lon) → <b>สร้างเส้นทาง</b> · แตะแผนที่เพื่อเพิ่ม/แทรกจุด · ลากหมุดเพื่อย้าย · แตะหมุดเพื่อลบ · ปุ่ม V/I สลับ VFR/IFR · สร้าง Flight Plan PDF และ Kneeboard ได้จากแผงแผนการบิน</p></div>
     <div class="ug"><b>2 NAVLOG</b><p>กรอกช่องเทา (ALT, ลม, IAS, Temp) ช่องฟ้าคำนวณเอง · <b>MH</b> = heading ที่ต้องถือ · คำอธิบายทุกคอลัมน์อยู่ใต้ตาราง</p></div>
     <div class="ug"><b>3 อากาศ</b><p>สรุป METAR/QNH ต้นทาง-ปลายทาง · แผนที่ลมพยากรณ์ + เรดาร์ฝน RainViewer (กด ▶ ดูย้อนหลัง) · ใส่ลมลง NAVLOG ได้ในปุ่มเดียว</p></div>
     <div class="ug"><b>4 NOTAM</b><p>ดึงอัตโนมัติจาก FAA (ระหว่างประเทศ) · <b>บินในประเทศต้องวางจาก AEROTHAI เอง</b> · แดชบอร์ดบอกจำนวนที่เกี่ยวข้อง · แผนที่เลือกหมวดได้</p></div>
-    <div class="ug"><b>5–6 NORMAL / EMER</b><p>ข้อมูลจาก TM ที่ Import (ข้อ 2) · ติ๊กทีละข้อ ข้อถัดไปจะเด่นขึ้น · WARNING/CAUTION/NOTE แตะเพื่อยุบ · ▶ โหมดทีละขั้น · ใช้ CL จริงเสมอ</p></div>
+    <div class="ug"><b>5–6 NORMAL / EMER</b><p>ข้อมูลจาก TM ที่ Import (แท็บ 9 › NORMAL / EMER) · ติ๊กทีละข้อ ข้อถัดไปจะเด่นขึ้น · WARNING/CAUTION/NOTE แตะเพื่อยุบ · ▶ โหมดทีละขั้น · ใช้ CL จริงเสมอ</p></div>
     <div class="ug"><b>7 แปลงหน่วย</b><p>เลือกหมวด → ใส่ค่า → ดูทุกหน่วยพร้อมกัน · ปุ่มลัด QNH / น้ำมัน</p></div>
-    <div class="ug"><b>8 Preset</b><p>Preset FM/VHF/UHF/VOR/ADF และ Waypoint ของหน่วย · เลข Preset แสดงบนแผนที่แทนเลขลำดับ · นำเข้าจาก Excel (ข้อ 3)</p></div>
+    <div class="ug"><b>8 Preset</b><p>Preset FM/VHF/UHF/VOR/ADF และ Waypoint ของหน่วย · เลข Preset แสดงบนแผนที่แทนเลขลำดับ · นำเข้าจาก Excel (แท็บ 9 › ไฟล์ BASE)</p></div>
     <div class="ug"><b>10 ข้อสอบ</b><p>เลือกระดับ ปกติ/ซับซ้อน · เฉลยละเอียดพร้อมอ้างอิง TM · ทบทวนข้อที่เคยผิดได้</p></div>
     <div class="ug"><b>💡 GPS / เต็มจอ</b><p>ปุ่ม 📍 GPS บนแผนที่: ตามตำแหน่ง เทียบ TC กับทิศบินจริง บอก XTE/ETE/ETA (L+Z) · แตะ 2 นิ้วพร้อมกัน = วัดระยะ · Ctrl+Z ย้อนกลับ</p></div>
-    <div class="ug"><b>🔒 ความปลอดภัย</b><p>ข้อมูลอยู่ในเครื่องนี้เท่านั้น · สำรองทุกครั้งหลัง Import (ข้อ 6) · บน iPad เพิ่มไปหน้าจอโฮมเพื่อไม่ให้ Safari ลบข้อมูล</p></div>
+    <div class="ug"><b>🔒 ความปลอดภัย</b><p>ข้อมูลอยู่ในเครื่องนี้เท่านั้น · สำรองทุกครั้งหลัง Import (แท็บ 9 › สำรองข้อมูล) · บน iPad เพิ่มไปหน้าจอโฮมเพื่อไม่ให้ Safari ลบข้อมูล</p></div>
    </div></div>
  </div>
 </section>
@@ -3933,6 +3953,11 @@ function wxSecSet(k){if(!/^(sum|metar|route|px|moon|all)$/.test(k))k="sum";try{l
   setTimeout(()=>{try{if(k==="px"||k==="all")pxSafeRender()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}window.dispatchEvent(new Event("resize"))},30)}
 document.querySelector("#tab-wx .wx-subnav").addEventListener("click",e=>{const b=e.target.closest("[data-wxs]");if(b)wxSecSet(b.dataset.wxs)});
 safeInit(()=>{wxSecSet((()=>{try{return localStorage.getItem("vfr_wxsec")||"sum"}catch(e){return"sum"}})());},"wxSecSet");
+/* แท็บ 9: เลือกทีละเรื่องแบบแท็บ 3 · จำหัวข้อล่าสุด */
+function dataSecSet(k){const S=[...document.querySelectorAll("#tab-data [data-dsec]")];if(!S.some(c=>c.dataset.dsec===k))k="base";try{localStorage.setItem("vfr_datasec",k)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
+  S.forEach(c=>c.hidden=c.dataset.dsec!==k);document.querySelectorAll("#dataNav [data-ds]").forEach(b=>{const on=b.dataset.ds===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)})}
+$("#dataNav").addEventListener("click",e=>{const b=e.target.closest("[data-ds]");if(!b)return;dataSecSet(b.dataset.ds);b.scrollIntoView({block:"nearest",inline:"nearest"})});
+safeInit(()=>{dataSecSet((()=>{try{return localStorage.getItem("vfr_datasec")||"base"}catch(e){return"base"}})());},"dataSecSet");
 $("#wxWind").addEventListener("change",wxDrawWind);$("#wxRadar").addEventListener("change",wxLoadRadar);
 /* ---------- แผงอากาศบนแผนที่หลัก + เปิด/ปิด ลม / ฝน (จำค่าไว้ vfr_wxov) ---------- */
 const WXO=(()=>{try{const o=JSON.parse(localStorage.getItem("vfr_wxov")||"null");if(o)return{w:!!o.w,r:!!o.r,hide:!!o.hide,min:!!o.min,force:false}}catch(e){typeof vfrErr=="function"&&vfrErr(e)}return{w:false,r:false,hide:false,min:false,force:false}})();
@@ -7221,7 +7246,7 @@ function ppcSvg(o,T){const E=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&l
 async function ppcPrevDraw(){const box=$("#ppcPrev");try{box.innerHTML=ppcSvg(ppcLoad(),await ppcTpl())}catch(e){box.innerHTML='<p class="hint" style="padding:10px">โหลดแม่แบบไม่ได้ (ครั้งแรกต้องต่อเน็ต)</p>'}}
 async function ppcPreview(){const box=$("#ppcPrev"),btn=$("#ppcPrevBtn");box.hidden=!box.hidden;btn.textContent=box.hidden?"👁 ดูการ์ด":"✕ ปิดการ์ด";
   try{localStorage.setItem("vfr_ppc_prev",box.hidden?"0":"1")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}if(!box.hidden){await ppcPrevDraw();box.scrollIntoView({block:"start",behavior:"smooth"})}}
-/* ---------- PPC JSON: นำเข้า / ส่งออก (แท็บ 9 ข้อ 4) — เก็บในเครื่องเท่านั้น ----------
+/* ---------- PPC JSON: นำเข้า / ส่งออก (แท็บ 9 › PPC) — เก็บในเครื่องเท่านั้น ----------
    โครงไฟล์: {type:"ppc",v:1,ppc:{meta:{},cfg:{},ph:{dep|crs|arr1|arr2:{in:{},out:{}}}}} · คีย์ขึ้นต้น "_" = คำอธิบาย แอปข้ามให้ */
 const PPC_META={acft:"Aircraft",tail:"Tail / S/N",date:"Date",route:"Route File",ver:"IPAC Version"};
 const PPC_XIN={hige:"Hover Height (IGE) ft",lapse:"Temperature Lapse Rate",fff:"Fuel Flow Factor",ffi:"Fuel Flow Increase (pph)",tqrf:"Torque Required Factor",tqri:"Torque Required Increase (%Q)",tqaf:"Torque Available Factor",tqad:"Torque Available Decrease (%Q)"};
@@ -7232,7 +7257,7 @@ function ppcKeys(ph,sect){const K={};
     Object.entries(PPC_XIN).forEach(([k,l])=>{if(ph==="crs"?k!=="hige":!["lapse","fff","ffi"].includes(k))K[k]=[l,k==="lapse"?0:1]})}
   else{PPC_OUT[ph.startsWith("arr")?"arr":ph].forEach(([l,d,s,u])=>{const all=[...d,...s];all.forEach((k,i)=>K[k]=[l+(d.length&&s.length?(i<d.length?" · Dual":" · Single"):"")+(all.length>1?` [ช่อง ${i+1}]`:"")+(u?` (${u})`:""),0])});if(ph==="dep")K.rmk=["Remarks",0]}
   return K}
-function ppcTemplate(o){const src=o||null,out={type:"ppc",v:1,app:"VFR Planner",_help:{วิธีใช้:"กรอกค่าในส่วน ppc แล้วนำเข้าที่แท็บ 9 ข้อ 4 · ช่องไหนไม่มีค่าให้เว้น \"\" · ห้ามเปลี่ยนชื่อช่อง",
+function ppcTemplate(o){const src=o||null,out={type:"ppc",v:1,app:"VFR Planner",_help:{วิธีใช้:"กรอกค่าในส่วน ppc แล้วนำเข้าที่แท็บ 9 › PPC · ช่องไหนไม่มีค่าให้เว้น \"\" · ห้ามเปลี่ยนชื่อช่อง",
     ph:"dep = Departure · crs = Cruise · arr1 = Arrival · arr2 = Arrival 2 · in = อินพุต · out = ผลจาก IPAC",ค่าว่าง:"อินพุตของ crs / arr1 / arr2 ที่เว้นว่าง แอปจะใช้ค่าเดียวกับ dep",meta:PPC_META,cfg:{},in:{},out:{}},ppc:{meta:{},cfg:{},ph:{}}};
   Object.keys(PPC_META).forEach(k=>out.ppc.meta[k]=src?src.meta[k]??"":"");
   PPC_CFG.forEach(([k,l,list,d])=>{out._help.cfg[k]=`${l}: ${(PPC_OPT[list]||[]).join(" / ")} (ค่าปกติ ${d})`;out.ppc.cfg[k]=src?src.cfg[k]??"":""});
@@ -7241,7 +7266,7 @@ function ppcTemplate(o){const src=o||null,out={type:"ppc",v:1,app:"VFR Planner",
 /* อ่านไฟล์ → {o, n, skip[], bad[]} หรือ throw ข้อความไทย */
 function ppcParse(txt){let j;try{j=JSON.parse(String(txt).replace(/^\uFEFF/,""))}catch(e){throw Error("ไฟล์ .json เสียหรือรูปแบบไม่ถูก ("+e.message+")")}
   const isO=x=>x&&typeof x==="object"&&!Array.isArray(x),U=x=>{if(typeof x==="string"){try{return JSON.parse(x)}catch(e){return null}}return x};
-  if(isO(j)&&isO(j.data)&&j.backup&&j.data.vfr_ppc==null)throw Error("เป็นไฟล์สำรองทั้งหมด ไม่มีข้อมูล PPC — ใช้ปุ่มกู้คืนข้อ 6");
+  if(isO(j)&&isO(j.data)&&j.backup&&j.data.vfr_ppc==null)throw Error("เป็นไฟล์สำรองทั้งหมด ไม่มีข้อมูล PPC — ใช้ปุ่มกู้คืนที่แท็บ 9 › สำรองข้อมูล");
   let r=null;for(const c of [j&&j.ppc,j&&j.vfr_ppc,j&&j.data&&j.data.vfr_ppc,j&&j.data,j]){const x=U(c);if(isO(x)&&["ph","dep","crs","arr1","meta","cfg"].some(k=>isO(x[k]))){r=x;break}}
   if(!r)throw Error("ไม่ใช่ไฟล์ PPC ของแอปนี้"+(isO(j)?` — ช่องบนสุดในไฟล์: ${Object.keys(j).slice(0,8).join(", ")||"ว่าง"}`:""));
   const o={meta:{},cfg:{},ph:{}},skip=[],bad=[];let n=0;
