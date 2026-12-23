@@ -8594,7 +8594,9 @@ function kbApList(KL,pv){const box=pv.querySelector("#kcAps");if(!box)return;con
 /* ---------- แถบเมนูแบบ FalconView (Ribbon) — แท็บ 1 บนคอม ----------
    ปุ่มทุกปุ่มเรียกปุ่ม/ฟังก์ชันเดิมของแอป (ไม่มีระบบใหม่ซ้อน) · ปุ่มลอยบนแผนที่ถูกซ่อนเมื่อเปิดแถบเมนู แต่กลับมาตอนเต็มจอ/โหมดบิน
    ค่าที่จำ: vfr_rib = {on, tab, min} */
-const RIB=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("vfr_rib")||"{}")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}const r={tab:"route",min:false,...o,on:true};
+/* ต้องประกาศก่อน RIB: แถบ Overlays อ่าน DC.on ตอนวาดครั้งแรก */
+const DC={on:(()=>{try{return localStorage.getItem("vfr_declutter")!=="0"}catch(e){return true}})()};
+const RIB=(()=>{let o={};try{o=JSON.parse(localStorage.getItem("vfr_rib")||"{}")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}const r={tab:"route",...o,on:true,min:true}; /* เปิดเว็บ/รีเฟรช = แถบยุบเสมอ (เห็นแผนที่เต็ม) · จำแค่แท็บล่าสุด */
   /* มือถือ (จอแคบกว่า 740px): เปิดแอปมาแบบแถบเมนูยุบไว้ทุกครั้ง ให้แผนที่ได้พื้นที่เต็ม — แตะแท็บเพื่อกางเมนู */
   if(matchMedia("(max-width:739px)").matches)r.min=true;return r})();
 function ribSave(){try{localStorage.setItem("vfr_rib",JSON.stringify(RIB))}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
@@ -8911,7 +8913,6 @@ const UNDO_Q=[];
 /* ---------- ลดความรกของป้ายชื่อ ----------
    (1) ตามซูม: ป้ายแต่ละชนิดโผล่เมื่อซูมถึงระดับที่กำหนด  (2) ป้ายทับกัน: เก็บป้ายที่สำคัญกว่า ซ่อนป้ายที่ทับ (จุดยังอยู่ ชี้/แตะดูชื่อได้)
    ลำดับความสำคัญ: เส้นทาง > สนามหลัก > สนามที่เพิ่มเอง > NAVAID > จุด VFR > จุดของฉัน > สนามย่อย · ปิดได้ที่ Overlays › ป้ายชื่อ */
-const DC={on:(()=>{try{return localStorage.getItem("vfr_declutter")!=="0"}catch(e){return true}})()};
 const DC_RULES=[[".apmk:not(.ap-minor):not(.ap-cu) .ap-n",80,6],[".apmk.ap-cu .ap-n",78,7],[".navmk>span",60,8],[".vfrpt>span",50,9],[".lmk>span",40,9],[".apmk.ap-minor .ap-n",30,10]];
 function dcSet(on){DC.on=!!on;try{localStorage.setItem("vfr_declutter",DC.on?"1":"0")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}dcRun();try{ribSync()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}toast(DC.on?"ลดป้ายทับกัน: เปิด":"ลดป้ายทับกัน: ปิด — แสดงป้ายทุกอัน")}
 function dcRun(){const box=map.getContainer();box.querySelectorAll(".dc-hid").forEach(e=>e.classList.remove("dc-hid"));
