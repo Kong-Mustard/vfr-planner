@@ -9106,7 +9106,7 @@ body.ks-on{overflow:hidden}
 .ks-grid b.on{background:#2563eb;border-color:#60a5fa}
 /* พื้นที่ทำงาน */
 .ks-main{flex:1 1 auto;display:flex;min-height:0}
-.ks-ws{flex:1 1 auto;position:relative;overflow:auto;background:#3b4454;touch-action:none}
+.ks-ws{flex:1 1 auto;position:relative;z-index:0;isolation:isolate;overflow:auto;background:#3b4454;touch-action:none}
 .ks-stage{position:relative;margin:24px auto}
 .ks-page{position:absolute;left:0;top:0;background:#fff;transform-origin:0 0;box-shadow:0 4px 24px rgba(0,0,0,.45);overflow:hidden;color:#111;font-family:var(--ks-ff,"Inter","Noto Sans Thai",sans-serif)}
 .ks-page.ks-cap{box-shadow:none}#ks .ks-page.ks-cap.half::after{display:none}
@@ -9134,6 +9134,7 @@ body.ks-on{overflow:hidden}
 .ks-mapw{position:absolute;inset:0;overflow:hidden;background:#fff;isolation:isolate;z-index:0}
 .ks-mapw .leaflet-container{width:100%;height:100%;background:#fff;font:inherit}
 .ks-mapw .leaflet-control-container{display:none}
+.ks-mapw .leaflet-tile{mix-blend-mode:normal!important}
 .ks-o.mapedit{outline:3px solid #22c55e;outline-offset:0;z-index:99970!important}
 .ks-o.mapedit .ks-mapw{cursor:grab}
 .ks-o:not(.mapedit) .ks-mapw{pointer-events:none}
@@ -9170,7 +9171,12 @@ body.ks-on{overflow:hidden}
 #ks .ks-row label,#ks .ks-xywh label{margin:0;font-size:12.5px;color:#e8edf5;font-weight:400;text-transform:none;letter-spacing:0}
 #ks .ks-row label{display:inline-flex;flex-direction:row;align-items:center;gap:5px;width:auto}
 #ks .ks-row label small{color:#94a3b8}
-#ks input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#3b82f6;flex:none}
+#ks input[type=checkbox]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:18px;height:18px;min-width:18px;min-height:0;padding:0;margin:0;flex:none;border:1.5px solid #64748b;border-radius:5px;background:#0f1522 center/14px no-repeat;cursor:pointer}
+#ks input[type=checkbox]:checked{background-color:#2563eb;border-color:#3b82f6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#ks input[type=checkbox]:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+.ks-grip{display:none}
+/* v284 iPhone/iPad (Safari): ชั้นภาพแผนที่ถูกวาดทับชิ้นที่ไม่ได้หมุน (ป้ายชื่อ/ทิศเหนือ/มาตราส่วนหาย) → ให้ทุกชิ้นเป็นชั้นของตัวเองเรียงตามลำดับจริง */
+#ks.ios .ks-o,#ks.ios .ks-lead,#ks.ios .ks-safe{will-change:transform}
 .ks-row>.lb{min-width:64px;color:#94a3b8;font-size:12px}
 .ks-row button{padding:4px 8px}
 .ks-sw{display:flex;gap:3px;flex-wrap:wrap}
@@ -9203,7 +9209,12 @@ body.ks-on{overflow:hidden}
 @media (max-width:600px){.ks-top .ks-t{font-size:0}.ks-top .ks-t::first-letter{font-size:16px}}
 @media (max-width:820px){
   .ks-side{position:absolute;left:0;right:0;bottom:0;max-height:52vh;flex:none;border-left:0;border-top:1px solid #2c3648;border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45);z-index:20;display:none}
-  #ks.side-open .ks-side{display:block}
+  #ks.side-open .ks-side{display:block;padding-top:0}
+  #ks.side-open .ks-ws{padding-bottom:52vh}
+  .ks-grip{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;height:44px;margin:0 -10px 4px;padding:0 10px 0 14px;background:#151c2a;border-radius:14px 14px 0 0;border-bottom:1px solid #2c3648;touch-action:none;cursor:grab;font-weight:700;color:#cbd5e1}
+  .ks-grip::before{content:"";position:absolute;left:50%;top:6px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:#64748b}
+  #ks .ks-grip button{min-height:34px;padding:4px 12px}
+  #ks .ks-tabs{top:44px;z-index:4}
   .ks-main{position:relative}
   .ks-tb span{display:none}
   .ks-tb{min-width:38px}
@@ -9283,7 +9294,7 @@ body.ks-on{overflow:hidden}
 #ks .ks-grid2 button{white-space:normal;padding:6px 4px;font-size:12px}
 @media (max-width:820px){.ks-f{grid-template-columns:88px 1fr}}
 @media (pointer:coarse){#ks .ks-bot button{min-height:44px;min-width:44px;font-size:15px}.ks-bot{padding-top:10px}}
-@media (max-width:600px){#ks .ks-bot [data-pa="left"],#ks .ks-bot [data-pa="right"]{display:none}.ks-zm .zfit-l{display:none}.ks-bot{gap:6px}}
+@media (max-width:600px){#ks .ks-bot [data-pa="left"],#ks .ks-bot [data-pa="right"]{display:none}.ks-zm .zfit-l{display:none}.ks-bot{gap:4px;padding-left:8px;padding-right:8px}.ks-pgs{gap:4px}#ks .ks-bot button{min-width:38px;padding-left:6px;padding-right:6px}}
 @media (max-width:600px){.ks-bot .pg-l{display:none}}
 @media (max-width:600px) and (pointer:coarse){#ks .ks-bot .zpm{display:none}}
 .ks-bot{scrollbar-width:none}.ks-bot::-webkit-scrollbar{display:none}
@@ -9493,7 +9504,8 @@ function lineInner(o){const pad=6+(o.sw||0)*K*4,x0=Math.min(o.x1,o.x2)*K-pad,y0=
 function leadPts(o,p){const a=anchorOf(o.pin,p);if(!a)return null;const cx=o.x+o.w/2,cy=o.y+o.h/2,t=-(o.r||0)*Math.PI/180;let lx=(a.x-cx)*Math.cos(t)-(a.y-cy)*Math.sin(t),ly=(a.x-cx)*Math.sin(t)+(a.y-cy)*Math.cos(t);
   if(Math.abs(lx)<=o.w/2&&Math.abs(ly)<=o.h/2)return null;const qx=clamp(lx,-o.w/2,o.w/2),qy=clamp(ly,-o.h/2,o.h/2),t2=-t;return{a,b:{x:cx+qx*Math.cos(t2)-qy*Math.sin(t2),y:cy+qx*Math.sin(t2)+qy*Math.cos(t2)}}}
 
-/* กรอบแผนที่: Leaflet แยกต่อกรอบ */
+/* กรอบแผนที่: Leaflet แยกต่อกรอบ · ขยายภาพแผ่นละ 1px กันเส้นขาวระหว่างแผ่นเมื่อซูมไม่เต็มขั้น */
+function seamFix(l){if(!l)return l;if(l.getLayers&&!l.getTileSize)l.getLayers().forEach(seamFix);else if(l.getTileSize&&l.on){const f=e=>{const z=l.getTileSize();e.tile.style.width=z.x+1+"px";e.tile.style.height=z.y+1+"px"};l.on("tileloadstart",f);l.on("tileload",f)}return l}
 function baseLayer(k){if(k==="none")return null;let b=(typeof BASES!=="undefined"?BASES:[]).find(x=>x[0]===k)||(typeof BASES!=="undefined"?BASES:[]).find(x=>x[0]==="sat");if(!b)return null;
   try{if(typeof PM!=="undefined"){const rec=[...PM.values()].find(r=>r.key===b[0]);if(rec&&rec.p)return pmLayer(rec.p,rec.h)}}catch(e){er(e,"pm")}
   const c=l=>l instanceof L.TileLayer?L.tileLayer(l._url,Object.assign({},l.options)):l&&l.getLayers?L.layerGroup(l.getLayers().map(c)):L.layerGroup();return c(b[2])}
@@ -9504,7 +9516,7 @@ function mapEnsure(o,el){let M=MAPS.get(o.id);const W=Math.round(o.w*K),H=Math.r
     m.on("moveend zoomend rotate",()=>{if(MAPED===o.id)mapEdSync()})}
   if(M.W!==W||M.H!==H){M.lf.style.width=W+"px";M.lf.style.height=H+"px";M.W=W;M.H=H;M.m.invalidateSize({pan:false,animate:false})}
   if(MAPED!==o.id){const c=M.m.getCenter();if(Math.abs(c.lat-o.c[0])>1e-7||Math.abs(c.lng-o.c[1])>1e-7||Math.abs(M.m.getZoom()-o.z)>1e-6)M.m.setView(o.c,o.z,{animate:false});if(M.m.setBearing&&Math.abs((M.m.getBearing()||0)-(o.brg||0))>1e-6)M.m.setBearing(o.brg||0)}
-  if(M.bk!==o.base){if(M.base)M.m.removeLayer(M.base);M.base=baseLayer(o.base);M.bk=o.base;if(M.base){M.base.addTo(M.m);M.base.bringToBack&&M.base.bringToBack()}}
+  if(M.bk!==o.base){if(M.base)M.m.removeLayer(M.base);M.base=seamFix(baseLayer(o.base));M.bk=o.base;if(M.base){M.base.addTo(M.m);M.base.bringToBack&&M.base.bringToBack()}}
   const sig=JSON.stringify([o.rt,o.wp,o.num,o.ap,o.near,rctx().k]);if(sig!==M.sig){M.sig=sig;drawRoute(M,o)}
   if(!M.ov)M.ov=L.layerGroup().addTo(M.m);const osig=ovSig(o);if(osig!==M.osig){M.osig=osig;drawOv(M,o)}
   el.style.outline=o.st&&o.sw?`${o.sw*K}px solid ${o.st}`:"";el.style.outlineOffset=o.st&&o.sw?`-${o.sw*K}px`:""}
@@ -9595,7 +9607,7 @@ function renderPage(){if(!R.page)return;const p=page();R.page.classList.toggle("
   layoutPins(p);const keep=new Set(),seq=[];
   p.objs.forEach(o=>{let el=ELS.get(o.id);if(!el){el=document.createElement("div");el.className="ks-o";el.dataset.id=o.id;ELS.set(o.id,el)}keep.add(o.id);const ld=paintLead(o,p);if(ld){keep.add(o.id+"~L");seq.push(ld)}seq.push(el)});
   ELS.forEach((el,k)=>{if(!keep.has(k)){const M=MAPS.get(k);if(M){try{M.m.remove()}catch(e){}MAPS.delete(k)}el.remove();ELS.delete(k)}});
-  const cur=[...R.objs.children];if(cur.length!==seq.length||seq.some((el,i)=>cur[i]!==el))seq.forEach(el=>R.objs.appendChild(el));
+  seq.forEach(el=>{if(el.parentNode!==R.objs)R.objs.appendChild(el)}); /* ลำดับซ้อนใช้ z-index — ไม่ย้าย DOM เพราะ iOS จะตัดการแตะที่ค้างอยู่ */
   p.objs.forEach((o,i)=>{const el=ELS.get(o.id);try{paint(o,el,p)}catch(e){er(e,"paint")}el.style.zIndex=2*i+2;const ld=ELS.get(o.id+"~L");if(ld)ld.style.zIndex=2*i+1});
   ELS.forEach((el,k)=>{const o=byId(k);if(o)el.classList.toggle("mapedit",MAPED===k)});renderSel()}
 function full(){if(!R.root||!D)return;PG=clamp(PG,0,D.pages.length-1);CX=null;renderPage();renderSide();renderPages();renderTop()}
@@ -9634,6 +9646,7 @@ function onDown(e){if(!D||e.button===2)return;const t=e.target;if(TED)tedOk();
     const was=SEL.includes(o.id);selectFor(o,e.shiftKey||e.metaKey||e.ctrlKey);if(!SEL.includes(o.id)){renderSel();renderSide();return}raiseSel();
     if(o.lock&&SEL.length===1){renderSel();renderSide();DR={mode:"mq",P,moved:false,add:false,keepSel:o.id,tap:o,tt:t};capture(e);return}
     DR={mode:"move",P,moved:false,orig:sel().map(cl),was,o,tap:o,tt:t};renderSel();renderSide();capture(e);e.preventDefault();return}
+  if(!t.closest(".ks-page"))R.root.classList.remove("side-open");
   CSEL=null;if(!(e.shiftKey||e.metaKey||e.ctrlKey))SEL=[];renderPage();renderSide();DR={mode:"mq",P,moved:false,add:e.shiftKey,base:[...SEL]};capture(e)}
 /* คลิกเลือกแล้วชิ้นนั้นขึ้นบนสุดทันที (ยกเว้นกรอบแผนที่ — ไม่งั้นจะทับป้ายบนแผนที่) */
 function raiseSel(){const p=page(),ids=new Set(SEL),mv=p.objs.filter(x=>ids.has(x.id)&&x.t!=="map");if(!mv.length)return;const n=p.objs.length;if(p.objs.slice(n-mv.length).every((x,i)=>x===mv[i]))return;p.objs=p.objs.filter(x=>!ids.has(x.id)||x.t==="map").concat(mv);renderPage();save()}
@@ -9891,10 +9904,10 @@ const BUILTIN=[
   {id:"blankA5",n:"หน้าเปล่า A5",make(){return newDoc("A5")}},{id:"blankA4",n:"หน้าเปล่า A4",make(){return newDoc("A4")}}];
 function tpls(){try{return JSON.parse(localStorage.getItem("vfr_ks_tpl")||"{}")||{}}catch(e){return{}}}
 function tplsSave(o){try{localStorage.setItem("vfr_ks_tpl",JSON.stringify(o));return true}catch(e){toast("พื้นที่ในเครื่องเต็ม — บันทึกเทมเพลตไม่ได้");return false}}
-function useBuiltin(id){const b=BUILTIN.find(x=>x.id===id);if(!b)return;if(D&&docHasContent()&&!confirm("แทนที่หน้าปัจจุบันด้วยเทมเพลตนี้? (ย้อนกลับได้ด้วย ↶)"))return;finishEdit();mapEdEnd();const prev=D?JSON.stringify(D):null;
+function useBuiltin(id){const b=BUILTIN.find(x=>x.id===id);if(!b)return;if(D&&docHasContent()&&!confirm("แทนที่หน้าปัจจุบันด้วยเทมเพลตนี้? (กดย้อนกลับได้)"))return;finishEdit();mapEdEnd();const prev=D?JSON.stringify(D):null;
   const d=b.make();D=d;D.wpn=rctx().n;if(prev){HIST.push(prev);FUT=[]}PG=0;SEL=[];CSEL=null;full();zoomFit();save();toast("ใช้เทมเพลต: "+b.n)}
 function docHasContent(){return D&&D.pages.some(p=>p.objs.length)}
-function applyTpl(t){if(docHasContent()&&!confirm("แทนที่หน้าปัจจุบันด้วยเทมเพลตนี้? (ย้อนกลับได้ด้วย ↶)"))return;finishEdit();mapEdEnd();snap();const d=cl(t.doc);d.pages.forEach(p=>{const im={};p.objs.forEach(o=>{im[o.id]=uid()});p.objs.forEach(o=>{o.id=im[o.id];if(o.pin&&im[o.pin.f])o.pin.f=im[o.pin.f];if(o.fr&&im[o.fr])o.fr=im[o.fr]});p.id=uid()});
+function applyTpl(t){if(docHasContent()&&!confirm("แทนที่หน้าปัจจุบันด้วยเทมเพลตนี้? (กดย้อนกลับได้)"))return;finishEdit();mapEdEnd();snap();const d=cl(t.doc);d.pages.forEach(p=>{const im={};p.objs.forEach(o=>{im[o.id]=uid()});p.objs.forEach(o=>{o.id=im[o.id];if(o.pin&&im[o.pin.f])o.pin.f=im[o.pin.f];if(o.fr&&im[o.fr])o.fr=im[o.fr]});p.id=uid()});
   D=d;if(rctx().n>=1)D.pages.forEach(p=>frames(p).forEach(f=>{if(t.fit!==false)fitRoute(f)}));regenAll(true);PG=0;SEL=[];CSEL=null;full();zoomFit();save();toast("ใช้เทมเพลต: "+t.n)}
 function tplSaveAs(){const n=prompt("ชื่อเทมเพลต (เก็บในเครื่องนี้เท่านั้น)",D.tplName||"แบบของฉัน");if(!n)return;const T=tpls();if(T[n]&&!confirm(`มีเทมเพลต "${n}" อยู่แล้ว — บันทึกทับ?`))return;T[n]={n,at:Date.now(),doc:cl(D)};delete T[n].doc.wpn;if(tplsSave(T)){D.tplName=n;save();toast("บันทึกเทมเพลตแล้ว: "+n)}}
 async function exportJson(){const d={vfr:"kneeboard-studio",v:1,doc:cl(D),imgs:{}};for(const p of D.pages)for(const o of p.objs)if(o.t==="img"&&o.src&&!/^data:/.test(o.src))d.imgs[o.src]=await imgSrc(o.src);
@@ -10244,10 +10257,13 @@ function menu(anchor,html,onClick,x,y){closeMenus();const m=document.createEleme
   const r=anchor?anchor.getBoundingClientRect():{left:x,bottom:y,top:y};let L=r.left,T=r.bottom+4;const mr=m.getBoundingClientRect();if(L+mr.width>innerWidth-6)L=Math.max(6,innerWidth-mr.width-6);if(T+mr.height>innerHeight-6)T=Math.max(6,(anchor?r.top:y)-mr.height-4);m.style.left=L+"px";m.style.top=T+"px";
   m.addEventListener("pointerdown",e=>e.stopPropagation());m.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;closeMenus();onClick(b.dataset.m,b)});return m}
 function renderTop(){if(!R.top)return;const u=R.top.querySelector('[data-a="undo"]'),r=R.top.querySelector('[data-a="redo"]');if(u)u.disabled=!HIST.length;if(r)r.disabled=!FUT.length}
+/* ลูกศรวาดเอง — ตัวอักษร ↶ ↷ บน iPhone แสดงเป็นลูกศรชี้ลง ดูกลับทิศ */
+const UNDO_SVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:block;margin:auto"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  REDO_SVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:block;margin:auto"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function topHtml(){const tb=(a,i,t,tt)=>`<button class="ks-tb" data-a="${a}" title="${tt||t}"><i>${i}</i><span>${t}</span></button>`;
   return`<div class="ks-tools"><span class="ks-t">🧩 Kneeboard Studio</span><div class="ks-grp">${tb("tpl","📐","แบบหน้า ▾","เปลี่ยนแบบหน้า / เทมเพลตของฉัน")}</div>
   <div class="ks-grp">${tb("add","＋","เพิ่ม ▾","เพิ่มกรอบแผนที่ ข้อความ รูปทรง เส้น ตาราง รูปภาพ")}${tb("gen","⚡","ตารางเส้นทาง ▾","ใส่ตาราง/กล่องข้อมูลจากเส้นทาง (Nav log, พิกัด, ความถี่ ฯลฯ)")}${tb("freq","📻","ความถี่","เลือกความถี่สนามที่จะพิมพ์")}</div>
-  <div class="ks-grp">${tb("undo","↶","ย้อน","ย้อนกลับ (Ctrl+Z)")}${tb("redo","↷","ทำซ้ำ","ทำซ้ำ (Ctrl+Y)")}</div>
+  <div class="ks-grp">${tb("undo",UNDO_SVG,"ย้อน","ย้อนกลับ (Ctrl+Z)")}${tb("redo",REDO_SVG,"ทำซ้ำ","ทำซ้ำ (Ctrl+Y)")}</div>
   <div class="ks-grp">${tb("pdf","📄","PDF","บันทึก/แชร์ PDF ทุกหน้า")}${tb("xp","📤","ส่งออก ▾","ส่งไปแก้ต่อใน PowerPoint / Excel / Word")}${tb("print","🖨","พิมพ์")}${tb("more","⋯","อื่นๆ")}</div></div>
   <button class="ks-tb ks-sidebtn" data-a="side" title="คุณสมบัติ"><i>⚙</i><span>คุณสมบัติ</span></button><button class="ks-tb ks-x" data-a="close" title="ปิด Studio (บันทึกอัตโนมัติ)"><i>✕</i><span>ปิด</span></button>`}
 function onTop(e){const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;finishEdit();
@@ -10357,7 +10373,7 @@ function sideHtml(){const L=sel();
 `;
     if(T.cur==="pos")h+=posTab(o)}
   return h}
-function renderSide(){if(!R.side)return;const a=document.activeElement;if(a&&R.side.contains(a)&&(a.type==="number"||a.type==="text")&&a.dataset.p&&!_sideForce)return;R.side.innerHTML=sideHtml()}
+function renderSide(){if(!R.side)return;const a=document.activeElement;if(a&&R.side.contains(a)&&(a.type==="number"||a.type==="text")&&a.dataset.p&&!_sideForce)return;R.side.innerHTML=`<div class="ks-grip"><span>⚙ ตั้งค่า</span><button data-sheet="x">⌄ ย่อลง</button></div>`+sideHtml()}
 let _sideForce=false;
 function renderSideLive(){if(!R.side)return;const o=sel()[0];if(!o)return;R.side.querySelectorAll("input[data-p]").forEach(i=>{const k=i.dataset.p;if(document.activeElement===i)return;if(["x","y","w","h","r","brg","x1","y1","x2","y2","z"].includes(k)&&o[k]!=null){i.value=k==="z"?o[k]:r2(o[k]);const out=i.nextElementSibling;if(out&&out.tagName==="OUTPUT")out.textContent=k==="z"?(+o.z).toFixed(2):Math.round(o.brg||0)+"°"}})}
 let _liveSnap=false;
@@ -10491,18 +10507,26 @@ function build(){if(BUILT)return;BUILT=true;const root=document.createElement("d
   document.body.appendChild(root);R={root,top:root.querySelector(".ks-top"),ws:root.querySelector(".ks-ws"),stage:root.querySelector(".ks-stage"),page:root.querySelector(".ks-page"),objs:root.querySelector(".ks-objs"),safe:root.querySelector(".ks-safe"),sel:root.querySelector(".ks-selL"),guides:root.querySelector(".ks-gd"),side:root.querySelector(".ks-side"),bot:root.querySelector(".ks-bot")};
   R.top.innerHTML=topHtml();R.top.addEventListener("click",onTop);R.bot.addEventListener("click",onBot);
   ["click","input","change"].forEach(ev=>R.side.addEventListener(ev,onSide));R.side.addEventListener("pointerdown",e=>{const t=e.target;if(t.dataset&&(t.dataset.ex||t.dataset.exc))e.preventDefault();if(EDIT&&t.closest("[data-ex],[data-exc],[data-act='tok']"))e.preventDefault()});
+  /* จอเล็ก: ลากหัวแผงลง / แตะหัวแผง = ย่อแผง */
+  {let g=null;const end=e=>{if(!g)return;const dy=e.clientY-g.y,mv=g.mv;g=null;R.side.style.transform="";if(e.type==="pointerup"&&(!mv||dy>50))root.classList.remove("side-open")};
+    R.side.addEventListener("pointerdown",e=>{if(!e.target.closest(".ks-grip"))return;e.preventDefault();g={y:e.clientY,mv:false};try{R.side.setPointerCapture(e.pointerId)}catch(_){}});
+    R.side.addEventListener("pointermove",e=>{if(!g)return;const dy=e.clientY-g.y;if(Math.abs(dy)>6)g.mv=true;R.side.style.transform=`translateY(${Math.max(0,dy)}px)`});R.side.addEventListener("pointerup",end);R.side.addEventListener("pointercancel",end)}
+  if(window.CSS&&CSS.supports("-webkit-touch-callout","none"))root.classList.add("ios");
   R.ws.addEventListener("pointerdown",onDown);R.ws.addEventListener("pointermove",onMove);R.ws.addEventListener("pointerup",onUp);R.ws.addEventListener("pointercancel",onUp);
   R.ws.addEventListener("contextmenu",e=>{if(EDIT||MAPED)return;e.preventDefault();const oel=e.target.closest&&e.target.closest(".ks-o"),o=oel&&byId(oel.dataset.id);if(o&&!SEL.includes(o.id)){selectFor(o,false);renderSel();renderSide()}ctxMenu(e.clientX,e.clientY)});
   R.ws.addEventListener("wheel",e=>{if(MAPED)return;if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(Z*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
   /* บีบนิ้ว 2 นิ้วบนพื้นที่ทำงาน = ซูมหน้า (นอกโหมดปรับแผนที่) */
-  {const ps=new Map();let d0=0,z0=1,m0=null;R.ws.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;ps.set(e.pointerId,[e.clientX,e.clientY]);if(ps.size===2&&!MAPED){const[a,b]=[...ps.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=Z;m0=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(DR&&DR.moved&&HIST.length){D=JSON.parse(HIST.pop())}DR=null;R.guides.innerHTML="";clearTimeout(lpT);renderPage()}},true);
+  {const ps=new Map();let d0=0,z0=1,m0=null;R.ws.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;
+      if(e.isPrimary){ps.clear();d0=0} /* นิ้วแรก = เริ่มนับใหม่เสมอ (iOS บางครั้งไม่แจ้งยกนิ้ว → นิ้วเดียวถูกนับเป็น 2 นิ้ว แล้วหน้าซูมเอง) */
+      ps.set(e.pointerId,[e.clientX,e.clientY]);if(ps.size===2&&!MAPED){const[a,b]=[...ps.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=Z;m0=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(DR&&DR.moved&&HIST.length){D=JSON.parse(HIST.pop())}DR=null;R.guides.innerHTML="";clearTimeout(lpT);renderPage()}},true);
     R.ws.addEventListener("pointermove",e=>{if(!ps.has(e.pointerId))return;ps.set(e.pointerId,[e.clientX,e.clientY]);if(ps.size===2&&d0&&!MAPED){const[a,b]=[...ps.values()];setZoom(z0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0);const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];R.ws.scrollLeft-=m[0]-m0[0];R.ws.scrollTop-=m[1]-m0[1];m0=m}},true);
-    const up=e=>{ps.delete(e.pointerId);if(ps.size<2)d0=0};R.ws.addEventListener("pointerup",up,true);R.ws.addEventListener("pointercancel",up,true)}
+    const up=e=>{ps.delete(e.pointerId);if(ps.size<2)d0=0};window.addEventListener("pointerup",up,true);window.addEventListener("pointercancel",up,true);
+    ["touchend","touchcancel"].forEach(t=>window.addEventListener(t,e=>{if(e.touches.length||!document.body.classList.contains("ks-on"))return;const c=e.changedTouches[0]||{};setTimeout(()=>{if(!ps.size)return;ps.clear();d0=0;if(DR)onUp({clientX:c.clientX||0,clientY:c.clientY||0});else clearTimeout(lpT)},80)},true))}
   /* จับคีย์ก่อนแอปหลัก (capture ที่ window) — กันคีย์ลัดของแผนที่/เส้นทาง (Ctrl+Z, Delete ฯลฯ) ทำงานซ้อนตอนเปิด Studio */
   window.addEventListener("keydown",e=>{if(!document.body.classList.contains("ks-on"))return;try{onKey(e)}finally{e.stopImmediatePropagation()}},true);
   ["keyup","keypress"].forEach(t=>window.addEventListener(t,e=>{if(document.body.classList.contains("ks-on"))e.stopImmediatePropagation()},true));document.addEventListener("copy",onCopy);document.addEventListener("cut",onCopy);document.addEventListener("paste",onPaste);
   document.addEventListener("pointerdown",e=>{if(!e.target.closest(".ks-menu"))closeMenus()},true);
-  window.addEventListener("resize",()=>{if(document.body.classList.contains("ks-on"))setTimeout(zoomFit,60)})}
+  let rw=innerWidth;window.addEventListener("resize",()=>{const same=innerWidth===rw;rw=innerWidth;if(same&&matchMedia("(pointer:coarse)").matches)return; /* แป้นพิมพ์/แถบ Safari ขึ้นลง ไม่ต้องซูมใหม่ */if(document.body.classList.contains("ks-on"))setTimeout(zoomFit,60)})}
 function ksOpen(){try{build();try{finishEdit()}catch(_){}
     let d=state&&state.ks;if(d&&typeof d==="object"&&Array.isArray(d.pages)){try{D=sanitizeDoc(cl(d))}catch(e){er(e,"load");D=null}}else D=null;
     document.body.classList.add("ks-on");HIST=[];FUT=[];SEL=[];CSEL=null;PG=0;CX=null;
@@ -10555,13 +10579,13 @@ function startScreen(){closeMenus();finishEdit();let w=R.root.querySelector(".ks
   w.addEventListener("click",e=>{if(e.target===w){close();return}const t=e.target.closest("[data-sc],[data-sb],[data-sp],[data-go]");if(!t)return;const d=t.dataset;
     if(d.sc){SLAY=d.sc;sync();return}if(d.sb){SBASE=d.sb;sync(true);return}if(d.sp){SPAPER=d.sp;sync();return}
     const setB=()=>D.pages.forEach(p=>frames(p).forEach(o=>setBase(o,SBASE,p)));
-    if(d.go==="close"){close();return}if(d.go==="base"){close();snap();setB();full();save();toast("เปลี่ยนภาพแผนที่แล้ว (↶ ย้อนกลับได้)");return}
+    if(d.go==="close"){close();return}if(d.go==="base"){close();snap();setB();full();save();toast("เปลี่ยนภาพแผนที่แล้ว (กดย้อนกลับได้)");return}
     close();const prev=docHasContent()?JSON.stringify(D):null;mapEdEnd();
     if(SLAY.startsWith("u:")){const u=tpls()[SLAY.slice(2)];if(u)applyTplQuiet(u);return}
     /* แทร็กย่อ + ความถี่: การ์ดความถี่อยู่บนแผนผังเลย จึงใช้แบบที่จัดไว้สำหรับแทร็กย่อ */
     const bi=BUILTIN.find(x=>x.id===(SLAY==="a5kb"&&SBASE==="__sch"?"a5sch":SLAY));if(!bi)return;if(prev){HIST.push(prev);FUT=[]}D=bi.make();setB();
     const fz=FITZ;FITZ=true;try{if(SPAPER==="A4h"){if(D.paper!=="A5")resizePaper(148,210,"A5");setHalf(true)}else if(SPAPER!==D.paper)SPAPER==="A4"?resizePaper(210,297,"A4"):resizePaper(148,210,"A5")}finally{FITZ=fz}
-    D.wpn=rctx().n;SEL=[];CSEL=null;PG=0;full();zoomFit();save();renderTop();if(prev)toast("สร้างหน้าใหม่แล้ว (↶ ย้อนกลับได้)")})}
+    D.wpn=rctx().n;SEL=[];CSEL=null;PG=0;full();zoomFit();save();renderTop();if(prev)toast("สร้างหน้าใหม่แล้ว (กดย้อนกลับได้)")})}
 /* เปลี่ยนพื้นหลังกรอบแผนที่ · "__sch" = แผนผังเส้นทาง (แทร็กย่อ) ซ่อนป้ายที่ผูกกับแผนที่จริง */
 function setBase(o,v,pg){const pins=(pg?pg.objs:[]).filter(x=>MAPGEN.includes(x.gen)&&((x.pin&&x.pin.f)||x.fr)===o.id&&x.gen!=="north");
   if(v==="__sch"){if(!o.sch){o.sch=1;if(o.schEd==null)o.schEd=cl(state.schEd||{});if(o.scc==null)o.scc=kbLay().schCards?1:0;if(o.pdf==null)o.pdf=kbLay().pdf?1:0;pins.forEach(x=>{if(!x.hide){x.hide=1;x.schHid=1}})}}
