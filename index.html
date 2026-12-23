@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f2f4f7">
+<script>/* ธีม: ตั้งก่อนวาดหน้า กันจอกะพริบ · vfr_theme = light | dark · ไม่มี = ตามเครื่อง */
+try{var t=localStorage.getItem("vfr_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -752,7 +754,10 @@ nav.rail{position:fixed;left:0;top:0;bottom:0;width:96px;z-index:1500;background
 .rail .tab.emer{color:var(--bad);font-weight:700}
 .rail .tab.emer[aria-selected="true"]{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
 .rail .tab:focus-visible{outline:2px solid var(--accent)}
-.rail .netchip{margin-top:auto;font-size:10px;padding:3px 6px;text-align:center;max-width:86px;line-height:1.2}
+.rail .thm{all:unset;box-sizing:border-box;width:82px;min-height:44px;margin-top:auto;padding:5px 2px;border-radius:14px;text-align:center;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 11px/1.2 var(--f-body);color:color-mix(in srgb,var(--ink) 72%,transparent);border:1px solid var(--line)}
+.rail .thm i{font-style:normal;font-size:17px;line-height:1.1}.rail .thm:hover{background:var(--input)}.rail .thm:focus-visible{outline:2px solid var(--accent)}
+body.gps-touch .rail .thm{width:46px;font-size:0;gap:0}@media (max-width:760px){.rail .thm{width:60px;margin-top:0;border-color:transparent;padding:4px 2px;min-height:0;align-self:center}}
+.rail .netchip{margin-top:4px;font-size:10px;padding:3px 6px;text-align:center;max-width:86px;line-height:1.2}
 main{padding:12px 16px 24px;gap:14px}
 .disclaimer>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}.disclaimer .dc-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dc-ack{flex:0 0 auto;border:1.5px solid #b58105;background:#fff;color:#6b4a00;border-radius:999px;padding:3px 12px;font:800 13px var(--f-body);cursor:pointer;min-height:30px}.dc-ack:hover{background:#ffe08a}.disclaimer>summary::-webkit-details-marker{display:none}
 .disclaimer .dc-t::after{content:" ▸";opacity:.7}.disclaimer[open] .dc-t::after{content:" ▾"}.disclaimer>p{margin:6px 0 2px;font-weight:500;font-size:14px}
@@ -2212,6 +2217,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
   <button class="tab" role="tab" data-tab="wpdb" aria-selected="false"><i>⌖</i><small>8</small>Preset</button>
   <button class="tab" role="tab" data-tab="data" aria-selected="false"><i>📘</i><small>9</small>คู่มือ/ข้อมูล</button>
   <button class="tab" role="tab" data-tab="quiz" aria-selected="false"><i>✎</i><small>10</small>ข้อสอบ</button>
+  <button type="button" id="thmBtn" class="thm"><i aria-hidden="true"></i><span></span></button>
   <span id="netChip" class="netchip" title="สถานะการเชื่อมต่อ"></span>
 </nav>
 
@@ -6227,6 +6233,19 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelect
   if(t.dataset.tab==="wx")setTimeout(()=>{metarLoad();wxAuto()},50)});
 
 /* ---------- offline (PWA) ---------- */
+/* ---------- ธีม สว่าง / มืด / อัตโนมัติ (ตามเครื่อง) — จำในเครื่องนี้ ---------- */
+const THM={auto:["🌗","อัตโนมัติ"],light:["☀️","สว่าง"],dark:["🌙","มืด"]},thmMq=matchMedia("(prefers-color-scheme:dark)");
+function thmGet(){let t=null;try{t=localStorage.getItem("vfr_theme")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}return t==="light"||t==="dark"?t:"auto"}
+function thmApply(t){const R=document.documentElement;if(t==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",t);
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=getComputedStyle(R).getPropertyValue("--bg").trim()||"#f2f4f7";
+  const b=$("#thmBtn");if(b){b.children[0].textContent=THM[t][0];b.children[1].textContent=THM[t][1];b.title="ธีม: "+THM[t][1]+" · กดเพื่อเปลี่ยน สว่าง → มืด → อัตโนมัติ";b.setAttribute("aria-label",b.title)}}
+let thmNow="auto";
+function thmSet(t){thmNow=t;try{t==="auto"?localStorage.removeItem("vfr_theme"):localStorage.setItem("vfr_theme",t)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}thmApply(t);toast("ธีม"+THM[t][1]+(t==="auto"?" (ตามการตั้งค่าเครื่อง)":""))}
+safeInit(()=>{thmNow=thmGet();thmApply(thmNow);$("#thmBtn").onclick=()=>thmSet({light:"dark",dark:"auto",auto:"light"}[thmNow]);
+  const sys=()=>{if(thmNow==="auto")thmApply("auto")};thmMq.addEventListener?thmMq.addEventListener("change",sys):thmMq.addListener(sys);
+  /* พิมพ์: กระดาษเป็นโทนสว่างเสมอ */
+  window.addEventListener("beforeprint",()=>document.documentElement.setAttribute("data-theme","light"));window.addEventListener("afterprint",()=>thmApply(thmNow));
+  window.addEventListener("storage",e=>{if(e.key==="vfr_theme"){thmNow=thmGet();thmApply(thmNow)}})},"theme");
 function netChip(){const c=$("#netChip");const on=navigator.onLine;c.className="netchip "+(on?"on":"off");c.textContent=on?"ออนไลน์":"ออฟไลน์ — ใช้ข้อมูลที่เก็บไว้"}
 window.addEventListener("online",netChip);window.addEventListener("offline",netChip);safeInit(()=>{netChip();},"netChip");
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
