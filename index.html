@@ -914,6 +914,30 @@ body.pvprev .pv-panel .pv-ctl .kc-g{margin:0!important;width:auto!important}body
 .terr-body{display:block!important;font-size:15px;line-height:1.55}.terr-body h4{margin:12px 0 4px;font:800 15px var(--f-display)}.terr-body ul{margin:0;padding-left:20px}.terr-body li{margin:3px 0}
 .terr-ck{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin-top:12px;font-weight:700}.terr-ck input{width:22px;height:22px}
 dialog.terr-dlg{width:min(680px,94vw)}
+/* ---- 🛬 ดูพื้นที่จอด 3D ---- */
+.lz{position:fixed;inset:0;z-index:3100;background:#0b1320;color:#eef4fb;font:500 14px/1.4 var(--f-body)}.lz[hidden]{display:none!important}
+#lzMap{position:absolute;inset:0}.lz .maplibregl-ctrl-top-right{top:calc(env(safe-area-inset-top,0px) + 64px)}
+.lz-gl{background:rgba(13,22,38,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lz button,.lz select{min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#eef4fb;font:700 14px var(--f-body);padding:0 12px;cursor:pointer}.lz select{width:auto;flex:none}.lz select option{color:#111}.lz-top button{white-space:nowrap;flex:none}
+.lz button:hover{background:rgba(255,255,255,.16)}.lz button.on{background:#2563eb;border-color:#5b8cff}.lz button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.lz-top{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;align-items:center;gap:10px;padding:7px 8px 7px 16px;border-radius:18px;z-index:5}
+.lz-ti{min-width:0;flex:1}.lz-ti b{display:block;font:800 17px/1.2 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lz-ti small{color:#a9bbd1;font:600 12.5px var(--f-mono)}
+.lz-side{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 78px);width:292px;max-height:calc(100% - 210px);overflow:auto;border-radius:18px;padding:12px 14px;z-index:4}
+.lz-side h4{margin:0 0 6px;font:800 14px var(--f-display);color:#fff}.lz-side h4+*{margin-top:0}
+.lz-ob{display:grid;grid-template-columns:26px 1fr auto;gap:8px;width:100%;align-items:center;text-align:left;padding:5px 8px!important;margin-bottom:5px;min-height:44px}
+.lz-ob span{min-width:0}.lz-ob b,.lz-ob small{display:block}.lz-ob b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lz-ob small{font:600 12px var(--f-mono);color:#a9bbd1}.lz-ob em{font:800 16px var(--f-mono);font-style:normal;text-align:right}.lz-ob em small{font-size:11px}
+.lz-lg{display:flex;flex-wrap:wrap;gap:4px 10px;margin:8px 0 10px;font-size:12.5px;color:#cfdbea}.lz-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lz-st{font-size:12.5px;color:#cfdbea;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}.lz-st .bad{color:#ffb4a8;font-weight:700}.lz-st p{margin:0 0 4px}
+.lz-bot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 40px);display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:8px;border-radius:18px;z-index:5;max-width:calc(100% - 24px);width:max-content}
+.lz-hd{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;color:#eef4fb;font-weight:700;padding:0 6px}.lz-hd input{width:130px}.lz-hd output{font:800 16px var(--f-mono);min-width:48px}
+.lz-warn{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(120,53,15,.92);color:#ffedd5;font:600 12.5px/1.35 var(--f-body);text-align:center;z-index:5}
+.lz .maplibregl-ctrl-bottom-right{bottom:32px}
+.lz-lb{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.lz-lb span{background:rgba(13,22,38,.86);border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:1px 7px;font:800 13px/1.35 var(--f-mono);color:#fff;white-space:nowrap}.lz-lb::after{content:"";width:2px;height:16px;background:#fff;opacity:.8}
+.lz-lb.me span{background:#16a34a;border-color:#bbf7d0}
+.lz-ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 22px;border-radius:18px;z-index:6;min-width:250px;text-align:center;font-weight:700}.lz-ld i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}.lz-ld i::after{content:"";display:block;height:100%;width:var(--p,5%);background:#4ade80;border-radius:9px;transition:width .4s}
+.lz .maplibregl-popup-content{background:#0f1b2e;color:#eef4fb;border-radius:14px;padding:10px 14px;font:500 13px/1.45 var(--f-body)}.lz .maplibregl-popup-content b{font-size:15px}.lz .maplibregl-popup-tip{border-top-color:#0f1b2e!important;border-bottom-color:#0f1b2e!important}.lz .maplibregl-popup-close-button{min-height:26px;border:0;background:none}
+@media (max-width:760px){.lz-side{width:auto;right:12px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 176px);max-height:32vh}.lz-side.min{display:none}.lz-hd input{width:84px}.lz-bot button{padding:0 9px;font-size:13px}.lz-top button{padding:0 10px}.lz-xs{display:none}}
 /* ---- ✈ โหมดบิน ---- */
 .fm-side .fm-sim{min-height:54px;font-size:20px}
 .sim-pan{position:absolute;left:10px;bottom:28px;z-index:1200;background:var(--card,#fff);color:var(--ink);border:2px solid #7c3aed;border-radius:12px;box-shadow:0 6px 20px #0004;padding:6px 8px;font-size:13px;max-width:calc(100% - 120px)}
@@ -2810,6 +2834,17 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
   <div class="sm-bar"><button id="smPrev">◀ ก่อนหน้า</button><button id="smNext" class="primary">ถัดไป ▶</button></div>
 </div>
 <div id="toast" class="toast"></div><input type="file" id="pmFile" accept=".pmtiles" multiple hidden>
+<div id="lz" class="lz" hidden role="dialog" aria-modal="true" aria-label="ดูพื้นที่จอด 3 มิติ">
+  <div id="lzMap"></div>
+  <div class="lz-top lz-gl"><div class="lz-ti"><b id="lzT">พื้นที่จอด</b><small id="lzC"></small></div>
+    <select id="lzR" aria-label="รัศมีข้อมูล"><option value="500">500 ม.</option><option value="1000" selected>1 กม.</option><option value="1500">1.5 กม.</option></select>
+    <button type="button" id="lzList">สิ่งกีดขวาง</button><button type="button" id="lzX">ปิด ✕</button></div>
+  <div class="lz-side lz-gl" id="lzSide"></div>
+  <div class="lz-bot lz-gl"><button type="button" data-lz="b" class="on">ตึก</button><button type="button" data-lz="t" class="on">ต้นไม้</button><button type="button" data-lz="w" class="on">เสา · สายไฟ</button><button type="button" data-lz="n" class="on">ตัวเลข</button>
+    <label class="lz-hd">มุมเข้า <input type="range" id="lzH" min="0" max="350" step="10" value="0"><output id="lzHo">360°</output></label>
+    <button type="button" data-lz="app">▶ จำลองเข้าจอด</button><button type="button" data-lz="orb">หมุนรอบ</button><button type="button" data-lz="top">มองจากบน</button></div>
+  <p class="lz-warn">⚠ สิ่งที่ไม่ขึ้นในภาพ ไม่ได้แปลว่าไม่มีจริง โดยเฉพาะสายไฟ เสาไฟ เสาอากาศ · ความสูงส่วนใหญ่เป็นค่าประมาณ · ใช้เตรียมตัวเท่านั้น ต้องตรวจพื้นที่จริงก่อนลง</p>
+</div>
 <div id="v3d" class="v3d" hidden>
   <div class="v3d-bar">
     <b>ภาพ 3 มิติ</b>
@@ -2818,6 +2853,7 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     <label>ความเร็ว<select id="v3dSpd"><option value="5">×5</option><option value="10" selected>×10</option><option value="30">×30</option><option value="60">×60</option></select></label>
     <button id="v3dTop">มุมมองภาพรวม</button>
     <span class="v3d-ly" id="v3dLy"><button type="button" data-l3="prd" class="on">P/R/D</button><button type="button" data-l3="nt" class="on">NOTAM</button><button type="button" data-l3="pwr">🗼⚡ สายไฟ</button><button type="button" data-l3="rad">🌧 เรดาร์ฝน</button><button type="button" data-l3="wind">💨 ลม</button><button type="button" data-l3="as">🟪 CTR/TMA 3D</button><button type="button" data-l3="vfr">◆ VFR</button></span>
+    <button id="v3dLz" title="ดูตึก ต้นไม้ เสา สายไฟ รอบจุดกลางภาพ ความสูงสัดส่วนจริง">🛬 ดูตึก/ต้นไม้ตรงนี้</button>
     <button id="v3dBack" class="v3d-back" title="กลับแผนที่ 2 มิติ ณ ตำแหน่งปัจจุบัน (หรือกดลูกกลิ้งค้างลากลงจนแบน)">⬇ กลับ 2D</button>
     <button id="v3dClose">ปิด ✕</button>
   </div>
@@ -3102,8 +3138,8 @@ function plRefreshSafe(){if(document.body.classList.contains("pl-open")&&!docume
 function ptHide(keys,label,redraw){keys.forEach(k=>PL_HIDE.add(k));plSave();try{redraw()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}plRefreshSafe();map.closePopup();
   undoBar(`ซ่อน "${label}" แล้ว`,()=>{keys.forEach(k=>PL_HIDE.delete(k));plSave();try{redraw()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}plRefreshSafe();toast(`แสดง "${label}" กลับแล้ว`)})}
 function ptMenu(ll,title,sub,onAdd,onHide){L.popup({maxWidth:260,className:"pt-pop"}).setLatLng(ll).setContent((()=>{const d=document.createElement("div");d.className="ps-pop";
-  d.innerHTML=`<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}<div class="ps-b"><button type="button" data-pm="add">➕ เพิ่มเป็นจุดเส้นทาง</button><button type="button" data-pm="hide" title="ซ่อนบนแผนที่ (ไม่ลบ) · เปิดกลับได้ที่แผง 📂">🙈 ซ่อนจุดนี้</button></div>`;
-  d.onclick=e=>{const b=e.target.closest("[data-pm]");if(!b)return;map.closePopup();b.dataset.pm==="add"?onAdd():onHide()};return d})()).openOn(map)}
+  d.innerHTML=`<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}<div class="ps-b"><button type="button" data-pm="add">➕ เพิ่มเป็นจุดเส้นทาง</button><button type="button" data-pm="lz">🛬 ดูพื้นที่จอด 3D</button><button type="button" data-pm="hide" title="ซ่อนบนแผนที่ (ไม่ลบ) · เปิดกลับได้ที่แผง 📂">🙈 ซ่อนจุดนี้</button></div>`;
+  d.onclick=e=>{const b=e.target.closest("[data-pm]");if(!b)return;map.closePopup();if(b.dataset.pm==="lz")return void lzOpen(ll[0]??ll.lat,ll[1]??ll.lng,title);b.dataset.pm==="add"?onAdd():onHide()};return d})()).openOn(map)}
 function plApplyAp(){apLayer.eachLayer(m=>{const el=m.getElement&&m.getElement();if(el)el.classList.toggle("pl-off",plOffAp(m.options.apId))})}
 apLayer.on("add",()=>setTimeout(plApplyAp,0));map.on("zoomend moveend",()=>{if(map.hasLayer(apLayer))plApplyAp()});
 function navDraw(){dRev();navLayer.clearLayers();((EAIP&&EAIP.navaids)||[]).forEach(n=>{if(n.lat==null||plOff("nav:"+n.id+":"+n.type))return;const vor=/VOR|TAC/.test(n.type);
@@ -3502,6 +3538,7 @@ function tapMenu(ll,info){if(document.querySelector(".wpask"))return;if(tapBox){
    <button class="ta-add"><span class="ta-i">＋</span><span><b>เพิ่มเป็นจุดที่ ${n+1}</b><small>${n?"ต่อท้ายเส้นทาง":"จุดเริ่มต้น"}</small></span></button>
    ${leg>=0?`<button class="ta-ins"><span class="ta-i">⤵</span><span><b>แทรกระหว่าง ${leg+1} → ${leg+2}</b><small>${esc(W[leg].name||"")} → ${esc(W[leg+1].name||"")}</small></span></button>`:""}
    ${info?`<button class="ta-info"><span class="ta-i">ℹ</span><span><b>ข้อมูลพื้นที่ตรงนี้</b></span></button>`:""}
+   <button class="ta-lz"><span class="ta-i">🛬</span><span><b>ดูพื้นที่จอด 3D</b><small>ตึก ต้นไม้ เสา สายไฟ</small></span></button>
    <form class="ta-coord"><input type="text" placeholder="พิกัด · MGRS · ICAO" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="พิกัดจุดใหม่"><button type="submit">เพิ่ม</button></form>
    <div class="ta-foot"><small>${fmtMgrs(toMgrs(ll.lat,ll.lng))}</small><button class="ta-x">ยกเลิก</button></div>`;
   map.getContainer().appendChild(b);tapBox=b;L.DomEvent.disableClickPropagation(b);L.DomEvent.disableScrollPropagation(b);tapPlace();map.on("move zoom",tapPlace);
@@ -3512,6 +3549,7 @@ function tapMenu(ll,info){if(document.querySelector(".wpask"))return;if(tapBox){
   if(q(".ta-ins"))q(".ta-ins").onclick=()=>{const w=mk(null);w.name="WP"+(leg+2);tapClose();tapInsert(w,leg);toast(`แทรกจุดที่ ${leg+2}`)};
   if(q(".ta-snap"))q(".ta-snap").onclick=()=>{const w=mk(sn);if(sn.vor)w.vor=sn.vor;if(sn.rp)w.rp=true;tapClose();tapInsert(w,-1);toast("เพิ่ม "+w.name)};
   if(q(".ta-info"))q(".ta-info").onclick=()=>{tapClose();L.popup().setLatLng(ll).setContent(info()).openOn(map)};
+  q(".ta-lz").onclick=()=>{tapClose();lzOpen(sn?sn.lat:ll.lat,sn?sn.lon:ll.lng,sn?sn.name:"")};
   q(".ta-coord").onsubmit=e=>{e.preventDefault();const t=q(".ta-coord input").value.trim();if(!t)return;const p=resolvePoint(t);
     if(!p){toast("อ่านพิกัดไม่ได้ — ใช้ lat,lon · MGRS · ICAO · No.Preset");q(".ta-coord input").focus();return}
     const w={name:p.name||"WP"+(state.wps.length+1),lat:+(+p.lat).toFixed(6),lon:+(+p.lon).toFixed(6),vor:""};tapClose();tapInsert(w,-1);toast("เพิ่ม "+w.name+" จากพิกัดที่พิมพ์");
@@ -4347,7 +4385,7 @@ safeInit(()=>{new CtlFull().addTo(map);},"newCtlFull().addTo");
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("mapfull"))mapFull(false)});
 function startPick(){pick={a:null};if(typeof tapClose==="function")tapClose();
   map.getContainer().classList.add("pick3d");toast("แตะมุมแรกของกรอบ")}
-map.on("click",e=>{if(!pick)return;if(!pick.a){pick.a=e.latlng;toast("แตะมุมตรงข้าม");return}
+map.on("click",e=>{if(!pick)return;if(pick.lz){pick=null;map.getContainer().classList.remove("pick3d");lzOpen(e.latlng.lat,e.latlng.lng);return}if(!pick.a){pick.a=e.latlng;toast("แตะมุมตรงข้าม");return}
   const bb=L.latLngBounds(pick.a,e.latlng);pick=null;map.getContainer().classList.remove("pick3d");
   if(pickLayer)map.removeLayer(pickLayer);pickLayer=L.rectangle(bb,{color:"#ffd400",weight:2,fill:false,dashArray:"6 4"}).addTo(map);open3D(bb)});
 map.on("mousemove",e=>{if(!pick||!pick.a)return;if(pickLayer)map.removeLayer(pickLayer);pickLayer=L.rectangle(L.latLngBounds(pick.a,e.latlng),{color:"#ffd400",weight:2,fill:false,dashArray:"6 4"}).addTo(map)});
@@ -4469,6 +4507,188 @@ $("#v3dFly").onclick=()=>{if(!ml)return;if(fly){stopFly();return}const P=routePa
       <div>เหลือ ${remNm.toFixed(1)} NM · ${mmss(remMin)}</div>`;
     fly.raf=requestAnimationFrame(step)};fly.raf=requestAnimationFrame(step)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#v3d").hidden)close3D()});
+
+/* ---------- 🛬 ดูพื้นที่จอด 3D: ตึก ต้นไม้ เสา สายไฟ รอบจุดที่จะลง (ความสูงสัดส่วนจริง ไม่ขยาย) ----------
+   รูปตึก = Overture (OSM/Google/Microsoft) · ความสูงตึกที่ไม่ระบุ = Google Open Buildings 2.5D (2023) · ต้นไม้ = Meta/WRI canopy height · เสา/สายไฟ = OpenStreetMap
+   kind (k): 2 = มีความสูงระบุในแผนที่ · 1 = ประมาณ · 0 = ไม่ทราบ (วาดด้วยค่าสมมุติ) */
+const LZ={m:null,ll:null,R:1000,d:null,ly:{b:1,t:1,w:1,n:1},job:0,raf:0,lab:[],hdg:0,zip:null};
+const LZ_C="vfr-lz",LZ_OBT="https://storage.googleapis.com/storage/v1/b/open-buildings-temporal-data/o/",LZ_CHM="https://data.source.coop/tge-labs/meta-chm-v2/chm/",LZ_OVT="https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/";
+const LZ_STEP=[[10,"#dfe7f0","ต่ำกว่า 33 ft"],[20,"#f6d873","33–66"],[40,"#f29b45","66–130"],[80,"#e2532f","130–260"],[1e9,"#b0123f","260 ft ขึ้นไป"]],LZ_UNK="#8592a6";
+const lzFt=m=>Math.round(m*3.28084);
+const lzMpd=la=>[111320*Math.cos(la*D2R),110574];
+/* ---- อ่านไฟล์ vector tile (MVT) เฉพาะชั้นที่ต้องการ ---- */
+function lzMvt(buf,want){const u=buf instanceof Uint8Array?buf:new Uint8Array(buf),dv=new DataView(u.buffer,u.byteOffset,u.byteLength),td=new TextDecoder();let p=0;
+  const vi=()=>{let r=0,m=1,b;do{b=u[p++];r+=(b&127)*m;m*=128}while(b>127);return r},zz=n=>n%2?-(n+1)/2:n/2,skip=w=>{if(w===0)vi();else if(w===1)p+=8;else if(w===2){const n=vi();p+=n}else if(w===5)p+=4;else throw new Error("mvt")};
+  const out=[];while(p<u.length){const t=vi();if(t>>3!==3){skip(t&7);continue}const end=vi()+p;let name="",ext=4096;const keys=[],vals=[],fs=[];
+    while(p<end){const g=vi(),f=g>>3;if(f===1){const n=vi();name=td.decode(u.subarray(p,p+n));p+=n}else if(f===2){const n=vi();fs.push([p,p+n]);p+=n}else if(f===3){const n=vi();keys.push(td.decode(u.subarray(p,p+n)));p+=n}
+      else if(f===4){const e=vi()+p;let v=null;while(p<e){const q=vi(),k=q>>3;if(k===1){const n=vi();v=td.decode(u.subarray(p,p+n));p+=n}else if(k===2){v=dv.getFloat32(p,true);p+=4}else if(k===3){v=dv.getFloat64(p,true);p+=8}else if(k===6)v=zz(vi());else if(k===7)v=!!vi();else if(k===4||k===5)v=vi();else skip(q&7)}vals.push(v)}
+      else if(f===5)ext=vi();else skip(g&7)}
+    if(name===want)for(const[a,b]of fs){p=a;let ty=0,gs=null;const pr={};while(p<b){const g=vi(),f=g>>3;if(f===2){const e=vi()+p;while(p<e){const k=vi(),v=vi();pr[keys[k]]=vals[v]}}else if(f===3)ty=vi();else if(f===4){const n=vi();gs=[p,p+n];p+=n}else skip(g&7)}
+      if(ty!==3||!gs)continue;p=gs[0];let x=0,y=0,ring=null;const rings=[];while(p<gs[1]){const c=vi(),id=c&7,n=c>>3;if(id===7){if(ring)rings.push(ring);ring=null;continue}for(let i=0;i<n;i++){x+=zz(vi());y+=zz(vi());if(id===1)ring=[[x/ext,y/ext]];else ring.push([x/ext,y/ext])}}
+      out.push({p:pr,r:rings})}
+    p=end}return out}
+const lzArea=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=(r[j][0]*r[i][1]-r[i][0]*r[j][1]);return a/2};
+const lzIn=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>y)!==(r[j][1]>y)&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c;return c};
+/* ---- อ่าน GeoTIFF แบบดึงเฉพาะส่วน (COG) ---- */
+async function lzRange(u,a,n){const r=await fetch(u,{headers:{Range:`bytes=${a}-${a+n-1}`}});if(r.status!==206)throw new Error("range "+r.status);return r.arrayBuffer()}
+async function lzCog(u){const hb=await lzRange(u,0,131072),v=new DataView(hb);if(v.getUint16(0)!==0x4949||v.getUint16(2,true)!==42)throw new Error("tiff");let off=v.getUint32(4,true);const I=[];
+  while(off&&off<hb.byteLength-6){const n=v.getUint16(off,true),g={};let p=off+2;if(p+n*12+4>hb.byteLength)break;for(let i=0;i<n;i++,p+=12){const t=v.getUint16(p,true),ty=v.getUint16(p+2,true),ct=v.getUint32(p+4,true);g[t]={ct,v:ty===3&&ct<3?v.getUint16(p+8,true):v.getUint32(p+8,true)}}
+    if(!(g[254]&&g[254].v&4))I.push({w:g[256].v,h:g[257].v,t:g[322].v,pr:g[317]?g[317].v:1,n:g[324].ct,o:g[324],c:g[325]});off=v.getUint32(p,true)}
+  const tab=async e=>{if(e.ct===1)return[e.v];const b=e.v+e.ct*4<=hb.byteLength?hb.slice(e.v,e.v+e.ct*4):await lzRange(u,e.v,e.ct*4);return new Uint32Array(b)};
+  return{u,I,tab}}
+/* อ่านช่วงพิกเซล [x0,x1)×[y0,y1) ของแบนด์ · bytes = 1 (uint8) หรือ 4 (float32 predictor 3) */
+async function lzWin(C,im,band,bytes,x0,y0,x1,y1){x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(im.w,Math.ceil(x1));y1=Math.min(im.h,Math.ceil(y1));if(!(x1>x0&&y1>y0))return null;
+  const w=x1-x0,h=y1-y0,T=im.t,ta=Math.ceil(im.w/T),td=Math.ceil(im.h/T),A=bytes===4?new Float32Array(w*h):new Uint8Array(w*h);if(!im.oT){im.oT=await C.tab(im.o);im.cT=await C.tab(im.c)}
+  const job=[];for(let ty=Math.floor(y0/T);ty*T<y1;ty++)for(let tx=Math.floor(x0/T);tx*T<x1;tx++)job.push([tx,ty]);
+  await Promise.all(job.map(async([tx,ty])=>{const i=band*ta*td+ty*ta+tx,o=im.oT[i],c=im.cT[i];if(!o||!c)return;
+    const s=new Uint8Array(await new Response(new Blob([await lzRange(C.u,o,c)]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    const bp=T*bytes,d=new DataView(new ArrayBuffer(4));
+    for(let r=0;r<T;r++){const Y=ty*T+r;if(Y<y0||Y>=y1)continue;const q=r*bp;if(im.pr===3||im.pr===2)for(let k=1;k<bp;k++)s[q+k]=(s[q+k]+s[q+k-1])&255;
+      for(let x=0;x<T;x++){const X=tx*T+x;if(X<x0||X>=x1)continue;let v;if(bytes===1)v=s[q+x];else{d.setUint8(0,s[q+x]);d.setUint8(1,s[q+x+T]);d.setUint8(2,s[q+x+2*T]);d.setUint8(3,s[q+x+3*T]);v=d.getFloat32(0)}A[(Y-y0)*w+X-x0]=v}}}));
+  return{x0,y0,w,h,A}}
+/* ---- lat/lon → UTM (เมตร) ---- */
+function lzUtm(la,lo,z){const a=6378137,f=1/298.257223563,e2=f*(2-f),ep=e2/(1-e2),p=la*D2R,l=(lo-(z*6-183))*D2R,s=Math.sin(p),c=Math.cos(p),N=a/Math.sqrt(1-e2*s*s),T=Math.tan(p)**2,Q=ep*c*c,A=l*c,
+  M=a*((1-e2/4-3*e2*e2/64-5*e2**3/256)*p-(3*e2/8+3*e2*e2/32+45*e2**3/1024)*Math.sin(2*p)+(15*e2*e2/256+45*e2**3/1024)*Math.sin(4*p)-(35*e2**3/3072)*Math.sin(6*p));
+  return[.9996*N*(A+(1-T+Q)*A**3/6+(5-18*T+T*T+72*Q-58*ep)*A**5/120)+500000,.9996*(M+N*Math.tan(p)*(A*A/2+(5-T+9*Q+4*Q*Q)*A**4/24+(61-58*T+T*T+600*Q-330*ep)*A**6/720))]}
+const lzTile=(la,lo,z)=>{const n=2**z,r=la*D2R;return[(lo+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]};
+const lzUnt=(x,y,z)=>{const n=2**z;return[Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*R2D,x/n*360-180]};
+function lzTiles(la,lo,R,z){const[mx,my]=lzMpd(la),a=lzTile(la+R/my,lo-R/mx,z),b=lzTile(la-R/my,lo+R/mx,z),o=[];for(let x=Math.floor(a[0]);x<=Math.floor(b[0]);x++)for(let y=Math.floor(a[1]);y<=Math.floor(b[1]);y++)o.push([x,y]);return o}
+/* ---- 1) รูปตึก: Overture → สำรอง OpenFreeMap (OSM) ---- */
+async function lzBld(la,lo,R){const T=lzTiles(la,lo,R,14),[mx,my]=lzMpd(la);let get,src="Overture";
+  try{await loadLib("https://cdn.jsdelivr.net/npm/pmtiles@3.2.1/dist/pmtiles.js","pmtiles");const rel=(await(await fetch("https://stac.overturemaps.org/catalog.json")).json()).latest;if(!/^\d{4}-\d\d-\d\d\.\d+$/.test(rel||""))throw new Error("release");
+    const pm=new pmtiles.PMTiles(LZ_OVT+rel+"/buildings.pmtiles");src+=" "+rel;get=async(x,y)=>{const t=await pm.getZxy(14,x,y);return t?lzMvt(t.data,"building"):[]};var F=await Promise.all(T.map(t=>get(...t)))}
+  catch(e){vfrErr(e,"lz-overture");src="OpenStreetMap";const j=await(await fetch("https://tiles.openfreemap.org/planet")).json(),U=j.tiles[0];
+    F=await Promise.all(T.map(async t=>{const r=await fetch(U.replace("{z}",14).replace("{x}",t[0]).replace("{y}",t[1]));if(!r.ok)throw new Error("ofm "+r.status);return lzMvt(await r.arrayBuffer(),"building").map(f=>({r:f.r,p:{height:f.p.render_height>5?f.p.render_height:null}}))}))}
+  const B=[];F.forEach((fs,i)=>fs.forEach(f=>{if(f.p.is_underground)return;let cur=null;const polys=[];f.r.forEach(r=>{const a=lzArea(r);if(Math.abs(a)<1e-12||r.length<3)return;if(a>0||!cur)polys.push(cur=[r]);else cur.push(r)});
+    polys.forEach(P=>{const G=P.map(r=>r.map(q=>{const[y,x]=lzUnt(T[i][0]+q[0],T[i][1]+q[1],14);return[(x-lo)*mx,(y-la)*my]}));const c=lzCen(G[0]);if(Math.hypot(...c)>R)return;
+      B.push({g:G.map(r=>r.map(q=>[+q[0].toFixed(1),+q[1].toFixed(1)])),c:c.map(v=>+v.toFixed(1)),h0:+f.p.height||0,fl:+f.p.num_floors||0,n:f.p["@name"]||""})})}));
+  return{B,src}}
+const lzCen=r=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of r){if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}return[(x0+x1)/2,(y0+y1)/2]};
+/* ---- 2) ความสูงตึกประมาณจากดาวเทียม (Google Open Buildings 2.5D Temporal, มิ.ย. 2023) ---- */
+async function lzObtIdx(z,tk){const key=`https://lz.local/obt/${tk}/${z}`;let C=null;try{C=await caches.open(LZ_C);const h=await C.match(key);if(h)return h.json()}catch(e){vfrErr(e,"lz-cache")}
+  const j=await(await fetch(LZ_OBT+encodeURIComponent(`v1/manifests/${tk}_EPSG_326${z}_2023_06_30.json`)+"?alt=media")).json(),pre=j.uriPrefix.replace(/^.*?open-buildings-temporal-data\//,""),L=[];
+  j.tilesets.forEach(t=>t.sources.forEach(s=>{const a=s.affineTransform;L.push([pre+s.uris[0],a.translateX,a.translateY,s.dimensions.width*a.scaleX,s.dimensions.height*-a.scaleY])}));
+  if(L.length&&C)try{await C.put(key,new Response(JSON.stringify(L)))}catch(e){vfrErr(e,"lz-cache")}return L}
+async function lzObt(la,lo,R,B){const z=lo<102?47:48,[mx,my]=lzMpd(la),o=lzUtm(la,lo,z),ex=lzUtm(la,lo+500/mx,z),ny=lzUtm(la+500/my,lo,z),a=(ex[0]-o[0])/500,b=(ex[1]-o[1])/500,c=(ny[0]-o[0])/500,d=(ny[1]-o[1])/500,P=R+60;let n=0;
+  for(const tk of["31","37"]){const L=(await lzObtIdx(z,tk)).filter(t=>o[0]+P>t[1]&&o[0]-P<t[1]+t[3]&&o[1]-P<t[2]&&o[1]+P>t[2]-t[4]);if(!L.length)continue;
+    const W=(await Promise.all(L.map(async t=>{const C=await lzCog(LZ_OBT+encodeURIComponent(t[0])+"?alt=media"),im=C.I.reduce((q,i)=>Math.abs(t[3]/i.w-2)<Math.abs(t[3]/q.w-2)?i:q),s=t[3]/im.w;
+      const w=await lzWin(C,im,1,4,(o[0]-P-t[1])/s,(t[2]-o[1]-P)/s,(o[0]+P-t[1])/s,(t[2]-o[1]+P)/s);return w&&{...w,s,X:t[1],Y:t[2]}}))).filter(Boolean);
+    const at=(E,N)=>{for(const w of W){const x=Math.floor((E-w.X)/w.s)-w.x0,y=Math.floor((w.Y-N)/w.s)-w.y0;if(x>=0&&y>=0&&x<w.w&&y<w.h){const v=w.A[y*w.w+x];if(v>-90&&isFinite(v))return v}}return null};
+    B.forEach(q=>{if(q.ob!=null)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;q.g[0].forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+      const S=[],st=Math.max(1.5,Math.sqrt((x1-x0)*(y1-y0)/400));for(let y=y0+st/2;y<y1;y+=st)for(let x=x0+st/2;x<x1;x+=st)if(lzIn(x,y,q.g[0])){const v=at(o[0]+a*x+c*y,o[1]+b*x+d*y);if(v!=null)S.push(v)}
+      if(!S.length){const v=at(o[0]+a*q.c[0]+c*q.c[1],o[1]+b*q.c[0]+d*q.c[1]);if(v!=null)S.push(v)}
+      if(S.length){S.sort((m,k)=>m-k);q.ob=S[Math.min(S.length-1,Math.floor(S.length*.9))];n++}})}
+  if(!n&&B.length)throw new Error("ไม่มีข้อมูลความสูงตึกบริเวณนี้");return n}
+function lzBldH(B){B.forEach(q=>{const fl=q.fl*3.3;if(q.h0){q.h=q.h0;q.k=2;q.s="ระบุในแผนที่"}else{const ob=q.ob>=2.5?q.ob:0,h=Math.max(fl,ob);if(h){q.h=h;q.k=1;q.s=fl>=ob?`ประมาณจาก ${q.fl} ชั้น`:"ประมาณจากดาวเทียม 2023"}else{q.h=4;q.k=0;q.s="ไม่ทราบความสูง (วาดสมมุติ 13 ft)"}}q.h=+q.h.toFixed(1);delete q.h0;delete q.fl;delete q.ob})}
+/* ---- 3) ต้นไม้: แผนที่ความสูงเรือนยอด ~1–2 ม./พิกเซล → จุดยอดต้น ---- */
+async function lzTree(la,lo,R,B,cap){const[mx,my]=lzMpd(la),K=lzTiles(la,lo,R,10),got=[];let miss=0;
+  const N=Math.ceil(R/2.5)*2,occ=new Uint8Array(N*N),cell=(x,y)=>{const i=Math.floor(x/2.5+N/2),j=Math.floor(y/2.5+N/2);return i<0||j<0||i>=N||j>=N?-1:j*N+i};
+  B.forEach(q=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;q.g[0].forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});for(let y=y0;y<=y1;y+=2.4)for(let x=x0;x<=x1;x+=2.4)if(lzIn(x,y,q.g[0])){const c=cell(x,y);if(c>=0)occ[c]=1}});
+  await Promise.all(K.map(async([x,y])=>{let qk="";for(let i=9;i>=0;i--)qk+=((x>>i)&1)+2*((y>>i)&1);let C;try{C=await lzCog(LZ_CHM+qk+".tif")}catch(e){miss++;vfrErr(e,"lz-chm");return}
+    const im=C.I.reduce((q,i)=>Math.abs(i.w-16384)<Math.abs(q.w-16384)?i:q),a=lzTile(la+R/my,lo-R/mx,10),b=lzTile(la-R/my,lo+R/mx,10);const w=await lzWin(C,im,0,1,(a[0]-x)*im.w,(a[1]-y)*im.h,(b[0]-x)*im.w,(b[1]-y)*im.h);if(!w)return;
+    for(let j=0;j<w.h;j++){const t=lzUnt(x,y+(w.y0+j+.5)/im.h,10),Y=(t[0]-la)*my;for(let i=0;i<w.w;i++){const h=w.A[j*w.w+i];if(h<3||h>75)continue;const X=(((x+(w.x0+i+.5)/im.w)/1024*360-180)-lo)*mx;if(X*X+Y*Y>R*R)continue;const c=cell(X,Y);if(c>=0&&occ[c])continue;got.push([X,Y,h])}}}));
+  if(miss===K.length)throw new Error("ไม่มีข้อมูลต้นไม้บริเวณนี้");
+  /* เลือกต้นสูงสุดก่อน แล้วเว้นระยะตามขนาดพุ่ม — ต้นสูงจึงไม่ถูกตัดทิ้ง */
+  got.sort((a,b)=>b[2]-a[2]);let k=1,out=[];for(let r=0;r<6;r++){const G=new Map(),cs=8*k;out=[];for(const t of got){const rr=Math.min(7.5,Math.max(2.4,t[2]*.36))*k,gx=Math.floor(t[0]/cs),gy=Math.floor(t[1]/cs);let ok=true;for(let i=-1;i<2&&ok;i++)for(let j=-1;j<2&&ok;j++){const L=G.get((gx+i)*100003+gy+j);if(L)for(const q of L)if((q[0]-t[0])**2+(q[1]-t[1])**2<rr*rr){ok=false;break}}
+      if(ok){out.push(t);const key=gx*100003+gy;(G.get(key)||G.set(key,[]).get(key)).push(t)}}if(out.length<=cap)break;k*=Math.max(1.15,Math.sqrt(out.length/cap))}
+  return out.map(t=>[+t[0].toFixed(1),+t[1].toFixed(1),t[2],+(Math.min(7.5,Math.max(2,t[2]*.34))*Math.min(1.5,k)).toFixed(1)])}
+/* ---- 4) เสา สายไฟ เสาสัญญาณ (OpenStreetMap) ---- */
+const LZ_OT={mast:["เสาสัญญาณ",30],tower:["หอ/เสาสัญญาณ",30],communications_tower:["เสาสัญญาณ",60],chimney:["ปล่องควัน",30],water_tower:["หอถังน้ำ",20],crane:["เครน",40],flagpole:["เสาธง",12],lighthouse:["ประภาคาร",20],silo:["ไซโล",15],storage_tank:["ถังเก็บ",10],antenna:["เสาอากาศ",15],
+  pt:["เสาไฟแรงสูง",35],pp:["เสาไฟฟ้า",12],lamp:["เสาไฟถนน",9]};
+async function lzOsm(la,lo,R){const A=`(around:${R+700},${la.toFixed(5)},${lo.toFixed(5)})`,q=`[out:json][timeout:25];(nwr["man_made"~"^(mast|tower|communications_tower|chimney|water_tower|crane|flagpole|lighthouse|silo|antenna)$"]${A};node["power"~"^(tower|pole)$"]${A};way["power"~"^(line|minor_line)$"]${A};node["highway"="street_lamp"](around:${R},${la.toFixed(5)},${lo.toFixed(5)}););out tags geom qt 9000;`;
+  let j=null;for(const h of["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter"]){try{const r=await fetch(h,{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"}});if(!r.ok)throw new Error("overpass "+r.status);j=await r.json();if(!Array.isArray(j.elements)||j.remark)throw new Error(j.remark||"overpass");break}catch(e){j=null;vfrErr(e,"lz-osm")}}
+  if(!j)throw new Error("overpass");const[mx,my]=lzMpd(la),L=p=>[+((p.lon-lo)*mx).toFixed(1),+((p.lat-la)*my).toFixed(1)],P=[],W=[];
+  const hOf=t=>{const m=/^\s*([\d.]+)\s*(m|ft|')?/i.exec(t.height||t["tower:height"]||"");return m?+m[1]*(/ft|'/i.test(m[2]||"")?.3048:1):0};
+  j.elements.forEach(e=>{const t=e.tags||{};if(/line/.test(t.power||"")&&e.geometry){const v=Math.max(0,...String(t.voltage||"0").split(";").map(Number).filter(isFinite));W.push({p:e.geometry.map(L),v:v/1000,m:t.power==="minor_line"})}
+    else{const c=e.type==="node"?e:e.bounds?{lat:(e.bounds.minlat+e.bounds.maxlat)/2,lon:(e.bounds.minlon+e.bounds.maxlon)/2}:null;if(!c)return;const y=t.power==="tower"?"pt":t.power==="pole"?"pp":t.highway==="street_lamp"?"lamp":t.man_made,D=LZ_OT[y];if(!D)return;const h=hOf(t);P.push({c:L(c),y,h:h||D[1],k:h?2:0,n:t.name||t.operator||""})}});
+  /* สายไฟ: ความสูงเสาตามแรงดัน (ประมาณ) · จุดหักของสาย = ตำแหน่งเสา */
+  W.forEach(w=>{const kv=w.v;w.h=kv>=400?50:kv>=200?40:kv>=60?25:w.m||kv?12:25;w.p.forEach(c=>{const q=P.find(o=>(o.y==="pt"||o.y==="pp")&&Math.hypot(o.c[0]-c[0],o.c[1]-c[1])<4);if(q){if(!q.k){q.h=Math.max(w.hs||0,w.h);q.kv=kv}}else P.push({c,y:w.h>20?"pt":"pp",h:w.h,k:0,kv,n:"",au:1})})});
+  return{P,W}}
+/* ---- ความสูงพื้น (Terrarium) ใช้บอก MSL และวางสายไฟให้ต่อเนื่อง ---- */
+async function lzDem(la,lo,R){const[mx,my]=lzMpd(la),n=41,S=(R+800)*2/(n-1),G=new Array(n*n).fill(null),T={};const load=k=>T[k]=T[k]||(async()=>{const[x,y]=k.split("/"),b=await(await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/${x}/${y}.png`)).blob(),im=await createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"}),c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0);return g.getImageData(0,0,256,256).data})();
+  await Promise.all(G.map(async(_,i)=>{const X=(i%n-(n-1)/2)*S,Y=(Math.floor(i/n)-(n-1)/2)*S,t=lzTile(la+Y/my,lo+X/mx,14),d=await load(Math.floor(t[0])+"/"+Math.floor(t[1])),q=(Math.floor(t[1]%1*256)*256+Math.floor(t[0]%1*256))*4;G[i]=+(d[q]*256+d[q+1]+d[q+2]/256-32768).toFixed(1)}));return{n,S,G}}
+function lzGnd(x,y){const D=LZ.d&&LZ.d.D;if(!D)return null;const u=Math.max(0,Math.min(D.n-1.001,x/D.S+(D.n-1)/2)),v=Math.max(0,Math.min(D.n-1.001,y/D.S+(D.n-1)/2)),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,g=(p,q)=>D.G[q*D.n+p];return(g(i,j)*(1-a)+g(i+1,j)*a)*(1-b)+(g(i,j+1)*(1-a)+g(i+1,j+1)*a)*b}
+/* ---- รวมข้อมูล + เก็บในเครื่องไว้เปิดซ้ำแบบออฟไลน์ (15 จุดล่าสุด) ---- */
+async function lzLoad(la,lo,R,say){const key=`https://lz.local/site/1/${la.toFixed(5)},${lo.toFixed(5)},${R}`;let C=null,hit=null;try{C=await caches.open(LZ_C);const h=await C.match(key);if(h)hit=await h.json()}catch(e){vfrErr(e,"lz-cache")}
+  if(hit&&!Object.keys(hit.err).length){hit.off=true;return hit}
+  const d={la,lo,R,t:Date.now(),B:[],T:[],P:[],W:[],D:null,err:{},src:""},tr=async(k,f)=>{try{await f()}catch(e){d.err[k]=1;vfrErr(e,"lz-"+k)}};let n=0;const st=t=>say(t,Math.min(95,8+ ++n*18));say("กำลังโหลดตึก เสา และสายไฟ…",6);
+  await Promise.all([tr("w",async()=>{Object.assign(d,await lzOsm(la,lo,R));st("ได้เสาและสายไฟแล้ว…")}),tr("d",async()=>{d.D=await lzDem(la,lo,R)}),
+    tr("b",async()=>{const r=await lzBld(la,lo,R);d.B=r.B;d.src=r.src;st("กำลังโหลดความสูงตึกและต้นไม้…")}).then(()=>Promise.all([tr("h",async()=>{if(d.B.length)await lzObt(la,lo,R,d.B);st("กำลังจัดต้นไม้…")}),
+      tr("t",async()=>{d.T=await lzTree(la,lo,R,d.B,matchMedia("(pointer:coarse)").matches?1800:3500);st("กำลังสร้างภาพ…")})]))]);
+  lzBldH(d.B);if(hit&&Object.keys(d.err).length>=Object.keys(hit.err).length){hit.off=true;return hit}
+  if(C&&Object.keys(d.err).length<4)try{await C.put(key,new Response(JSON.stringify(d)));const ks=(await C.keys()).filter(r=>r.url.includes("/site/"));for(let i=0;i<ks.length-15;i++)await C.delete(ks[i])}catch(e){vfrErr(e,"lz-cache")}
+  return d}
+/* ---- แปลงเป็นรูปทรง ---- */
+const lzCol=(h,k)=>k===0?LZ_UNK:LZ_STEP.find(s=>h<s[0])[1];
+function lzGeo(){const d=LZ.d,[mx,my]=lzMpd(d.la),ll=q=>[d.lo+q[0]/mx,d.la+q[1]/my],FC=f=>({type:"FeatureCollection",features:f}),poly=(rs,p)=>({type:"Feature",properties:p,geometry:{type:"Polygon",coordinates:rs.map(r=>{const o=r.map(ll);o.push(o[0]);return o})}});
+  const ng=(x,y,r,n,a)=>Array.from({length:n},(_,i)=>{const t=(a||0)+i/n*2*Math.PI;return[x+r*Math.cos(t),y+r*Math.sin(t)]});
+  const b=d.B.map((q,i)=>poly(q.g,{c:lzCol(q.h,q.k),h:q.h,b:0,i,y:"B"}));
+  const t=[],GR=["#3f8f3a","#4d9f45","#357f3b","#5aa84a","#2f7340"];d.T.forEach((q,i)=>{const[x,y,h,r]=q,s=Math.abs(Math.sin(x*12.9+y*78.2)*43758)%1,a=s*3,c=GR[Math.floor(s*5)];t.push(poly([ng(x,y,Math.max(.4,r*.13),4,a)],{c:"#6b4a2f",h:h*.35,b:0,i,y:"T"}),poly([ng(x,y,r,7,a)],{c,h:h*.68,b:h*.26,i,y:"T"}),poly([ng(x,y,r*.66,7,a+.4)],{c,h:h*.9,b:h*.68,i,y:"T"}),poly([ng(x,y,r*.34,6,a)],{c,h,b:h*.9,i,y:"T"}))});
+  const w=[],pr=(rs,h,bb,c,i)=>w.push(poly(rs,{c,h,b:bb,i,y:"P"}));
+  d.P.forEach((q,i)=>{const[x,y]=q.c,h=q.h;if(q.y==="pt"){for(let s=0;s<6;s++)pr([ng(x,y,2.6*(1-s*.14),4,.78)],h*(s+1)/6,h*s/6,s%2?"#cfd6df":"#aab4c1",i);[.72,.86].forEach(f=>pr([[[x-5,y-.5],[x+5,y-.5],[x+5,y+.5],[x-5,y+.5]]],h*f+.6,h*f,"#cfd6df",i))}
+    else if(q.y==="pp"||q.y==="lamp"||q.y==="flagpole")pr([ng(x,y,.45,6)],h,0,q.y==="lamp"?"#fde68a":"#e5e7eb",i);
+    else if(/water_tower|silo|storage/.test(q.y)){pr([ng(x,y,1.4,8)],h*.7,0,"#cbd5e1",i);pr([ng(x,y,4,12)],h,h*.7,"#93c5fd",i)}
+    else for(let s=0;s<7;s++)pr([ng(x,y,q.y==="chimney"?2.2:1.5*(1-s*.09),q.y==="chimney"?12:4,.78)],h*(s+1)/7,h*s/7,s%2?"#f8fafc":"#ef4444",i)});
+  /* สาย: แบ่งช่วงละ ~20 ม. หย่อนกลางช่วง · ชดเชยความสูงพื้นให้สายต่อเนื่อง */
+  d.W.forEach((l,li)=>{const off=l.h>20?[-4.5,4.5]:[0];for(let s=0;s<l.p.length-1;s++){const A=l.p[s],B=l.p[s+1],L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<1||L>1500)continue;const n=Math.max(3,Math.min(24,Math.round(L/20))),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,gA=lzGnd(...A)||0,gB=lzGnd(...B)||0,sg=Math.min(l.h*.25,L*.03);
+    off.forEach(o=>{for(let k=0;k<n;k++){const f0=k/n,f1=(k+1)/n,fm=(f0+f1)/2,X=f=>[A[0]+(B[0]-A[0])*f-uy*o,A[1]+(B[1]-A[1])*f+ux*o],m=X(fm),z=Math.max(2,gA+(gB-gA)*fm+l.h*.82-sg*4*fm*(1-fm)-(LZ.d.D?lzGnd(...m):0)),p=X(f0),q=X(f1),e=.28;w.push(poly([[[p[0]-uy*e,p[1]+ux*e],[p[0]+uy*e,p[1]-ux*e],[q[0]+uy*e,q[1]-ux*e],[q[0]-uy*e,q[1]+ux*e]]],{c:l.h>20?"#facc15":"#fde047",h:z+.45,b:z,i:li,y:"W"}))}})}});
+  const rg=[];[15,100,300,500,1000,1500].filter(r=>r<=d.R).forEach(r=>rg.push({type:"Feature",properties:{r},geometry:{type:"LineString",coordinates:[...ng(0,0,r,72),[r,0]].map(ll)}}));
+  return{b:FC(b),t:FC(t),w:FC(w),r:FC(rg)}}
+/* สิ่งกีดขวางที่สำคัญสุดเมื่อมองจากจุดจอด: เรียงตามมุมเงย (สูง+ใกล้) · ชนิดเดียวกันทิศใกล้กันเก็บอันเดียว */
+function lzTop(){const d=LZ.d,A=[];const add=(y,i,c,h,k,n)=>{const r=Math.hypot(c[0],c[1]);if(h<4||r<8)return;A.push({y,i,c,h,k,n,r,a:Math.atan2(h,r)*R2D,brg:norm(Math.atan2(c[0],c[1])*R2D)})};
+  d.B.forEach((q,i)=>q.k&&add("B",i,q.c,q.h,q.k,q.n||"ตึก"));d.T.forEach((q,i)=>add("T",i,q,q[2],1,"ต้นไม้"));d.P.forEach((q,i)=>add("P",i,q.c,q.h,q.k,LZ_OT[q.y][0]));
+  A.sort((p,q)=>q.a-p.a);const o=[];for(const q of A){if(!o.some(e=>e.y===q.y&&Math.abs(((e.brg-q.brg+540)%360)-180)<25)&&o.filter(e=>e.y===q.y).length<4)o.push(q);if(o.length>=9)break}return o}
+function lzPanel(){const d=LZ.d,vr=num(state.g&&state.g.var,0),T=LZ.top,ic={B:"🏢",T:"🌳",P:"🗼"},E=d.err,un=d.B.filter(q=>!q.k).length,km=d.R/1000;
+  $("#lzSide").innerHTML=`<h4>สิ่งกีดขวางเด่น เมื่อมองจากจุดจอด</h4>${T.map((q,i)=>`<button type="button" class="lz-ob" data-ob="${i}"><i style="font-style:normal">${ic[q.y]}</i><span><b>${esc(q.n)}</b><small>${hdg(q.brg+vr)}°M · ${Math.round(q.r)} ม.</small></span><em>${q.k===2?"":"≈"}${lzFt(q.h)}<small>ft</small></em></button>`).join("")||"<p>ไม่พบสิ่งกีดขวางในข้อมูล (ไม่ได้แปลว่าไม่มีจริง)</p>"}
+   <h4 style="margin-top:10px">สีตึกตามความสูง</h4><div class="lz-lg">${LZ_STEP.map(s=>`<span><i style="background:${s[1]}"></i>${s[2]}</span>`).join("")}<span><i style="background:${LZ_UNK}"></i>ไม่ทราบความสูง</span></div>
+   <div class="lz-st"><p>รัศมี ${km} กม.: ตึก ${d.B.length.toLocaleString("en-US")} หลัง${un?` (ไม่ทราบความสูง ${un.toLocaleString("en-US")})`:""} · ต้นไม้ ${d.T.length.toLocaleString("en-US")} จุด · เสา ${d.P.length} · สายไฟ ${d.W.length} เส้น</p>
+   ${E.b?'<p class="bad">⚠ โหลดรูปตึกไม่ได้</p>':""}${E.h?'<p class="bad">⚠ โหลดความสูงตึกจากดาวเทียมไม่ได้</p>':""}${E.t?'<p class="bad">⚠ โหลดต้นไม้ไม่ได้</p>':""}${E.w?'<p class="bad">⚠ โหลดเสา/สายไฟไม่ได้</p>':!d.W.length?'<p class="bad">⚠ ไม่มีสายไฟในข้อมูลบริเวณนี้ — ของจริงอาจมี</p>':""}${E.d?'<p class="bad">⚠ โหลดความสูงพื้นไม่ได้</p>':""}
+   ${Object.keys(E).length?'<button type="button" data-lz="retry">↻ โหลดส่วนที่ขาดอีกครั้ง</button>':""}<p>≈ = ค่าประมาณ (ตึกสูงมักได้ค่าต่ำกว่าจริง) · ข้อมูล ${new Date(d.t).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})}${d.off?" · จากในเครื่อง":""}</p></div>`}
+function lzPop(ll,y,i){const d=LZ.d,vr=num(state.g&&state.g.var,0);let n,h,k,s,c;if(y==="B"){const q=d.B[i];n=q.n||"ตึก";h=q.h;k=q.k;s=q.s;c=q.c}else if(y==="T"){const q=d.T[i];n="ต้นไม้";h=q[2];k=1;s="ประมาณจากดาวเทียม";c=q}else if(y==="P"){const q=d.P[i];n=LZ_OT[q.y][0]+(q.kv?` ${q.kv} kV`:"");h=q.h;k=q.k;s=q.k?"ระบุในแผนที่":"ไม่ทราบความสูงจริง (วาดด้วยค่าสมมุติ)";c=q.c}else{const q=d.W[i];n=`สายไฟ${q.v?` ${q.v} kV`:""}`;h=q.h;k=0;s="ไม่ทราบความสูงจริง (วาดด้วยค่าสมมุติ)";c=null}
+  const g=c&&d.D?lzGnd(c[0],c[1]):null;if(LZ.pop)LZ.pop.remove();
+  LZ.pop=new maplibregl.Popup({maxWidth:"260px",offset:12}).setLngLat(ll).setHTML(`<b>${esc(n)}</b><br>สูง ${k===2?"":"≈ "}<b>${lzFt(h)} ft</b> (${Math.round(h)} ม.) จากพื้น${g!=null?`<br>ยอด ≈ ${lzFt(g+h).toLocaleString("en-US")} ft MSL`:""}${c?`<br>${hdg(norm(Math.atan2(c[0],c[1])*R2D)+vr)}°M · ${Math.round(Math.hypot(c[0],c[1]))} ม. จากจุดจอด`:""}<br><small>${esc(s)}</small>`).addTo(LZ.m)}
+/* ป้ายตัวเลขลอยเหนือยอด: คำนวณตำแหน่งบนจอจากเมทริกซ์กล้องทุกเฟรม */
+function lzLabels(){LZ.lab.forEach(l=>l.el.remove());const d=LZ.d,[mx,my]=lzMpd(d.la),box=$("#lz");LZ.lab=[{c:[0,0],h:3,t:"H จุดจอด",me:1},...LZ.top.map(q=>({c:q.c,h:q.h,y:q.y,t:(q.k===2?"":"≈")+lzFt(q.h)+" ft"}))].map(o=>{const el=document.createElement("div");el.className="lz-lb"+(o.me?" me":"");el.innerHTML=`<span>${o.t}</span>`;el.style.visibility="hidden";box.appendChild(el);return{...o,el,ll:new maplibregl.LngLat(d.lo+o.c[0]/mx,d.la+o.c[1]/my)}})}
+function lzPlace(M){const m=LZ.m;if(!m||!M)return;const W=m.getContainer().clientWidth,H=m.getContainer().clientHeight,used=[];
+  LZ.lab.forEach(l=>{const on=l.me||(LZ.ly.n&&(l.y==="B"?LZ.ly.b:l.y==="T"?LZ.ly.t:LZ.ly.w));let g=0;try{g=m.terrain?m.terrain.getElevationForLngLatZoom(l.ll,m.transform.tileZoom):0}catch(e){}
+    const c=maplibregl.MercatorCoordinate.fromLngLat(l.ll,g+l.h),w=M[3]*c.x+M[7]*c.y+M[11]*c.z+M[15],x=((M[0]*c.x+M[4]*c.y+M[8]*c.z+M[12])/w+1)/2*W,y=(1-(M[1]*c.x+M[5]*c.y+M[9]*c.z+M[13])/w)/2*H;
+    const bad=!on||w<=0||x<0||x>W||y<70||y>H-60||used.some(u=>Math.abs(u[0]-x)<62&&Math.abs(u[1]-y)<24);l.el.style.visibility=bad?"hidden":"visible";if(bad)return;used.push([x,y]);l.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`})}
+function lzStop(){cancelAnimationFrame(LZ.raf);LZ.raf=0;document.querySelectorAll('#lz [data-lz="orb"],#lz [data-lz="app"]').forEach(b=>b.classList.remove("on"))}
+/* กล้องอยู่ห่าง r เมตร สูง z เมตรเหนือจุดจอด บินเข้าด้วยหัว hdg (True) */
+function lzCam(h,r,z,look){const m=LZ.m,d=LZ.d||LZ.ll2,[mx,my]=lzMpd(d.la),a=h*D2R,at=new maplibregl.LngLat(d.lo-Math.sin(a)*r/mx,d.la-Math.cos(a)*r/my),to=new maplibregl.LngLat(d.lo+Math.sin(a)*(look||0)/mx,d.la+Math.cos(a)*(look||0)/my);let g=0;try{g=m.terrain?m.terrain.getElevationForLngLatZoom(new maplibregl.LngLat(d.lo,d.la),m.transform.tileZoom):0}catch(e){}
+  return m.calculateCameraOptionsFromTo(at,g+z,to,g+2)}
+const lzTrue=()=>norm(LZ.hdg-num(state.g&&state.g.var,0));
+function lzView(ms){const o=lzCam(lzTrue(),620,170);LZ.m[ms===0?"jumpTo":"easeTo"]({...o,duration:ms||900})}
+function lzOrbit(){const m=LZ.m;let t0=performance.now(),b0=m.getBearing();const f=t=>{if(!LZ.m)return;m.jumpTo({bearing:b0+(t-t0)/1000*9});LZ.raf=requestAnimationFrame(f)};m.easeTo({center:[LZ.ll.lng,LZ.ll.lat],pitch:62,zoom:Math.max(15.6,Math.min(17,m.getZoom())),duration:700});LZ.raf=1;setTimeout(()=>{if(LZ.m&&LZ.raf===1){t0=performance.now();b0=m.getBearing();LZ.raf=requestAnimationFrame(f)}},720)}
+function lzApproach(){const m=LZ.m,D=15000,t0=performance.now(),h=lzTrue(),e=x=>x<.5?2*x*x:1-(-2*x+2)**2/2,f=t=>{if(!LZ.m)return;const k=Math.min(1,(t-t0)/D),q=e(k),r=1100-q*1040;m.jumpTo(lzCam(h,r,6+r*.125,40*q));if(k<1)LZ.raf=requestAnimationFrame(f);else lzStop()};LZ.raf=requestAnimationFrame(f)}
+function lzVis(){const m=LZ.m,v=(i,o)=>m.getLayer(i)&&m.setLayoutProperty(i,"visibility",o?"visible":"none");v("lzb",LZ.ly.b);v("lzt",LZ.ly.t);v("lzw",LZ.ly.w);document.querySelectorAll("#lz .lz-bot [data-lz]").forEach(b=>{if(b.dataset.lz in LZ.ly)b.classList.toggle("on",!!LZ.ly[b.dataset.lz])});m.triggerRepaint()}
+async function lzOpen(la,lo,name){lo=+lo;la=+la;try{await loadML()}catch(e){toast(e.message||"โหลดแผนที่ 3D ไม่ได้ (ต้องต่อเน็ต)");return}
+  lzKill();const V=$("#lz"),job=++LZ.job;V.hidden=false;document.body.style.overflow="hidden";LZ.ll={lat:la,lng:lo};LZ.ll2={la,lo};LZ.name=name||"";$("#lzR").value=LZ.R;$("#lzT").textContent=name?`พื้นที่จอด · ${name}`:"พื้นที่จอด";$("#lzC").textContent=`${fmtMgrs(toMgrs(la,lo))}`;$("#lzSide").innerHTML="<h4>กำลังโหลด…</h4>";$("#lzSide").classList.toggle("min",innerWidth<=760);
+  let ld=V.querySelector(".lz-ld");if(!ld){ld=document.createElement("div");ld.className="lz-ld lz-gl";V.appendChild(ld)}const say=(t,p)=>{if(job===LZ.job)ld.innerHTML=`${t}<i style="--p:${p}%"></i>`};say("กำลังเปิดภาพ 3 มิติ…",3);
+  const m=LZ.m=new maplibregl.Map({container:"lzMap",attributionControl:{compact:true},maxPitch:85,antialias:true,center:[lo,la],zoom:15.8,pitch:58,bearing:lzTrue(),
+    style:{version:8,sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:18,attribution:"Imagery © Esri"},
+      dem:{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Terrain: AWS Open Data · © OpenStreetMap contributors, Overture Maps · Open Buildings 2.5D (Google) · Canopy Height (Meta/WRI)"}},
+      layers:[{id:"bg",type:"background",paint:{"background-color":"#26352b"}},{id:"sat",type:"raster",source:"sat",paint:{"raster-saturation":.08,"raster-contrast":.06,"raster-fade-duration":200}}],terrain:{source:"dem",exaggeration:1},
+      light:{anchor:"map",position:[1.4,215,38],color:"#fff4e0",intensity:.45},sky:{"sky-color":"#5fa3e6","horizon-color":"#e6eff8","fog-color":"#d3dfeb","sky-horizon-blend":.7,"horizon-fog-blend":.6,"fog-ground-blend":.75}}});
+  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");["mousedown","touchstart","wheel"].forEach(e=>m.getCanvasContainer().addEventListener(e,lzStop,{passive:true}));
+  const ready=new Promise(ok=>{const t=setInterval(()=>{if(LZ.m!==m||m.isStyleLoaded()||m._loaded){clearInterval(t);ok()}},80);m.once("load",()=>{clearInterval(t);ok()})});
+  const d=await lzLoad(la,lo,LZ.R,say);if(job!==LZ.job)return;await ready;if(job!==LZ.job||LZ.m!==m)return;LZ.d=d;LZ.top=lzTop();const G=lzGeo();
+  const src=(id,data)=>m.addSource(id,{type:"geojson",data,tolerance:0,maxzoom:16,buffer:16}),ex=(id,s)=>m.addLayer({id,type:"fill-extrusion",source:s,paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-height":["get","h"],"fill-extrusion-base":["get","b"],"fill-extrusion-opacity":1,"fill-extrusion-vertical-gradient":true}});
+  src("lzr",G.r);m.addLayer({id:"lzr",type:"line",source:"lzr",paint:{"line-color":["case",["==",["get","r"],15],"#4ade80","#ffffff"],"line-width":["case",["==",["get","r"],15],4,1.6],"line-opacity":["case",["==",["get","r"],15],1,.65]}});
+  src("lzb",G.b);src("lzt",G.t);src("lzw",G.w);ex("lzb","lzb");ex("lzt","lzt");ex("lzw","lzw");
+  m.addLayer({id:"lzlab",type:"custom",renderingMode:"3d",render:(gl,M)=>lzPlace(M)});
+  m.on("click",e=>{const f=m.queryRenderedFeatures([[e.point.x-4,e.point.y-4],[e.point.x+4,e.point.y+4]],{layers:["lzw","lzb","lzt"].filter(i=>m.getLayer(i))})[0];if(f)lzPop(e.lngLat,f.properties.y,f.properties.i)});
+  lzLabels();lzPanel();lzVis();ld.remove();lzView(1400)}
+function lzKill(){lzStop();LZ.job++;LZ.lab.forEach(l=>l.el.remove());LZ.lab=[];LZ.d=null;LZ.pop=null;if(LZ.m){const m=LZ.m;LZ.m=null;m.remove()}const l=document.querySelector("#lz .lz-ld");if(l)l.remove()}
+function lzClose(){lzKill();$("#lz").hidden=true;document.body.style.overflow=$("#v3d").hidden?"":"hidden"}
+function lzPick(){if(typeof tapClose==="function")tapClose();pick={lz:1};map.getContainer().classList.add("pick3d");toast("แตะจุดที่จะจอดบนแผนที่ (Esc = ยกเลิก)")}
+$("#lz").addEventListener("click",e=>{const o=e.target.closest("[data-ob]"),b=e.target.closest("[data-lz]"),m=LZ.m;if(o&&LZ.d){lzStop();const q=LZ.top[+o.dataset.ob],[mx,my]=lzMpd(LZ.d.la),ll=[LZ.d.lo+q.c[0]/mx,LZ.d.la+q.c[1]/my];lzPop(ll,q.y,q.i);m.easeTo({center:ll,zoom:17,pitch:60,duration:900});return}
+  if(!b||!m)return;const k=b.dataset.lz;if(k==="retry")return void lzOpen(LZ.ll.lat,LZ.ll.lng,LZ.name);if(!LZ.d)return;if(k in LZ.ly){LZ.ly[k]=LZ.ly[k]?0:1;lzVis();return}
+  const was=b.classList.contains("on");lzStop();if(was&&(k==="orb"||k==="app"))return;if(k==="orb"){b.classList.add("on");lzOrbit()}else if(k==="app"){b.classList.add("on");lzApproach()}else if(k==="top")m.easeTo({center:[LZ.ll.lng,LZ.ll.lat],pitch:0,bearing:0,zoom:16,duration:900})});
+$("#lzH").addEventListener("input",e=>{LZ.hdg=+e.target.value;$("#lzHo").textContent=hdg(LZ.hdg)+"°";lzStop();if(LZ.m&&LZ.d)lzView(350)});
+$("#lzR").addEventListener("change",e=>{LZ.R=+e.target.value;if(LZ.ll)lzOpen(LZ.ll.lat,LZ.ll.lng,LZ.name)});
+$("#v3dLz").onclick=()=>{if(ml){const c=ml.getCenter();lzOpen(c.lat,c.lng)}};$("#lzX").onclick=lzClose;$("#lzList").onclick=()=>{const s=$("#lzSide");if(innerWidth<=760)s.classList.toggle("min");else s.hidden=!s.hidden};
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#lz").hidden){e.stopImmediatePropagation();lzClose()}else if(pick&&pick.lz){pick=null;map.getContainer().classList.remove("pick3d");toast("ยกเลิกแล้ว")}},true);
 
 /* ---------- NOTAM: วางข้อความจาก AEROTHAI → แยก/วาด/ตรวจเส้นทาง ---------- */
 const ntLayer=L.layerGroup().addTo(map);safeInit(()=>{layerCtl.addOverlay(ntLayer,"NOTAM area");},"layerCtl.addOverlay");
@@ -8847,7 +9067,7 @@ const RIB_T=[
    ["หมุนแผนที่",[["north","🧭","เหนือขึ้น",()=>{if(mapRotOk())mapRotSet(0)}],["rt","⤴","ตามเส้นทาง",()=>mapRotRoute()]]],
    ["แผนที่ออฟไลน์",[["pmimp","📥","นำเข้าแผนที่",()=>pmPick()],["pmman","🗂","จัดการแผนที่",()=>pmMan()]]],
    ["แผนที่ฐาน · ลากเพื่อจัดลำดับ",()=>baseShown().map(b=>["base:"+b[0],{sat:"🛰",topo:"⛰",osm:"🛣",chart:"📄"}[b[0]]||"🗺",b[1],()=>{baseSet(b[0]);ribSync()},()=>baseCur()===b[0]])],
-   ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
+   ["มุมมอง",[["3d","🧊","3D เส้นทาง",()=>ribClick([...map.getContainer().querySelectorAll(".btn3d")].find(a=>a.id!=="visBtn"))],["lz","🛬","พื้นที่จอด 3D",()=>lzPick()],["full","⛶","เต็มจอ",()=>mapFull(!document.body.classList.contains("mapfull")),()=>document.body.classList.contains("mapfull")],["fly","✈","โหมดบิน",()=>ribClick("#gpsBtn")]]]]],
  ["ov","Overlays",[
    ["ชั้นข้อมูล",null,"ov"],
    ["อากาศ / NOTAM",null,"wx"],
