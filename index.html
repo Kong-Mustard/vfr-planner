@@ -954,7 +954,7 @@ dialog.terr-dlg{width:min(680px,94vw)}
 body.flymode #mfWp,body.flymode #gpsHud,body.flymode .gps-wrap,body.flymode .map-tools,body.flymode .sa-float,body.flymode .leaflet-control-zoom,body.flymode #btnFull,body.flymode .leaflet-control-layers{display:none!important}
 @media (max-width:1000px){.fm-top{grid-template-columns:repeat(6,minmax(0,1fr))}.fm-top .fm-to{grid-column:1/-1;flex-direction:row!important;align-items:baseline;gap:10px;flex-wrap:wrap}}
 .fm-to.dto b{color:#fbbf24}.fm-dtag{font-style:normal;background:#f59e0b;color:#111;border-radius:6px;padding:0 6px;font-weight:800}.fm-dtor{margin-left:auto;background:#334155;color:#fff;border:0;border-radius:10px;min-height:38px;padding:0 12px;font-weight:700}
-body.flymode .gh-dto{top:calc(var(--fmh,112px) + 10px);transform:translateX(-50%);max-height:calc(100% - var(--fmh,112px) - 30px);left:calc(50% - 45px);width:min(600px,calc(100% - 120px))}
+body.flymode .gh-dto{top:calc(var(--fmh,112px) + 10px);transform:translateX(-50%);max-height:calc(100% - var(--fmh,112px) - 30px);left:calc(50% - 45px);width:min(640px,calc(100% - 120px))}
 .fm-top{position:absolute;left:0;right:0;top:0;z-index:1200;display:grid;grid-template-columns:minmax(130px,1.5fr) repeat(6,minmax(0,1fr));gap:6px;align-items:stretch;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px 10px;background:rgba(15,23,42,.88);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (pointer:coarse){.fm-top{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}}
 .fm-wait{font:800 20px var(--f-display);padding:6px}
@@ -992,7 +992,7 @@ body.flymode .map-inkbar{right:100px;left:10px;transform:none;max-width:none}
 .fm-c.bad{border-radius:12px;border-left-color:transparent}.fm-c.bad b small{color:#fecaca}
 .fm-to{display:grid!important;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:center;padding:0 10px 0 4px}.fm-to>div{min-width:0}.fm-to span{display:block}.fm-to b{display:block;font-size:clamp(20px,2.2vw,27px)}
 .fm-arr{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#24406e,#12203a);border:1.5px solid rgba(124,196,255,.5);display:grid;place-items:center}.fm-arr svg{width:30px;height:30px;transition:transform .5s linear}
-.fm-dtor{margin:4px 0 0}
+.fm-dtor{margin:4px 0 0 8px}
 .fm-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform:scaleX(var(--k,0));transform-origin:left;background:linear-gradient(90deg,#38bdf8,#4ade80);transition:transform .8s linear}
 .fm-wait{grid-column:1/-1}
 .fm-side{gap:7px}.fm-side button{border-radius:16px;background:linear-gradient(180deg,rgba(23,36,60,.9),rgba(10,18,33,.88));border:1px solid rgba(255,255,255,.13);box-shadow:0 6px 18px rgba(0,0,0,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .18s,transform .12s;gap:4px}
@@ -1001,7 +1001,7 @@ body.flymode .map-inkbar{right:100px;left:10px;transform:none;max-width:none}
 body.flymode .leaflet-top.leaflet-right{top:calc(var(--fmh,112px) + 8px)!important;right:96px!important}
 @media (max-width:1000px){.fm-top{grid-template-columns:repeat(6,minmax(0,1fr))}.fm-top .fm-to{padding-bottom:6px;align-items:center!important}.fm-c{padding:3px 8px}.fm-c:nth-of-type(2){border-left-color:transparent}}
 @media (max-width:620px){.fm-top{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.fm-arr{width:42px;height:42px}.fm-arr svg{width:25px;height:25px}.fm-to{grid-template-columns:42px minmax(0,1fr)}}
-@media (max-height:560px){.fm-top{grid-template-columns:minmax(150px,1.8fr) repeat(6,minmax(0,1fr))}.fm-top .fm-to{grid-column:auto;padding-bottom:0}.fm-c{padding:3px 7px}.fm-c b{font-size:19px}.fm-c span{overflow:hidden;text-overflow:ellipsis}.fm-arr{width:38px;height:38px}.fm-to{grid-template-columns:38px minmax(0,1fr);column-gap:8px}.fm-to b{font-size:16px}body.flymode .leaflet-control-scale{display:none}body.flymode .leaflet-top.leaflet-right{right:166px!important}.fm-side{grid-auto-rows:minmax(0,1fr)}.fm-side button{padding:0}.fm-side button svg{width:18px;height:18px}.fm-side>button,.fm-side .fm-row button{min-height:0}}
+@media (max-height:560px){.fm-top{grid-template-columns:minmax(150px,1.8fr) repeat(6,minmax(0,1fr))}.fm-top .fm-to{grid-column:auto;padding-bottom:0}.fm-c{padding:3px 7px}.fm-c b{font-size:19px}.fm-c span{overflow:hidden;text-overflow:ellipsis}.fm-arr{width:38px;height:38px}.fm-to{grid-template-columns:38px minmax(0,1fr);column-gap:8px}.fm-to b{font-size:16px}body.flymode .leaflet-control-scale{display:none}body.flymode .gh-dto{left:10px;transform:none;width:calc(100% - 184px)}body.flymode .leaflet-top.leaflet-right{right:166px!important}.fm-side{grid-auto-rows:minmax(0,1fr)}.fm-side button{padding:0}.fm-side button svg{width:18px;height:18px}.fm-side>button,.fm-side .fm-row button{min-height:0}}
 @media (prefers-reduced-motion:reduce){.fm-arr svg,.fm-bar,.fm-side button{transition:none}}
 .flog-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.flog-sum div{border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;flex-direction:column}
 .flog-sum span{font-size:12.5px;color:var(--muted);font-weight:700}.flog-sum b{font:800 24px var(--f-mono)}.flog-sum i{font-style:normal;font-size:12.5px;color:var(--muted)}.flog-sum .rec{border-color:#dc2626}.flog-sum .rec span{color:#dc2626}
@@ -1705,13 +1705,22 @@ body.pvprev .pv-free .pv-blk.sel[data-g]{outline:2px dashed #7c3aed}
 .dhQ.on{opacity:1;text-decoration:none;background:color-mix(in srgb,#0a6cff 22%,var(--input));border-color:#0a6cff}
 @media (max-width:999px){.dhQ.rem-desk{display:none}.dhQ.rem-mob{display:inline-flex}}@media (min-width:1000px){.dhQ.rem-mob{display:none}}
 .meas .ms-sa{color:#fdba74}
-.gh-dto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 24px));z-index:1200;background:#0f172a;border:2px solid #f59e0b;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-height:60vh;overflow:auto}
-.gh-dto h4{margin:4px 4px 6px;font:800 14px var(--f-body);color:#fbbf24}
-.gh-dto .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-bottom:8px}
-.gh-dto .dl button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;min-height:46px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);font:700 15px var(--f-body)}
-.gh-dto .dl button small{font:600 12.5px var(--f-mono);color:#cbd5e1}
-.gh-dto .dx{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.gh-dto .dx button{min-height:38px;padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);font:600 13px var(--f-body)}
+.gh-dto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,calc(100% - 24px));z-index:1200;color:#eef4fb;background:linear-gradient(180deg,#16233b,#0c1628);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:0 14px 14px;box-shadow:0 18px 44px rgba(0,0,0,.5);max-height:min(76vh,calc(100% - 24px));overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+.gh-dto svg{display:block;flex:none}
+.gh-dto .dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -14px;padding:12px 12px 10px 16px;background:#16233b;border-bottom:1px solid rgba(255,255,255,.1)}
+.gh-dto .dh>svg{width:26px;height:26px;color:#7cc4ff}.gh-dto .dh div{flex:1;min-width:0}.gh-dto .dh b{display:block;font:800 18px/1.25 var(--f-display)}.gh-dto .dh small{display:block;font:500 12.5px/1.35 var(--f-body);color:#a9bbd1}
+.gh-dto .dh button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#eef4fb}.gh-dto .dh button svg{width:20px;height:20px}
+.gh-dto h4{display:flex;align-items:center;gap:8px;margin:14px 2px 7px;font:700 13.5px var(--f-body);color:#a9c4e6}.gh-dto h4 svg{width:17px;height:17px;color:#7cc4ff}.gh-dto h4::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+.gh-dto .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.gh-dto .dl button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;min-height:56px;padding:7px 12px 7px 9px;border-radius:14px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.11);transition:background .15s,border-color .15s,transform .1s}
+.gh-dto .dl button:active{transform:scale(.98);background:#1d4ed8;border-color:#93c5fd}@media (hover:hover){.gh-dto .dl button:hover{background:rgba(59,130,246,.24);border-color:#5b9bff}}.gh-dto button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.gh-dto .da{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#12305c;border:1px solid rgba(124,196,255,.4)}.gh-dto .da svg{width:19px;height:19px}
+.gh-dto .dn{min-width:0}.gh-dto .dn b{display:block;font:800 15.5px/1.25 var(--f-body);overflow-wrap:anywhere}.gh-dto .dn .dbno{display:inline-block;margin:0 0 2px;padding:1px 7px;border-radius:7px;background:rgba(124,196,255,.16);color:#a5d4ff;font:700 11.5px/1.4 var(--f-mono)}
+.gh-dto .dd{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.gh-dto .dd b{display:block;font:800 17px/1.2 var(--f-mono)}.gh-dto .dd b small{margin-left:3px;font:600 11.5px var(--f-body);color:#a9bbd1}.gh-dto .dd span{font:600 13px/1.3 var(--f-mono);color:#bcd0e8}
+.gh-dto .hint{color:#a9bbd1;padding:4px 2px}
+.gh-dto .dx{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.gh-dto .dx button{min-height:44px;padding:4px 16px;border-radius:12px;background:rgba(255,255,255,.07);color:#dbe7f5;border:1px solid rgba(255,255,255,.14);font:700 14px var(--f-body)}.gh-dto .dx button.pri{background:#2563eb;border-color:#5b8cff;color:#fff}
+@media (prefers-reduced-motion:reduce){.gh-dto .dl button{transition:none}}
 #gpsHud .gh-btns button[data-g="dto"]{background:#b45309;border-color:#f59e0b}
 #gpsHud .gh-btns button[data-g="dto"].on{background:#f59e0b;color:#111}
 .gh-to .dtotag{background:#f59e0b;color:#111;border-radius:6px;padding:1px 6px;font:800 12px var(--f-mono);margin-right:4px}
@@ -7272,15 +7281,19 @@ function gpsDtoSet(t){if(t)return dtoRoute(t);const P=GPS.last;if(!P){toast("ร
   toast("Direct to "+t.name);gpsHud()}
 function gpsDtoMenu(){const old=document.querySelector(".gh-dto");if(old){old.remove();return}const P=GPS.last;
   if(!P){toast("รอสัญญาณ GPS ก่อน");return}const vr=num(state.g.var,0),here=[P.lat,P.lon];
-  const row=(t,d,brg,tag)=>`<button type="button" data-dto='${esc(JSON.stringify({name:t.name,lat:t.lat,lon:t.lon}))}'><span>${tag||""}<b>${esc(t.name)}</b></span><small>${d.toFixed(1)} NM · ${hdg(brg+vr)}°M</small></button>`;
+  /* ลูกศร: ขึ้น = ตรงหน้าเครื่อง (จอดอยู่ → เทียบกับแผนที่บนจอ) แบบเดียวกับแถบบนของโหมดบิน */
+  const rel=b=>P.trk!=null&&P.gs>5?b-P.trk:b+(typeof mapNorthAng==="function"?mapNorthAng():0),svg=v=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`;
+  const row=(t,d,brg,tag)=>`<button type="button" data-dto='${esc(JSON.stringify({name:t.name,lat:t.lat,lon:t.lon}))}'><span class="da"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${rel(brg).toFixed(0)}deg)"><path d="M12 2 20 21l-8-4.6L4 21z" fill="#7dd3fc"/></svg></span><span class="dn">${tag||""}<b>${esc(t.name)}</b></span><span class="dd"><b>${d.toFixed(1)}<small>NM</small></b><span>${hdg(brg+vr)}°M</span></span></button>`;
   const aps=gpsNear(here).map(n=>{const a=AP[n.id];return a&&a.lat!=null?{name:n.id,lat:a.lat,lon:a.lon,d:n.d}:null}).filter(Boolean);
   const cps=(typeof dbAll==="function"?dbAll():[]).filter(x=>x.lat!=null).map(x=>({name:String(x.name||("No."+x.no)),no:x.no,lat:+x.lat,lon:+x.lon,d:gcDistNm(here,[+x.lat,+x.lon])})).sort((a,b)=>a.d-b.d).slice(0,4);
   const d=document.createElement("div");d.className="gh-dto";
   const rw=(state.dtoBak?state.dtoBak.wps:state.wps).filter(w=>w.lat!=null&&w.name!=="PPOS").map(w=>({name:w.name,lat:+w.lat,lon:+w.lon,d:gcDistNm(here,[+w.lat,+w.lon])}));
-  d.innerHTML=`<h4>📍 Direct to จุดในเส้นทาง${state.dtoBak?" (เดิม)":""}</h4><div class="dl">${rw.map(a=>row(a,a.d,trueCourse(here,[a.lat,a.lon]))).join("")}</div>
-   <h4>✈ Direct to สนามบินใกล้สุด</h4><div class="dl">${aps.map(a=>row(a,a.d,trueCourse(here,[a.lat,a.lon]))).join("")||'<span class="hint">ไม่พบสนามบิน</span>'}</div>
-   <h4>◎ Direct to Preset ใกล้สุด</h4><div class="dl">${cps.map(c=>row(c,c.d,trueCourse(here,[c.lat,c.lon]),`<span class="dbno">No.${esc(c.no)}</span> `)).join("")||'<span class="hint">ยังไม่มี Preset ในแท็บ 8</span>'}</div>
-   <div class="dx">${state.dtoBak?'<button type="button" data-dtor="1">↩ กลับเส้นทางเดิม</button>':""}${GPS.dto?'<button type="button" data-dtox="1">✕ ยกเลิก Direct to</button>':""}<button type="button" data-dtoclr="1">⌫ ล้างรอยบิน</button><button type="button" data-dtoc="1">ปิด</button></div>`;
+  d.setAttribute("role","dialog");d.setAttribute("aria-label","Direct-to");
+  d.innerHTML=`<div class="dh">${svg('<path d="M4 6v12M8 12h12M15 7l5 5-5 5"/>')}<div><b>Direct-to</b><small>แตะจุดที่จะบินตรงไปจากตำแหน่งปัจจุบัน</small></div><button type="button" data-dtoc="1" aria-label="ปิด">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
+   ${rw.length?`<h4>${svg('<circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="6" r="2.6"/><path d="M8.4 16.6 15.6 7.4"/>')}จุดในเส้นทาง${state.dtoBak?" (เดิม)":""}</h4><div class="dl">${rw.map(a=>row(a,a.d,trueCourse(here,[a.lat,a.lon]))).join("")}</div>`:""}
+   <h4>${svg('<path d="M12 3c-1.3 0-1.8 1.8-1.8 4v2.2L3 13.5v2l7.2-1.8v4L8 19.5V21l4-1 4 1v-1.500l-2.200-1.800v-4L21 15.500v-2l-7.200-4.300V7c0-2.200-.5-4-1.800-4z"/>')}สนามบินใกล้สุด</h4><div class="dl">${aps.map(a=>row(a,a.d,trueCourse(here,[a.lat,a.lon]))).join("")||'<span class="hint">ไม่พบสนามบิน</span>'}</div>
+   <h4>${svg('<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3"/>')}Preset ใกล้สุด</h4><div class="dl">${cps.map(c=>row(c,c.d,trueCourse(here,[c.lat,c.lon]),`<span class="dbno">No.${esc(c.no)}</span>`)).join("")||'<span class="hint">ยังไม่มี Preset ในแท็บ 8</span>'}</div>
+   <div class="dx"><button type="button" data-dtoclr="1">ล้างรอยบิน</button>${GPS.dto?'<button type="button" data-dtox="1">ยกเลิก Direct-to</button>':""}${state.dtoBak?'<button type="button" class="pri" data-dtor="1">↩ กลับเส้นทางเดิม</button>':""}</div>`;
   map.getContainer().appendChild(d);L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(!b)return;
     if(b.dataset.dto){gpsDtoSet(JSON.parse(b.dataset.dto));return}if(b.dataset.dtor){d.remove();dtoRestore();return}if(b.dataset.dtox){gpsDtoSet(null);return}
     if(b.dataset.dtoclr){GPS.pts=GPS.last?[[GPS.last.lat,GPS.last.lon]]:[];if(GPS.crumb)GPS.crumb.setLatLngs(GPS.pts);toast("ล้างรอยบินแล้ว")}d.remove()})}
