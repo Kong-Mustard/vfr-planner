@@ -984,6 +984,24 @@ body.flymode #gpsAlert{top:calc(var(--fmh,112px) + 10px);width:min(560px,calc(10
 .fp-sec{font-size:12.5px;color:#94a3b8;font-weight:800;margin:10px 0 4px;text-transform:uppercase}.fp-ap{background:#1e293b;border-radius:12px;padding:6px 10px;margin-bottom:6px}
 .fp-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.fp-h b{font:800 18px var(--f-display)}.fp-h span{color:#cbd5e1;font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fp-h i{font-style:normal;color:#fbbf24;font-weight:700;font-size:13px}
 body.flymode .map-inkbar{right:100px;left:10px;transform:none;max-width:none}
+/* โหมดบิน — หน้าตาใหม่ (แผงกระจกลอย · ไอคอนชุดเดียว) */
+.fm-top{left:calc(env(safe-area-inset-left,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 10px);padding:8px;gap:0;border-radius:20px;background:linear-gradient(180deg,rgba(17,28,48,.9),rgba(10,18,33,.86));border:1px solid rgba(255,255,255,.13);box-shadow:0 12px 34px rgba(0,0,0,.42);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);overflow:hidden;grid-template-columns:minmax(210px,1.9fr) repeat(6,minmax(0,1fr))}
+@media (pointer:coarse){.fm-top{top:calc(env(safe-area-inset-top,0px) + 16px);padding-top:8px}}
+.fm-c{background:none;border-radius:0;padding:3px 12px;border-left:1px solid rgba(255,255,255,.11)}.fm-c b{font-size:clamp(21px,2.5vw,33px);font-variant-numeric:tabular-nums;letter-spacing:-.01em}.fm-c b small{font:700 12px var(--f-body);color:#9fb3cc;margin-left:4px;letter-spacing:0}.fm-c span{font-size:12px;color:#9fb3cc}
+.fm-c.bad{border-radius:12px;border-left-color:transparent}.fm-c.bad b small{color:#fecaca}
+.fm-to{display:grid!important;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:center;padding:0 10px 0 4px}.fm-to>div{min-width:0}.fm-to span{display:block}.fm-to b{display:block;font-size:clamp(20px,2.2vw,27px)}
+.fm-arr{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#24406e,#12203a);border:1.5px solid rgba(124,196,255,.5);display:grid;place-items:center}.fm-arr svg{width:30px;height:30px;transition:transform .5s linear}
+.fm-dtor{margin:4px 0 0}
+.fm-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform:scaleX(var(--k,0));transform-origin:left;background:linear-gradient(90deg,#38bdf8,#4ade80);transition:transform .8s linear}
+.fm-wait{grid-column:1/-1}
+.fm-side{gap:7px}.fm-side button{border-radius:16px;background:linear-gradient(180deg,rgba(23,36,60,.9),rgba(10,18,33,.88));border:1px solid rgba(255,255,255,.13);box-shadow:0 6px 18px rgba(0,0,0,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .18s,transform .12s;gap:4px}
+.fm-side button:active{transform:scale(.95)}.fm-side button svg{width:25px;height:25px;flex:none}.fm-side button.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8);border-color:#93c5fd}.fm-side .fm-exit{background:linear-gradient(180deg,#dc2626,#991b1b)}
+.fm-pop,body.flymode .gh-dto{border-radius:20px}
+body.flymode .leaflet-top.leaflet-right{top:calc(var(--fmh,112px) + 8px)!important;right:96px!important}
+@media (max-width:1000px){.fm-top{grid-template-columns:repeat(6,minmax(0,1fr))}.fm-top .fm-to{padding-bottom:6px;align-items:center!important}.fm-c{padding:3px 8px}.fm-c:nth-of-type(2){border-left-color:transparent}}
+@media (max-width:620px){.fm-top{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.fm-arr{width:42px;height:42px}.fm-arr svg{width:25px;height:25px}.fm-to{grid-template-columns:42px minmax(0,1fr)}}
+@media (max-height:560px){.fm-top{grid-template-columns:minmax(150px,1.8fr) repeat(6,minmax(0,1fr))}.fm-top .fm-to{grid-column:auto;padding-bottom:0}.fm-c{padding:3px 7px}.fm-c b{font-size:19px}.fm-c span{overflow:hidden;text-overflow:ellipsis}.fm-arr{width:38px;height:38px}.fm-to{grid-template-columns:38px minmax(0,1fr);column-gap:8px}.fm-to b{font-size:16px}body.flymode .leaflet-control-scale{display:none}body.flymode .leaflet-top.leaflet-right{right:166px!important}.fm-side{grid-auto-rows:minmax(0,1fr)}.fm-side button{padding:0}.fm-side button svg{width:18px;height:18px}.fm-side>button,.fm-side .fm-row button{min-height:0}}
+@media (prefers-reduced-motion:reduce){.fm-arr svg,.fm-bar,.fm-side button{transition:none}}
 .flog-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}.flog-sum div{border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;flex-direction:column}
 .flog-sum span{font-size:12.5px;color:var(--muted);font-weight:700}.flog-sum b{font:800 24px var(--f-mono)}.flog-sum i{font-style:normal;font-size:12.5px;color:var(--muted)}.flog-sum .rec{border-color:#dc2626}.flog-sum .rec span{color:#dc2626}
 .flog-t td{vertical-align:top}.flog-t small{color:var(--muted)}.flog-a{white-space:nowrap}.flog-a button{min-width:40px;min-height:38px;padding:0 6px;margin:1px}
@@ -1481,7 +1499,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 #mfWp .tablewrap{overflow-x:hidden}#mfWp .sechead .btns button{padding:6px 10px;font-size:12.5px}
 .gps-btn{min-height:44px;font:700 15px var(--f-body);border-radius:12px;background:var(--panel);border:2px solid var(--line);padding:8px 14px;box-shadow:var(--shadow)}
 .gps-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.gps-heli{position:relative;width:64px;height:64px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}.gh-rot{position:absolute;inset:0;transition:transform .6s ease}.gh-lot{width:100%;height:100%}
+.gps-heli{position:relative;width:64px;height:64px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}.gh-rot{position:absolute;inset:0}.gh-lot{width:100%;height:100%}
 .gh-ring{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #0a6cff;opacity:0}
 @media (prefers-reduced-motion:no-preference){.gps-heli.moving .gh-ring{animation:ghRing 1.8s ease-out infinite}.gh-spin{transform-origin:50px 44px;animation:ghSpin .25s linear infinite}}
 @keyframes ghRing{from{opacity:.8;transform:scale(.7)}to{opacity:0;transform:scale(1.9)}}@keyframes ghSpin{to{transform:rotate(360deg)}}
@@ -4643,7 +4661,7 @@ function lzPanel(){const d=LZ.d,vr=num(state.g&&state.g.var,0),T=LZ.top,ic={B:"�
    <h4 style="margin-top:10px">สีตึกตามความสูง</h4><div class="lz-lg">${LZ_STEP.map(s=>`<span><i style="background:${s[1]}"></i>${s[2]}</span>`).join("")}<span><i style="background:${LZ_UNK}"></i>ไม่ทราบความสูง</span></div>
    <div class="lz-st"><p>รัศมี ${km} กม.: ตึก ${d.B.length.toLocaleString("en-US")} หลัง${un?` (ไม่ทราบความสูง ${un.toLocaleString("en-US")})`:""} · ต้นไม้ ${d.T.length.toLocaleString("en-US")} จุด · เสา ${d.P.length} · สายไฟ ${d.W.length} เส้น</p>
    ${E.b?'<p class="bad">⚠ โหลดรูปตึกไม่ได้</p>':""}${E.h?'<p class="bad">⚠ โหลดความสูงตึกจากดาวเทียมไม่ได้</p>':""}${E.t?'<p class="bad">⚠ โหลดต้นไม้ไม่ได้</p>':""}${E.w?'<p class="bad">⚠ โหลดเสา/สายไฟไม่ได้</p>':!d.W.length?'<p class="bad">⚠ ไม่มีสายไฟในข้อมูลบริเวณนี้ — ของจริงอาจมี</p>':""}${E.d?'<p class="bad">⚠ โหลดความสูงพื้นไม่ได้</p>':""}
-   ${Object.keys(E).length?'<button type="button" data-lz="retry">↻ โหลดส่วนที่ขาดอีกครั้ง</button>':""}<p>≈ = ค่าประมาณ (ตึกสูงมักได้ค่าต่ำกว่าจริง) · ข้อมูล ${new Date(d.t).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})}${d.off?" · จากในเครื่อง":""}</p></div>`}
+   ${Object.keys(E).length?'<button type="button" data-lz="retry">↻ โหลดส่วนที่ขาดอีกครั้ง</button>':""}<p>≈ = ค่าประมาณ · <b>ตึกสูงคลาดได้หลายสิบ ft และมักได้ค่าต่ำกว่าจริง</b> · ไม่รวมทางยกระดับ/รางรถไฟฟ้า และตึกที่เพิ่งสร้าง · ข้อมูล ${new Date(d.t).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})}${d.off?" · จากในเครื่อง":""}</p></div>`}
 function lzPop(ll,y,i){const d=LZ.d,vr=num(state.g&&state.g.var,0);let n,h,k,s,c;if(y==="B"){const q=d.B[i];n=q.n||"ตึก";h=q.h;k=q.k;s=q.s;c=q.c}else if(y==="T"){const q=d.T[i];n="ต้นไม้";h=q[2];k=1;s="ประมาณจากดาวเทียม";c=q}else if(y==="P"){const q=d.P[i];n=LZ_OT[q.y][0]+(q.kv?` ${q.kv} kV`:"");h=q.h;k=q.k;s=q.k?"ระบุในแผนที่":"ไม่ทราบความสูงจริง (วาดด้วยค่าสมมุติ)";c=q.c}else{const q=d.W[i];n=`สายไฟ${q.v?` ${q.v} kV`:""}`;h=q.h;k=0;s="ไม่ทราบความสูงจริง (วาดด้วยค่าสมมุติ)";c=null}
   const g=c&&d.D?lzGnd(c[0],c[1]):null;if(LZ.pop)LZ.pop.remove();
   LZ.pop=new maplibregl.Popup({maxWidth:"260px",offset:12}).setLngLat(ll).setHTML(`<b>${esc(n)}</b><br>สูง ${k===2?"":"≈ "}<b>${lzFt(h)} ft</b> (${Math.round(h)} ม.) จากพื้น${g!=null?`<br>ยอด ≈ ${lzFt(g+h).toLocaleString("en-US")} ft MSL`:""}${c?`<br>${hdg(norm(Math.atan2(c[0],c[1])*R2D)+vr)}°M · ${Math.round(Math.hypot(c[0],c[1]))} ม. จากจุดจอด`:""}<br><small>${esc(s)}</small>`).addTo(LZ.m)}
@@ -7097,7 +7115,7 @@ function gpsStart(sim){if(!sim&&!window._terrAsked){let ack=null;try{ack=localSt
     e=>{const m={1:"ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง — เปิดสิทธิ์ Location ของเบราว์เซอร์/แอปในการตั้งค่า",2:"หาตำแหน่งไม่ได้ (ไม่มีสัญญาณ GPS)",3:"หาตำแหน่งช้าเกินไป กำลังลองใหม่"}[e.code]||e.message;
       $("#gpsHud").querySelector(".gh-wait")&&($("#gpsHud").querySelector(".gh-wait").textContent="⚠ "+m);if(e.code===1)toast(m)},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
 function gpsStop(){if(FM)fmExit(true);if(typeof FR!=="undefined"&&FR)flogFinish();GPS.on=false;GPS.al=null;gaClear();if(GPS.watch!=null)navigator.geolocation.clearWatch(GPS.watch);GPS.watch=null;if(GPS.sim)simStop()
-  if(GPS.lock){GPS.lock.release().catch(()=>{});GPS.lock=null}gpsLayer.clearLayers();if(GPS.lot){try{GPS.lot.destroy()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}GPS.lot=null}GPS.mk=GPS.acc=GPS.crumb=GPS.dtoLine=null;GPS.dto=null;
+  if(GPS.lock){GPS.lock.release().catch(()=>{});GPS.lock=null}gpsLayer.clearLayers();if(GPS.lot){try{GPS.lot.destroy()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}GPS.lot=null}cancelAnimationFrame(GL.raf);GL.p=GL.a=null;GL.t=0;GPS.mk=GPS.acc=GPS.crumb=GPS.dtoLine=null;GPS.dto=null;
   $("#gpsBtn").classList.remove("on");$("#gpsBtn").textContent="✈ โหมดบิน";$("#gpsHud").hidden=true;gpsTouchMode(false)}
 function gpsBtns(){return`<div class="gh-btns"><button data-g="prev" title="กลับไปขาก่อนหน้า">◀ ขาก่อน</button><button data-g="next" title="ข้ามไปขาถัดไป">ขาถัดไป ▶</button><button data-g="follow" class="${GPS.follow?"on":""}">🎯 ตาม</button><button data-g="sim">${GPS.sim?"⏹ หยุดจำลอง":"🧪 จำลอง"}</button><button data-g="mute" class="${GPS.mute?"":"on"}" title="เสียงแจ้งเตือน">${GPS.mute?"🔕":"🔔"}</button><button data-g="info" title="ข้อจำกัดของการแจ้งเตือน">ⓘ</button><button data-g="dto" class="${GPS.dto?"on":""}" title="บินตรงไปสนามบิน/Preset ใกล้สุดจากตำแหน่งปัจจุบัน">➜ Direct to</button><button hidden data-g="clear" title="ล้างรอยเส้นประสีฟ้าที่บินผ่านมา (แผนการบินไม่ถูกลบ)">⌫ ล้างรอยบิน</button><button data-g="off">✕</button></div>`}
 $("#gpsHud").addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("[data-g]");if(!b)return;const g=b.dataset.g,W=state.wps;
@@ -7232,14 +7250,25 @@ function gpsFuelCheck(f){const L=fuelLog();if(L.length&&Date.now()-L.at(-1).t>3*
     :`<br><small>${L.length<2?"บันทึกครั้งแรกแล้ว — ครั้งถัดไป (ห่าง ≥ 10 นาที) จะคำนวณ Burn rate จริงให้":"ห่างจากครั้งแรกไม่ถึง 10 นาที — ยังใช้ Burn rate ตามแผน"}</small>`;
   if(!(burn>0)||m==null){gaShow("fuel2","blue",`⛽ บันทึกน้ำมัน ${Math.round(f)} lb${!(burn>0)?" · ใส่ Burn rate ในแผนการบินเพื่อคาดน้ำมันถึงปลายทาง":" · รอความเร็ว GPS เพื่อคาดการณ์"}${src}`,{ttl:15000,beep:false});return}
   const use=burn*m/60,at=f-use,low=at<res;gaShow("fuel2",low?"red":"green",`<b>${low?"⛽ น้ำมันถึงปลายทางต่ำกว่าสำรอง!":"⛽ น้ำมันพอ"}</b><br>ตอนนี้ ${Math.round(f)} lb · อีก ${mmss(m)} นาที · ใช้ ~${Math.round(use)} lb<br>คาดเหลือที่ปลายทาง <b>${Math.round(at)} lb</b> (สำรอง ${Math.round(res)} lb)${src}`,low?{}:{ttl:15000,beep:false})}
+/* เลื่อนเครื่อง+แผนที่ให้ลื่นระหว่างจุด GPS: วิ่งเส้นตรงไปยังตำแหน่งที่คาดว่าจะอยู่ตอนได้จุดถัดไป (คาดไม่เกิน 1.2 วินาที) · ตัวเลขทั้งหมดยังคิดจากตำแหน่ง GPS จริง */
+const GL={raf:0,p:null,a:null,t:0};
+function gpsRotSet(){const el=GPS.mk&&GPS.mk.getElement(),rt=el&&el.querySelector(".gh-rot");if(rt&&GL.a!=null)rt.style.transform=`rotate(${(GL.a+(typeof mapNorthAng==="function"?mapNorthAng():0)).toFixed(1)}deg)`}
+function gpsGlide(pt,gs,trk){cancelAnimationFrame(GL.raf);const now=performance.now(),gap=now-GL.t,first=!GL.p||!GL.t||gap>5000;GL.t=now;const ms=Math.max(150,Math.min(1200,gap)),a0=GL.a,a1=trk==null?a0:a0==null?trk:a0+(((trk-a0)%360+540)%360-180);
+  const put=(p,a)=>{GL.p=p;GL.a=a;GPS.mk.setLatLng(p);GPS.acc.setLatLng(p);gpsRotSet()};
+  let to=pt;if(gs>5&&trk!=null&&!(SIM&&SIM.pause)){const d=gs*ms/3600000*(SIM&&GPS.sim?SIM.mult:1)/60,r=trk*D2R;to=[pt[0]+d*Math.cos(r),pt[1]+d*Math.sin(r)/Math.cos(pt[0]*D2R)]}
+  const jump=first||document.hidden||gcDistNm(GL.p,pt)>5||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(jump){put(pt,a1);if(GPS.follow)map.panTo(pt,{animate:false});return}
+  const p0=GL.p;if(GPS.follow&&!map._animatingZoom)map.panTo(to,{animate:true,duration:ms/1000,easeLinearity:1,noMoveStart:true});
+  const f=t=>{if(!GPS.on||!GPS.mk)return;const k=Math.min(1,Math.max(0,(t-now)/ms)),q=Math.min(1,k*1.6);if(!map._animatingZoom)put([p0[0]+(to[0]-p0[0])*k,p0[1]+(to[1]-p0[1])*k],a1==null?null:(a0??a1)+(a1-(a0??a1))*q);if(k<1)GL.raf=requestAnimationFrame(f)};GL.raf=requestAnimationFrame(f)}
+map.on("rotate",gpsRotSet);
 function gpsFix(lat,lon,gs,trk,alt,acc,ts){const pt=[lat,lon],L0=GPS.last;
   if((gs==null||trk==null)&&L0){const dd=gcDistNm([L0.lat,L0.lon],pt),dh=(ts-L0.ts)/3600000;if(dd>0.01&&dh>=2/3600){const g2=dd/dh;if(gs==null&&g2<=250)gs=g2;if(trk==null&&g2<=250)trk=trueCourse([L0.lat,L0.lon],pt)}}
   if(trk==null&&L0)trk=L0.trk;GPS.last={lat,lon,gs,trk,alt,acc,ts};
   if(!GPS.mk){GPS.acc=L.circle(pt,{radius:acc||0,color:"#0a6cff",weight:1,fillOpacity:.08,interactive:false}).addTo(gpsLayer);
     GPS.crumb=L.polyline([],{color:"#0a6cff",weight:3,opacity:.7,dashArray:"2 6",interactive:false}).addTo(gpsLayer);GPS.mk=L.marker(pt,{icon:gpsIcon(trk),interactive:false,zIndexOffset:2000}).addTo(gpsLayer);gpsHeliInit(GPS.mk.getElement())}
-  GPS.mk.setLatLng(pt);{const el=GPS.mk.getElement(),rt=el&&el.querySelector(".gh-rot");if(rt&&trk!=null)rt.style.transform=`rotate(${trk+(typeof mapNorthAng==="function"?mapNorthAng():0)}deg)`}gpsHeliSpeed();GPS.acc.setLatLng(pt).setRadius(acc||0);
+  gpsGlide(pt,gs,trk);gpsHeliSpeed();GPS.acc.setRadius(acc||0);
   const lp=GPS.pts.at(-1);if(!lp||gcDistNm(lp,pt)>0.02){GPS.pts.push(pt);if(GPS.pts.length>3000)GPS.pts.shift();GPS.crumb.setLatLngs(GPS.pts)}
-  gpsAutoLeg();if(GPS.follow)map.panTo(pt,{animate:false});gpsHud();try{gpsAlerts()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}try{if(typeof flogPoint==="function")flogPoint(GPS.last)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
+  gpsAutoLeg();gpsHud();try{gpsAlerts()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}try{if(typeof flogPoint==="function")flogPoint(GPS.last)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}}
 /* เลือก leg อัตโนมัติ: ผ่านจุดหมาย (ใกล้กว่า 0.5 NM หรือเลยแนวตั้งฉาก) → ไปจุดถัดไป */
 function gpsAutoLeg(){const W=state.wps,P=GPS.last;if(GPS.dto){if(P&&!GPS.dto.arr&&gcDistNm([P.lat,P.lon],[GPS.dto.lat,GPS.dto.lon])<0.5){GPS.dto.arr=true;toast("ถึง "+GPS.dto.name+" แล้ว")}return}if(W.length<2)return;if(GPS.leg>W.length-2)GPS.leg=W.length-2;
   if(!GPS.started){let best=0,bd=1e9;for(let i=0;i<W.length-1;i++){const r=distToSeg([P.lat,P.lon],[W[i].lat,W[i].lon],[W[i+1].lat,W[i+1].lon]);if(r.d<bd){bd=r.d;best=i}}GPS.leg=best;GPS.started=true}
@@ -8883,15 +8912,18 @@ setTimeout(async()=>{try{await metarLoad()}catch(e){typeof vfrErr=="function"&&v
 /* ---------- ✈ โหมดบิน — หน้าจอเดียวสำหรับใช้ขณะบิน (ครอบ GPS ไว้ ไม่ได้แทน) ----------
    แผนที่เต็มจอ + ตัวเลขใหญ่ด้านบน + ปุ่มใหญ่ด้านข้าง · ออกด้วยการกดค้าง กันกดพลาด · จอไม่ดับ */
 let FM=null;
+const FMI=(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`])))({
+  freq:'<rect x="3" y="9" width="18" height="11" rx="2.5"/><path d="M6 9 16 4"/><circle cx="8.5" cy="14.5" r="2.3"/><path d="M14 13h4M14 16.5h4"/>',cl:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10l1.3 1.3L12 9M8.5 15.5l1.3 1.3L12 14.5M14.5 10.5h1.5M14.5 16h1.5"/>',
+  fuel:'<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M3.5 21h12M7.5 7h4v4h-4zM14 12h1.5a1.5 1.5 0 0 1 1.5 1.5V17a1.6 1.6 0 0 0 3.2 0V9L17 6"/>',dto:'<path d="M4 6v12M8 12h12M15 7l5 5-5 5"/>',ink:'<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.8zM14.5 6l3.2 3.2"/>',
+  follow:'<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/>',vis:'<path d="M12 3 3 8l9 5 9-5zM3.5 12.3 12 17l8.5-4.7M3.5 16.3 12 21l8.5-4.7"/>',prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',
+  mute:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>',off:'<path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l1.5 2h-15zM10 21h4M4 3l16 18"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.1"/>',exit:'<path d="M6 6l12 12M18 6 6 18"/>'});
 function fmEnter(sim){if(FM)return;const box=map.getContainer();mapFull(true);document.body.classList.add("flymode");
   const top=document.createElement("div");top.className="fm-top";top.innerHTML='<div class="fm-wait">⏳ รอสัญญาณ GPS…</div>';
   const side=document.createElement("div");side.className="fm-side";
-  side.innerHTML=`<button type="button" data-fm="freq">📻<small>ความถี่</small></button><button type="button" data-fm="cl">📕<small>Checklist</small></button>
-    <button type="button" data-fm="fuel">⛽<small>น้ำมัน</small></button><button type="button" data-fm="dto">➡️<small>Direct-to</small></button>
-    <button type="button" data-fm="ink">✏️<small>วาด</small></button><button type="button" data-fm="follow" class="on">🎯<small>ตาม</small></button><button type="button" data-fm="vis">◧<small>ชั้นข้อมูล</small></button>
-    <div class="fm-row"><button type="button" data-fm="prev" aria-label="ขาก่อน">◀</button><button type="button" data-fm="next" aria-label="ขาถัดไป">▶</button></div>
-    <div class="fm-row"><button type="button" data-fm="mute" aria-label="เสียง">${GPS.mute?"🔕":"🔔"}</button><button type="button" data-fm="info" aria-label="ข้อจำกัด">ⓘ</button></div>
-    <button type="button" data-fm="exit" class="fm-exit">✕<small>กดค้างเพื่อออก</small><i></i></button>`;
+  const B=(k,t,c)=>`<button type="button" data-fm="${k}"${c?` class="${c}"`:""}>${FMI[k]}<small>${t}</small></button>`,Q=(k,t,ic)=>`<button type="button" data-fm="${k}" aria-label="${t}" title="${t}">${ic||FMI[k]}</button>`;
+  side.innerHTML=B("freq","ความถี่")+B("cl","Checklist")+B("fuel","น้ำมัน")+B("dto","Direct-to")+B("ink","วาด")+B("follow","ตาม","on")+B("vis","ชั้นข้อมูล")
+    +`<div class="fm-row">${Q("prev","ขาก่อน")}${Q("next","ขาถัดไป")}</div><div class="fm-row">${Q("mute","เสียงแจ้งเตือน",FMI[GPS.mute?"off":"mute"])}${Q("info","ข้อจำกัดของการแจ้งเตือน")}</div>
+    <button type="button" data-fm="exit" class="fm-exit">${FMI.exit}<small>กดค้างเพื่อออก</small><i></i></button>`;
   [top,side].forEach(el=>{box.appendChild(el);L.DomEvent.disableClickPropagation(el);L.DomEvent.disableScrollPropagation(el)});
   FM={top,side,lock:null};
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>{if(FM)FM.lock=l}).catch(()=>{})}catch(e){typeof vfrErr=="function"&&vfrErr(e)}
@@ -8912,25 +8944,29 @@ function fmClick(e){const b=e.target.closest("[data-fm]");if(!b)return;const k=b
   if(k==="dto")return gpsDtoMenu();if(k==="ink")return mapInkToggle();
   if(k==="follow"){GPS.follow=!GPS.follow;b.classList.toggle("on",GPS.follow);if(GPS.follow&&GPS.last)map.panTo([GPS.last.lat,GPS.last.lon]);return}
   if(k==="prev"||k==="next"){if(W.length<2)return;GPS.dto=null;GPS.leg=Math.max(0,Math.min(W.length-2,GPS.leg+(k==="next"?1:-1)));gpsHud();toast(`ขา ${GPS.leg+1}/${W.length-1} → ${W[GPS.leg+1].name}`);return}
-  if(k==="mute"){GPS.mute=!GPS.mute;try{localStorage.setItem("vfr_gps_mute",GPS.mute?"1":"")}catch(x){typeof vfrErr=="function"&&vfrErr(x)}b.textContent=GPS.mute?"🔕":"🔔";toast(GPS.mute?"ปิดเสียงแจ้งเตือน":"เปิดเสียงแจ้งเตือน");return}
+  if(k==="mute"){GPS.mute=!GPS.mute;try{localStorage.setItem("vfr_gps_mute",GPS.mute?"1":"")}catch(x){typeof vfrErr=="function"&&vfrErr(x)}b.innerHTML=FMI[GPS.mute?"off":"mute"];toast(GPS.mute?"ปิดเสียงแจ้งเตือน":"เปิดเสียงแจ้งเตือน");return}
   if(k==="info")return terrInfo();
   if(k==="sim"){if(GPS.sim){simStop();toast("หยุดจำลอง")}else{if(GPS.watch!=null){navigator.geolocation.clearWatch(GPS.watch);GPS.watch=null}gpsSimStart();b.classList.add("on")}return}}
 /* แถบตัวเลขด้านบน (อัปเดตทุกครั้งที่ได้ตำแหน่ง GPS) */
 function fmUpdate(){if(!FM)return;const P=GPS.last,W=state.wps,vr=num(state.g.var,0),top=FM.top;
   if(!P){top.innerHTML=`<div class="fm-wait">⏳ รอสัญญาณ GPS…${GPS.on?"":" (GPS ปิดอยู่)"}</div>`;return}
   const gs=P.gs!=null?Math.round(P.gs):null,alt=P.alt!=null?Math.round(P.alt/10)*10:null;
-  let to="–",dist=null,brg=null,ete=null,st="",cls="";
+  let to="–",dist=null,brg=null,ete=null,st="",cls="",rel=null,done=0;
   if(W.length>=2||GPS.dto){const DT=GPS.dto,i=DT?0:Math.min(GPS.leg,W.length-2),T=DT?DT:W[i+1],A=DT?{lat:DT.from[0],lon:DT.from[1]}:W[i];
-    dist=gcDistNm([P.lat,P.lon],[T.lat,T.lon]);brg=hdg(trueCourse([P.lat,P.lon],[T.lat,T.lon])+vr);ete=gs>5?dist/gs*60:null;to=(DT?"D→ ":"")+T.name;
+    dist=gcDistNm([P.lat,P.lon],[T.lat,T.lon]);brg=hdg(trueCourse([P.lat,P.lon],[T.lat,T.lon])+vr);ete=gs>5?dist/gs*60:null;to=(DT?"D→ ":"")+T.name;{const bt=trueCourse([P.lat,P.lon],[T.lat,T.lon]),tot=gcDistNm([A.lat,A.lon],[T.lat,T.lon]);rel=P.trk!=null&&gs>5?bt-P.trk:bt+(typeof mapNorthAng==="function"?mapNorthAng():0);done=tot>0?Math.max(0,Math.min(1,1-dist/tot)):0}
     const tc=trueCourse([A.lat,A.lon],[T.lat,T.lon]);if(P.trk!=null&&gs>5){const df=((P.trk-tc+540)%360)-180,ad=Math.round(Math.abs(df));st=ad<=3?"✓ ตรงเส้นทาง":(df>0?"↶ ซ้าย ":"↷ ขวา ")+ad+"°";cls=ad<=3?"ok":ad<=10?"mid":"bad"}}
   const sa=(()=>{const c=saCtl&&saCtl.getContainer();const m=c&&/([\d,]+)\s*ft/.exec(c.textContent||"");return m?m[1]:null})();
   const clr=sa&&alt!=null?alt-+sa.replace(/,/g,""):null;
-  const cell=(l,v,u,c)=>`<div class="fm-c ${c||""}"><span>${l}</span><b>${v}</b>${u?`<i>${u}</i>`:""}</div>`;
-  const dtoB=state.dtoBak?`<button type="button" class="fm-dtor" data-fmt="restore">↩ เส้นทางเดิม</button>`:"";
-  top.innerHTML=`<div class="fm-to ${state.dtoBak?"dto":""}"><span>${state.dtoBak?'<em class="fm-dtag">D→ DIRECT TO</em>':"ไป"}</span><b>${esc(state.dtoBak?state.dtoTo||to:to)}</b>${st?`<em class="${cls}">${st}</em>`:""}${dtoB}</div>`
-    +cell("HDG ไปจุดหมาย",brg!=null?brg+"°":"–","M")+cell("DIST",dist!=null?dist.toFixed(1):"–","NM")+cell("ETE",ete==null?"–":ete<60?mmss(ete):Math.floor(ete/60)+":"+String(Math.round(ete%60)).padStart(2,"0"),ete!=null&&ete>=60?"ชม.":"")
-    +cell("GS",gs!=null?gs:"–","kt")+cell("ALT (GPS)",alt!=null?alt.toLocaleString("en-US"):"–","ft",clr!=null&&clr<0?"bad":"")+cell("SA",sa||"–",sa?"ft":"",clr!=null&&clr<0?"bad":"");
-  document.body.style.setProperty("--fmh",top.offsetHeight+"px")}
+  if(!top.querySelector(".fm-to"))top.innerHTML=`<div class="fm-to"><div class="fm-arr" title="ทิศไปจุดหมายเทียบกับหัวเครื่อง (ขึ้น = ตรงหน้า)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21l-8-4.6L4 21z" fill="#7dd3fc" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div><div data-f="to"></div></div>`
+    +["HDG ไปจุดหมาย","DIST","ETE","GS","ALT (GPS)","SA"].map((l,k)=>`<div class="fm-c" data-f="c${k}"><span>${l}</span><b></b></div>`).join("")+'<div class="fm-bar"></div>';
+  const put=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}},cell=(k,v,u,c)=>{const el=top.querySelector(`[data-f="c${k}"]`);el.classList.toggle("bad",!!c);put(el.querySelector("b"),v+(u?`<small>${u}</small>`:""))};
+  top.querySelector(".fm-to").classList.toggle("dto",!!state.dtoBak);
+  put(top.querySelector('[data-f="to"]'),`<span>${state.dtoBak?'<em class="fm-dtag">D→ DIRECT TO</em>':W.length>=2&&!GPS.dto?`ไป · ขา ${Math.min(GPS.leg,W.length-2)+1}/${W.length-1}`:"ไป"}</span><b>${esc(state.dtoBak?state.dtoTo||to:to)}</b>${st?`<em class="${cls}">${st}</em>`:""}${state.dtoBak?'<button type="button" class="fm-dtor" data-fmt="restore">↩ เส้นทางเดิม</button>':""}`);
+  if(rel!=null){const a0=FM.arr||0,a1=a0+((rel-a0)%360+540)%360-180;FM.arr=a1;top.querySelector(".fm-arr svg").style.transform=`rotate(${a1.toFixed(1)}deg)`}
+  top.querySelector(".fm-bar").style.setProperty("--k",done.toFixed(3));const low=clr!=null&&clr<0;
+  cell(0,brg!=null?brg+"°":"–",brg!=null?"M":"");cell(1,dist!=null?dist.toFixed(1):"–",dist!=null?"NM":"");cell(2,ete==null?"–":ete<60?mmss(ete):Math.floor(ete/60)+":"+String(Math.round(ete%60)).padStart(2,"0"),ete!=null&&ete>=60?"ชม.":"");
+  cell(3,gs!=null?gs:"–",gs!=null?"kt":"");cell(4,alt!=null?alt.toLocaleString("en-US"):"–",alt!=null?"ft":"",low);cell(5,sa||"–",sa?"ft":"",low);
+  document.body.style.setProperty("--fmh",top.offsetTop+top.offsetHeight+"px")}
 /* ความถี่: FIC ณ ตำแหน่งปัจจุบัน + EMER + สนามใกล้ 3 แห่ง (TWR/APP/GND/ATIS + เบอร์ ARO) + ปลายทาง */
 function fmFreq(){const old=document.querySelector(".fm-pop");if(old){old.remove();return}const P=GPS.last,W=state.wps,vr=num(state.g.var,0);
   const here=P?[P.lat,P.lon]:W.length?[W[0].lat,W[0].lon]:null;if(!here)return toast("รอสัญญาณ GPS ก่อน");
