@@ -9917,10 +9917,10 @@ body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-stp{margin:0 0 20px}#ks .ks-sbox .ks-stp h3{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:15px}
 #ks .ks-stp h3 b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--ka);color:#fff;font-size:12.5px}
 #ks .ks-sbox .ks-sr h3{margin:0 0 10px;font-size:15px}
-#ks .ks-btg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
-#ks .ks-bt{display:flex;flex-direction:column;padding:4px;gap:0;white-space:normal;border-radius:12px;text-align:center}
-#ks .ks-bt i{position:relative;display:block;height:56px;border-radius:9px;overflow:hidden}#ks .ks-bt i svg,#ks .ks-bt i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#ks .ks-bt span{flex:1;display:grid;place-items:center;font-size:12.5px;line-height:1.25;padding:6px 2px 4px;min-height:32px}
+#ks .ks-btg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px}
+#ks .ks-bt{display:flex;flex-direction:column;padding:3px;gap:0;white-space:normal;border-radius:10px;text-align:center}
+#ks .ks-bt i{position:relative;display:block;height:34px;border-radius:7px;overflow:hidden}#ks .ks-bt i svg,#ks .ks-bt i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#ks .ks-bt span{flex:1;display:grid;place-items:center;font-size:12px;line-height:1.2;padding:3px 1px 2px;min-height:24px}
 #ks .ks-bt.on{background:#1b3266;border-color:#6d9bff;box-shadow:0 0 0 2px var(--ka)}@media (hover:hover){#ks .ks-bt.on:hover{background:#1b3266!important}}
 #ks .ks-dl{border:1px solid #2a3549;border-radius:13px;background:#192131;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 #ks .ks-dr{display:flex;align-items:center;gap:11px;padding:9px 11px}#ks .ks-dr+.ks-dr{border-top:1px solid #263145}
@@ -9936,7 +9936,7 @@ body.ks-on .pwr-warn{z-index:7100}
 #ks .ks-side .ks-seg button{padding:5px 8px}
 #ks .ks-sf button{display:inline-flex;align-items:center;gap:7px;border-radius:11px}
 @media (max-width:600px){#ks .ks-start{padding:0}#ks .ks-start .ks-sbox{border-radius:0;border:0;padding:14px 14px 0;height:100%}#ks .ks-start .ks-s2{margin:0 -14px;padding:3px 14px 0}#ks .ks-sbox .ks-sf{margin:0 -14px;padding:11px 14px calc(11px + env(safe-area-inset-bottom,0px))}
-  #ks .ks-shd{padding-top:env(safe-area-inset-top,0px)}#ks .ks-dr{flex-wrap:wrap}#ks .ks-dr .ks-seg3{width:100%}#ks .ks-seg3 button{flex:1;padding:10px 4px}#ks .ks-btg{grid-template-columns:repeat(3,1fr)}#ks .ks-ch{padding:10px 14px}#ks .ks-sf button{flex:1;justify-content:center;white-space:normal}#ks .ks-tb{min-width:42px}}
+  #ks .ks-shd{padding-top:env(safe-area-inset-top,0px)}#ks .ks-dr{flex-wrap:wrap}#ks .ks-dr .ks-seg3{width:100%}#ks .ks-seg3 button{flex:1;padding:10px 4px}#ks .ks-btg{grid-template-columns:repeat(4,1fr)}#ks .ks-ch{padding:10px 14px}#ks .ks-sf button{flex:1;justify-content:center;white-space:normal}#ks .ks-tb{min-width:42px}}
 </style>
 <script id="ksJs">
 /* =====================================================================
@@ -11219,7 +11219,7 @@ function pvPaint(doc,i,host){const pg=document.createElement("div");pg.className
   try{renderPage()}catch(e){er(e,"pvPaint")}finally{[D,PG,SEL,CSEL,EDIT,MAPED,Z,ELS,MAPS,R]=K0;window.toast=ts;if(main)main.id="pvMap"}
   return{pg,maps:M}}
 /* ภาพตัวอย่างแผนที่ในปุ่ม: ใช้แผ่นแผนที่จริงตรงกลางเส้นทาง · แผนที่ในเครื่อง/โหลดไม่ได้ = ภาพวาดแทน */
-function baseThumb(k){const C=rctx(),svg=(bg,inn)=>`<svg viewBox="0 0 84 54" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="84" height="54" fill="${bg}"/>${inn}</svg>`,rt='<path d="M52 8 47 27 28 46" fill="none" stroke="#d6198f" stroke-width="3"/>',dt=c=>[[52,8],[47,27],[28,46]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${c}" stroke="#111" stroke-width="1"/>`).join("");
+function baseThumb(k){const C=rctx(),svg=(bg,inn)=>`<svg viewBox="0 0 84 54" preserveAspectRatio="xMidYMid ${/^#f/.test(bg)?"meet":"slice"}" aria-hidden="true"><rect x="-60" width="204" height="54" fill="${bg}"/>${inn}</svg>`,rt='<path d="M52 8 47 27 28 46" fill="none" stroke="#d6198f" stroke-width="3"/>',dt=c=>[[52,8],[47,27],[28,46]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${c}" stroke="#111" stroke-width="1"/>`).join("");
   if(k==="__sch")return svg("#fff",rt+dt("#e11d48"));if(k==="none")return svg("#fff",'<path d="M52 8 47 27 28 46" fill="none" stroke="#111" stroke-width="2"/>'+dt("#16a34a"));
   if(k==="__none")return svg("#f1f5f9",[0,1,2,3,4].map(i=>`<rect x="14" y="${9+i*8}" width="56" height="6" fill="${i?"#dbe3ee":"#64748b"}"/>`).join(""));
   let u="";try{let l=baseLayer(k);const find=x=>x instanceof L.TileLayer&&x._url?x:x&&x.getLayers?x.getLayers().map(find).find(Boolean):null;l=find(l);if(l&&C.n){const w=C.W[C.n>>1],z=Math.min(9,l.options.maxNativeZoom||9),n=2**z,x=Math.floor((+w.lon+180)/360*n),s=Math.sin(+w.lat*Math.PI/180),y=Math.floor((.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n),sd=l.options.subdomains||"abc";u=L.Util.template(l._url,{...l.options,s:(Array.isArray(sd)?sd:String(sd).split(""))[0],r:"",x,y,z:z+(l.options.zoomOffset||0)})}}catch(e){}
