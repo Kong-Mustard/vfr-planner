@@ -9384,8 +9384,6 @@ body.ks-on{overflow:hidden}
 #ks input[type=checkbox]:checked{background-color:#2563eb;border-color:#3b82f6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 #ks input[type=checkbox]:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
 .ks-grip{display:none}
-/* v284 iPhone/iPad (Safari): ชั้นภาพแผนที่ถูกวาดทับชิ้นที่ไม่ได้หมุน (ป้ายชื่อ/ทิศเหนือ/มาตราส่วนหาย) → ให้ทุกชิ้นเป็นชั้นของตัวเองเรียงตามลำดับจริง */
-#ks.ios .ks-o,#ks.ios .ks-lead,#ks.ios .ks-safe{will-change:transform}
 .ks-row>.lb{min-width:64px;color:#94a3b8;font-size:12px}
 .ks-row button{padding:4px 8px}
 .ks-sw{display:flex;gap:3px;flex-wrap:wrap}
@@ -9814,7 +9812,9 @@ function paint(o,el,p){const ck=rctx().k;const sig=JSON.stringify(o)+"|"+(o.t===
 function paintLead(o,p){const k=o.id+"~L";let el=ELS.get(k);const pts=o.pin&&o.pin.ld&&!o.hide?leadPts(o,p):null;if(!pts){if(el){el.remove();ELS.delete(k)}return null}
   if(!el){el=document.createElementNS("http://www.w3.org/2000/svg","svg");el.setAttribute("class","ks-lead");el.setAttribute("width","1");el.setAttribute("height","1");ELS.set(k,el)}
   const w=Math.max(.3,(o.pin.lw||.4)*K),c=o.pin.lc||"#111";el.innerHTML=`<line x1="${pts.a.x*K}" y1="${pts.a.y*K}" x2="${pts.b.x*K}" y2="${pts.b.y*K}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash(o.pin.lsd||"solid",w)}" ${o.pin.lsd==="dot"?'stroke-linecap="round"':""}/>${o.pin.ldot?`<circle cx="${pts.a.x*K}" cy="${pts.a.y*K}" r="${w*1.6+1}" fill="${c}"/>`:""}`;return el}
-function renderPage(){if(!R.page)return;const p=page();R.page.classList.toggle("half",!!D.half);R.page.classList.toggle("hp",!!D.half&&D.w<D.h);R.page.style.width=D.w*K+"px";R.page.style.height=D.h*K+"px";R.page.style.background=p.bg||"#fff";R.page.style.transform=`scale(${Z})`;
+/* v290 กรอบแผนที่ต้องอยู่ใต้ป้ายของตัวเองเสมอ (heading/ชื่อจุด/ทิศเหนือ/มาตราส่วน) — ไม่ว่าจะกด "ไว้หน้าสุด" หรือเป็นหน้าเก่าที่บันทึกผิดลำดับไว้ */
+function fixMapZ(p){p.objs.filter(o=>o.t==="map").forEach(m=>{const i=p.objs.indexOf(m),k=p.objs.findIndex(o=>o!==m&&o.t!=="map"&&((o.pin&&o.pin.f===m.id)||o.fr===m.id));if(k>=0&&k<i){p.objs.splice(i,1);p.objs.splice(k,0,m)}})}
+function renderPage(){if(!R.page)return;const p=page();fixMapZ(p);R.page.classList.toggle("half",!!D.half);R.page.classList.toggle("hp",!!D.half&&D.w<D.h);R.page.style.width=D.w*K+"px";R.page.style.height=D.h*K+"px";R.page.style.background=p.bg||"#fff";R.page.style.transform=`scale(${Z})`;
   R.stage.style.width=D.w*K*Z+"px";R.stage.style.height=D.h*K*Z+"px";
   R.safe.style.cssText=`left:${5*K}px;top:${5*K}px;right:${5*K}px;bottom:${5*K}px;display:${D.safe?"block":"none"}`;
   layoutPins(p);const keep=new Set(),seq=[];
@@ -10725,7 +10725,6 @@ function build(){if(BUILT)return;BUILT=true;const root=document.createElement("d
   {let g=null;const end=e=>{if(!g)return;const dy=e.clientY-g.y,mv=g.mv;g=null;R.side.style.transform="";if(e.type==="pointerup"&&(!mv||dy>50))root.classList.remove("side-open")};
     R.side.addEventListener("pointerdown",e=>{if(!e.target.closest(".ks-grip"))return;e.preventDefault();g={y:e.clientY,mv:false};try{R.side.setPointerCapture(e.pointerId)}catch(_){}});
     R.side.addEventListener("pointermove",e=>{if(!g)return;const dy=e.clientY-g.y;if(Math.abs(dy)>6)g.mv=true;R.side.style.transform=`translateY(${Math.max(0,dy)}px)`});R.side.addEventListener("pointerup",end);R.side.addEventListener("pointercancel",end)}
-  if(window.CSS&&CSS.supports("-webkit-touch-callout","none"))root.classList.add("ios");
   R.ws.addEventListener("pointerdown",onDown);R.ws.addEventListener("pointermove",onMove);R.ws.addEventListener("pointerup",onUp);R.ws.addEventListener("pointercancel",onUp);
   R.ws.addEventListener("contextmenu",e=>{if(EDIT||MAPED)return;e.preventDefault();const oel=e.target.closest&&e.target.closest(".ks-o"),o=oel&&byId(oel.dataset.id);if(o&&!SEL.includes(o.id)){selectFor(o,false);renderSel();renderSide()}ctxMenu(e.clientX,e.clientY)});
   R.ws.addEventListener("wheel",e=>{if(MAPED)return;if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(Z*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
