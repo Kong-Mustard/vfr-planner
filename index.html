@@ -934,8 +934,8 @@ dialog.terr-dlg{width:min(680px,94vw)}
 .lz .maplibregl-ctrl-bottom-right{bottom:32px}
 .lz-lb{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;will-change:transform}
 .lz-lb span{background:rgba(13,22,38,.86);border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:1px 7px;font:800 13px/1.35 var(--f-mono);color:#fff;white-space:nowrap}.lz-lb::after{content:"";width:2px;height:16px;background:#fff;opacity:.8}
-@media (pointer:coarse){.lz-wh{display:none}}
-.lz-lb.me span{background:#16a34a;border-color:#bbf7d0}
+
+.lz-lb.me{pointer-events:auto;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;z-index:3}.lz-mvd{margin:0 0 10px;padding:8px 10px;border-radius:10px;border:1px solid #22c55e;background:rgba(22,163,74,.16)}.lz-mvd p{margin:0 0 7px}.lz-mvd button{min-height:36px;padding:6px 10px;margin:0 6px 0 0;font-size:13px}.lz-lb.me span{background:#16a34a;border-color:#bbf7d0}.lz-lb.me::before{content:"";position:absolute;inset:-12px -14px -4px}.lz-mv .lz-lb.me span{box-shadow:0 0 0 4px rgba(74,222,128,.45)}
 .lz-ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 22px;border-radius:18px;z-index:6;min-width:250px;text-align:center;font-weight:700}.lz-ld ul{list-style:none;margin:10px 0 0;padding:0;text-align:left;font-weight:600;color:#a9bbd1}.lz-ld li::before{content:"○";display:inline-block;width:24px;color:#7cc4ff}.lz-ld li.ok{color:#eef4fb}.lz-ld li.ok::before{content:"✓";color:#4ade80}.lz-ld li.bad{color:#ffb4a8}.lz-ld li.bad::before{content:"⚠"}.lz-ld i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}.lz-ld i::after{content:"";display:block;height:100%;width:var(--p,5%);background:#4ade80;border-radius:9px;transition:width .4s}
 .lz .maplibregl-popup-content{background:#0f1b2e;color:#eef4fb;border-radius:14px;padding:10px 14px;font:500 13px/1.45 var(--f-body)}.lz .maplibregl-popup-content b{font-size:15px}.lz .maplibregl-popup-tip{border-top-color:#0f1b2e!important;border-bottom-color:#0f1b2e!important}.lz .maplibregl-popup-close-button{min-height:26px;border:0;background:none}
 @media (max-width:760px){.lz-side{width:auto;right:12px;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 232px);max-height:34vh}.lz-bot{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}.lz-top{padding-left:12px;gap:6px}.lz select{padding:0 6px}.lz-ti b{font-size:15px}.lz-side.min{display:none}.lz-hd input{width:84px}.lz-bot button{padding:0 9px;font-size:13px}.lz-top button{padding:0 10px}.lz-xs{display:none}}
@@ -2860,8 +2860,8 @@ body.mapfull::before{content:"";position:fixed;inset:0;background:var(--bg,#0b0d
     <button type="button" id="lzList">รายการ</button><button type="button" id="lzX">ปิด ✕</button></div>
   <div class="lz-side lz-gl" id="lzSide"></div>
   <div class="lz-bot lz-gl"><button type="button" data-lz="b" class="on">ตึก</button><button type="button" data-lz="t" class="on">ต้นไม้</button><button type="button" data-lz="w" class="on">เสา · สายไฟ</button><button type="button" data-lz="n" class="on">ตัวเลข</button>
-    <label class="lz-hd">มุมเข้า <input type="range" id="lzH" min="0" max="359" step="1" value="0"><output id="lzHo">360°</output></label>
-    <button type="button" data-lz="app">▶ จำลองเข้าจอด</button><button type="button" data-lz="orb">หมุนรอบ</button><button type="button" data-lz="top">มองจากบน</button><button type="button" id="lzW" class="lz-wh" title="สลับหน้าที่ลูกกลิ้งเมาส์ (Ctrl + ลูกกลิ้ง = ซูมเสมอ · กดลูกกลิ้งค้างแล้วลาก = หมุน/เอียง)"></button></div>
+    <label class="lz-hd" title="หมุนด้วยเมาส์: กดลูกกลิ้งค้างหรือคลิกขวาค้างแล้วลาก · หมุนลูกกลิ้ง = ซูม">มุมเข้า <input type="range" id="lzH" min="0" max="359" step="1" value="0"><output id="lzHo">360°</output></label>
+    <button type="button" data-lz="app">▶ จำลองเข้าจอด</button><button type="button" data-lz="orb">หมุนรอบ</button><button type="button" data-lz="top">มองจากบน</button></div>
   <p class="lz-warn">⚠ สิ่งที่ไม่ขึ้นในภาพ ไม่ได้แปลว่าไม่มีจริง โดยเฉพาะสายไฟ เสาไฟ เสาอากาศ · ความสูงส่วนใหญ่เป็นค่าประมาณ · ใช้เตรียมตัวเท่านั้น ต้องตรวจพื้นที่จริงก่อนลง</p>
 </div>
 <div id="v3d" class="v3d" hidden>
@@ -4652,21 +4652,26 @@ async function lzOsm(la,lo,R){const A=`(around:${R+700},${la.toFixed(5)},${lo.to
   return{P,W,part:!j}}
 /* ---- ความสูงพื้น (Terrarium) ใช้บอก MSL และวางสายไฟให้ต่อเนื่อง ---- */
 /* ข้อมูลพื้น ~30 ม. มีคลื่นรบกวน ±5–10 ม. (และนูนตามหลังคาตึก) ทำให้รันเวย์เป็นลูกคลื่น
-   ที่ราบ (ต่างระดับในรัศมี 500 ม. ≤ 14 ม.) → เกลี่ยเนินที่แคบกว่า ~300 ม. · ที่เนิน/เขา (≥ 28 ม.) → ใช้ค่าเดิมทั้งหมด · ระหว่างนั้นผสมกัน */
+   ผ่าน 2: ถ้าพื้นที่เกลี่ยแล้วยังต่างระดับกัน ≤ 11 ม. ในรัศมี 500 ม. ถือเป็นที่ราบ → เกลี่ยกว้างขึ้นอีกจนเรียบ (≥ 22 ม. หรือข้อมูลดิบต่างระดับ ≥ 28 ม. ไม่แตะ)
+   ผ่าน 1: ที่ราบ (ต่างระดับในรัศมี 500 ม. ≤ 14 ม.) → เกลี่ยเนินที่แคบกว่า ~300 ม. · ที่เนิน/เขา (≥ 28 ม.) → ใช้ค่าเดิมทั้งหมด · ระหว่างนั้นผสมกัน */
 const lzDemUrl=(z,x,y)=>`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
 async function lzDemPx(u,sig){const r=await fetch(u,{signal:sig});if(!r.ok)throw new Error("dem "+r.status);const im=await createImageBitmap(await r.blob(),{colorSpaceConversion:"none",premultiplyAlpha:"none"}),c=document.createElement("canvas");c.width=im.width;c.height=im.height;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0);return{c,g,w:im.width,h:im.height,d:g.getImageData(0,0,im.width,im.height)}}
-async function lzDem(la,lo,R){const[mx,my]=lzMpd(la),H=R+800,n=2*Math.ceil(H/30)+1,S=2*H/(n-1),raw=new Float32Array(n*n),T={},load=k=>T[k]=T[k]||lzDemPx(lzDemUrl(14,...k.split("/")));
+async function lzDem(la,lo,R){const[mx,my]=lzMpd(la),H=R+2000,n=2*Math.ceil(H/40)+1,S=2*H/(n-1),raw=new Float32Array(n*n),T={},load=k=>T[k]=T[k]||lzDemPx(lzDemUrl(14,...k.split("/")));
   await Promise.all(Array.from(raw,async(_,i)=>{const X=(i%n-(n-1)/2)*S,Y=(Math.floor(i/n)-(n-1)/2)*S,q=lzTile(la+Y/my,lo+X/mx,14),I=await load(Math.floor(q[0])+"/"+Math.floor(q[1])),d=I.d.data,o=(Math.floor(q[1]%1*I.h)*I.w+Math.floor(q[0]%1*I.w))*4;raw[i]=d[o]*256+d[o+1]+d[o+2]/256-32768}));
   return lzFlat(raw,n,S,H)}
-function lzFlat(raw,n,S,H){const pct=(i,j,r,st,ps)=>{const L=[];for(let y=Math.max(0,j-r);y<=Math.min(n-1,j+r);y+=st)for(let x=Math.max(0,i-r);x<=Math.min(n-1,i+r);x+=st)L.push(raw[y*n+x]);L.sort((a,b)=>a-b);return ps.map(p=>L[Math.min(L.length-1,Math.floor(p*L.length))])};
-  const lo=new Float32Array(n*n),w=new Float32Array(n*n),r1=Math.round(180/S),r2=Math.round(500/S);
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++)lo[j*n+i]=pct(i,j,r1,2,[.35])[0];
-  /* น้ำหนักความราบ: คิดทุก 4 ช่องแล้วแทรกค่า */
-  const m=Math.ceil((n-1)/4)+1,W=new Float32Array(m*m);for(let j=0;j<m;j++)for(let i=0;i<m;i++){const[a,b]=pct(Math.min(n-1,i*4),Math.min(n-1,j*4),r2,3,[.05,.95]),k=Math.max(0,Math.min(1,(28-(b-a))/14));W[j*m+i]=k*k*(3-2*k)}
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i/4,v=j/4,a=Math.min(m-2,Math.floor(u)),b=Math.min(m-2,Math.floor(v)),f=u-a,g=v-b,x=(i-(n-1)/2)*S,y=(j-(n-1)/2)*S,e=Math.max(0,Math.min(1,(H-Math.max(Math.abs(x),Math.abs(y)))/300));w[j*n+i]=((W[b*m+a]*(1-f)+W[b*m+a+1]*f)*(1-g)+(W[(b+1)*m+a]*(1-f)+W[(b+1)*m+a+1]*f)*g)*e}
+function lzFlat(raw,n,S,H){const pct=(A,i,j,r,st,ps)=>{const L=[];for(let y=Math.max(0,j-r);y<=Math.min(n-1,j+r);y+=st)for(let x=Math.max(0,i-r);x<=Math.min(n-1,i+r);x+=st)L.push(A[y*n+x]);L.sort((a,b)=>a-b);return ps.map(p=>L[Math.min(L.length-1,Math.floor(p*L.length))])};
+  const lo=new Float32Array(n*n),r1=Math.round(180/S),r2=Math.round(500/S);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++)lo[j*n+i]=pct(raw,i,j,r1,2,[.35])[0];
+  /* น้ำหนักความราบ 0–1: คิดทุก 4 ช่องแล้วแทรกค่า (ต่างระดับ ≤ a ม. = 1 · ≥ b ม. = 0) */
+  const m=Math.ceil((n-1)/4)+1,flatW=(A,a0,b0,ps=[.05,.95],st=2)=>{const W=new Float32Array(m*m),o=new Float32Array(n*n);for(let j=0;j<m;j++)for(let i=0;i<m;i++){const[a,b]=pct(A,Math.min(n-1,i*4),Math.min(n-1,j*4),r2,st,ps),k=Math.max(0,Math.min(1,(b0-(b-a))/(b0-a0)));W[j*m+i]=k*k*(3-2*k)}
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i/4,v=j/4,a=Math.min(m-2,Math.floor(u)),b=Math.min(m-2,Math.floor(v)),f=u-a,g=v-b;o[j*n+i]=(W[b*m+a]*(1-f)+W[b*m+a+1]*f)*(1-g)+(W[(b+1)*m+a]*(1-f)+W[(b+1)*m+a+1]*f)*g}return o};
   /* เบลอแบบ gaussian (กล่อง 3 รอบ) */
-  let s=lo;const br=Math.max(1,Math.round(130/S)),box=(A,dx)=>{const o=new Float32Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){let q=0;for(let k=-br;k<=br;k++){const x=dx?Math.max(0,Math.min(n-1,i+k)):i,y=dx?j:Math.max(0,Math.min(n-1,j+k));q+=A[y*n+x]}o[j*n+i]=q/(2*br+1)}return o};for(let k=0;k<3;k++)s=box(box(s,1),0);
-  const r=(A,p)=>Array.from(A,v=>+v.toFixed(p));let fl=0;const c=(n-1)/2;fl=w[c*n+c];return{n,S,G:r(raw.map((v,i)=>v*(1-w[i])+s[i]*w[i]),1),s:r(s,1),w:r(w,2),flat:+fl.toFixed(2)}}
+  const blur=(A,mt)=>{const q=Math.max(1,Math.round(mt/S));for(let k=0;k<3;k++)A=lzBox(A,n,n,q);return A};
+  const s1=blur(lo,130),w1=flatW(raw,14,28),wr=flatW(raw,23,28,[.02,.99],1),w2=flatW(s1,11,22).map((v,i)=>v*wr[i]); /* wr: เนินจริงที่สูงเกิน ~20 ม. ต้องไม่หาย */
+  /* เบลอกว้างเฉพาะส่วนที่ราบ (ถ่วงน้ำหนัก) ไม่ให้เขาข้างๆ ดึงพื้นขึ้น */
+  const nu=blur(s1.map((v,i)=>v*(w2[i]+1e-4)),350),de=blur(w2.map(v=>v+1e-4),350),s=s1.map((v,i)=>v*(1-w2[i])+nu[i]/de[i]*w2[i]),w=new Float32Array(n*n);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i,x=(i-(n-1)/2)*S,y=(j-(n-1)/2)*S,e=Math.max(0,Math.min(1,(H-Math.max(Math.abs(x),Math.abs(y)))/600));w[k]=Math.max(w1[k],w2[k])*e}
+  const r=(A,p)=>Array.from(A,v=>+v.toFixed(p)),c=(n-1)/2;return{v:2,n,S,G:r(raw.map((v,i)=>v*(1-w[i])+s[i]*w[i]),1),s:r(s,2),w:r(w,2),flat:+w[c*n+c].toFixed(2)}}
 const lzGrid=(D,A,x,y)=>{const u=Math.max(0,Math.min(D.n-1.001,x/D.S+(D.n-1)/2)),v=Math.max(0,Math.min(D.n-1.001,y/D.S+(D.n-1)/2)),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,g=(p,q)=>A[q*D.n+p];return(g(i,j)*(1-a)+g(i+1,j)*a)*(1-b)+(g(i,j+1)*(1-a)+g(i+1,j+1)*a)*b};
 function lzGnd(x,y){const D=LZ.d&&LZ.d.D;return D?lzGrid(D,D.G,x,y):null}
 /* ส่งแผ่นความสูงพื้นที่เกลี่ยแล้วให้ MapLibre (lzdem://งาน/z/x/y) — นอกพื้นที่ที่คำนวณไว้ใช้ของเดิม */
@@ -4677,16 +4682,16 @@ function lzDemProto(){if(LZ.proto)return;LZ.proto=1;maplibregl.addProtocol("lzde
 /* ---- รวมข้อมูล + เก็บในเครื่องไว้เปิดซ้ำแบบออฟไลน์ (15 จุดล่าสุด) ---- */
 const LZ_JOB=[["d","ความสูงพื้นดิน"],["b","รูปตึก"],["h","ความสูงตึก"],["t","ต้นไม้"],["w","เสา · สายไฟ"]];
 async function lzLoad(la,lo,R,say,late,dem){const key=`https://lz.local/site/3/${la.toFixed(5)},${lo.toFixed(5)},${R}`;let C=null,hit=null;try{C=await caches.open(LZ_C);const h=await C.match(key);if(h)hit=await h.json()}catch(e){vfrErr(e,"lz-cache")}
-  const useDem=D=>{if(dem)dem(D||(hit&&hit.D)||null)};if(hit&&!Object.keys(hit.err).length){useDem(hit.D);hit.off=true;return hit}
+  const useDem=D=>{if(dem)dem(D||(hit&&hit.D)||null)};const old=hit&&hit.D&&hit.D.v!==2;if(hit&&!old&&!Object.keys(hit.err).length){useDem(hit.D);hit.off=true;return hit}
   const d={la,lo,R,t:Date.now(),B:[],T:[],P:[],W:[],D:null,err:{},src:""},st={},show=()=>say(st),tr=async(k,f)=>{try{await f();st[k]=1}catch(e){d.err[k]=e.part?2:1;st[k]=2;vfrErr(e,"lz-"+k)}show()};show();
   const pw=tr("w",async()=>{const o=await lzOsm(la,lo,R);d.P=o.P;d.W=o.W;if(o.part)throw new Error("osm")}).then(()=>{d.wok=1});
   await Promise.all([tr("d",async()=>{d.D=await lzDem(la,lo,R)}).then(()=>useDem(d.D)),
     tr("b",async()=>{const r=await lzBld(la,lo,R);d.B=r.B;d.src=r.src}).then(()=>Promise.all([tr("h",async()=>{if(d.B.length)await lzObt(la,lo,R,d.B)}),tr("t",async()=>{const r=await lzTree(la,lo,R,d.B,matchMedia("(pointer:coarse)").matches?2200:6000);d.T=r.T;if(r.part)throw Object.assign(new Error("chm"),{part:1})})]))]);
   lzBldH(d.B);const save=async()=>{if(C&&Object.keys(d.err).length<4)try{await C.put(key,new Response(JSON.stringify(d)));const ks=(await C.keys()).filter(r=>r.url.includes("/site/"));for(let i=0;i<ks.length-15;i++)await C.delete(ks[i])}catch(e){vfrErr(e,"lz-cache")}};
   /* เซิร์ฟเวอร์เสา/สายไฟช้า → แสดงส่วนอื่นก่อน แล้วค่อยเติมเมื่อได้ */
-  await Promise.race([pw,new Promise(r=>setTimeout(r,2500))]);const worse=()=>hit&&Object.keys(d.err).length>=Object.keys(hit.err).length;
-  if(!d.wok){if(hit){hit.off=true;return hit}d.wait=1;pw.then(()=>{delete d.wait;save();if(late)late(d)});return d}
-  if(worse()){hit.off=true;return hit}save();
+  await Promise.race([pw,new Promise(r=>setTimeout(r,2500))]);const worse=()=>hit&&Object.keys(d.err).length>=Object.keys(hit.err).length+(old?1:0),keep=()=>{if(d.D){hit.D=d.D;delete hit.err.d}hit.off=true;return hit}; /* พื้นที่แสดงกับข้อมูลที่ใช้วางสายไฟต้องชุดเดียวกัน */
+  if(!d.wok){if(hit)return keep();d.wait=1;pw.then(()=>{delete d.wait;save();if(late)late(d)});return d}
+  if(worse())return keep();save();
   return d}
 /* ---- แปลงเป็นรูปทรง ---- */
 const lzCol=(h,k)=>k===0?LZ_UNK:LZ_STEP.find(s=>h<s[0])[1];
@@ -4704,23 +4709,35 @@ function lzGeo(){const d=LZ.d,[mx,my]=lzMpd(d.la),ll=q=>[d.lo+q[0]/mx,d.la+q[1]/
   /* สาย: แบ่งช่วงละ ~20 ม. หย่อนกลางช่วง · ชดเชยความสูงพื้นให้สายต่อเนื่อง */
   d.W.forEach((l,li)=>{const off=l.h>20?[-4.5,4.5]:[0];for(let s=0;s<l.p.length-1;s++){const A=l.p[s],B=l.p[s+1],L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<1||L>1500)continue;const n=Math.max(3,Math.min(24,Math.round(L/20))),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L,gA=lzGnd(...A)||0,gB=lzGnd(...B)||0,sg=Math.min(l.h*.25,L*.03);
     off.forEach(o=>{for(let k=0;k<n;k++){const f0=k/n,f1=(k+1)/n,fm=(f0+f1)/2,X=f=>[A[0]+(B[0]-A[0])*f-uy*o,A[1]+(B[1]-A[1])*f+ux*o],m=X(fm),z=Math.max(2,gA+(gB-gA)*fm+l.h*.82-sg*4*fm*(1-fm)-(LZ.d.D?lzGnd(...m):0)),p=X(f0),q=X(f1),e=.28;w.push(poly([[[p[0]-uy*e,p[1]+ux*e],[p[0]+uy*e,p[1]-ux*e],[q[0]+uy*e,q[1]-ux*e],[q[0]-uy*e,q[1]+ux*e]]],{c:l.h>20?"#facc15":"#fde047",h:z+.45,b:z,i:li,y:"W"}))}})}});
-  const rg=[];[15,100,300,500,1000,1500].filter(r=>r<=d.R).forEach(r=>rg.push({type:"Feature",properties:{r},geometry:{type:"LineString",coordinates:[...ng(0,0,r,72),[r,0]].map(ll)}}));
-  return{b:FC(b),t:FC(t),w:FC(w),r:FC(rg)}}
+  return{b:FC(b),t:FC(t),w:FC(w),r:lzRings()}}
+/* จุดจอดปัจจุบันเป็นเมตรจากศูนย์กลางข้อมูลที่โหลดไว้ (0,0 = ยังไม่ย้าย) */
+function lzO(){const d=LZ.d||LZ.ll2;if(!d||!LZ.ll)return[0,0];const[mx,my]=lzMpd(d.la);return[(LZ.ll.lng-d.lo)*mx,(LZ.ll.lat-d.la)*my]}
+function lzRings(){const d=LZ.d,[mx,my]=lzMpd(d.la),[ox,oy]=lzO();return{type:"FeatureCollection",features:[15,100,300,500,1000,1500].filter(r=>r<=d.R).map(r=>({type:"Feature",properties:{r},geometry:{type:"LineString",coordinates:Array.from({length:73},(_,i)=>{const t=i%72/72*2*Math.PI;return[d.lo+(ox+r*Math.cos(t))/mx,d.la+(oy+r*Math.sin(t))/my]})}}))}}
+/* ย้ายจุดจอด: ลากป้าย H หรือวงเขียว · ใช้ข้อมูลชุดเดิม จึงย้ายได้ไม่เกิน 80% ของรัศมีที่โหลด */
+const lzXY=e=>{const t=e.touches?e.touches[0]:e,b=LZ.m.getContainer().getBoundingClientRect();return[t.clientX-b.left,t.clientY-b.top]};
+function lzMvStart(e){if(!LZ.m||!LZ.d||e.button>0||(e.touches&&e.touches.length>1))return;lzStop();LZ.m.stop();if(LZ.pop)LZ.pop.remove();const g=LZ.m.project(LZ.ll),p=lzXY(e);LZ.mv={dx:p[0]-g.x,dy:p[1]-g.y,p0:p,from:{...LZ.ll},on:false};if(e.cancelable)e.preventDefault()}
+function lzMvTo(e){const v=LZ.mv;if(!v||!LZ.m||!LZ.d)return;if(e.touches&&e.touches.length>1){lzMvEnd();return}if(!e.touches&&!(e.buttons&1)){lzMvEnd();return}const p=lzXY(e);if(!v.on&&Math.hypot(p[0]-v.p0[0],p[1]-v.p0[1])<4)return;if(e.cancelable)e.preventDefault();if(!v.on){v.on=true;$("#lz").classList.add("lz-mv")}v.p=p;if(!v.raf)v.raf=requestAnimationFrame(()=>{v.raf=0;lzMvDo(v)})}
+function lzMvDo(v){if(!LZ.m||!LZ.d||!v.p)return;const p=v.p;v.p=null;const q=LZ.m.unproject([p[0]-v.dx,p[1]-v.dy]),d=LZ.d,[mx,my]=lzMpd(d.la);let x=(q.lng-d.lo)*mx,y=(q.lat-d.la)*my;const r=Math.hypot(x,y),R=d.R*.8;if(!isFinite(r)||r>d.R*20)return;if(r>R){x*=R/r;y*=R/r}
+  LZ.ll={lat:d.la+y/my,lng:d.lo+x/mx};const l=LZ.lab.find(l=>l.me);if(l)l.ll=new maplibregl.LngLat(LZ.ll.lng,LZ.ll.lat);const s=LZ.m.getSource("lzr");if(s)s.setData(lzRings());LZ.m.triggerRepaint()}
+function lzMvEnd(){const v=LZ.mv;if(!v)return;cancelAnimationFrame(v.raf);if(v.on&&v.p)lzMvDo(v);LZ.mv=null;$("#lz").classList.remove("lz-mv");if(v.on&&LZ.d)lzMvSet()}
+function lzMvSet(){const s=LZ.m.getSource("lzr");if(s)s.setData(lzRings());$("#lzC").textContent=fmtMgrs(toMgrs(LZ.ll.lat,LZ.ll.lng));$("#lzT").textContent=lzNm();LZ.top=lzTop();lzLabels();lzPanel();LZ.m.triggerRepaint();const mv=Math.hypot(...lzO());if(mv>LZ.d.R*.3)toast(`ข้อมูลสิ่งกีดขวางด้านที่ย้ายไปมีแค่ ${Math.round((LZ.d.R-mv)/10)*10} ม. — กด "โหลดรอบจุดใหม่" ในรายการ`)}
+const lzNm=()=>(LZ.name||"พื้นที่จอด").replace(/ \(ย้ายจุด\)$/,"")+(Math.hypot(...lzO())>1||/ \(ย้ายจุด\)$/.test(LZ.name)?" (ย้ายจุด)":"");
+["mousemove","touchmove"].forEach(k=>addEventListener(k,lzMvTo,{passive:false}));["mouseup","touchend","touchcancel","blur"].forEach(k=>addEventListener(k,lzMvEnd));
 /* สิ่งกีดขวางที่สำคัญสุดเมื่อมองจากจุดจอด: เรียงตามมุมเงย (สูง+ใกล้) · ชนิดเดียวกันทิศใกล้กันเก็บอันเดียว */
-function lzTop(){const d=LZ.d,A=[];const add=(y,i,c,h,k,n)=>{const r=Math.hypot(c[0],c[1]);if(h<4||r<8)return;A.push({y,i,c,h,k,n,r,a:Math.atan2(h,r)*R2D,brg:norm(Math.atan2(c[0],c[1])*R2D)})};
+function lzTop(){const d=LZ.d,A=[];const O=lzO(),add=(y,i,c,h,k,n)=>{const ex=c[0]-O[0],ey=c[1]-O[1],r=Math.hypot(ex,ey);if(h<4||r<8)return;A.push({y,i,c,h,k,n,r,a:Math.atan2(h,r)*R2D,brg:norm(Math.atan2(ex,ey)*R2D)})};
   d.B.forEach((q,i)=>q.k&&add("B",i,q.c,q.h,q.k,q.n||"ตึก"));d.T.forEach((q,i)=>add("T",i,q,q[2],q[4]===0?0:1,"ต้นไม้"));d.P.forEach((q,i)=>add("P",i,q.c,q.h,q.k,LZ_OT[q.y][0]));
   A.sort((p,q)=>q.a-p.a);const o=[];for(const q of A){if(!o.some(e=>e.y===q.y&&Math.abs(((e.brg-q.brg+540)%360)-180)<25)&&o.filter(e=>e.y===q.y).length<4)o.push(q);if(o.length>=9)break}return o}
 function lzPanel(){const d=LZ.d,vr=num(state.g&&state.g.var,0),T=LZ.top,ic={B:"🏢",T:"🌳",P:"🗼"},E=d.err,un=d.B.filter(q=>!q.k).length,km=d.R/1000;
-  $("#lzSide").innerHTML=`<h4>สิ่งกีดขวางเด่น เมื่อมองจากจุดจอด</h4>${T.map((q,i)=>`<button type="button" class="lz-ob" data-ob="${i}"><i style="font-style:normal">${ic[q.y]}</i><span><b>${esc(q.n)}</b><small>${hdg(q.brg+vr)}°M · ${Math.round(q.r)} ม.${q.k?"":" · สมมุติ"}</small></span><em>${q.k===2?"":"≈"}${lzFt(q.h)}<small>ft</small></em></button>`).join("")||"<p>ไม่พบสิ่งกีดขวางในข้อมูล (ไม่ได้แปลว่าไม่มีจริง)</p>"}
+  const mv=Math.hypot(...lzO());$("#lzSide").innerHTML=`${mv>1?`<div class="lz-mvd"><p>ย้ายจุดจอดไป ${Math.round(mv)} ม.${mv>d.R*.15?` — <b>ข้อมูลครอบคลุมแค่ ${Math.round((d.R-mv)/10)*10} ม. ในด้านที่ย้ายไป</b>`:""}</p><button type="button" data-lz="here">โหลดรอบจุดใหม่</button><button type="button" data-lz="home">กลับจุดเดิม</button></div>`:""}<h4>สิ่งกีดขวางเด่น เมื่อมองจากจุดจอด</h4>${T.map((q,i)=>`<button type="button" class="lz-ob" data-ob="${i}"><i style="font-style:normal">${ic[q.y]}</i><span><b>${esc(q.n)}</b><small>${hdg(q.brg+vr)}°M · ${Math.round(q.r)} ม.${q.k?"":" · สมมุติ"}</small></span><em>${q.k===2?"":"≈"}${lzFt(q.h)}<small>ft</small></em></button>`).join("")||"<p>ไม่พบสิ่งกีดขวางในข้อมูล (ไม่ได้แปลว่าไม่มีจริง)</p>"}
    <h4 style="margin-top:10px">สีตึกตามความสูง</h4><div class="lz-lg">${LZ_STEP.map(s=>`<span><i style="background:${s[1]}"></i>${s[2]}</span>`).join("")}<span><i style="background:${LZ_UNK}"></i>ไม่ทราบความสูง</span></div>
    <div class="lz-st"><p>รัศมี ${km} กม.: ตึก ${E.b?"?":d.B.length.toLocaleString("en-US")} หลัง${un?` (ไม่ทราบความสูง ${un.toLocaleString("en-US")})`:""} · ต้นไม้ ${E.t===1?"?":d.T.length.toLocaleString("en-US")} จุด · เสา ${E.w||d.wait?"?":d.P.length} · สายไฟ ${E.w||d.wait?"?":d.W.length} เส้น</p>
    ${E.b?'<p class="bad">⚠ โหลดรูปตึกไม่ได้</p>':""}${E.h?'<p class="bad">⚠ โหลดความสูงตึกจากดาวเทียมไม่ได้</p>':""}${E.t===1?'<p class="bad">⚠ โหลดต้นไม้ไม่ได้</p>':E.t?'<p class="bad">⚠ โหลดความสูงต้นไม้ไม่ได้ — ตำแหน่งดูจากภาพดาวเทียม ความสูงเป็นค่าสมมุติ</p>':""}${d.wait?'<p class="bad">⏳ กำลังโหลดเสา/สายไฟ… ยังไม่ขึ้นในภาพ</p>':E.w?'<p class="bad">⚠ โหลดเสา/สายไฟไม่ได้'+(d.W.length?" — เห็นเฉพาะสายไฟแรงสูงที่มากับแอป":"")+'</p>':!d.W.length?'<p class="bad">⚠ ไม่มีสายไฟในข้อมูลบริเวณนี้ — ของจริงอาจมี</p>':""}${E.d?'<p class="bad">⚠ โหลดความสูงพื้นไม่ได้</p>':""}
-   ${Object.keys(E).length?'<button type="button" data-lz="retry">↻ โหลดส่วนที่ขาดอีกครั้ง</button>':""}<p>≈ = ค่าประมาณ/สมมุติ · <b>ตึกสูงคลาดได้หลายสิบ ft และมักได้ค่าต่ำกว่าจริง</b> · ไม่รวมทางยกระดับ/รางรถไฟฟ้า และตึกที่เพิ่งสร้าง${d.D&&d.D.flat>.5?" · พื้นราบถูกเกลี่ยให้เรียบ เนินหรือคันดินแคบๆ อาจไม่ขึ้น":""} · ข้อมูล ${new Date(d.t).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})}${d.off?" · จากในเครื่อง":""}</p></div>`}
+   ${Object.keys(E).length?'<button type="button" data-lz="retry">↻ โหลดส่วนที่ขาดอีกครั้ง</button>':""}<p>≈ = ค่าประมาณ/สมมุติ · <b>ตึกสูงคลาดได้หลายสิบ ft และมักได้ค่าต่ำกว่าจริง</b> · ไม่รวมทางยกระดับ/รางรถไฟฟ้า และตึกที่เพิ่งสร้าง${d.D&&d.D.flat>.5?" · พื้นราบถูกเกลี่ยให้เรียบ <b>ความลาดเอียง เนิน หรือคันดินสูงไม่ถึง ~35 ft อาจไม่ขึ้น</b>":""} · ข้อมูล ${new Date(d.t).toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})}${d.off?" · จากในเครื่อง":""}</p></div>`}
 function lzPop(ll,y,i){const d=LZ.d,vr=num(state.g&&state.g.var,0);let n,h,k,s,c;if(y==="B"){const q=d.B[i];n=q.n||"ตึก";h=q.h;k=q.k;s=q.s;c=q.c}else if(y==="T"){const q=d.T[i];n="ต้นไม้";h=q[2];k=q[4]===0?0:1;s=k?"ความสูงประมาณจากดาวเทียม":"เห็นต้นไม้ในภาพดาวเทียม แต่ไม่ทราบความสูง (วาดด้วยค่าสมมุติ)";c=q}else if(y==="P"){const q=d.P[i];n=LZ_OT[q.y][0]+(q.kv?` ${q.kv} kV`:"");h=q.h;k=q.k;s=q.k?"ระบุในแผนที่":"ไม่ทราบความสูงจริง (วาดด้วยค่าสมมุติ)";c=q.c}else{const q=d.W[i];n=`สายไฟ${q.v?` ${q.v} kV`:""}`;h=q.h;k=0;s="ไม่ทราบความสูงจริง (วาดด้วยค่าสมมุติ)";c=null}
   const g=c&&d.D?lzGnd(c[0],c[1]):null;if(LZ.pop)LZ.pop.remove();
-  LZ.pop=new maplibregl.Popup({maxWidth:"260px",offset:12}).setLngLat(ll).setHTML(`<b>${esc(n)}</b><br>สูง ${k===2?"":"≈ "}<b>${lzFt(h)} ft</b> (${Math.round(h)} ม.) จากพื้น${g!=null?`<br>ยอด ≈ ${lzFt(g+h).toLocaleString("en-US")} ft MSL`:""}${c?`<br>${hdg(norm(Math.atan2(c[0],c[1])*R2D)+vr)}°M · ${Math.round(Math.hypot(c[0],c[1]))} ม. จากจุดจอด`:""}<br><small>${esc(s)}</small>`).addTo(LZ.m)}
+  LZ.pop=new maplibregl.Popup({maxWidth:"260px",offset:12}).setLngLat(ll).setHTML(`<b>${esc(n)}</b><br>สูง ${k===2?"":"≈ "}<b>${lzFt(h)} ft</b> (${Math.round(h)} ม.) จากพื้น${g!=null?`<br>ยอด ≈ ${lzFt(g+h).toLocaleString("en-US")} ft MSL`:""}${c?`<br>${hdg(norm(Math.atan2(c[0]-lzO()[0],c[1]-lzO()[1])*R2D)+vr)}°M · ${Math.round(Math.hypot(c[0]-lzO()[0],c[1]-lzO()[1]))} ม. จากจุดจอด`:""}<br><small>${esc(s)}</small>`).addTo(LZ.m)}
 /* ป้ายตัวเลขลอยเหนือยอด: คำนวณตำแหน่งบนจอจากเมทริกซ์กล้องทุกเฟรม */
-function lzLabels(){LZ.lab.forEach(l=>l.el.remove());const d=LZ.d,[mx,my]=lzMpd(d.la),box=$("#lz");LZ.lab=[{c:[0,0],h:3,t:"H จุดจอด",me:1},...LZ.top.map(q=>({c:q.c,h:q.h,y:q.y,t:(q.k===2?"":"≈")+lzFt(q.h)+" ft"}))].map(o=>{const el=document.createElement("div");el.className="lz-lb"+(o.me?" me":"");el.innerHTML=`<span>${o.t}</span>`;el.style.visibility="hidden";box.appendChild(el);return{...o,el,ll:new maplibregl.LngLat(d.lo+o.c[0]/mx,d.la+o.c[1]/my)}})}
+function lzLabels(){LZ.lab.forEach(l=>l.el.remove());const d=LZ.d,[mx,my]=lzMpd(d.la),box=$("#lz");LZ.lab=[{c:lzO(),h:3,t:"H จุดจอด",me:1},...LZ.top.map(q=>({c:q.c,h:q.h,y:q.y,t:(q.k===2?"":"≈")+lzFt(q.h)+" ft"}))].map(o=>{const el=document.createElement("div");el.className="lz-lb"+(o.me?" me":"");el.innerHTML=`<span>${o.t}</span>`;if(o.me){el.title="ลากเพื่อย้ายจุดจอด";el.addEventListener("mousedown",lzMvStart);el.addEventListener("touchstart",lzMvStart,{passive:false})}el.style.visibility="hidden";box.appendChild(el);return{...o,el,ll:new maplibregl.LngLat(d.lo+o.c[0]/mx,d.la+o.c[1]/my)}})}
 function lzPlace(M){const m=LZ.m;if(!m||!M)return;const W=m.getContainer().clientWidth,H=m.getContainer().clientHeight,used=[];
   LZ.lab.forEach(l=>{const on=l.me||(LZ.ly.n&&(l.y==="B"?LZ.ly.b:l.y==="T"?LZ.ly.t:LZ.ly.w));let g=0;try{g=m.terrain?m.terrain.getElevationForLngLatZoom(l.ll,m.transform.tileZoom):0}catch(e){}
     const c=maplibregl.MercatorCoordinate.fromLngLat(l.ll,g+l.h-(m.transform.elevation||0)),w=M[3]*c.x+M[7]*c.y+M[11]*c.z+M[15],x=((M[0]*c.x+M[4]*c.y+M[8]*c.z+M[12])/w+1)/2*W,y=(1-(M[1]*c.x+M[5]*c.y+M[9]*c.z+M[13])/w)/2*H;
@@ -4734,16 +4751,16 @@ function lzTurn(b,p,pad){const m=LZ.m;if(!m)return;if(LZ.raf)lzStop();if(!LT.raf
     const end=Math.abs(db)<.04&&Math.abs(dp)<.04&&far<=.5;if(end){o.bearing=LT.b;o.pitch=LT.p}m.jumpTo(o);LT.raf=end?0:requestAnimationFrame(f)};LT.raf=requestAnimationFrame(f)}
 const lzTb=()=>LT.raf?LT.b:LZ.m.getBearing(),lzTp=()=>LT.raf?LT.p:LZ.m.getPitch();
 function lzHdgUi(){if(!LZ.m)return;if(!LT.sl)LZ.hdg=norm(lzTb()+num(state.g&&state.g.var,0));const v=Math.round(LZ.hdg)%360;if(!LT.sl)$("#lzH").value=v;$("#lzHo").textContent=hdg(v)+"°"}
-const lzWz=()=>{try{return localStorage.getItem("vfr_lz_wheel")==="zoom"}catch(e){return false}};
-function lzWhUi(){const z=lzWz();$("#lzW").textContent=z?"🖱 ลูกกลิ้ง: ซูม":"🖱 ลูกกลิ้ง: หมุน"}
 function lzMouse(m){const el=m.getContainer();
-  el.addEventListener("wheel",e=>{if(lzWz()||e.ctrlKey||e.metaKey){lzTurnStop();return}e.preventDefault();e.stopPropagation();if(!LZ.d)return;const d=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*300:e.deltaY;lzTurn(lzTb()-Math.max(-240,Math.min(240,d))*.12,lzTp())},{capture:true,passive:false});
+  el.addEventListener("wheel",lzTurnStop,{capture:true,passive:true}); /* ลูกกลิ้ง = ซูม (MapLibre ทำเอง) */
   el.addEventListener("mousedown",e=>{if(e.button!==1){lzTurnStop();return}e.preventDefault();e.stopPropagation();LT.drag={x:e.clientX,y:e.clientY,b:lzTb(),p:lzTp()}},true);el.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault()});el.addEventListener("touchstart",lzTurnStop,{passive:true});
+  const near=p=>{if(!LZ.d)return false;const g=m.project(LZ.ll),[mx]=lzMpd(LZ.ll.lat),b=m.getBearing()*D2R,e=m.project([LZ.ll.lng+15*Math.cos(b)/mx,LZ.ll.lat-15*Math.sin(b)/lzMpd(LZ.ll.lat)[1]]),r=Math.max(16,Math.hypot(e.x-g.x,e.y-g.y)*1.1);return Math.hypot(p.x-g.x,p.y-g.y)<r};
+  ["mousedown","touchstart"].forEach(k=>m.on(k,e=>{const o=e.originalEvent;if(o.button>0||o.ctrlKey||(o.touches&&o.touches.length>1)||!near(e.point))return;e.preventDefault();lzMvStart(o)}));m.on("mousemove",e=>{if(!e.originalEvent.buttons)m.getCanvas().style.cursor=near(e.point)?"move":""});
   m.on("rotate",lzHdgUi)}
 addEventListener("mousemove",e=>{const g=LT.drag;if(!g||!LZ.m)return;if(!(e.buttons&4)){LT.drag=null;return}lzTurn(g.b+(e.clientX-g.x)*.32,g.p-(e.clientY-g.y)*.25)});addEventListener("mouseup",e=>{if(e.button===1)LT.drag=null});
 function lzStop(){lzTurnStop();cancelAnimationFrame(LZ.raf);LZ.raf=0;document.querySelectorAll('#lz [data-lz="orb"],#lz [data-lz="app"]').forEach(b=>b.classList.remove("on"))}
 /* กล้องอยู่ห่าง r เมตร สูง z เมตรเหนือจุดจอด บินเข้าด้วยหัว hdg (True) */
-function lzCam(h,r,z,look){const m=LZ.m,d=LZ.d||LZ.ll2,[mx,my]=lzMpd(d.la),a=h*D2R,at=new maplibregl.LngLat(d.lo-Math.sin(a)*r/mx,d.la-Math.cos(a)*r/my),to=new maplibregl.LngLat(d.lo+Math.sin(a)*(look||0)/mx,d.la+Math.cos(a)*(look||0)/my);let g=0;try{g=m.terrain?m.terrain.getElevationForLngLatZoom(new maplibregl.LngLat(d.lo,d.la),m.transform.tileZoom):0}catch(e){}
+function lzCam(h,r,z,look){const m=LZ.m,d={la:LZ.ll.lat,lo:LZ.ll.lng},[mx,my]=lzMpd(d.la),a=h*D2R,at=new maplibregl.LngLat(d.lo-Math.sin(a)*r/mx,d.la-Math.cos(a)*r/my),to=new maplibregl.LngLat(d.lo+Math.sin(a)*(look||0)/mx,d.la+Math.cos(a)*(look||0)/my);let g=0;try{g=m.terrain?m.terrain.getElevationForLngLatZoom(new maplibregl.LngLat(d.lo,d.la),m.transform.tileZoom):0}catch(e){}
   return m.calculateCameraOptionsFromTo(at,g+z,to,g+2)}
 const lzTrue=()=>norm(LZ.hdg-num(state.g&&state.g.var,0));
 function lzView(ms){const o=lzCam(lzTrue(),620,170);LZ.m[ms===0?"jumpTo":"easeTo"]({...o,duration:ms||900})}
@@ -4759,7 +4776,7 @@ async function lzOpen(la,lo,name){lo=+lo;la=+la;try{await loadML()}catch(e){toas
       dem:{type:"raster-dem",tiles:[`lzdem://${job}/{z}/{x}/{y}`],encoding:"terrarium",tileSize:256,maxzoom:14,attribution:"Terrain: AWS Open Data · © OpenStreetMap contributors, Overture Maps · Open Buildings 2.5D (Google) · Canopy Height (Meta/WRI)"}},
       layers:[{id:"bg",type:"background",paint:{"background-color":"#26352b"}},{id:"sat",type:"raster",source:"sat",paint:{"raster-saturation":.08,"raster-contrast":.06,"raster-fade-duration":200}}],terrain:{source:"dem",exaggeration:1},
       light:{anchor:"map",position:[1.4,215,38],color:"#fff4e0",intensity:.45},sky:{"sky-color":"#5fa3e6","horizon-color":"#e6eff8","fog-color":"#d3dfeb","sky-horizon-blend":.7,"horizon-fog-blend":.6,"fog-ground-blend":.75}}});
-  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");["mousedown","touchstart"].forEach(e=>m.getCanvasContainer().addEventListener(e,()=>{if(LZ.raf)lzStop()},{passive:true}));lzMouse(m);lzWhUi();
+  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");["mousedown","touchstart"].forEach(e=>m.getCanvasContainer().addEventListener(e,()=>{if(LZ.raf)lzStop()},{passive:true}));lzMouse(m);
   const ready=new Promise(ok=>{const t=setInterval(()=>{if(LZ.m!==m||m.isStyleLoaded()||m._loaded){clearInterval(t);ok()}},80);m.once("load",()=>{clearInterval(t);ok()})});
   const d=await lzLoad(la,lo,LZ.R,say,x=>{if(job!==LZ.job||LZ.d!==x||!LZ.m)return;LZ.top=lzTop();const s=LZ.m.getSource("lzw");if(s)s.setData(lzGeo().w);lzLabels();lzPanel();LZ.m.triggerRepaint()},demOk);demOk(null);if(job!==LZ.job)return;await ready;if(job!==LZ.job||LZ.m!==m)return;LZ.d=d;LZ.top=lzTop();const G=lzGeo();
   const src=(id,data)=>{m.addSource(id,{type:"geojson",data,tolerance:0,maxzoom:14,buffer:8});m.getSource(id).reparseOverscaled=false},ex=(id,s)=>m.addLayer({id,type:"fill-extrusion",source:s,paint:{"fill-extrusion-color":["get","c"],"fill-extrusion-height":["get","h"],"fill-extrusion-base":["get","b"],"fill-extrusion-opacity":1,"fill-extrusion-vertical-gradient":true}});
@@ -4768,16 +4785,15 @@ async function lzOpen(la,lo,name){lo=+lo;la=+la;try{await loadML()}catch(e){toas
   m.addLayer({id:"lzlab",type:"custom",renderingMode:"3d",render:(gl,M)=>lzPlace(M)});
   m.on("click",e=>{const f=m.queryRenderedFeatures([[e.point.x-4,e.point.y-4],[e.point.x+4,e.point.y+4]],{layers:["lzw","lzb","lzt"].filter(i=>m.getLayer(i))})[0];if(f)lzPop(e.lngLat,f.properties.y,f.properties.i)});
   lzLabels();lzPanel();lzVis();ld.remove();lzView(1400)}
-function lzKill(){lzStop();LZ.job++;LZ.lab.forEach(l=>l.el.remove());LZ.lab=[];LZ.d=null;LZ.pop=null;if(LZ.m){const m=LZ.m;LZ.m=null;m.remove()}const l=document.querySelector("#lz .lz-ld");if(l)l.remove()}
+function lzKill(){lzStop();LZ.job++;LZ.lab.forEach(l=>l.el.remove());LZ.lab=[];LZ.d=null;LZ.pop=null;LZ.mv=null;$("#lz").classList.remove("lz-mv");if(LZ.m){const m=LZ.m;LZ.m=null;m.remove()}const l=document.querySelector("#lz .lz-ld");if(l)l.remove()}
 function lzClose(){lzKill();$("#lz").hidden=true;document.body.style.overflow=$("#v3d").hidden?"":"hidden"}
 function lzPick(){if(typeof tapClose==="function")tapClose();pick={lz:1};map.getContainer().classList.add("pick3d");toast("แตะจุดที่จะจอดบนแผนที่ (Esc = ยกเลิก)")}
 $("#lz").addEventListener("click",e=>{const o=e.target.closest("[data-ob]"),b=e.target.closest("[data-lz]"),m=LZ.m;if(o&&LZ.d){lzStop();const q=LZ.top[+o.dataset.ob],[mx,my]=lzMpd(LZ.d.la),ll=[LZ.d.lo+q.c[0]/mx,LZ.d.la+q.c[1]/my];lzPop(ll,q.y,q.i);m.easeTo({center:ll,zoom:17,pitch:60,duration:900});return}
-  if(!b||!m)return;const k=b.dataset.lz;if(k==="retry")return void lzOpen(LZ.ll.lat,LZ.ll.lng,LZ.name);if(!LZ.d)return;if(k in LZ.ly){LZ.ly[k]=LZ.ly[k]?0:1;lzVis();return}
+  if(!b||!m)return;const k=b.dataset.lz;if(k==="retry"||k==="here")return void lzOpen(LZ.ll.lat,LZ.ll.lng,lzNm());if(!LZ.d)return;if(k==="home"){lzStop();LZ.ll={lat:LZ.d.la,lng:LZ.d.lo};lzMvSet();return}if(k in LZ.ly){LZ.ly[k]=LZ.ly[k]?0:1;lzVis();return}
   const was=b.classList.contains("on");lzStop();if(was&&(k==="orb"||k==="app"))return;if(k==="orb"){b.classList.add("on");lzOrbit()}else if(k==="app"){b.classList.add("on");lzApproach()}else if(k==="top")m.easeTo({center:[LZ.ll.lng,LZ.ll.lat],pitch:0,bearing:0,zoom:16,duration:900})});
 {const s=$("#lzH"),off=()=>{LT.sl=false};s.addEventListener("pointerdown",()=>{LT.sl=true});["pointerup","pointercancel","change","blur"].forEach(v=>s.addEventListener(v,off));
   s.addEventListener("input",()=>{const sl=LT.sl;LT.sl=true;LZ.hdg=+s.value;lzHdgUi();if(LZ.m&&LZ.d)lzTurn(lzTrue(),LZ.m.getPitch()<30?64:lzTp(),true);LT.sl=sl})}
-$("#lzW").onclick=()=>{try{localStorage.setItem("vfr_lz_wheel",lzWz()?"":"zoom")}catch(e){vfrErr(e)}lzWhUi()};
-$("#lzR").addEventListener("change",e=>{LZ.R=+e.target.value;if(LZ.ll)lzOpen(LZ.ll.lat,LZ.ll.lng,LZ.name)});
+$("#lzR").addEventListener("change",e=>{LZ.R=+e.target.value;if(LZ.ll)lzOpen(LZ.ll.lat,LZ.ll.lng,lzNm())});
 $("#v3dLz").onclick=()=>{if(ml){const c=ml.getCenter();lzOpen(c.lat,c.lng)}};$("#lzX").onclick=lzClose;$("#lzList").onclick=()=>{const s=$("#lzSide");if(innerWidth<=760)s.classList.toggle("min");else s.hidden=!s.hidden};
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#lz").hidden){e.stopImmediatePropagation();lzClose()}else if(pick&&pick.lz){pick=null;map.getContainer().classList.remove("pick3d");toast("ยกเลิกแล้ว")}},true);
 
