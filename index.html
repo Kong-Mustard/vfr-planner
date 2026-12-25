@@ -1962,7 +1962,12 @@ body.rib-dock #jumpBar{display:none}body.rib-dock .top{margin-bottom:12px!import
 .rib-go{display:grid;grid-template-columns:repeat(2,auto);gap:4px 6px;align-content:center;padding:0 2px}
 .rib-go button{display:flex;align-items:center;gap:6px;min-height:0;padding:4px 10px 4px 7px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12px var(--f-body);white-space:nowrap;cursor:pointer;box-shadow:none}
 .rib-go button i{font-style:normal;font-size:13px}.rib-go button:hover{border-color:var(--rb-acc,#2563eb);color:var(--rb-acc,#2563eb)}
+.rib-go button svg{display:block;width:17px;height:17px;color:color-mix(in srgb,var(--rb-acc,#2563eb) 72%,var(--ink))}
 @media (max-width:1359px){.rib-go button span{display:none}.rib-go button{padding:5px 8px}}
+/* มือถือ: ช่องต้นทาง/ปลายทางอยู่นอกแถบเมนู → กลุ่ม "ไปที่" ใช้เต็มความกว้าง 4 ปุ่ม มีชื่อกำกับ */
+@media (max-width:739px){.rib[data-tab=route] .rib-g:has(.rib-route){display:none}.rib[data-tab=route] .rib-g:has(.rib-go){flex:1;min-width:0;padding:0 2px 8px}.rib-g:has(.rib-go)::before,.rib-g:has(.rib-go) .rib-gt{display:none!important}.rib[data-tab=route] .rib-body{min-height:0}
+.rib-gb:has(.rib-go){display:block}.rib .rib-gb .rib-go{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0}
+.rib-go button{flex-direction:column;justify-content:flex-start;gap:5px;min-height:62px;padding:8px 2px 6px;border-radius:14px;white-space:normal;text-align:center}.rib-go button span{display:block;width:100%;font:600 12px/1.25 var(--f-body);overflow-wrap:break-word}.rib-go button svg{width:22px;height:22px}}
 #fqPop{position:fixed;inset:0;z-index:4000;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 2vw;overflow:auto;animation:ckIn .14s ease-out}
 #fqPop .fq-box{position:relative;width:min(1400px,96vw);margin:auto 0}
 #fqPop #freqCard{margin:0;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -2110,7 +2115,6 @@ body:not(.rib-dock) .rib-g:has(>.rib-gb>.rib-route),body:not(.rib-dock) .rib-g:h
  .rib-b:not(.sm){min-width:52px!important;max-width:74px!important;font-size:10.5px!important}.rib-b .ri{width:32px!important;height:32px!important}
  .rib-gt{font-size:9.5px!important}
  .rib-e{min-width:58px!important;font-size:9.5px!important}.rib-e i{width:26px!important;height:26px!important}
- .rib-go{grid-template-columns:repeat(2,auto)!important}
 }
 
 /* ---------- แผงอากาศ / NOTAM บนแผนที่หลัก (ลม · เรดาร์ฝน · หมวด NOTAM) ---------- */
@@ -9250,6 +9254,8 @@ const RIB_IC={ks:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" 
  off:'<path d="M20 16.6A4.5 4.5 0 0 0 17.5 8h-1.3A7 7 0 1 0 4 14.9"/><path d="M12 12v9M8 17l4 4 4-4"/>',
  t_route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',t_map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
  t_eaip:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',t_ov:'<path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',t_ed:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ go_wpCard:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',go_freqCard:'<rect x="3" y="9" width="18" height="11" rx="2.5"/><path d="M6 9l10-5"/><circle cx="8.5" cy="14.500" r="2.300"/><path d="M14 13h4M14 16.500h4"/>',
+ go_procCard:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17l3-4 2 2 3-3"/>',go_areaCard:'<path d="M10.300 3.900L1.800 18a2 2 0 0 0 1.700 3h17a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z"/><path d="M12 9v4M12 17h.01"/>',
  t_tools:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'};
 const ribSvg=k=>RIB_IC[k]?`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RIB_IC[k]}</svg>`:"";
 function ribBtn(id,ic,t,on,en,sm){return`<button type="button" class="rib-b${sm?" sm":""}${on?" on":""}" data-rb="${id}"${en===false?" disabled":""} title="${esc(t)}"><i class="ri">${ribSvg(id)||ic}</i><span>${esc(t)}</span></button>`}
@@ -9259,7 +9265,7 @@ function ribGroups(){const T=RIB_T.find(t=>t[0]===RIB.tab)||RIB_T[0];return T[2]
     else if(kind==="eaip")body=`<div class="rib-eaip">${RIB_EAIP.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,ic])=>{let on=false;try{on=visOn(k)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}return`<button type="button" class="rib-e${on?" on":""}" data-ov="${k}" aria-pressed="${on}" title="${esc(t)} — กดเพื่อแสดง/ซ่อน"><i>${ic}</i><span>${t}</span></button>`}).join("")}</div>`;
     else if(kind==="near")body=`<div class="rib-near"><button type="button" class="rib-nt${NEAR.on?" on":""}" data-near="tog" aria-pressed="${NEAR.on}" title="แสดงเฉพาะจุด (สนาม/จุดรายงาน/VOR/จุดของฉัน/BASE) ที่อยู่ใกล้เส้นทาง"><i>◎</i><span>เฉพาะจุดใกล้เส้นทาง</span></button><label>ภายใน <select data-near="d" aria-label="ระยะจากเส้นทาง">${[5,10,15,20,30,50].map(n=>`<option value="${n}"${NEAR.d===n?" selected":""}>${n}</option>`).join("")}</select> NM</label><small class="rib-nc"></small></div>`;
     else if(kind==="wx"){let nt=false;try{nt=visOn("nt")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}const dk=!$("#wxDock").hidden;body=`<div class="rib-ov rib-wx">${[["w","💨 ลม (พยากรณ์)","#0ea5e9",WXO.w],["r","🌧️ เรดาร์ฝน","#22c55e",WXO.r]].map(([k,t,c,on])=>`<button type="button" class="rib-b sm${on?" on":""}" data-wx="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${t}</span></button>`).join("")}<button type="button" class="rib-b sm${nt?" on":""}" data-ov="nt" aria-pressed="${nt}" style="--c:#fb923c"><span class="dot"></span><span>⚠ NOTAM</span></button></div>${ribBtn("wxdock","🌦","แผงอากาศ",dk)}`}
-    else if(kind==="go")body=`<div class="rib-go">${JUMPS.map(([sel,ic,t])=>`<button type="button" data-go="${sel}" title="${esc(t)}"><i>${ic}</i><span>${esc(t)}</span></button>`).join("")}</div>`;
+    else if(kind==="go")body=`<div class="rib-go">${JUMPS.map(([sel,ic,t])=>`<button type="button" data-go="${sel}" title="${esc(t)}"><i>${ribSvg("go_"+sel.slice(1))||ic}</i><span>${esc(t).replace("เข้า-ออก","<nobr>เข้า-ออก</nobr>")}</span></button>`).join("")}</div>`;
     else if(kind==="ov")body=`<div class="rib-ov">${RIB_OV.filter(([k])=>{const v=VIS.find(x=>x.k===k);return v&&visMode(v)}).map(([k,t,c])=>{let on=false;try{on=visOn(k)}catch(e){typeof vfrErr=="function"&&vfrErr(e)}return`<button type="button" class="rib-b sm${on?" on":""}" data-ov="${k}" aria-pressed="${on}" style="--c:${c}"><span class="dot"></span><span>${esc(t)}</span></button>`}).join("")}</div>`;
     else{const L=typeof items==="function"?items():items;body=L.map(([id,ic,t,fn,st,en])=>ribBtn(id,ic,t,st?st():false,en?en():true)).join("")}
     return`<div class="rib-g"><div class="rib-gb">${body}</div><div class="rib-gt">${esc(gt)}</div></div>`}).join("")}
