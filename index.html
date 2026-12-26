@@ -831,7 +831,22 @@ tr.rprow td:first-child{box-shadow:inset 4px 0 0 #ffd400}
 .pe-item b{font-family:var(--f-display)}.pe-item .src{font-size:11px;color:var(--muted)}
 /* ---- kneeboard freq dialog / converter ---- */
 .ct-filter{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.ct-filter input{flex:1 1 240px}.ct-filter select{flex:0 1 200px}
-.ct-tbl input.ct-in[data-k=name],.ct-tbl input.ct-in[data-k=role],.ct-tbl input.ct-in[data-k=note]{min-width:170px}.ct-tbl input.ct-in,.ct-tbl select.ct-in{min-width:110px;width:100%;box-sizing:border-box}.ct-tbl td{vertical-align:top}.ct-call{font-size:13px;margin-top:2px}
+/* ผู้ติดต่อ: ไม่ต้องเลื่อนขวา — กว้างพอ = ตารางพอดีจอ · แคบกว่า (iPad) = 2 บรรทัดต่อคน · มือถือ = 2 คอลัมน์ ซ่อนช่องว่าง */
+#cpCt .tablewrap{container-type:inline-size;container-name:ct;overflow-x:hidden}
+#ctTable{width:100%;min-width:0;table-layout:fixed}#ctTable :is(th,td){padding:3px;vertical-align:top;overflow-wrap:anywhere}#ctTable th{padding:8px 3px}
+#ctTable th:nth-child(1){width:10%}#ctTable th:nth-child(2){width:11%}#ctTable th:nth-child(3){width:15%}#ctTable th:nth-child(4){width:10%}#ctTable th:nth-child(5){width:8%}#ctTable th:nth-child(6){width:13%}#ctTable th:nth-child(7){width:8%}#ctTable th:nth-child(8){width:10%}#ctTable th:last-child{width:42px}
+#ctTable .ct-in{min-width:0!important;width:100%!important;box-sizing:border-box;min-height:31px!important;height:31px;padding:2px 7px!important;font-size:14px!important;border-radius:8px;text-align:left;text-overflow:ellipsis}#ctTable .ct-in::placeholder{color:transparent}
+#ctTable select.ct-in{padding-right:22px!important;background-position:right 5px center}
+.ct-t{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.ct-t .ct-in{flex:1 1 0}.ct-call{font-size:13px}.ct-call:not(.one){flex:1 0 100%;min-width:0;padding:3px 4px;display:flex;flex-wrap:wrap;gap:3px 10px;font-size:0}.ct-call:not(.one) a{font-size:13px;white-space:nowrap}
+.ct-call.one a{display:grid;place-items:center;width:32px;height:31px;border-radius:8px;background:color-mix(in srgb,#16a34a 18%,transparent);font-size:0;text-decoration:none}.ct-call.one a::before{content:"📞";font-size:15px}
+#ctTable .ct-x button{min-width:32px!important;width:32px;min-height:31px!important;height:31px;padding:0!important}#ctTable .ct-x .ct-more{display:none}
+@container ct (max-width:1149px){#ctTable,#ctTable tbody{display:block}#ctTable thead{display:none}#ctTable td{display:block;border:0!important;background:none!important;padding:0!important;min-width:0}
+ #ctTable tr[data-ct]{display:grid;gap:4px 5px;padding:5px 4px;border-bottom:1px solid var(--line);grid-template-columns:repeat(24,minmax(0,1fr)) 32px;grid-template-areas:"n n n n n u u u u u u u p p p p p t t t t t t t x" "r r r r a a a f f f g g g g g o o o o o o o o o o"}
+ #ctTable td[data-c=name]{grid-area:n}#ctTable td[data-c=unit]{grid-area:u}#ctTable td[data-c=prov]{grid-area:p}#ctTable td[data-c=tel]{grid-area:t}#ctTable td[data-c=role]{grid-area:r}#ctTable td[data-c=area]{grid-area:a}#ctTable td[data-c=radio]{grid-area:f}#ctTable td[data-c=pos]{grid-area:g}#ctTable td[data-c=note]{grid-area:o}#ctTable .ct-x{grid-area:x}
+ #ctTable .ct-in::placeholder{color:var(--muted);opacity:.6;font-size:12px}#ctTable td[data-c=name] .ct-in{font-weight:700}}
+@container ct (max-width:559px){#ctTable tr[data-ct]{position:relative;padding-right:45px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:none;grid-auto-flow:row dense}#ctTable tr[data-ct] td[data-c]{grid-area:auto!important;order:5}#ctTable tr[data-ct] td[data-c=name]{order:1}#ctTable tr[data-ct] td[data-c=tel]{order:2}#ctTable tr[data-ct] td[data-c=prov]{order:3}#ctTable tr[data-ct] td[data-c=unit]{order:4}
+ #ctTable tr[data-ct] td[data-c=note]{order:6!important;grid-column:1/3!important}#ctTable tr[data-ct] .ct-x{position:absolute;grid-area:auto;top:6px;right:4px;display:flex;flex-direction:column;gap:5px}#ctTable .ct-x .ct-more{display:block}
+ #ctTable .ct-in{font-size:16px!important;min-height:38px!important;height:38px}#ctTable tr:not(.open) td:is([data-c=role],[data-c=area],[data-c=radio],[data-c=pos],[data-c=note]):has(.ct-in:placeholder-shown){display:none}}
 .ct-lock{border-left:4px solid #0ea5e9;padding-left:8px}
 .ct-pv{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:8px}.ct-pv h4{margin:2px 0 6px;font:800 15px var(--f-display)}
 .ct-r{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:4px 0;border-top:1px dashed var(--line)}.ct-r:first-of-type{border-top:0}.ct-r .ct-tel a{font-weight:700}.ct-r small{flex-basis:100%}
@@ -8017,9 +8032,11 @@ function routeProvs(){const W=(state.wps||[]).filter(w=>w.lat!=null&&w.lon!=null
   for(let i=0;i<W.length;i++){const a=W[i],b=W[i+1]||a,d=Math.max(1,Math.ceil(Math.hypot(b.lat-a.lat,(b.lon-a.lon)*Math.cos(a.lat*Math.PI/180))*60));
     for(let k=0;k<=(b===a?0:d);k++){const t=b===a?0:k/d,p=provAt(a.lat+(b.lat-a.lat)*t,a.lon+(b.lon-a.lon)*t);if(p&&!out.includes(p))out.push(p)}}return out}
 const ctTel=t=>String(t||"").split(/[,;/]|\s{2,}/).map(s=>s.trim()).filter(Boolean).map(s=>`<a href="tel:${esc(s.replace(/[^\d+]/g,""))}">${esc(s)}</a>`).join(" · ");
+/* เบอร์เดียว = ปุ่ม 📞 ข้างช่อง · หลายเบอร์ = ลิงก์ใต้ช่อง (จะได้รู้ว่าโทรเบอร์ไหน) */
+const ctCall=t=>{const h=ctTel(t);return h?`<div class="ct-call${(h.match(/<a /g)||[]).length===1?" one":""}">${h}</div>`:""};
 function ctRow(c,i){const opts=provNames();
-  return`<tr data-ct="${i}">${CT_COLS.map(([k,l])=>k==="prov"?`<td><select class="ct-in" data-k="prov" aria-label="${l}"><option value="">— เลือก —</option>${opts.map(p=>`<option${p===c.prov?" selected":""}>${esc(p)}</option>`).join("")}${c.prov&&!opts.includes(c.prov)?`<option selected>${esc(c.prov)}</option>`:""}</select></td>`
-    :`<td><input class="ct-in" data-k="${k}" type="text" ${k==="tel"?'inputmode="tel"':""} autocomplete="off" value="${esc(c[k]||"")}" aria-label="${l}">${k==="tel"&&c.tel?`<div class="ct-call">${ctTel(c.tel)}</div>`:""}</td>`).join("")}<td><button class="mini bad" data-ctdel="${i}" aria-label="ลบ">✕</button></td></tr>`}
+  return`<tr data-ct="${i}">${CT_COLS.map(([k,l])=>k==="prov"?`<td data-c="prov"><select class="ct-in" data-k="prov" aria-label="${l}"><option value="">— เลือก —</option>${opts.map(p=>`<option${p===c.prov?" selected":""}>${esc(p)}</option>`).join("")}${c.prov&&!opts.includes(c.prov)?`<option selected>${esc(c.prov)}</option>`:""}</select></td>`
+    :`<td data-c="${k}"${k==="tel"?' class="ct-tc"':""}>${k==="tel"?'<div class="ct-t">':""}<input class="ct-in" data-k="${k}" type="text" ${k==="tel"?'inputmode="tel"':""} autocomplete="off" value="${esc(c[k]||"")}" placeholder="${l.split("/")[0]}" title="${esc(c[k]||l)}" aria-label="${l}">${k==="tel"?`${c.tel?ctCall(c.tel):""}</div>`:""}</td>`).join("")}<td class="ct-x"><button class="mini bad" data-ctdel="${i}" aria-label="ลบ">✕</button><button type="button" class="mini ct-more" data-ctmore aria-label="แสดง/ซ่อนช่องอื่น" title="แสดง/ซ่อนช่องอื่น">⋯</button></td></tr>`}
 async function ctRender(){const box=$("#ctTable");if(!box)return;await provLoad();const A=ctLoad();
   const sel=$("#ctProvF"),cur=ctProvF;sel.innerHTML=`<option value="">ทุกจังหวัด (${A.length})</option>`+[...new Set(A.map(c=>c.prov).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"th")).map(p=>`<option${p===cur?" selected":""}>${esc(p)}</option>`).join("");
   const q=ctQ.trim().toLowerCase(),rows=A.map((c,i)=>[c,i]).filter(([c])=>(!ctProvF||c.prov===ctProvF)&&(!q||CT_COLS.some(([k])=>String(c[k]||"").toLowerCase().includes(q))));
@@ -8050,7 +8067,7 @@ function ctExport(){const A=ctLoad();if(!A.length){toast("ยังไม่ม�
 safeInit(()=>{(function ctInit(){const t=$("#ctTable");if(!t)return;
   t.addEventListener("change",e=>{const el=e.target.closest(".ct-in");if(!el)return;const i=+el.closest("tr").dataset.ct,A=ctLoad();if(!A[i])return;A[i][el.dataset.k]=el.value.trim();ctSave(A);
     if(el.dataset.k==="prov"||el.dataset.k==="tel")ctRender();else ctRoute()});
-  t.addEventListener("click",e=>{const d=e.target.closest("[data-ctdel]");if(!d)return;const A=ctLoad(),i=+d.dataset.ctdel;if(!confirm(`ลบ ${A[i]&&A[i].name||"แถวนี้"}?`))return;A.splice(i,1);ctSave(A);ctRender()});
+  t.addEventListener("click",e=>{const mo=e.target.closest("[data-ctmore]");if(mo){mo.closest("tr").classList.toggle("open");return}const d=e.target.closest("[data-ctdel]");if(!d)return;const A=ctLoad(),i=+d.dataset.ctdel;if(!confirm(`ลบ ${A[i]&&A[i].name||"แถวนี้"}?`))return;A.splice(i,1);ctSave(A);ctRender()});
   $("#ctAdd").onclick=()=>{const A=ctLoad();A.push({prov:ctProvF||""});ctSave(A);ctQ="";$("#ctQ").value="";ctRender().then(()=>{const r=$("#ctTable tbody tr:last-child input");if(r)r.focus()})};
   $("#ctQ").addEventListener("input",e=>{ctQ=e.target.value;ctRender()});$("#ctProvF").addEventListener("change",e=>{ctProvF=e.target.value;ctRender()});
   let mode="add";$("#ctImpAdd").onclick=()=>{mode="add";$("#ctFile").click()};$("#ctImpRep").onclick=()=>{mode="replace";$("#ctFile").click()};
