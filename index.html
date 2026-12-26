@@ -9679,6 +9679,8 @@ async function pmLoadAll(){if(!pmOK())return;let dir;try{dir=await pmDir()}catch
   const want=localStorage.getItem("vfr_basemap");if(want&&/^pm:/.test(want)&&BASES.some(b=>b[0]===want))baseSet(want);pmUiRefresh()}
 function pmUiRefresh(){try{if(typeof RIB!=="undefined"&&RIB.tab==="map")ribPaint();else ribSync()}catch(e){typeof vfrErr=="function"&&vfrErr(e)}try{const vb=document.querySelector("#visPanel .vis-base");if(vb)vb.innerHTML=baseShown().map(b=>`<button type="button" data-base="${esc(b[0])}" class="${baseCur()===b[0]?"on":""}">${esc(b[1])}</button>`).join("")}catch(e){typeof vfrErr=="function"&&vfrErr(e)}if(document.getElementById("pmDlg"))pmManPaint()}
 function pmPick(){if(!pmOK()){alert("เบราว์เซอร์นี้เก็บแผนที่ในเครื่องไม่ได้ (ต้องใช้ Chrome/Edge หรือ Safari 17 ขึ้นไป)");return}const i=$("#pmFile");i.value="";i.click()}
+/* iOS/iPadOS/Android ไม่รู้จักนามสกุล .pmtiles → accept ทำให้ไฟล์เป็นสีเทากดไม่ได้ จึงเอาออกบนอุปกรณ์พกพา (ตรวจนามสกุลหลังเลือกแทน) */
+if(/iP(hone|ad|od)|Android/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))$("#pmFile").removeAttribute("accept");
 $("#pmFile").addEventListener("change",e=>{const fs=[...e.target.files].filter(f=>/\.pmtiles$/i.test(f.name));if(fs.length)pmImport(fs);else if(e.target.files.length)toast("เลือกได้เฉพาะไฟล์ .pmtiles")});
 /* เขียนไฟล์ลง OPFS แบบ stream — Chrome/Edge: createWritable · Safari: worker + createSyncAccessHandle */
 function pmWorker(){const src=`let ah,off=0;onmessage=async e=>{const m=e.data;try{if(m.t==="open"){const d=await(await navigator.storage.getDirectory()).getDirectoryHandle("maps",{create:true});const fh=await d.getFileHandle(m.name,{create:true});ah=await fh.createSyncAccessHandle();ah.truncate(0);off=0}
